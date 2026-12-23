@@ -1,0 +1,17 @@
+{
+  "roundtrip_byte_identical": true,
+  "source_sha256": "d187e4d94db4bff0cf26eebf4bf9c387089491bac8c4c9b7e88bebe8436cce9d",
+  "source_bytes": 873322,
+  "source_lines": 17369,
+  "split_files": 20,
+  "numbered_chapters": 16,
+  "unnumbered_chapters": 3,
+  "figure_environments": 164,
+  "labels": 608,
+  "duplicate_labels": [],
+  "missing_literal_refs": {
+    "ref": [],
+    "secref": [],
+    "chapref": []
+  }
+}

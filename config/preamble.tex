@@ -1,0 +1,160 @@
+% !TEX program = xelatex
+\documentclass[14pt,a4paper,openany]{extbook}
+
+% ============ 字符与语言 ============
+\usepackage{ctex}                       % 中文支持
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2469} % circled digits U+2460-U+2469 -> CJK font
+\newfontfamily\cnumfont{Segoe UI Symbol} % 扩展带圈数字 ⑪-⑳ 备用字体（SimSun 缺字形）
+\newcommand{\cnum}[1]{{\cnumfont #1}}
+\usepackage{textcomp}                   % 补充文本符号
+
+% ============ 数学 ============
+\usepackage{amsmath,amssymb,amsthm}     % 数学核心三件套
+\usepackage{mathtools}                  % 增强数学工具（dcases、xmathstrut 等）
+\usepackage{bm}                         % 粗体数学符号
+\usepackage{cancel}                     % 公式取消线
+\usepackage{siunitx}                    % 物理单位（备用）
+
+% ============ 图形与绘图 ============
+\usepackage{graphicx}                   % 图片插入
+\usepackage{tikz}                       % 绘图核心
+\usetikzlibrary{calc, shapes.geometric, positioning, arrows.meta, angles, quotes}
+\usepackage{pgfplots}                   % 函数图像与数据图
+\pgfplotsset{compat=1.18}               % pgfplots 版本兼容设置
+\usetikzlibrary{
+	calc,                                 % 坐标计算
+	shapes.geometric,                     % 几何形状
+	positioning,                          % 相对定位
+	arrows.meta,                          % 箭头样式
+	decorations.pathreplacing,            % 路径装饰（大括号等）
+	decorations.markings,                 % 路径标记
+	patterns,                             % 填充图案
+	intersections,                        % 交点计算
+	backgrounds,                          % 背景图层
+	fit,                                  % 拟合节点
+	pgfplots.statistics,                  % 统计图
+	pgfplots.fillbetween                  % 区域填充
+}
+
+% ============ 表格增强 ============
+\usepackage{array}                      % 列类型扩展
+\usepackage{booktabs}                   % 三线表
+\usepackage{longtable}                  % 跨页长表格
+\usepackage{multirow}                   % 合并行
+\usepackage{makecell}                   % 单元格内换行
+\usepackage{tabularx}                   % 定宽表格
+\usepackage{colortbl}                   % 表格颜色
+
+% ============ 版面与控制 ============
+\usepackage{geometry}                   % 页面尺寸
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\raggedbottom % 版面宽松：内容不足一页时不再拉伸行距（避免段落间出现大空隙）
+\usepackage{hyperref}                   % 超链接与 PDF 书签
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue!60!black,
+	citecolor=green!50!black,
+	urlcolor=blue!60!black
+}
+
+% ============ 目录深度与交叉引用宏 ============
+\setcounter{tocdepth}{2}
+\newcommand{\secref}[1]{\hyperref[sec:#1]{#1~节}}
+\newcommand{\chapref}[1]{\hyperref[chap:#1]{第~#1~章}}
+\usepackage{enumitem}                   % 列表定制
+\usepackage{multicol}                   % 多栏排版
+\usepackage{fancyhdr}                   % 页眉页脚控制
+\usepackage{emptypage}                  % 空白页无页眉页脚
+\usepackage{afterpage}                  % 页面后处理
+\usepackage{float}                      % 浮动体 [H] 选项
+\usepackage{caption}                    % 图表标题
+\usepackage{subcaption}                 % 子图标题
+\numberwithin{figure}{chapter}          % 图片按章编号（图 3.1、图 3.2……）
+
+% ============ 彩色框与颜色 ============
+\usepackage{tcolorbox}                  % 彩色框
+\tcbuselibrary{
+	breakable,                            % 可跨页
+	skins,                                % 皮肤
+	listings,                             % 代码框
+	theorems                              % 定理样式
+}
+\usepackage{xcolor}                     % 颜色支持
+\definecolor{defblue}{RGB}{0,80,140}    % 定义专用蓝色
+\definecolor{remarkgray}{RGB}{80,80,80} % 注记灰色
+
+% ============ 代码与算法（备用） ============
+\usepackage{listings}                   % 代码展示
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	numbers=left,
+	numberstyle=\tiny
+}
+\usepackage{algorithm}                  % 算法伪代码
+\usepackage{algpseudocode}
+
+% ============ 其他实用宏包 ============
+\usepackage{microtype}                  % 字符微调，优化断行
+\usepackage{footmisc}                   % 脚注控制
+\usepackage{pdfpages}                   % 插入 PDF 页面（备用）
+\usepackage{rotating}                   % 旋转内容（备用）
+
+% ============ 定理环境 ============
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{method}[theorem]{方法论工具卡}
+
+% ============ 页眉页脚设置：页码居中 + 章节名页眉 ============
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancyhead[LE]{\small\leftmark}
+\fancyhead[RO]{\small\rightmark}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+% ============ 章电梯入口环境 ============
+\newtcolorbox{chapterelevator}[1][]{
+	colback=blue!5!white,
+	colframe=blue!75!black,
+	fonttitle=\bfseries,
+	title={第 \thechapter 层\;$\cdot$\;入口问题},
+	breakable,
+	before skip=12pt,
+	after skip=12pt,
+}
+
+% ============ 小例环境 ============
+\newtcolorbox{smallexample}[1][]{
+	colback=blue!3!white,
+	colframe=blue!50!black,
+	fonttitle=\bfseries,
+	title=小例,
+	breakable,
+	before skip=10pt,
+	after skip=10pt,
+	left=12pt,
+	right=12pt,
+	top=10pt,
+	bottom=10pt,
+}
+
+\title{数学思维重构：从数到计算的核心工具}
+\author{[A4paper \& Deepseek \& ChatGPT]}
+\date{\today}
+

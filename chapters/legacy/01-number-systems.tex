@@ -1,0 +1,398 @@
+	\chapter{数与数集}
+	\label{chap:1}
+	
+	\begin{center}
+		\itshape\large
+		本章提供一套完整的数系光谱：从自然数到复数，每一次扩张都是旧系统运算封闭性被打破后的必然补丁。拒绝从记账角度理解数，而是将数看作具有严格运算律的代数结构成员。掌握这一视角，你将在后续章节中自动获得拆解任何计算对象的底层直觉。
+	\end{center}
+	
+	%==================== 1.1 ====================
+	\section{自然数 \texorpdfstring{$\mathbb{N}$}{N}：运算的起点}
+	\label{sec:1.1}
+	
+	\begin{chapterelevator}
+		为什么 $(-1)\times(-1)=1$ 必须为真？
+		% 你可以在框内写更多引导语，但保持简短
+	\end{chapterelevator}
+	
+	\begin{definition}[自然数集（一般定义）]
+		自然数集 $\mathbb{N}$ 包含 $0$ 和所有正整数：
+		\[
+		\mathbb{N} = \{0,1,2,3,\ldots\}
+		\]
+	\end{definition}
+	
+	\begin{definition}[自然数集（详细定义）]
+		\textbf{皮亚诺公理系统} 通过以下五条公理刻画自然数：
+		\begin{enumerate}[leftmargin=*, itemsep=2pt]
+			\item $0\in\mathbb{N}$；
+			\item 存在一个\textbf{后继函数} $S:\mathbb{N}\to\mathbb{N}$，即每个自然数 $n$ 都有唯一后继 $S(n)$；
+			\item $0$ 不是任何自然数的后继，即 $\nexists n\in\mathbb{N},\; S(n)=0$；
+			\item 后继函数是单射：若 $S(n)=S(m)$，则 $n=m$；
+			\item \textbf{数学归纳法原理}：设 $P(n)$ 是关于自然数的一个性质。若 $P(0)$ 为真，且由 $P(n)$ 为真可推出 $P(S(n))$ 为真，则 $P(n)$ 对所有 $n\in\mathbb{N}$ 为真。
+		\end{enumerate}
+		记 $1=S(0)$，$2=S(1)$，$3=S(2)$，依此类推。加法和乘法的定义由递归给出：对任意 $n,m\in\mathbb{N}$，
+		\begin{align*}
+			n+0 &= n, & n+S(m) &= S(n+m),\\
+			n\cdot 0 &= 0, & n\cdot S(m) &= n\cdot m + n.
+		\end{align*}
+	\end{definition}
+	
+	\begin{remark}
+		皮亚诺公理将“数数”这一原始直觉形式化：从 $0$ 开始，通过反复取后继产生全部自然数。归纳法原理是整个数论和离散数学最根本的证明工具，后文会反复使用。
+	\end{remark}
+	
+	\begin{definition}[运算封闭性]
+		对数集 $S$ 与运算 $\circ$，若任意 $a,b\in S$ 均有 $a\circ b\in S$，则称 $S$ 对 $\circ$ \textbf{封闭}。
+	\end{definition}
+	
+	由加法和乘法的递归定义立即可知：$\mathbb{N}$ 对加法与乘法封闭。但减法不封闭：$3-5=-2\notin\mathbb{N}$。不封闭会带来什么后果——后文会详细讲解，这里先把封闭性的判断标准记住即可。
+	
+	%==================== 1.2 ====================
+	\section{整数 \texorpdfstring{$\mathbb{Z}$}{Z}：减法的解放}
+	\label{sec:1.2}
+	
+	\begin{definition}[整数集]
+		\textbf{一般定义：}
+		\[
+		\mathbb{Z} \coloneqq \{0,\pm1,\pm2,\pm3,\ldots\},
+		\]
+		其中对每个正整数 $n$，$-n$ 是满足 $n+(-n)=0$ 的唯一元素。
+		
+		\textbf{详细定义：}
+		在 $\mathbb{N}\times\mathbb{N}$ 上定义等价关系 $\sim$：
+		\[
+		(a,b)\sim(c,d) \iff a+d = b+c.
+		\]
+		整数集 $\mathbb{Z}$ 定义为该关系的商集：
+		\[
+		\mathbb{Z} \coloneqq (\mathbb{N}\times\mathbb{N})/\!\sim.
+		\]
+		等价类 $[(a,b)]$ 对应直观上的“差” $a-b$。自然数 $n$ 嵌入为 $[(n,0)]$，负整数 $-n$ 嵌入为 $[(0,n)]$。加法与乘法按分量运算自然导出，构成交换环。
+	\end{definition}
+	
+	引进了负整数，减法立刻获得解放。任意 $a,b\in\mathbb{Z}$，$a-b$ 定义为 $a+(-b)$，而 $-b\in\mathbb{Z}$，故结果仍在 $\mathbb{Z}$ 中。
+	
+	\begin{definition}[整数环的运算封闭性]
+		$\mathbb{Z}$ 对加法、减法、乘法均封闭。除法不封闭——$1\div 2$ 的结果不在 $\mathbb{Z}$ 中。
+	\end{definition}
+	
+	细看减法封闭的逻辑：$a-b = a+(-b)$。先取 $b$ 的加法逆元 $-b$，再与 $a$ 相加。逆元的存在是减法封闭的充要条件。这一招——“用逆元把减法化归为加法”——是整本书反复使用的基本技巧。
+	
+	\begin{remark}
+		负数没有直接的物理对应。“$-3$ 个苹果”是无意义的陈述。负数从诞生起就是\textbf{运算的产物}，而非实物的标签。接受这一点，是进入高等代数思维的第一道窄门。
+	\end{remark}
+	
+	%==================== 1.3 ====================
+	\section{有理数 \texorpdfstring{$\mathbb{Q}$}{Q}：除法的封闭}
+	\label{sec:1.3}
+	
+	\begin{definition}[有理数集]
+		$\mathbb{Q} = \left\{\left.\frac{a}{b}\;\right|\; a,b\in\mathbb{Z},\; b\neq 0\right\}$，且 $\frac{a}{b}=\frac{c}{d}$ 当且仅当 $ad=bc$。整数 $a$ 即 $\frac{a}{1}$，故 $\mathbb{Z}\subset\mathbb{Q}$。
+	\end{definition}
+	
+	\begin{definition}[有理数域的运算封闭性]
+		$\mathbb{Q}$ 对四则运算均封闭（除数为零除外）：
+		\[
+		\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd},\quad
+		\frac{a}{b}\cdot\frac{c}{d}=\frac{ac}{bd},\quad
+		\frac{a}{b}\div\frac{c}{d}=\frac{ad}{bc}\;(c\neq 0)
+		\]
+		任意非零有理数有乘法逆元。
+	\end{definition}
+	
+	$\mathbb{Q}$ 是第一个对加减乘除完全封闭的数系。但开方运算立刻撕开新缺口。
+	
+	\begin{theorem}[$\sqrt{2}$ 的无理性]
+		$\sqrt{2}$ 不是有理数。
+	\end{theorem}
+	\begin{proof}
+		反设 $\sqrt{2}=\frac{p}{q}$，$p,q$ 互素正整数。平方得 $p^2=2q^2$，故 $p$ 为偶数。令 $p=2k$，代入得 $4k^2=2q^2\Rightarrow q^2=2k^2$，故 $q$ 亦偶数，矛盾。
+	\end{proof}
+	
+	方程 $x^2-2=0$ 在 $\mathbb{Q}$ 中无解。开方运算不封闭——这是下一次扩张的导火索。
+	
+	\begin{smallexample}
+		证明 $\sqrt{3}$ 是无理数，并推广至任意非完全平方数。
+		\textbf{解}：设 $\sqrt{3}=p/q$（$p,q$ 互素），则 $p^2=3q^2$。$3\mid p^2\Rightarrow 3\mid p$，令 $p=3k$，代入得 $9k^2=3q^2\Rightarrow q^2=3k^2$，故 $3\mid q$，矛盾。对任意非完全平方数 $n$，证明完全类似——素因子幂次的奇偶性检验可统一处理。
+	\end{smallexample}
+	
+	%==================== 1.4 ====================
+	\section{实数 \texorpdfstring{$\mathbb{R}$}{R}：极限的完备}
+	\label{sec:1.4}
+	
+	\begin{definition}[实数集]
+		$\mathbb{R}$ 由有理数与无理数共同构成。无理数即 $\mathbb{R}\setminus\mathbb{Q}$。
+	\end{definition}
+	
+	\begin{definition}[实数的完备性]
+		$\mathbb{R}$ 对加减乘除封闭，且满足\textbf{极限封闭性}（柯西完备性）：
+		\[
+		\text{若有理数列 }\{a_n\}\text{ 满足柯西准则，则 }\lim_{n\to\infty}a_n\in\mathbb{R}.
+		\]
+		其中，\textbf{柯西准则}是说：对任意小的 $\varepsilon>0$，总存在 $N$，使得当 $m,n>N$ 时 $|a_m-a_n|<\varepsilon$。直观上，数列的项彼此无限接近，就“应该”有一个极限。实数集保证了这个极限必定已在 $\mathbb{R}$ 中，而不致落空——这是 $\mathbb{R}$ 区别于 $\mathbb{Q}$ 的根本结构特征。
+	\end{definition}
+	
+	\begin{smallexample}
+		考虑有理数列 $a_1=1$，$a_2=1.4$，$a_3=1.41$，$a_4=1.414$，$a_5=1.4142$，\ldots，即逐次逼近 $\sqrt{2}$ 的十进制展开。这个数列全部由有理数组成，且项与项之间越来越接近——任给 $\varepsilon>0$，总能找到足够靠后的位置，使得后面的项彼此差距小于 $\varepsilon$（满足柯西准则）。这个数列的极限是 $\sqrt{2}$，而 $\sqrt{2}\notin\mathbb{Q}$。如果没有实数，这个“应收敛”的数列就会在有理数域中落空。实数完备性正是要堵上这个缺口。
+	\end{smallexample}
+	
+	实数内部尚有代数数与超越数之分：
+	
+	\begin{definition}[代数数]
+		\textbf{简明定义：} 若实数 $\alpha$ 是某个整系数非零多项式方程的根，则称 $\alpha$ 为\textbf{代数数}。
+		
+		\textbf{详细定义：} 设 $\alpha\in\mathbb{R}$。若存在整数 $c_0,c_1,\ldots,c_n$（$n\ge 1$，$c_n\neq 0$），使得
+		\[
+		c_n\alpha^n + c_{n-1}\alpha^{n-1} + \cdots + c_1\alpha + c_0 = 0,
+		\]
+		则称 $\alpha$ 为\textbf{代数数}。上述方程称为 $\alpha$ 所满足的\textbf{整系数多项式方程}，次数 $n$ 可取任意正整数。$\alpha$ 可能是方程的唯一实根，也可能是多个实根之一——关键是存在至少一个这样的方程。
+		
+		代数数对四则运算封闭：两个代数数的和、差、积、商（除数非零）仍是代数数。这意味着全体代数数构成一个域。
+	\end{definition}
+	
+	\begin{definition}[超越数]
+		\textbf{简明定义：} 不是代数数的实数称为\textbf{超越数}。
+		
+		\textbf{详细定义：} 设 $\alpha\in\mathbb{R}$。若 $\alpha$ 不满足任何整系数非零多项式方程——即对任意 $n\ge 1$ 和任意不全为零的整数 $c_0,\ldots,c_n$，均有
+		\[
+		c_n\alpha^n + c_{n-1}\alpha^{n-1} + \cdots + c_1\alpha + c_0 \neq 0,
+		\]
+		则称 $\alpha$ 为\textbf{超越数}。
+		
+		超越数的存在性由刘维尔于1844年首次证明（构造了 $\sum_{k=1}^{\infty}10^{-k!}$ 等具体例子）。1873年埃尔米特证明 $e$ 为超越数，1882年林德曼证明 $\pi$ 为超越数。
+		
+		\textbf{为什么超越数难以证明？} 问题的关键在于证明逻辑的根本不对称。要证明一个数是代数数，只需找出一个以它为根的整系数多项式——这是构造性工作，一旦写出来就完成了。但要证明一个数是超越数，必须证明它不满足\emph{任何}整系数多项式方程。这意味着要排除无穷多种可能性：一次方程、二次方程、三次方程……每一个都有无穷多组整系数。有限的计算永远不足以覆盖无穷的候选项，因此超越性证明必须借助更深层的解析工具（如无穷级数的逼近速率、复分析中的整函数理论）来建立矛盾，而这类工具的开发远比构造一个多项式方程困难。
+		
+		刘维尔正是利用了代数数的一个本质弱点：代数数不能被有理数“太好地”逼近。他构造了一个能被有理数异常紧密逼近的数（刘维尔数），从而证明它不可能是代数数——由此超越数才被首次确认存在。这个思路至今仍是多数超越性证明的核心策略。
+	\end{definition}
+	
+	\begin{smallexample}
+		判断以下数的代数/超越性，并说明理由：$\sqrt{2}+1$，$\pi^2$，$\sqrt[3]{2}$，$\mathrm{i}$，$\sqrt{2}+\sqrt{3}$。
+		
+		\textbf{解：}
+		$\sqrt{2}+1$：由 $x=\sqrt{2}+1$ 得 $x-1=\sqrt{2}$，平方得 $(x-1)^2=2$，即 $x^2-2x-1=0$，整系数，故为代数数。
+		
+		$\pi^2$：若 $\pi^2$ 为代数数，则存在整系数多项式以 $\pi^2$ 为根，进而可构造以 $\pi$ 为根的整系数多项式，与林德曼定理矛盾。故 $\pi^2$ 为超越数。
+		
+		$\sqrt[3]{2}$：满足 $x^3-2=0$，整系数，为代数数。
+		
+		$\mathrm{i}$：满足 $x^2+1=0$，整系数，为代数数。注意定义虽写 $\alpha\in\mathbb{R}$，代数数的概念自然延拓到复数——满足整系数多项式方程的复数同样称为代数数。
+		
+		$\sqrt{2}+\sqrt{3}$：令 $x=\sqrt{2}+\sqrt{3}$，则 $x^2=5+2\sqrt{6}$，$(x^2-5)^2=24$，整理得 $x^4-10x^2+1=0$，整系数，为代数数。
+	\end{smallexample}
+	
+	\begin{theorem}[林德曼-魏尔斯特拉斯]
+		$\pi$ 与 $e$ 均为超越数。
+	\end{theorem}
+	
+	\begin{remark}
+		代数数集可数而 $\mathbb{R}$ 不可数，故“绝大多数”实数是超越数。但人类能确切写出的超越数极少——我们的符号系统只抓到实数的极小一片。
+	\end{remark}
+	
+	%==================== 1.5 ====================
+	\section{复数 \texorpdfstring{$\mathbb{C}$}{C}：代数闭域}
+	\label{sec:1.5}
+	
+	\subsection*{动机：一个解不出的方程}
+	\addcontentsline{toc}{subsection}{动机：一个解不出的方程}
+	
+	实数域 $\mathbb{R}$ 对四则运算和极限均封闭，但方程
+	\[
+	x^2+1=0
+	\]
+	在 $\mathbb{R}$ 中无解——任何实数的平方都 $\ge 0$，加上 $1$ 后绝不可能为 $0$。这个缺口与前几次扩张性质不同：减法、除法、开方的失败都是在系统内部运算时“结果溢出”，而 $x^2+1=0$ 的问题在于它需要的那个“数”的平方是负数——这在实数轴上根本画不出来。扩张无法通过修补数轴完成，必须跳出数轴本身。
+	
+	\subsection*{构造复数}
+	\addcontentsline{toc}{subsection}{构造复数}
+	
+	\begin{definition}[复数集，构造式]
+		复数集 $\mathbb{C}$ 定义为所有形如 $a+b\mathrm{i}$ 的表达式的集合：
+		\[
+		\mathbb{C} \coloneqq \{a+b\mathrm{i}\mid a,b\in\mathbb{R}\},
+		\]
+		其中 $\mathrm{i}$ 是满足 $\mathrm{i}^2=-1$ 的一个新元素，称为\textbf{虚数单位}。$a$ 称为该复数的\textbf{实部}，$b$ 称为\textbf{虚部}，分别记作 $\operatorname{Re}(a+b\mathrm{i})$ 和 $\operatorname{Im}(a+b\mathrm{i})$。
+	\end{definition}
+	
+	\begin{definition}[复数集，等价构造——作为 $\mathbb{R}^2$ 赋予特殊乘法]
+		复数亦可严格定义为 $\mathbb{R}^2$ 配上以下运算：
+		\begin{align*}
+			(a,b)+(c,d) &\coloneqq (a+c,\; b+d),\\
+			(a,b)\cdot(c,d) &\coloneqq (ac-bd,\; ad+bc).
+		\end{align*}
+		此时 $\mathrm{i}$ 对应 $(0,1)$，验证 $(0,1)^2 = (-1,0)$ 即得 $\mathrm{i}^2=-1$。实数 $a$ 嵌入为 $(a,0)$。
+	\end{definition}
+	
+	两种定义等价，第一种直观易用，第二种揭示了复数的本质：有序实数对配备特定的乘法规格。复数集在加法与乘法下构成域——即四则运算封闭，所有非零元都有乘法逆元：
+	\[
+	(a+b\mathrm{i})^{-1} = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}\mathrm{i},\quad (a,b)\neq(0,0).
+	\]
+	
+	\subsection*{复数的几何：复平面}
+	\addcontentsline{toc}{subsection}{复数的几何：复平面}
+	
+	将复数 $z=a+b\mathrm{i}$ 对应到平面上点 $(a,b)$，$\mathrm{i}$ 对应 $(0,1)$，就得到\textbf{复平面}。加法对应向量平移，乘法对应模长相乘、辐角相加：
+	\[
+	|z| \coloneqq \sqrt{a^2+b^2},\qquad \arg(z)=\theta\;\text{满足}\;a=|z|\cos\theta,\;b=|z|\sin\theta.
+	\]
+	
+	乘以 $\mathrm{i}$ 就是将复平面上的点绕原点旋转 $90^\circ$——方程 $x^2+1=0$ 的“不可解”，本质是实数轴上没有点旋转两次能落到 $-1$，而复平面上的 $(0,1)$ 正好可以。
+	
+	\begin{remark}
+		复数域的一个重要代价是\textbf{序关系的丧失}：不能在 $\mathbb{C}$ 上定义一个与四则运算兼容的全序（即不能像比较两个实数大小那样比较两个复数）。这是代数闭域必然付出的代价——后文若涉及相关命题会指出，此处先存而不论。
+	\end{remark}
+	
+	\subsection*{代数闭域与扩张的终结}
+	\addcontentsline{toc}{subsection}{代数闭域与扩张的终结}
+	
+	\begin{theorem}[代数基本定理，高斯，1799]
+		设 $n\ge 1$，$a_0,a_1,\ldots,a_n\in\mathbb{C}$ 且 $a_n\neq 0$。则多项式方程
+		\[
+		a_n z^n + a_{n-1}z^{n-1} + \cdots + a_1 z + a_0 = 0
+		\]
+		在 $\mathbb{C}$ 中至少有一个根。等价地，任何 $n$ 次复系数多项式可在 $\mathbb{C}$ 上分解为一次因式的乘积。
+	\end{theorem}
+	
+	这一定理的关键推论：\textbf{多项式求根运算在复数域上是封闭的}。复数对加、减、乘、除封闭，且对“解多项式方程”也封闭——这种“多项式方程求根不逸出”的性质叫\textbf{代数闭域}。$\mathbb{R}$ 不是代数闭域（$x^2+1=0$ 无解），$\mathbb{Q}$ 更不是（$x^2-2=0$ 无解），但 $\mathbb{C}$ 是。
+	
+	数系扩张的逻辑就此划上句号。从 $\mathbb{N}$ 开始，减法缺口催生 $\mathbb{Z}$，除法缺口催生 $\mathbb{Q}$，开方缺口催生 $\mathbb{R}$，负数偶次根缺口催生 $\mathbb{C}$。到 $\mathbb{C}$ 这一步，所有基本运算——连同多项式求根——全部封闭。不存在进一步的“解不出的方程”作为扩张推手。这就是数系的终点。
+	
+	\begin{smallexample}
+		验证 $\mathrm{i}$ 在复数域中有乘法逆元，并计算 $\frac{1}{\mathrm{i}}$。
+		\textbf{解：} $\mathrm{i}=0+1\mathrm{i}$，$a=0$，$b=1$，代入公式得
+		\[
+		\mathrm{i}^{-1} = \frac{0}{0^2+1^2} - \frac{1}{0^2+1^2}\mathrm{i} = 0 - 1\mathrm{i} = -\mathrm{i}.
+		\]
+		验算：$\mathrm{i}\cdot(-\mathrm{i}) = -\mathrm{i}^2 = -(-1)=1$，无误。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		在复数域中解方程 $z^2 + z + 1 = 0$，并验证所得解均为复数。
+		\textbf{解：} 二次公式给出
+		\[
+		z = \frac{-1\pm\sqrt{1-4}}{2} = \frac{-1\pm\sqrt{-3}}{2} = -\frac{1}{2}\pm\frac{\sqrt{3}}{2}\mathrm{i}.
+		\]
+		两个解均为复数（虚部非零），在 $\mathbb{C}$ 中成立——而在 $\mathbb{R}$ 中此题无解。
+	\end{smallexample}
+	
+	%==================== 1.6 ====================
+	\section{扩张总览}
+	\label{sec:1.6}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{c|c|c|c}
+			数集 & 符号 & 封闭运算 & 扩张缺口 \\
+			\hline
+			$\mathbb{N}$ & 自然数 & $+,\times$ & 减法 \\
+			$\mathbb{Z}$ & 整数   & $+,-,\times$ & 除法 \\
+			$\mathbb{Q}$ & 有理数 & 四则 & 开方 \\
+			$\mathbb{R}$ & 实数   & 四则$+$极限 & 负数偶次根 \\
+			$\mathbb{C}$ & 复数   & 四则$+$极限$+$多项式求根 & 无（代数闭域）
+		\end{tabular}
+	\end{center}
+	
+	
+	
+	
+%==================== 1.7 ====================
+\section{数学归纳法：攀登无限阶梯}
+\label{sec:1.7}
+
+在 \secref{1.1} 的皮亚诺公理里，归纳法原理曾被一笔带过；现在把它请到台前。它是数学里最朴素也最强大的证明工具——几乎所有“对一切自然数成立”的命题，都要靠它登顶。
+
+\subsection*{1.7.1 两条腿与多米诺骨牌}
+\label{sec:1.7.1}
+\addcontentsline{toc}{subsection}{1.7.1 两条腿与多米诺骨牌}
+
+\begin{theorem}[数学归纳法原理]
+	设 $P(n)$ 是关于自然数 $n$ 的命题。若
+	\begin{itemize}
+	    \item （基础）$P(1)$ 为真；
+	    \item （递推）对任意 $n\ge1$，只要 $P(n)$ 为真就能推出 $P(n+1)$ 为真，
+	\end{itemize}
+	则 $P(n)$ 对一切 $n\ge1$ 为真。
+\end{theorem}
+
+它像一出两幕剧：第一幕推倒第一块骨牌（基础），第二幕展示“每一块倒下都会撞倒下一块”（递推）。两幕演完，整排骨牌次第倒下——尽管没有人去逐一推最后一块（见下图）。它的合法性来自皮亚诺公理中“自然数的最小性”：全体自然数正是由 $1$ 出发、反复取后继能到达的最小集合，而归纳法恰好覆盖了它们。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=0.95]
+	    \foreach \i in {0,1,2,3,4,5} {
+	        \draw[fill=blue!15,draw=blue!60!black] (\i*1.0,0) rectangle +(0.32,1.05);
+	    }
+	    \draw[->,very thick,red!70!black] (-0.85,1.35) -- (-0.05,1.35) node[midway,above,font=\small] {基础};
+	    \draw[->,very thick,red!70!black] (1.3,1.35) -- (1.95,1.35) node[midway,above,font=\small] {递推};
+	    \draw[red!70!black,thick] (2.4,1.35) .. controls (3.3,1.8) and (4.4,1.8) .. (5.35,1.35);
+	    \node[red!70!black,font=\small] at (3.85,1.9) {连锁反应};
+	\end{tikzpicture}
+	\caption{归纳法的两幕剧：推倒第一块（基础），每块倒下必撞倒下一块（递推）——于是整列多米诺次第倒下。}
+	\label{fig:induction}
+\end{figure}
+
+\begin{remark}
+	使用归纳法有两条纪律：其一，\textbf{基础与递推缺一不可}——只证递推，等于“每块倒下都会撞倒下一块”，却从没人碰过第一块；其二，递推中必须\textbf{真正用到 $P(n)$ 的假设}，否则你证明的是另一件事。
+\end{remark}
+
+\subsection*{1.7.2 第一场实战：求和公式}
+\label{sec:1.7.2}
+\addcontentsline{toc}{subsection}{1.7.2 第一场实战：求和公式}
+
+\begin{theorem}[前 $n$ 个自然数之和]
+	对一切 $n\ge1$，
+	\[
+	    1+2+\cdots+n=\frac{n(n+1)}{2}.
+	\]
+\end{theorem}
+
+\begin{proof}
+	记该等式为 $P(n)$。\textbf{基础}：$n=1$ 时左右都是 $1$。\textbf{递推}：设 $P(n)$ 成立，则
+	\[
+	    1+2+\cdots+n+(n+1)
+	    =\frac{n(n+1)}{2}+(n+1)
+	    =\frac{(n+1)(n+2)}{2},
+	\]
+	这正是 $P(n+1)$。两幕演完，命题对一切 $n\ge1$ 成立。
+\end{proof}
+
+把 $1+2+\cdots+n$ 记作 $\sum_{k=1}^n k$。归纳法像一部自动扶梯：只要能把第 $n$ 级台阶的算式改写成第 $n+1$ 级的样子，无限级台阶便一次性到手。
+
+\begin{smallexample}
+	用归纳法证明：对一切 $n\ge1$，$\displaystyle 1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}{6}$。
+
+	\textbf{证明：} 基础 $n=1$：两边都是 $1$。递推：设结论对 $n$ 成立，则
+	\[
+	\begin{aligned}
+	    \sum_{k=1}^{n+1}k^2
+	    &=\frac{n(n+1)(2n+1)}{6}+(n+1)^2\\
+	    &=\frac{(n+1)\bigl[n(2n+1)+6(n+1)\bigr]}{6}
+	    =\frac{(n+1)(n+2)(2n+3)}{6},
+	\end{aligned}
+	\]
+	即结论对 $n+1$ 成立。于是命题对一切 $n\ge1$ 成立。
+\end{smallexample}
+
+\subsection*{1.7.3 强归纳法：需要“全部祖先”的时候}
+\label{sec:1.7.3}
+\addcontentsline{toc}{subsection}{1.7.3 强归纳法：需要“全部祖先”的时候}
+
+有些递推只靠“前一级台阶”不够，需要脚下\textbf{所有}更低的台阶都稳固：
+
+\begin{theorem}[强归纳法原理]
+	若对每个 $n$，“$P(k)$ 对一切 $k<n$ 成立”能推出“$P(n)$ 成立”，则 $P(n)$ 对一切自然数成立。
+\end{theorem}
+
+（它其实是普通归纳法的改写：把“所有小于 $n$ 的都成立”整体打包成一个更强的命题 $Q(n)$ 即可。）
+
+\begin{smallexample}
+	证明：每个大于 $1$ 的整数都能分解为素数之积。
+
+	\textbf{证明：} 对 $n$ 作强归纳。$n=2$ 本身是素数，成立。设结论对一切小于 $n$ 的数成立：若 $n$ 是素数，直接成立；若 $n$ 不是素数，则 $n=ab$，其中 $2\le a,b<n$——由强归纳假设，$a$ 与 $b$ 都能分解为素数之积，拼起来就是 $n$ 的分解。
+\end{smallexample}
+
+\begin{remark}
+	归纳法的疆域远超“求和”：第 7 章的级数与递推、后面各章的诸多命题，乃至数论中大部分经典结论，都靠它登顶。它的哲学可以用一句话概括：\textbf{把无限压缩成两步}——验证起点，然后证明“一步能接一步”。
+\end{remark}
+
+	% =================== 第二章 ===================

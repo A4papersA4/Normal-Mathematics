@@ -1,0 +1,4950 @@
+	\chapter{几何：从平面到空间}
+	\label{chap:3}
+	
+	\begin{center}
+		\itshape\large
+		几何研究的是形状、大小与位置关系。本章从平面最基本的点、线、角出发，逐步建立三角形（全等、相似与四心）、四边形与圆的性质体系，并把平移、轴对称、旋转、位似收入变换工具箱；然后进入三维空间，系统学习空间中的位置关系、空间角与距离、三视图与展开图，以及柱、锥、台、球等几何体的度量公式；最后引入向量代数与解析几何，把方向、长度与图形统统装进代数运算，并以几何证明方法与“变换、向量、坐标、三角”四件工具的总结收尾。全章贯穿一条主线：从定义到性质，从性质到公式，从公式到应用。
+	\end{center}
+	
+	%==================== 3.1 ====================
+	\section{平面几何基础}
+	\label{sec:3.1}
+	
+	\begin{chapterelevator}
+		为什么正十七边形可以用尺规作出，而正七边形却不行？
+	\end{chapterelevator}
+	
+	\subsection*{3.1.1 点、线、角的基本概念}
+	\label{sec:3.1.1}
+	\addcontentsline{toc}{subsection}{3.1.1 点、线、角的基本概念}
+	
+	\begin{definition}[点、直线、射线、线段]
+		\begin{itemize}
+			\item \textbf{点}：几何中最基本的元素，无大小、无长度、无面积，仅表示位置。通常用大写字母 $A,B,C,\ldots$ 表示。
+			\item \textbf{直线}：由无数个点构成，无限延伸，无端点。经过两点有且仅有一条直线。记作 $\overleftrightarrow{AB}$ 或直线 $l$。
+			\item \textbf{射线}：直线上一点及其一旁的部分，有一个端点，向一个方向无限延伸。记作 $\overrightarrow{AB}$（$A$ 为端点）。
+			\item \textbf{线段}：直线上两点间的部分，有两个端点，长度有限。记作 $\overline{AB}$ 或 $AB$。线段 $AB$ 的长度也记作 $AB$。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[角]
+		从同一点出发的两条射线所组成的图形称为\textbf{角}，该点称为\textbf{顶点}，两条射线称为\textbf{边}。角 $\angle AOB$ 也可简记为 $\angle O$ 或 $\alpha$。
+	\end{definition}
+	
+	\begin{definition}[角的分类]
+		按大小分类：
+		\begin{itemize}
+			\item \textbf{锐角}：$0^\circ < \theta < 90^\circ$；
+			\item \textbf{直角}：$\theta = 90^\circ = \frac{\pi}{2}$；
+			\item \textbf{钝角}：$90^\circ < \theta < 180^\circ$；
+			\item \textbf{平角}：$\theta = 180^\circ = \pi$；
+			\item \textbf{周角}：$\theta = 360^\circ = 2\pi$。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[角度度量：度数与弧度]
+		角度有两种常用度量单位：
+		\begin{itemize}
+			\item \textbf{度数制}：周角等分为 $360^\circ$，$1^\circ = 60'$，$1' = 60''$。
+			\item \textbf{弧度制}：在单位圆中，角度 $\theta$（弧度）等于弧长。换算关系：
+			\[
+			180^\circ = \pi\ \text{rad},\qquad 1^\circ = \frac{\pi}{180}\ \text{rad},\qquad 1\ \text{rad} = \frac{180^\circ}{\pi} \approx 57.3^\circ.
+			\]
+		\end{itemize}
+		弧度制是高等数学的标准度量。本书中未标注“${}^\circ$”的角度单位默认为弧度。
+	\end{definition}
+	
+	\begin{definition}[对顶角与邻补角]
+		两条直线相交形成四个角。
+		\begin{itemize}
+			\item \textbf{对顶角}：不相邻的两个角，对顶角相等；
+			\item \textbf{邻补角}：相邻的两个角，互为补角（和为 $180^\circ$）。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[余角与补角]
+		\begin{itemize}
+			\item \textbf{互余}：两角之和为 $90^\circ$，如 $\angle A + \angle B = 90^\circ$；
+			\item \textbf{互补}：两角之和为 $180^\circ$，如 $\angle A + \angle B = 180^\circ$。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.5,>=Stealth]
+			% 交点
+			\coordinate (O) at (0,0);
+			% 水平直线 AB
+			\coordinate (A) at (2.5,0);   % 右
+			\coordinate (B) at (-2.5,0);  % 左
+			% 倾斜直线 CD（大约 40° 倾斜）
+			\coordinate (C) at (1.8,1.5); % 右上方
+			\coordinate (D) at (-1.8,-1.5);% 左下方
+			
+			% 画直线
+			\draw[thick] (A) -- (O) -- (B) node[left] {$B$};
+			\draw[thick] (C) -- (O) -- (D) node[below left] {$D$};
+			
+			% 标签
+			\node[right] at (A) {$A$};
+			\node[above right] at (C) {$C$};
+			\fill (O) circle (0.04) node[above left] {$O$};
+			
+			% ---- α：从 OA(0°) 到 OC(约 40°) ----
+			\draw (O) ++(0.7,0) arc (0:40:0.7)
+			node[midway, shift=({40/2+90}:0.8)] {$\alpha$};
+			
+			% ---- β：从 OC(约 40°) 到 OB(180°) ----
+			\draw (O) ++({0.7*cos(40)},{0.7*sin(40)}) 
+			arc (40:180:0.7)
+			node[midway, shift=({(40+180)/2+90}:0.9)] {$\beta$};
+			
+			% ---- γ：从 OB(180°) 到 OD(约 220°) ----
+			\draw (O) ++(-0.7,0) arc (180:220:0.7)
+			node[midway, shift=({(180+220)/2+90}:0.8)] {$\gamma$};
+			
+			% 说明文字放在右侧远处
+			\node[anchor=west, font=\small] at (3.8,1.8) {对顶角：$\alpha = \gamma$};
+			\node[anchor=west, font=\small] at (3.8,1.2) {邻补角：$\alpha + \beta = 180^\circ$};
+		\end{tikzpicture}
+		\caption{对顶角与邻补角：$\alpha=\gamma$，$\alpha+\beta=180^\circ$。}
+		\label{fig:angle-lines}
+	\end{figure}
+	
+	\subsection*{3.1.2 平行线与截线}
+	\label{sec:3.1.2}
+	\addcontentsline{toc}{subsection}{3.1.2 平行线与截线}
+	
+	\begin{definition}[平行线]
+		在同一平面内不相交的两条直线称为\textbf{平行线}，记作 $l_1 \parallel l_2$。若两条直线相交成直角，则称它们\textbf{垂直}，记作 $l_1 \perp l_2$。
+	\end{definition}
+	
+	一条直线与两条平行线相交时，形成八类角：
+	
+	\begin{definition}[同位角、内错角、同旁内角]
+		设直线 $t$ 截直线 $l_1$ 和 $l_2$：
+		\begin{itemize}
+			\item \textbf{同位角}：在截线同侧且在两直线同侧的角对，共四对；
+			\item \textbf{内错角}：在两直线内侧且截线两侧的角对，共两对；
+			\item \textbf{同旁内角}：在两直线内侧且截线同侧的角对，共两对。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{theorem}[平行线的判定与性质]
+		当 $l_1 \parallel l_2$ 时：
+		\begin{itemize}
+			\item 同位角相等；
+			\item 内错角相等；
+			\item 同旁内角互补（和为 $180^\circ$）。
+		\end{itemize}
+		反之，若以上任一条件成立，则 $l_1 \parallel l_2$。
+	\end{theorem}
+	
+	
+	
+	\subsection*{3.1.3 三角形的基本概念}
+	\label{sec:3.1.3}
+	\addcontentsline{toc}{subsection}{3.1.3 三角形的基本概念}
+	
+	\begin{definition}[三角形]
+		由三条线段首尾顺次相接组成的封闭图形称为\textbf{三角形}，记作 $\triangle ABC$。三角形有三个顶点、三条边和三个内角。
+	\end{definition}
+	
+	\begin{definition}[按角分类]
+		\begin{itemize}
+			\item \textbf{锐角三角形}：三个内角均为锐角；
+			\item \textbf{直角三角形}：有一个内角为直角，夹直角的两边称为直角边，对边称为斜边；
+			\item \textbf{钝角三角形}：有一个内角为钝角。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[按边分类]
+		\begin{itemize}
+			\item \textbf{不等边三角形}：三边两两不等；
+			\item \textbf{等腰三角形}：有两边相等，相等的边称为腰，另一边称为底边，两腰夹角为顶角；
+			\item \textbf{等边三角形（正三角形）}：三边均相等，每个内角为 $60^\circ$。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{theorem}[三角形内角和定理]
+		三角形三个内角之和等于 $180^\circ$（$\pi$ 弧度）：
+		\[
+		\angle A + \angle B + \angle C = 180^\circ.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[三角形外角定理]
+		三角形的一个外角等于与它不相邻的两个内角之和。
+		\[
+		\angle ACD = \angle A + \angle B
+		\]
+		其中 $\angle ACD$ 是 $\angle C$ 的外角。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (C) at (3,0);
+			\coordinate (B) at (2,2.5);
+			% 延长 BC 到 D：从 C 向背离 B 的方向延伸 2.5cm
+			\coordinate (D) at ($(C)!-2.5cm!(B)$); 
+			\draw[thick] (A) -- (C) -- (B) -- cycle;
+			\draw[thick] (B) -- (C) -- (D);
+			\node[below left] at (A) {$A$};
+			\node[below right] at (C) {$C$};
+			\node[above] at (B) {$B$};
+			\node[right] at (D) {$D$};
+			% 标注外角 ∠ACD
+			\pic[draw, angle radius=0.6cm, angle eccentricity=2.0,
+			"$\angle ACD$"] {angle = A--C--D};
+			% 定理文字远离图形
+			\node[anchor=north] at (2.5, -3.5) {$\angle ACD = \angle A + \angle B$（外角定理）};
+		\end{tikzpicture}
+		\caption{三角形外角定理：$\angle ACD=\angle A+\angle B$。}
+		\label{fig:exterior-angle}
+	\end{figure}
+	
+	\begin{theorem}[边角关系]
+		在同一三角形中：
+		\begin{itemize}
+			\item 等边对等角，等角对等边；
+			\item 大边对大角，大角对大边。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{theorem}[三角形不等式]
+		三角形任意两边之和大于第三边，任意两边之差小于第三边：
+		\[
+		a + b > c,\quad |a - b| < c.
+		\]
+		等号仅在三点共线时成立。
+	\end{theorem}
+	
+	\subsection*{3.1.4 全等三角形}
+	\label{sec:3.1.4}
+	\addcontentsline{toc}{subsection}{3.1.4 全等三角形}
+	
+	\begin{definition}[全等三角形]
+		能够完全重合的两个三角形称为\textbf{全等三角形}，记作 $\triangle ABC\cong\triangle A'B'C'$。重合时互相重合的顶点称为对应顶点，对应顶点所对的边称为对应边，对应的角称为对应角。全等三角形的对应边相等、对应角相等。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.95]
+			\draw[thick] (0,0) coordinate (A) -- (2.6,0) coordinate (B) -- (0.9,1.8) coordinate (C) -- cycle;
+			\draw[thick] (4.4,0) coordinate (A2) -- (7.0,0) coordinate (B2) -- (5.3,1.8) coordinate (C2) -- cycle;
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+			\node[below left] at (A2) {$A'$};
+			\node[below right] at (B2) {$B'$};
+			\node[above] at (C2) {$C'$};
+		\end{tikzpicture}
+		\caption{全等三角形：平移后完全重合，对应边、对应角相等。}
+		\label{fig:congruent-triangles}
+	\end{figure}
+	
+	\begin{theorem}[全等三角形的判定]
+		在两个三角形中，满足以下任一条件即可判定它们全等：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{SSS（边边边）}：三边分别相等；
+			\item \textbf{SAS（边角边）}：两边及其夹角分别相等；
+			\item \textbf{ASA（角边角）}：两角及其夹边分别相等；
+			\item \textbf{AAS（角角边）}：两角及其中一角的对边分别相等；
+			\item \textbf{HL（斜边、直角边）}：两个直角三角形中，斜边与一条直角边分别相等。
+		\end{enumerate}
+	\end{theorem}
+	
+	使用判定时务必注意两个常见的“陷阱”：
+	\begin{itemize}
+		\item \textbf{SSA 不成立}：两边和其中一边的对角分别相等时，两个三角形不一定全等；
+		\item \textbf{AAA 不成立}：三个角分别相等只能保证形状相同（相似），不能保证大小相同。
+	\end{itemize}
+	
+	\begin{smallexample}
+		已知 $AB=AD$，$CB=CD$。证明 $\triangle ABC\cong\triangle ADC$。
+		
+		\textbf{证明：}在 $\triangle ABC$ 与 $\triangle ADC$ 中，$AC$ 是公共边，又 $AB=AD$，$CB=CD$，由 SSS 得
+		\[
+		\triangle ABC\cong\triangle ADC.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		全等三角形的本质是\textbf{保距变换}下的不变性：平移、旋转、轴对称都不会改变图形的形状与大小。用“变换”的眼光看，全等就是“同一个图形换了个位置”。
+	\end{remark}
+	
+	\subsection*{3.1.5 相似三角形}
+	\label{sec:3.1.5}
+	\addcontentsline{toc}{subsection}{3.1.5 相似三角形}
+	
+	\begin{definition}[相似三角形]
+		对应角相等、对应边成比例的两个三角形称为\textbf{相似三角形}，记作 $\triangle ABC\sim\triangle A'B'C'$。对应边的比值称为它们的\textbf{相似比}。
+	\end{definition}
+	
+	\begin{theorem}[相似三角形的判定]
+		在两个三角形中，满足以下任一条件即可判定它们相似：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{AA（两角）}：两角分别相等；
+			\item \textbf{SAS（两边夹角）}：两边成比例且夹角相等；
+			\item \textbf{SSS（三边）}：三边成比例。
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{theorem}[相似三角形的性质]
+		若 $\triangle ABC\sim\triangle A'B'C'$，相似比为 $k$，则
+		\begin{itemize}
+			\item 对应角相等，对应边成比例；
+			\item 对应边上的高、中线、角平分线之比都等于 $k$；
+			\item 周长之比等于 $k$，面积之比等于 $k^2$。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{theorem}[平行线与比例线段]
+		两条直线被一组平行线所截，所得的对应线段成比例。特别地，在 $\triangle ABC$ 中，若 $DE\parallel BC$（$D\in AB$，$E\in AC$），则
+		\[
+		\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC},
+		\]
+		且 $\triangle ADE\sim\triangle ABC$。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (5,0);
+			\coordinate (C) at (1.5,3);
+			\coordinate (D) at (2,0);
+			\coordinate (E) at (0.6,1.2);
+			\draw[thick] (A) -- (B) -- (C) -- cycle;
+			\draw[thick,blue] (D) -- (E);
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+			\node[below] at (D) {$D$};
+			\node[left] at (E) {$E$};
+		\end{tikzpicture}
+		\caption{平行线截三角形：$DE\parallel BC$ 时 $\triangle ADE\sim\triangle ABC$，对应线段成比例。}
+		\label{fig:similar-parallel}
+	\end{figure}
+	
+	\begin{theorem}[射影定理]
+		在直角三角形 $ABC$ 中（$\angle C=90^\circ$），斜边 $AB$ 上的高 $CD$ 把斜边分成两段 $AD,BD$，则
+		\[
+		\boxed{CD^2=AD\cdot BD},\qquad
+		\boxed{AC^2=AD\cdot AB},\qquad
+		\boxed{BC^2=BD\cdot AB}.
+		\]
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0]
+			\coordinate (C) at (0,0);
+			\coordinate (A) at (3.2,0);
+			\coordinate (B) at (0,2.4);
+			\coordinate (D) at (1.152,1.536);
+			\draw[thick] (A) -- (C) -- (B) -- cycle;
+			\draw[dashed,blue] (C) -- (D);
+			\node[below left] at (C) {$C$};
+			\node[below right] at (A) {$A$};
+			\node[above left] at (B) {$B$};
+			\node[above right] at (D) {$D$};
+			\draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+		\end{tikzpicture}
+		\caption{射影定理：直角三角形斜边上的高 $CD$ 满足 $CD^2=AD\cdot BD$。}
+		\label{fig:projection-theorem}
+	\end{figure}
+	
+	\paragraph{黄金分割}
+	
+	把一条线段 $AB$ 分成两段 $AP$ 与 $PB$（$AP>PB$），若
+	\[
+	\frac{AP}{AB}=\frac{PB}{AP},
+	\]
+	则称点 $P$ 为 $AB$ 的\textbf{黄金分割点}，比值
+	\[
+	\frac{AP}{AB}=\frac{\sqrt{5}-1}{2}\approx 0.618
+	\]
+	称为\textbf{黄金比}。\secref{3.4.3}中“正五边形的对角线与边长之比”正是这个比值——相似三角形是它最自然的解释工具。
+	
+	\begin{smallexample}
+		如图，$DE\parallel BC$，$AD=2$，$DB=3$，$DE=4$。求 $BC$ 的长。
+		
+		\textbf{解：}$AB=AD+DB=5$。由 $DE\parallel BC$ 得 $\triangle ADE\sim\triangle ABC$，所以
+		\[
+		\frac{DE}{BC}=\frac{AD}{AB}=\frac{2}{5},
+		\]
+		故 $BC=\frac{5}{2}\times 4=10$。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		用射影定理证明勾股定理：在 $\mathrm{Rt}\triangle ABC$ 中（$\angle C=90^\circ$），$a^2+b^2=c^2$。
+		
+		\textbf{证明：}设斜边 $AB=c$ 上的高为 $CD$，斜边被分成 $AD,BD$ 两段。由射影定理，
+		\[
+		BC^2=BD\cdot AB,\qquad AC^2=AD\cdot AB.
+		\]
+		两式相加：
+		\[
+		BC^2+AC^2=(BD+AD)\cdot AB=AB\cdot AB=c^2,
+		\]
+		即 $a^2+b^2=c^2$。
+	\end{smallexample}
+	
+	\subsection*{3.1.6 几何变换初步}
+	\label{sec:3.1.6}
+	\addcontentsline{toc}{subsection}{3.1.6 几何变换初步}
+	
+	前两小节中，“全等”是“能完全重合”，“相似”是“形状相同”。如果让图形“动起来”，这两种关系都可以用\textbf{变换}的语言重新表述——这正是现代几何研究图形的基本方式。
+	
+	\begin{definition}[平面变换]
+		把一个平面图形按某种规则对应到另一个图形的操作称为\textbf{平面变换}。若变换保持任意两点间的距离不变，则称为\textbf{保距变换}（如平移、轴对称、旋转）；若变换把图形按固定比例放大或缩小且保持角度不变，则称为\textbf{相似变换}。
+	\end{definition}
+	
+	\paragraph{平移}
+	
+	\begin{definition}[平移]
+		把图形上的每一点都沿同一方向移动相同的距离，这样的变换称为\textbf{平移}。平移由移动的方向和距离唯一确定。
+	\end{definition}
+	
+	平移是保距变换：平移前后图形的形状、大小完全不变，对应线段平行且相等。全等图形中“对应边平行且相等”的情形，往往就是平移给出的。
+	
+	\paragraph{轴对称}
+	
+	\begin{definition}[轴对称]
+		设 $l$ 是一条定直线。若点 $P$ 与 $P'$ 的连线被 $l$ 垂直平分，则称 $P'$ 是 $P$ 关于 $l$ 的\textbf{对称点}，$l$ 称为\textbf{对称轴}。把每一点换成它关于 $l$ 的对称点，这样的变换称为\textbf{轴对称}（反射）。
+	\end{definition}
+	
+	轴对称同样是保距变换；沿对称轴对折，图形两部分完全重合。轴对称的一个经典应用是“最短路径”问题。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[thick] (-0.6,0) -- (6,0) node[right] {$l$};
+			\coordinate (A) at (1.2,2.2);
+			\coordinate (B) at (4.6,1.6);
+			\coordinate (A2) at (1.2,-2.2);
+			\coordinate (P) at (3.168,0);
+			\draw[dashed,gray] (A) -- (A2);
+			\draw[dashed,gray] (A2) -- (B);
+			\draw[thick,blue] (A) -- (P) -- (B);
+			\fill (A) circle (0.05) node[above left] {$A$};
+			\fill (B) circle (0.05) node[above right] {$B$};
+			\fill (A2) circle (0.05) node[below left] {$A'$};
+			\fill (P) circle (0.05) node[below] {$P$};
+		\end{tikzpicture}
+		\caption{轴对称：$A$ 与 $A'$ 关于直线 $l$ 对称，$l$ 垂直平分 $AA'$。}
+		\label{fig:axial-symmetry}
+	\end{figure}
+	
+	\begin{smallexample}
+		如图，$A,B$ 是直线 $l$ 同侧的两点，在 $l$ 上求一点 $P$，使 $PA+PB$ 最小。
+		
+		\textbf{解：}作点 $A$ 关于 $l$ 的对称点 $A'$。对 $l$ 上任一点 $P$，由轴对称知 $PA=PA'$，于是
+		\[
+		PA+PB=PA'+PB\ge A'B,
+		\]
+		等号成立当且仅当 $A',P,B$ 三点共线。故连接 $A'B$，它与 $l$ 的交点即为所求的 $P$。这个解法常被称为“将军饮马”问题。
+	\end{smallexample}
+	
+	\paragraph{旋转}
+	
+	\begin{definition}[旋转]
+		在平面内，把图形绕定点 $O$ 转动角 $\theta$，这样的变换称为\textbf{旋转}。$O$ 称为\textbf{旋转中心}，$\theta$ 称为\textbf{旋转角}。当 $\theta=180^\circ$ 时，旋转也称为\textbf{中心对称}。
+	\end{definition}
+	
+	旋转是保距变换：对应点到旋转中心的距离不变，对应点与旋转中心连线的夹角等于旋转角。旋转可以把分散的线段“搬”到一起，是构造全等的有力工具。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.95,>=Stealth]
+			% 轴对称
+			\draw[thick] (0,-0.6) -- (0,2.6) node[above] {$l$};
+			\fill (1.2,1.9) circle (0.05) node[right] {$P$};
+			\fill (-1.2,1.9) circle (0.05) node[left] {$P'$};
+			\draw[dashed] (1.2,1.9) -- (-1.2,1.9);
+			\draw (0,1.75) rectangle (0.15,1.9);
+			\node at (0,-1.0) {轴对称};
+			% 旋转
+			\begin{scope}[xshift=5.2cm]
+				\coordinate (O) at (0,0);
+				\draw[->,thick] (O) -- (1.7,0.4) node[right] {$P$};
+				\draw[->,thick] (O) -- (0.504,1.672) node[left] {$P'$};
+				\draw (0.696,0.164) arc (13.2:73.3:0.715);
+				\node at (0.85,0.44) {$\theta$};
+				\fill (O) circle (0.05) node[below left] {$O$};
+				\node at (1.0,-1.0) {旋转};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{旋转：绕点 $O$ 旋转角 $\theta$ 的对应关系。}
+		\label{fig:rotation}
+	\end{figure}
+	
+	\begin{smallexample}
+		已知 $\triangle ABC$ 是等边三角形。把 $\triangle ABD$ 绕点 $A$ 逆时针旋转 $60^\circ$ 到 $\triangle ACE$ 的位置。证明 $\triangle ADE$ 是等边三角形。
+		
+		\textbf{证明：}由旋转的性质，$AD=AE$，且 $\angle DAE$ 等于旋转角 $60^\circ$。有一个角为 $60^\circ$ 的等腰三角形是等边三角形，故 $\triangle ADE$ 是等边三角形。
+	\end{smallexample}
+	
+	\paragraph{位似}
+	
+	\begin{definition}[位似]
+		设 $O$ 是定点，$k$ 是非零实数。若对图形上任一点 $P$，都有一条射线 $OP$（或它的反向延长线）上的点 $P'$ 与之对应，且 $OP'=|k|\cdot OP$，则称这个变换为以 $O$ 为\textbf{位似中心}、比例系数为 $k$ 的\textbf{位似}（$k>0$ 取同向，$k<0$ 取反向）。
+	\end{definition}
+	
+	位似保持角度不变，把每条线段变为原来的 $|k|$ 倍，因此位似是\textbf{相似变换}：$|k|=1$ 时即为全等（中心对称或恒等），$|k|\ne 1$ 时得到放大或缩小的相似图形，对应边互相平行。
+	
+	\begin{smallexample}
+		已知 $\triangle ABC$ 与位似中心 $O$，按比例 $k=2$ 作位似图形 $\triangle A'B'C'$。
+		
+		\textbf{作法：}连接 $OA$ 并延长到 $A'$，使 $OA'=2\,OA$；同法作出 $B',C'$。由位似的性质，$\triangle A'B'C'\sim\triangle ABC$，相似比为 $2$，且对应边互相平行。
+	\end{smallexample}
+	
+	\begin{remark}
+		三种保距变换（平移、轴对称、旋转）与位似一起，构成初等几何的基本变换工具。它们与 \secref{3.10.1}的坐标变换是同一件事的两种语言：这里“几何地看”，那里“代数地算”。更深层的“变换群”观点——用变换下的不变性给几何分类——将在后续学习中展开。
+	\end{remark}
+	
+	\subsection*{3.1.7 三角形的“心”}
+	\label{sec:3.1.7}
+	\addcontentsline{toc}{subsection}{3.1.7 三角形的“心”}
+	
+	三角形中有四个具有特殊几何意义的点，合称为“四心”。它们在尺规作图、几何证明和计算中频繁出现，各自关联着三角形的一条核心性质。
+	
+	\begin{definition}[重心]
+		\textbf{定义：} 三角形三条中线的交点称为\textbf{重心}，常记作 $G$。中线是连接顶点与对边中点的线段。
+		
+		\textbf{性质：} 重心到顶点的距离是它到对边中点距离的 $2$ 倍。即若 $AD$ 为中线，$G$ 在 $AD$ 上，则 $AG : GD = 2 : 1$。重心是三角形的“质量中心”——若三角形由均匀薄板制成，重心就是它物理上的平衡支点。
+	\end{definition}
+	
+	\begin{definition}[外心]
+		\textbf{定义：} 三角形三条边的垂直平分线的交点称为\textbf{外心}，常记作 $O$。
+		
+		\textbf{性质：} 外心到三个顶点的距离相等，因此是三角形\textbf{外接圆}的圆心。外心的位置与三角形的形状有关：锐角三角形的外心在三角形内部；钝角三角形的外心在三角形外部；直角三角形的外心恰好位于斜边的中点。
+	\end{definition}
+	
+	\begin{definition}[内心]
+		\textbf{定义：} 三角形三条内角平分线的交点称为\textbf{内心}，常记作 $I$。
+		
+		\textbf{性质：} 内心到三边的距离相等，因此是三角形\textbf{内切圆}的圆心。无论三角形的形状如何，内心始终在三角形内部。
+	\end{definition}
+	
+	\begin{definition}[垂心]
+		\textbf{定义：} 三角形三条高线的交点称为\textbf{垂心}，常记作 $H$。高线是从顶点向对边所在直线所作的垂线段。
+		
+		\textbf{性质：} 垂心的位置同样随三角形形状变化：锐角三角形的垂心在内部；钝角三角形的垂心在外部；直角三角形的垂心即为直角顶点。
+	\end{definition}
+	
+	三角形的四心并非彼此孤立。对于任意三角形，重心 $G$、外心 $O$、垂心 $H$ 三点共线，且重心将外心到垂心的线段分为 $OG : GH = 1 : 2$ 的两段。这条线称为\textbf{欧拉线}，是平面几何中极具美感的结论之一。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			% ===== 重心：不等边三角形，中线交于一点 =====
+			\begin{scope}[local bounding box=zhongxin]
+				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (2.2,2.5) coordinate (C) -- cycle;
+				% 三条中线：每个顶点到对边中点
+				\draw[blue,dashed] (A) -- (2.6,1.25);   % A 到 BC 中点
+				\draw[blue,dashed] (B) -- (1.1,1.25);   % B 到 AC 中点
+				\draw[blue,dashed] (C) -- (1.5,0);      % C 到 AB 中点
+				% 重心坐标 = ((0+3+2.2)/3, (0+0+2.5)/3) ≈ (1.733, 0.833)
+				\fill[blue] (1.733,0.833) circle (0.06);
+				\node[blue, right=0.15cm] at (1.733,0.833) {重心};
+				\node[blue, below=1.2cm] at (1.5,0) {三条中线交于一点};
+			\end{scope}
+			
+			% ===== 外心：钝角三角形（$\angle B$ 为钝角），外心在外部 =====
+			\begin{scope}[xshift=5.5cm, local bounding box=waixin]
+				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (3.6,1.2) coordinate (C) -- cycle;
+				% AB 的垂直平分线 x=1.5
+				\draw[red,dashed] (1.5,-1.5) -- (1.5,3.0);
+				% AC 的垂直平分线：过 AC 中点 (1.8,0.6)，斜率 -3
+				\draw[red,dashed] (1.0,3.0) -- (2.6,-1.8);
+				% 外心坐标 (1.5, 1.5)
+				\fill[red] (1.5,1.5) circle (0.06);
+				\node[red, right=0.15cm] at (1.5,1.5) {外心};
+				\node[red, below=1.2cm] at (1.8,0) {钝角三角形外心在外部};
+			\end{scope}
+			
+			% ===== 内心：一般锐角三角形，内心在内部 =====
+			\begin{scope}[yshift=-4.5cm, local bounding box=neixin]
+				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (2.5,2.2) coordinate (C) -- cycle;
+				% 内心坐标 ≈ (2.04, 0.77)
+				\fill[green!60!black] (2.04,0.77) circle (0.06);
+				% 角平分线示意：从每个顶点出发，经过内心，再适当延伸
+				\draw[green!60!black,dashed] (A) -- (2.04,0.77) -- (2.5,1.0);
+				\draw[green!60!black,dashed] (B) -- (2.04,0.77) -- (1.5,1.2);
+				\draw[green!60!black,dashed] (C) -- (2.04,0.77) -- (2.04,0.2);
+				\node[green!60!black, right=0.15cm] at (2.04,0.77) {内心};
+				\node[green!60!black, below=1.2cm] at (1.5,0) {三条角平分线交于一点};
+			\end{scope}
+			
+			% ===== 垂心：直角三角形，垂心在直角顶点 =====
+			\begin{scope}[xshift=5.5cm, yshift=-4.5cm, local bounding box=chuixin]
+				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (0,2.2) coordinate (C) -- cycle;
+				\draw (0,0) rectangle (0.15,0.15);
+				\draw[orange,dashed] (C) -- (0,0);
+				\draw[orange,dashed] (A) -- (C);
+				\draw[orange,dashed] (B) -- (A);
+				\fill[orange] (0,0) circle (0.06);
+				\node[orange, above right=0.15cm] at (0,0) {垂心};
+				\node[orange, below=1.2cm] at (1.5,0) {直角三角形垂心在直角顶点};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{三角形的“心”：重心（中线交点）、外心（中垂线交点）、内心（角平分线交点）与垂心（高的交点）。}
+		\label{fig:four-centers}
+	\end{figure}
+	
+	%==================== 3.2 ====================
+	\section{三角形的度量公式}
+	\label{sec:3.2}
+	
+	
+	\subsection*{3.2.1 三角形的面积}
+	\label{sec:3.2.1}
+	\addcontentsline{toc}{subsection}{3.2.1 三角形的面积}
+	
+	\begin{theorem}[三角形面积公式]
+		三角形面积 $S$ 可用多种方式计算，每种方式对应不同的已知条件：
+		\begin{enumerate}[leftmargin=*,itemsep=4pt]
+			\item \textbf{底乘高公式}：设底边为 $a$，该边上的高为 $h_a$，则
+			\[
+			S = \frac{1}{2} a h_a.
+			\]
+	\begin{figure}[H]
+		\centering
+				\begin{tikzpicture}[scale=1.2,>=Stealth]
+					\draw[thick] (0,0) coordinate (B) -- (4,0) coordinate (C) -- (2.5,2.5) coordinate (A) -- cycle;
+					\draw[red,dashed] (A) -- (2.5,0) node[midway,right] {$h_a$};
+					\draw (2.5,0) rectangle (2.65,0.15);
+					\node[below] at (2,0) {$a$};
+					\node[above] at (A) {$A$};
+					\node[below left] at (B) {$B$};
+					\node[below right] at (C) {$C$};
+				\end{tikzpicture}
+		\caption{三角形面积：底 $a$ 与高 $h_a$，$S=\frac{1}{2}ah_a$。}
+		\label{fig:triangle-area-height}
+	\end{figure}
+			
+			\item \textbf{两边夹角公式}：已知两边 $a,b$ 及夹角 $C$，则
+			\[
+			S = \frac{1}{2} ab \sin C.
+			\]
+	\begin{figure}[H]
+		\centering
+			\begin{tikzpicture}[scale=1.2,>=Stealth]
+				\draw[thick] (0,0) coordinate (B) -- (4,0) coordinate (C) -- (2.5,2.5) coordinate (A) -- cycle;
+				\node[below] at (2,-0.1) {$a$};
+				\node[right] at (3.68,1.52) {$b$};
+				\pic[draw, angle radius=0.5cm] {angle = A--C--B};
+				\node[above] at (A) {$A$};
+				\node[below left] at (B) {$B$};
+				\node[below right] at (C) {$C$};
+			\end{tikzpicture}
+		\caption{三角形面积：两边 $a,b$ 与其夹角 $C$ 决定面积 $S=\frac{1}{2}ab\sin C$。}
+		\label{fig:triangle-area-sas}
+	\end{figure}
+			
+			\item \textbf{海伦公式}：已知三边 $a,b,c$，令半周长 $p = \frac{a+b+c}{2}$，则
+			\[
+			S = \sqrt{p(p-a)(p-b)(p-c)}.
+			\]
+			\begin{smallexample}
+				\textbf{海伦公式}：
+				\[
+				\boxed{S = \sqrt{p(p-a)(p-b)(p-c)}},\qquad p = \frac{a+b+c}{2}.
+				\]
+				\textbf{推导}：从 $S = \frac{1}{2}ab\sin C$ 出发，利用余弦定理消去 $\sin C$。
+				\begin{align*}
+					\sin C &= \frac{1}{2ab}\sqrt{(2ab)^2 - (a^2+b^2-c^2)^2} \\[4pt]
+					&= \frac{2}{ab}\sqrt{p(p-a)(p-b)(p-c)}.
+				\end{align*}
+				代入面积公式即得。
+			\end{smallexample}
+			
+			\item \textbf{内切圆半径公式}：设内切圆半径为 $r$，半周长为 $p$，则
+			\[
+			S = pr = \frac{1}{2}(a+b+c)r.
+			\]
+	\begin{figure}[H]
+		\centering
+				\begin{tikzpicture}[scale=1.2,>=Stealth]
+					\draw[thick] (0,0) coordinate (A) -- (4,0) coordinate (B) -- (2.5,2.5) coordinate (C) -- cycle;
+					% 内心坐标解析计算：a=BC≈2.9155, b=CA≈3.5355, c=AB=4
+					% I = ( (a*xA+b*xB+c*xC)/(a+b+c), (a*yA+b*yB+c*yC)/(a+b+c) ) ≈ (2.310, 0.957)
+					\coordinate (I) at (2.310,0.957);
+					\draw[green!60!black] (I) circle (0.957);
+					\fill[green!60!black] (I) circle (0.05) node[below right] {$I$};
+					\draw[green!60!black,dashed] (I) -- (2.310,0) node[midway,right] {$r$};
+					\node[above] at (C) {$C$};
+					\node[below left] at (A) {$A$};
+					\node[below right] at (B) {$B$};
+				\end{tikzpicture}
+		\caption{内切圆：内心 $I$ 到三边距离均为 $r$，$S=\frac{1}{2}(a+b+c)r$。}
+		\label{fig:incircle-area}
+	\end{figure}
+			
+			\item \textbf{外接圆半径公式}：$S = \frac{abc}{4R}$，其中 $R$ 为外接圆半径。
+	\begin{figure}[H]
+		\centering
+				\begin{tikzpicture}[scale=1.2,>=Stealth]
+					\draw[thick] (0,0) coordinate (A) -- (4,0) coordinate (B) -- (2.5,2.5) coordinate (C) -- cycle;
+					% 外心坐标解析计算：AB 中垂线 x=2，AC 中垂线交点 (2,0.5)
+					\coordinate (O) at (2.0,0.5);
+					\draw[blue] (O) circle (2.06);
+					\fill[blue] (O) circle (0.05) node[below right] {$O$};
+					\draw[blue,dashed] (O) -- (A) node[midway,below] {$R$};
+					\node[above] at (C) {$C$};
+					\node[below left] at (A) {$A$};
+					\node[below right] at (B) {$B$};
+				\end{tikzpicture}
+		\caption{外接圆：外心 $O$ 到三个顶点的距离均为 $R$。}
+		\label{fig:circumcircle-area}
+	\end{figure}
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{smallexample}
+		已知三角形三边长分别为 $5,6,7$，求面积。
+		\textbf{解：} 半周长 $p = \frac{5+6+7}{2} = 9$。由海伦公式：
+		\[
+		S = \sqrt{9(9-5)(9-6)(9-7)} = \sqrt{9 \times 4 \times 3 \times 2} = \sqrt{216} = 6\sqrt{6}.
+		\]
+	\end{smallexample}
+	
+	\subsection*{3.2.2 正弦定理与余弦定理}
+	\label{sec:3.2.2}
+	\addcontentsline{toc}{subsection}{3.2.2 正弦定理与余弦定理}
+	
+	\begin{theorem}[正弦定理]
+		在 $\triangle ABC$ 中，设外接圆半径为 $R$，则
+		\[
+		\boxed{\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R}
+		\]
+	\end{theorem}
+	
+	正弦定理适用于：已知两角一边求其余边角；已知两边及其中一边的对角求其余边角。
+	
+	\begin{theorem}[余弦定理]
+		在 $\triangle ABC$ 中：
+		\[
+		\boxed{c^2 = a^2 + b^2 - 2ab\cos C}
+		\]
+		同理可写出 $a^2$ 和 $b^2$ 的表达式。
+	\end{theorem}
+	
+	余弦定理适用于：已知两边及夹角求对边；已知三边求角度。它是勾股定理在一般三角形中的推广——当 $C = 90^\circ$ 时，$\cos C = 0$，余弦定理退化为 $c^2 = a^2 + b^2$。
+	
+	\begin{smallexample}
+		在 $\triangle ABC$ 中，$a=7$，$b=8$，$c=9$。求最大角。
+		\textbf{解：} 最大角对最大边 $c=9$。由余弦定理：
+		\[
+		\cos C = \frac{a^2 + b^2 - c^2}{2ab} = \frac{49 + 64 - 81}{2 \times 7 \times 8} = \frac{32}{112} = \frac{2}{7}.
+		\]
+		故 $C = \arccos\frac{2}{7}$。
+	\end{smallexample}
+	
+	\subsection*{3.2.3 特殊三角形}
+	\label{sec:3.2.3}
+	\addcontentsline{toc}{subsection}{3.2.3 特殊三角形}
+	
+	\paragraph{等腰三角形}
+	
+	\begin{definition}[等腰三角形]
+		有两条边相等的三角形称为\textbf{等腰三角形}。相等的两条边称为\textbf{腰}，第三条边称为\textbf{底边}，两腰所夹的角称为\textbf{顶角}，底边上的两个角称为\textbf{底角}。
+	\end{definition}
+	
+	等腰三角形的基本性质：
+	\begin{itemize}
+		\item 两腰相等，两底角相等（等边对等角）；
+		\item 顶角的平分线、底边上的中线、底边上的高\textbf{三线合一}——这三条线段在等腰三角形中完全重合；
+		\item 若腰长为 $a$，底边长为 $b$，则底边上的高为
+		\[
+		\boxed{h = \sqrt{a^2 - \left(\frac{b}{2}\right)^2}},
+		\]
+		面积 $S = \frac{1}{2} b h = \frac{1}{4} b\sqrt{4a^2 - b^2}$。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1]
+			\draw[thick] (0,0) node[below left] {$B$} -- (3,0) node[below right] {$C$} -- (1.5,2.5) node[above] {$A$} -- cycle;
+			\draw[thick,dashed] (1.5,0) node[below] {$D$} -- (1.5,2.5);
+			\node at (1.5,0.3) {底边 $b$};
+			\node at (0.3,1.2) {腰 $a$};
+			\node at (2.7,1.2) {腰 $a$};
+			\node at (1.5,-0.8) {等腰三角形：三线合一};
+		\end{tikzpicture}
+		\caption{等腰三角形：底边上的中线、高与顶角平分线“三线合一”。}
+		\label{fig:isosceles-triangle}
+	\end{figure}
+	
+	\paragraph{等边三角形（正三角形）}
+	
+	\begin{definition}[等边三角形]
+		三条边均相等的三角形称为\textbf{等边三角形}，又称\textbf{正三角形}。等边三角形是等腰三角形的特例，三个内角均等于 $60^\circ$。
+	\end{definition}
+	
+	设边长为 $a$，则：
+	\[
+	\boxed{h = \frac{\sqrt{3}}{2}a},\qquad
+	\boxed{S = \frac{\sqrt{3}}{4}a^2}.
+	\]
+	内切圆半径 $r = \frac{\sqrt{3}}{6}a$，外接圆半径 $R = \frac{\sqrt{3}}{3}a$。注意 $R = 2r$，即外接圆半径是内切圆半径的 $2$ 倍。等边三角形的重心、外心、内心、垂心四点重合，这是它与一般三角形最大的不同。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1]
+			\draw[thick] (0,0) -- (2,0) -- (1,1.732) -- cycle;
+			\draw[thick,dashed] (1,0) -- (1,1.732);
+			\node[below] at (1,0) {$a$};
+			\node[left] at (0.2,0.8) {$a$};
+			\node[right] at (1.8,0.8) {$a$};
+			\node at (1,-0.5) {等边三角形：四心合一};
+		\end{tikzpicture}
+		\caption{等边三角形：三边相等，“四心合一”。}
+		\label{fig:equilateral-triangle}
+	\end{figure}
+	
+	\paragraph{直角三角形}
+	
+	\begin{definition}[直角三角形]
+		有一个内角为 $90^\circ$ 的三角形称为\textbf{直角三角形}。夹直角的两条边称为\textbf{直角边}，直角所对的边称为\textbf{斜边}。
+	\end{definition}
+	
+	直角三角形的核心定理是勾股定理：
+	\[
+	\boxed{a^2 + b^2 = c^2},
+	\]
+	其中 $a,b$ 为直角边长，$c$ 为斜边长。面积 $S = \frac{1}{2}ab$（直角边互为底和高）。
+	
+	两种特殊直角三角形在三角函数中反复出现，其边长之比应当熟记：
+	\begin{itemize}
+		\item 含 $30^\circ$ 和 $60^\circ$ 的直角三角形：三边之比为 $1 : \sqrt{3} : 2$（对 $30^\circ$ 的直角边 : 对 $60^\circ$ 的直角边 : 斜边）；
+		\item 含 $45^\circ$ 的等腰直角三角形：三边之比为 $1 : 1 : \sqrt{2}$（直角边 : 直角边 : 斜边）。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.25]
+			% 等腰三角形
+			\begin{scope}[local bounding box=dengyao]
+				\draw[thick] (0,0) node[below left] {$B$} -- (3,0) node[below right] {$C$} -- (1.5,2.5) node[above] {$A$} -- cycle;
+				\draw[thick,dashed] (1.5,0) node[below] {$D$} -- (1.5,2.5);
+				\node at (0.3,1.3) {$a$};
+				\node at (2.7,1.3) {$a$};
+				\node at (1.5,0.2) {$b$};
+				\node at (1.5,-0.7) {等腰三角形：$AB=AC=a$};
+			\end{scope}
+			
+			% 等边三角形
+			\begin{scope}[xshift=4.3cm, local bounding box=dengbian]
+				\draw[thick] (0,0) node[below left] {$B$} -- (2,0) node[below right] {$C$} -- (1,1.732) node[above] {$A$} -- cycle;
+				\draw[thick,dashed] (1,0) node[below] {$D$} -- (1,1.732);
+				\node at (0.3,0.8) {$a$};
+				\node at (1.7,0.8) {$a$};
+				\node at (1,0.3) {$a$};
+				\node at (1,-0.7) {等边三角形：$a=b=c$};
+			\end{scope}
+			
+			% 直角三角形
+			\begin{scope}[xshift=7.8cm, local bounding box=zhijiao]
+				\draw[thick] (0,0) node[below left] {$B$} -- (3,0) node[below right] {$C$} -- (0,2) node[above] {$A$} -- cycle;
+				\draw (0,0) rectangle (0.2,0.2);
+				\node at (1.5,0.3) {$a$};
+				\node at (-0.2,1) {$b$};
+				\node at (1.6,1.2) {$c$};
+				\node at (1.5,-0.7) {直角三角形：$a^2+b^2=c^2$};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{三种特殊三角形对比：等腰（两腰相等）、等边（三边相等）与直角三角形（$a^2+b^2=c^2$）。}
+		\label{fig:special-triangles}
+	\end{figure}
+	
+	%==================== 3.3 ====================
+	\section{四边形与多边形}
+	\label{sec:3.3}
+	
+	\subsection*{3.3.1 四边形的分类与性质}
+	\label{sec:3.3.1}
+	\addcontentsline{toc}{subsection}{3.3.1 四边形的分类与性质}
+	
+	\begin{definition}[平行四边形]
+		两组对边分别平行的四边形称为\textbf{平行四边形}。记作 $\square ABCD$。
+		\begin{itemize}
+			\item 对边平行且相等；
+			\item 对角相等，邻角互补；
+			\item 对角线互相平分。
+		\end{itemize}
+		面积：$S = ah = ab\sin\theta$，其中 $a$ 为底边长，$h$ 为该底边上的高，$\theta$ 为两邻边夹角。
+	\end{definition}
+	
+	\begin{definition}[矩形]
+		有一个角是直角的平行四边形称为\textbf{矩形}。
+		\begin{itemize}
+			\item 四个角均为直角；
+			\item 对角线相等。
+		\end{itemize}
+		面积：$S = ab$（$a,b$ 为相邻两边长）。
+	\end{definition}
+	
+	\begin{definition}[菱形]
+		有一组邻边相等的平行四边形称为\textbf{菱形}。
+		\begin{itemize}
+			\item 四边均相等；
+			\item 对角线互相垂直平分；
+			\item 每条对角线平分一组对角。
+		\end{itemize}
+		面积：$S = \frac{1}{2}d_1 d_2$，其中 $d_1,d_2$ 为两条对角线的长度。
+	\end{definition}
+	
+	\begin{definition}[正方形]
+		既是矩形又是菱形的四边形称为\textbf{正方形}。四边相等，四角为直角，对角线相等且垂直平分。
+		面积：$S = a^2$。
+	\end{definition}
+	
+	\begin{definition}[梯形]
+		只有一组对边平行的四边形称为\textbf{梯形}。平行的两边称为上底和下底，另两边称为腰。
+		\begin{itemize}
+			\item \textbf{等腰梯形}：两腰相等，同一底上的两底角相等；
+			\item \textbf{直角梯形}：有一腰垂直于底边。
+		\end{itemize}
+		中位线（连接两腰中点的线段）平行于两底，长度等于两底和的一半：$m = \frac{a+b}{2}$。
+		面积：$S = \frac{1}{2}(a+b)h = mh$。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			% 平行四边形
+			\draw[thick] (0,0) -- (2,0) -- (2.5,1.2) -- (0.5,1.2) -- cycle;
+			\node at (1.25,-0.3) {平行四边形};
+			% 矩形
+			\begin{scope}[xshift=3.5cm]
+				\draw[thick] (0,0) -- (2,0) -- (2,1.2) -- (0,1.2) -- cycle;
+				\node at (1,-0.3) {矩形};
+			\end{scope}
+			% 菱形
+			\begin{scope}[xshift=6.5cm]
+				\draw[thick] (2.5,1) -- (1,1.8) -- (-0.5,1) -- (1,0.2) -- cycle;
+				\draw[dashed] (2.5,1) -- (-0.5,1);
+				\draw[dashed] (1,1.8) -- (1,0.2);
+				\node at (1,-0.3) {菱形};
+			\end{scope}
+			% 梯形
+			\begin{scope}[xshift=9.5cm]
+				\draw[thick] (0,0) -- (2.5,0) -- (2,1.2) -- (0.3,1.2) -- cycle;
+				\node at (1.25,-0.3) {梯形};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{四边形的分类：平行四边形、矩形、菱形与梯形。}
+		\label{fig:quadrilateral-types}
+	\end{figure}
+	
+	\subsection*{3.3.2 多边形的内角和与外角和}
+	\label{sec:3.3.2}
+	\addcontentsline{toc}{subsection}{3.3.2 多边形的内角和与外角和}
+	
+	\begin{theorem}[多边形内角和]
+		$n$ 边形的内角和为
+		\[
+		\boxed{S_{\text{内}} = (n-2) \times 180^\circ}
+		\]
+		推导：从多边形一个顶点出发可引出 $(n-3)$ 条对角线，将多边形分割为 $(n-2)$ 个三角形。
+	\end{theorem}
+	
+	\begin{theorem}[多边形外角和]
+		任意凸 $n$ 边形的外角和恒为 $360^\circ$，与边数无关。
+		\[
+		\boxed{S_{\text{外}} = 360^\circ}
+		\]
+		推导：每个内角与对应外角互补，$n$ 对内、外角之和为 $n\times 180^\circ$。减去内角和 $(n-2)\times 180^\circ$ 即得外角和 $360^\circ$。
+	\end{theorem}
+	
+	\begin{definition}[正多边形]
+		各边相等且各内角相等的多边形称为\textbf{正 $n$ 边形}。正 $n$ 边形的每个内角为
+		\[
+		\frac{(n-2)\times 180^\circ}{n},
+		\]
+		中心角为 $\frac{360^\circ}{n}$。
+	\end{definition}
+	
+	\subsection*{3.3.3 正多边形的周长与面积}
+	\label{sec:3.3.3}
+	\addcontentsline{toc}{subsection}{3.3.3 正多边形的周长与面积}
+	
+	设正 $n$ 边形的边长为 $a$，外接圆半径为 $R$，内切圆半径为 $r$（边心距）。正多边形的中心 $O$ 到每个顶点的距离为 $R$，到每条边的距离为 $r$。中心角为 $\frac{2\pi}{n}$。
+	
+	\paragraph{一般公式}
+	
+	\begin{itemize}
+		\item \textbf{周长}：
+		\[
+		\boxed{C = n a}
+		\]
+		边长 $a$ 与半径的关系：$a = 2R\sin\frac{\pi}{n} = 2r\tan\frac{\pi}{n}$。
+		
+		\item \textbf{面积}（三种等价形式）：
+		\[
+		\boxed{S = \frac{1}{2} n a r = \frac{1}{2} C r}, \qquad
+		\boxed{S = \frac{1}{2} n R^2 \sin\frac{2\pi}{n}}, \qquad
+		\boxed{S = \frac{n}{4}a^2 \cot\frac{\pi}{n}}.
+		\]
+	\end{itemize}
+	
+	当 $n$ 很大时，正 $n$ 边形的周长和面积趋近于其外接圆的周长和面积——这是中国古代割圆术求圆周率的理论基础。
+	
+	\paragraph{正多边形与内外接圆的关系}
+	
+	每一个正 $n$ 边形都同时具有一个\textbf{外接圆}和一个\textbf{内切圆}，且两圆\textbf{同心}，圆心 $O$ 称为正多边形的\textbf{中心}。外接圆过所有顶点（半径为 $R$），内切圆与所有边相切（半径为 $r$，即边心距）。
+	
+	将中心 $O$ 与一个顶点 $A$ 及该顶点相邻边的中点 $M$ 相连，构成直角三角形 $\triangle OAM$：斜边 $OA = R$，直角边 $OM = r$，另一直角边 $AM = a/2$，$\angle AOM = \pi/n$。由此得到三个基本关系式：
+	
+	\[
+	\boxed{\frac{a}{2} = R\sin\frac{\pi}{n}}, \qquad
+	\boxed{r = R\cos\frac{\pi}{n}}, \qquad
+	\boxed{\frac{a}{2} = r\tan\frac{\pi}{n}}.
+	\]
+	
+	这三式彼此等价，统一了边长 $a$、外接圆半径 $R$ 和内切圆半径 $r$，是正多边形所有度量公式的源头。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.8]
+			\draw[gray,thin] (0,0) circle (1.8);
+			\draw[gray,thin] (0,0) circle ({1.8*cos(30)});
+			\foreach \i in {1,...,6}
+			\draw[thick] ({60*\i}:1.8) -- ({60*(\i+1)}:1.8);
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (60:1.8);
+			\coordinate (M) at (30:{1.8*cos(30)});
+			\draw[red,thick] (O) -- (A) node[midway,above left] {$R$};
+			\draw[blue,thick] (O) -- (M) node[midway,right] {$r$};
+			\draw[green!60!black,thick] (M) -- (A) node[midway,above] {$\frac{a}{2}$};
+			\draw[->,thin] (0.4,0) arc (0:60:0.4);
+			\node at (0.7,0.25) {$\frac{\pi}{n}$};
+			\fill (O) circle (0.04) node[below left] {$O$};
+			\fill (A) circle (0.04) node[above right] {$A$};
+			\fill (M) circle (0.04) node[below right] {$M$};
+			\node at (0,-0.3) {正六边形的外接圆、内切圆及核心三角形};
+		\end{tikzpicture}
+		\caption{正多边形的外接圆与内切圆：以正六边形为例（半中心角为 $\frac{\pi}{n}$）。}
+		\label{fig:regular-polygon-circles}
+	\end{figure}
+	
+	\paragraph{边长与内外接圆半径的互相转化}
+	
+	正多边形的边长 $a$、外接圆半径 $R$ 和内切圆半径 $r$ 三者中，已知任意一个，均可通过核心三角形的关系求出另外两个。
+	
+	\textbf{已知边长 $a$，求 $R$ 和 $r$：}
+	\[
+	\boxed{R = \frac{a}{2\sin\frac{\pi}{n}}}, \qquad
+	\boxed{r = \frac{a}{2\tan\frac{\pi}{n}}} = \frac{a}{2}\cot\frac{\pi}{n}.
+	\]
+	
+	\textbf{已知外接圆半径 $R$，求 $a$ 和 $r$：}
+	\[
+	\boxed{a = 2R\sin\frac{\pi}{n}}, \qquad
+	\boxed{r = R\cos\frac{\pi}{n}}.
+	\]
+	
+	\textbf{已知内切圆半径 $r$，求 $a$ 和 $R$：}
+	\[
+	\boxed{a = 2r\tan\frac{\pi}{n}}, \qquad
+	\boxed{R = \frac{r}{\cos\frac{\pi}{n}}}.
+	\]
+	
+	每条路径适用于不同的已知条件：实际测量中常通过边长推算半径；几何作图中常先画外接圆再等分圆周；材料加工中可能由内切圆反推边长。
+	
+	\begin{smallexample}
+		已知正五边形的外接圆半径为 $R = 10$，求边长 $a$ 和内切圆半径 $r$。
+		\textbf{解：} $\sin\frac{\pi}{5} = \frac{1}{4}\sqrt{10-2\sqrt{5}}$，$\cos\frac{\pi}{5} = \frac{1+\sqrt{5}}{4}$。由已知 $R$ 求 $a$ 和 $r$：
+		\begin{align*}
+			a &= 2R\sin\frac{\pi}{5} = 2 \times 10 \times \frac{1}{4}\sqrt{10-2\sqrt{5}} = 5\sqrt{10-2\sqrt{5}}, \\
+			r &= R\cos\frac{\pi}{5} = 10 \times \frac{1+\sqrt{5}}{4} = \frac{5(1+\sqrt{5})}{2}.
+		\end{align*}
+	\end{smallexample}
+	
+	\paragraph{常见正多边形的面积与半径公式}
+	
+	下表列出了以边长 $a$ 表示的常见正多边形的面积公式。所有正 $n$ 边形的周长均为 $C = na$。
+	
+	\begin{center}
+		\footnotesize
+		\renewcommand{\arraystretch}{2.2}
+		\begin{tabular}{c|c}
+			正 $n$ 边形 & 面积 $S$（用 $a$ 表示） \\
+			\hline
+			正三角形 $(n=3)$ & $\dfrac{\sqrt{3}}{4}a^2$ \\[12pt]
+			正方形 $(n=4)$ & $a^2$ \\[12pt]
+			正五边形 $(n=5)$ & $\dfrac{1}{4}\sqrt{25+10\sqrt{5}}\,a^2$ \\[12pt]
+			正六边形 $(n=6)$ & $\dfrac{3\sqrt{3}}{2}a^2$ \\[12pt]
+			正八边形 $(n=8)$ & $2(1+\sqrt{2})a^2$ \\[12pt]
+			正十边形 $(n=10)$ & $\dfrac{5}{2}\sqrt{5+2\sqrt{5}}\,a^2$ \\[12pt]
+			正十二边形 $(n=12)$ & $3(2+\sqrt{3})a^2$ \\[12pt]
+			正十五边形 $(n=15)$ & $\dfrac{15}{8}\!\left(\!\sqrt{15}+\sqrt{3}+\sqrt{10+2\sqrt{5}}\right)a^2$ \\[12pt]
+			正十六边形 $(n=16)$ & $4\!\left(1+\sqrt{2}+\sqrt{4+2\sqrt{2}}\right)a^2$ \\[12pt]
+			正二十边形 $(n=20)$ & $5\!\left(\sqrt{5}+1+\sqrt{5+2\sqrt{5}}\right)a^2$ \\[12pt]
+			正二十四边形 $(n=24)$ & $6\!\left(2+\sqrt{3}+\sqrt{6}+\sqrt{2}\right)a^2$
+		\end{tabular}
+	\end{center}
+	
+	对应的内切圆半径（边心距）$r$ 和外接圆半径 $R$ 由基本关系式给出：
+	\begin{align*}
+		\text{正三角形：}\ & r = \frac{\sqrt{3}}{6}a, \quad R = \frac{\sqrt{3}}{3}a; \\
+		\text{正方形：}\ & r = \frac{1}{2}a, \quad R = \frac{\sqrt{2}}{2}a; \\
+		\text{正五边形：}\ & r = \frac{1}{2}\sqrt{\frac{5+2\sqrt{5}}{5}}\,a, \quad R = \sqrt{\frac{5+\sqrt{5}}{10}}\,a; \\
+		\text{正六边形：}\ & r = \frac{\sqrt{3}}{2}a, \quad R = a; \\
+		\text{正八边形：}\ & r = \frac{1+\sqrt{2}}{2}a, \quad R = \frac{\sqrt{4+2\sqrt{2}}}{2}a; \\
+		\text{正十边形：}\ & r = \frac{1}{2}\sqrt{5+2\sqrt{5}}\,a, \quad R = \frac{1+\sqrt{5}}{2}a; \\
+		\text{正十二边形：}\ & r = \frac{2+\sqrt{3}}{2}a, \quad R = \frac{\sqrt{6}+\sqrt{2}}{2}a; \\
+		\text{正十五边形：}\ & r = \frac{\sqrt{15}+\sqrt{3}+\sqrt{10+2\sqrt{5}}}{4}a, \quad R = \frac{a}{2\sin(\pi/15)}; \\
+		\text{正十六边形：}\ & r = \frac{1+\sqrt{2}+\sqrt{4+2\sqrt{2}}}{2}a, \quad R = \frac{a}{2\sin(\pi/16)}; \\
+		\text{正二十边形：}\ & r = \frac{\sqrt{5}+1+\sqrt{5+2\sqrt{5}}}{2}a, \quad R = \frac{a}{2\sin(\pi/20)}; \\
+		\text{正二十四边形：}\ & r = \frac{2+\sqrt{3}+\sqrt{6}+\sqrt{2}}{2}a, \quad R = \frac{a}{2\sin(\pi/24)}.
+	\end{align*}
+	
+	\textbf{如何使用以上公式}：已知正多边形的边数 $n$ 和边长 $a$，直接查表即得面积和半径。若已知外接圆半径 $R$ 或边心距 $r$ 而不知边长 $a$，可先用转化公式 $a = 2R\sin\frac{\pi}{n} = 2r\tan\frac{\pi}{n}$ 求出 $a$，再代入表中公式。
+	
+	\paragraph{高边数正多边形的面积近似}
+	
+	当边数 $n$ 很大时，由 $S = \frac{1}{2} n R^2 \sin\frac{2\pi}{n}$ 及 $\sin x \approx x - \frac{x^3}{6}$（$x$ 很小）可得近似公式：
+	
+	\[
+	\boxed{S \approx \pi R^2 - \frac{2\pi^3 R^2}{3n^2}} \quad (\text{$n$ 较大时}).
+	\]
+	
+	几种高边数正多边形面积与其外接圆面积的比值：
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.8}
+		\begin{tabular}{c|c|c}
+			$n$ & $S / (\pi R^2)$ & 相对误差 \\
+			\hline
+			$12$ & $0.9549$ & $4.5\%$ \\
+			$24$ & $0.9886$ & $1.1\%$ \\
+			$48$ & $0.9971$ & $0.29\%$ \\
+			$60$ & $0.9982$ & $0.18\%$ \\
+			$120$ & $0.9995$ & $0.05\%$ \\
+			$360$ & $0.99995$ & $0.005\%$
+		\end{tabular}
+	\end{center}
+	
+	\paragraph{从正多边形到圆}
+	
+	当边数 $n$ 无限增大时，$\frac{\pi}{n} \to 0$。利用等价无穷小 $\sin\frac{\pi}{n} \sim \frac{\pi}{n}$，$\tan\frac{\pi}{n} \sim \frac{\pi}{n}$：
+	
+	\[
+	R = \frac{a}{2\sin\frac{\pi}{n}} \sim \frac{a}{2 \cdot \frac{\pi}{n}} = \frac{na}{2\pi}, \qquad
+	r = \frac{a}{2\tan\frac{\pi}{n}} \sim \frac{a}{2 \cdot \frac{\pi}{n}} = \frac{na}{2\pi}.
+	\]
+	
+	此时 $R \approx r$，外接圆和内切圆几乎重合，正多边形的周长 $C = na \approx 2\pi R$，面积 $S = \frac{1}{2} C r \approx \pi R^2$。正多边形收敛于圆，内外接圆合而为一。刘徽“割圆术”中“割之弥细，所失弥少”的论断，在此得到了精确的几何验证——正多边形的面积随边数增加而迅速趋近于圆面积，$n=120$ 时误差已不足千分之一。
+	
+	
+	%==================== 3.4 ====================
+	\section{圆}
+	\label{sec:3.4}
+	
+	\subsection*{3.4.1 圆的基本概念}
+	\label{sec:3.4.1}
+	\addcontentsline{toc}{subsection}{3.4.1 圆的基本概念}
+	
+	\begin{definition}[圆]
+		平面上到定点距离等于定长的点的集合称为\textbf{圆}。定点称为\textbf{圆心}（记作 $O$），定长称为\textbf{半径}（记作 $r$）。直径 $d = 2r$。
+	\end{definition}
+	
+	\begin{definition}[弧、弦、扇形、弓形]
+		\begin{itemize}
+			\item \textbf{弦}：连接圆上任意两点的线段；
+			\item \textbf{弧}：圆上两点间的部分，大于半圆的为优弧，小于半圆的为劣弧；
+			\item \textbf{扇形}：由圆心角及其所夹的弧围成的区域；
+			\item \textbf{弓形}：由弦及其所对的弧围成的区域。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3]
+			\draw[thick] (0,0) circle (1.5);
+			\fill (0,0) circle (0.05) node[below right] {$O$};
+			\draw[dashed] (0,0) -- (1.06,1.06) node[midway,above] {$r$};
+			\draw[thick] (-1.06,1.06) -- (1.06,1.06) node[midway,above] {弦};
+			\draw[thick,blue] (0,0) -- (-1.06,1.06) -- (1.06,1.06) -- cycle;
+			\node[blue] at (0,0.5) {扇形};
+			\node at (0,-1.8) {圆的要素};
+		\end{tikzpicture}
+		\caption{圆的要素：圆心、半径、弦与扇形。}
+		\label{fig:circle-elements}
+	\end{figure}
+	
+	\begin{theorem}[圆周角定理]
+		同一段弧所对的圆周角等于圆心角的一半：
+		\[
+		\boxed{\text{圆周角} = \frac{1}{2}\text{圆心角}}
+		\]
+	\end{theorem}
+	
+	推论：直径所对的圆周角为直角；同弧所对的圆周角相等；圆内接四边形的对角互补。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3,>=Stealth]
+			\coordinate (O) at (0,0);
+			\def\R{1.5}
+			% 1. 作圆
+			\draw[thick] (O) circle (\R);
+			% 2. 直径AB
+			\coordinate (A) at (-\R,0);
+			\coordinate (B) at (\R,0);
+			\draw[thick] (A) -- (B);
+			% 3. 圆上任取一点C（尺规：以A为圆心，任意半径画弧交圆于C）
+			\coordinate (C) at ({0.6*\R},{sqrt(\R*\R-0.36*\R*\R)});
+			% 4. 连接AC, BC
+			\draw[thick] (A) -- (C);
+			\draw[thick] (B) -- (C);
+			% 直角标记
+			\pic[draw, angle eccentricity=1, angle radius=0.25cm] {right angle = A--C--B};
+			% 标签
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+			\fill (O) circle (0.04) node[below] {$O$};
+			\node[font=\small] at (1.5,1.8) {$\angle ACB = 90^\circ$};
+		\end{tikzpicture}
+		\caption{直径所对的圆周角：$\angle ACB=90^\circ$。}
+		\label{fig:thales-theorem}
+	\end{figure}
+	
+	\subsection*{3.4.2 圆的度量公式}
+	\label{sec:3.4.2}
+	\addcontentsline{toc}{subsection}{3.4.2 圆的度量公式}
+	
+	\begin{theorem}[圆的周长与面积]
+		\begin{align*}
+			\text{周长：}\quad & C = 2\pi r,\\[4pt]
+			\text{面积：}\quad & S = \pi r^2.
+		\end{align*}
+	\end{theorem}
+	
+	\begin{theorem}[弧长与扇形面积]
+		设圆心角为 $\theta$（弧度），半径为 $r$：
+		\begin{align*}
+			\text{弧长：}\quad & l = r\theta,\\[4pt]
+			\text{扇形面积：}\quad & S = \frac{1}{2}r^2\theta = \frac{1}{2}rl.
+		\end{align*}
+	\end{theorem}
+	
+	\begin{theorem}[弓形面积]
+		弓形面积 $=$ 扇形面积 $-$ 三角形面积：
+		\[
+		S_{\text{弓形}} = \frac{1}{2}r^2(\theta - \sin\theta)
+		\]
+		其中 $\theta$ 为圆心角（弧度）。
+	\end{theorem}
+	
+	\subsection*{3.4.3 切线与弦}
+	\label{sec:3.4.3}
+	\addcontentsline{toc}{subsection}{3.4.3 切线与弦}
+	
+	\begin{definition}[圆的切线]
+		与圆恰有一个公共点的直线称为圆的\textbf{切线}。该公共点称为\textbf{切点}。切线垂直于过切点的半径。
+	\end{definition}
+	
+	\begin{theorem}[切线的判定]
+		经过半径的外端并且垂直于这条半径的直线是圆的切线。
+		
+		等价地：若圆心到一条直线的距离等于半径，则该直线是圆的切线。
+	\end{theorem}
+	
+	\begin{remark}
+		证明一条直线是圆的切线，通常走两条路：若已知直线与圆的公共点，则“连半径、证垂直”；若公共点未知，则“作垂线、证 $d=r$”。
+	\end{remark}
+	
+	\begin{theorem}[切线长定理]
+		从圆外一点引圆的两条切线，它们的切线长相等。
+	\end{theorem}
+	
+	\begin{theorem}[弦切角定理]
+		弦切角等于它所夹的弧所对的圆周角。
+	\end{theorem}
+	
+	\begin{theorem}[相交弦定理]
+		圆内两条弦相交，交点分每条弦所得两段的乘积相等：
+		\[
+		PA \cdot PB = PC \cdot PD.
+		\]
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3,>=Stealth]
+			\coordinate (O) at (0,0);
+			\def\R{1.5}
+			\draw[thick] (O) circle (\R);
+			% 切点T (满足1.2²+0.9²=1.5²)
+			\coordinate (T) at (1.2,0.9);
+			\draw[dashed] (O) -- (T);
+			% 切线方向：OT向量(1.2,0.9) 旋转90°得(-0.9,1.2)
+			% 先定义切线方向上的一个辅助点
+			\coordinate (Tdir) at ($(T)+(-0.9,1.2)$);
+			% 画切线，向两侧适当延长
+			\draw[thick] ($(T)!1.8!(Tdir)$) -- ($(T)!-1.2!(Tdir)$);
+			% 直角标记：必须使用已命名的坐标
+			\pic[draw, angle eccentricity=1, angle radius=0.3cm] {right angle = O--T--Tdir};
+			% 标签
+			\fill (O) circle (0.04) node[left] {$O$};
+			\fill (T) circle (0.04) node[above right] {$T$};
+			\node[font=\small] at (1.5,2.0) {$OT \perp$ 切线};
+		\end{tikzpicture}
+		\caption{切线的性质：切线垂直于过切点的半径。}
+		\label{fig:tangent-radius}
+	\end{figure}
+	
+	\begin{theorem}[割线定理]
+		从圆外一点 $P$ 引圆的两条割线，分别交圆于 $A,B$ 和 $C,D$（其中 $A,C$ 为距离 $P$ 较近的交点，$B,D$ 为较远的交点），则两条割线上从 $P$ 到圆周各线段长度的乘积相等。即：
+		\[
+		\boxed{PA \cdot PB = PC \cdot PD}.
+		\]
+	\end{theorem}
+	
+	\textbf{定理的详细说明：} 
+	割线定理揭示了圆外一点对圆的“幂”的不变性。具体来说，对于平面内任一给定点 $P$ 和定圆 $\odot O$，过 $P$ 任意作一条直线交圆于 $A,B$ 两点（若 $P$ 在圆外，则线段为 $PA$ 和 $PB$），则乘积 $PA \cdot PB$ 是一个定值，与直线的方向无关。这个定值称为点 $P$ 关于圆的\textbf{幂}。因此，割线定理（以及之前的相交弦定理和之后的切割线定理）本质上是“圆幂定理”在不同情况下的表现。
+	
+	\textbf{关联知识：} 若交点 $P$ 在圆内，则得相交弦定理（$PA \cdot PB = PC \cdot PD$）；若一条割线退化为切线，则得切割线定理（$PT^2 = PA \cdot PB$）。三者统一于圆幂定理，是几何中极具美感的统一性结论。
+	
+	\paragraph{证明思路（相似三角形法）}
+	
+	我们通过构造相似三角形来证明，这是几何证明中最常用的基本手段之一。
+	
+	\textbf{证明：} 
+	如图所示，连接 $AD$ 和 $BC$。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3,>=Stealth]
+			% 1. 尺规作图：圆心和半径
+			\coordinate (O) at (0,0);
+			\def\R{1.5}
+			\draw[thick] (O) circle (\R);
+			\fill (O) circle (0.04) node[below right] {$O$};
+			
+			% 2. 圆外一点 P
+			\coordinate (P) at (-3.0,0);
+			\fill (P) circle (0.06) node[below] {$P$};
+			
+			% 3. 第一条割线 PAB（方向角20°，手工计算精确交点）
+			% 近点A：t≈1.725，远点B：t≈3.913
+			\coordinate (A) at (-1.379, 0.590);
+			\coordinate (B) at (0.678, 1.338);
+			\draw[thick, blue] (P) -- (B);
+			
+			% 4. 第二条割线 PCD（方向角-20°）
+			\coordinate (C) at (-1.379, -0.590);
+			\coordinate (D) at (0.678, -1.338);
+			\draw[thick, red] (P) -- (D);
+			
+			% 5. 辅助线
+			\draw[dashed, green!60!black] (A) -- (D);
+			\draw[dashed, green!60!black] (B) -- (C);
+			
+			% 6. 标签
+			\node[above left]  at (A) {$A$};
+			\node[above right] at (B) {$B$};
+			\node[below left]  at (C) {$C$};
+			\node[below right] at (D) {$D$};
+			
+			% 7. 公共角
+			\pic[draw, angle radius=0.5cm, angle eccentricity=1.6, 
+			"$\scriptstyle\angle P$"] {angle = C--P--A};
+			
+			% 8. 定理文字，放在左下空旷处
+			\node[font=\small, anchor=north west] at (-2.8,-2.2) 
+			{$PA \cdot PB = PC \cdot PD$};
+		\end{tikzpicture}
+		\caption{割线定理：从圆外一点 $P$ 引两条割线 $PAB$、$PCD$，则 $PA\cdot PB=PC\cdot PD$。}
+		\label{fig:secant-theorem}
+	\end{figure}
+	
+	\begin{proof}
+		连接 $AD$ 和 $BC$。在 $\triangle PAD$ 和 $\triangle PCB$ 中：
+		\begin{itemize}
+			\item $\angle APD = \angle CPB$（公共角）；
+			\item 四边形 $ABCD$ 内接于圆，由圆内接四边形的外角性质，$\angle PAD$ 等于其内对角 $\angle PCB$，即 $\angle PAD = \angle PCB$。
+		\end{itemize}
+		故 $\triangle PAD \sim \triangle PCB$（AA）。由相似三角形对应边成比例：
+		\[
+		\frac{PA}{PC} = \frac{PD}{PB},
+		\]
+		交叉相乘即得 $PA \cdot PB = PC \cdot PD$。
+	\end{proof}
+	
+	此证明仅依赖四点共圆，未涉及圆心和半径——这正是圆幂定理的射影几何本质：结论与圆心位置无关，只与点 $P$ 和圆的相对位置有关。
+	
+	\begin{smallexample}
+		已知从圆外一点 $P$ 引两条割线，第一条交圆于 $A,B$，$PA=3$，$AB=5$；第二条交圆于 $C,D$，$PC=4$。求 $CD$ 的长。
+		
+		\textbf{解：} $PB = PA + AB = 3 + 5 = 8$。由割线定理，$PA \cdot PB = PC \cdot PD$，即 $3 \times 8 = 4 \times PD$，得 $PD = 6$。故 $CD = PD - PC = 6 - 4 = 2$。
+	\end{smallexample}
+	
+	\begin{theorem}[切割线定理]
+		从圆外一点 $P$ 引圆的一条切线 $PT$（$T$ 为切点）和一条割线 $PAB$（$A,B$ 为交点，$A$ 为近点），则
+		\[
+		PT^2 = PA \cdot PB.
+		\]
+	\end{theorem}
+	
+	切割线定理可视为割线定理的极限情形——当割线 $PCD$ 中的 $C,D$ 重合于切点 $T$ 时，$PC \cdot PD$ 退化为 $PT^2$。证明思路：连接 $TA$ 和 $TB$，由弦切角定理得 $\angle PTA = \angle PBT$，再加公共角 $\angle P$，推得 $\triangle PTA \sim \triangle PBT$，从而 $\frac{PT}{PA} = \frac{PB}{PT}$，即 $PT^2 = PA \cdot PB$。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2,>=Stealth]
+			\coordinate (O) at (0,0);
+			\def\R{1.5}
+			\draw[thick] (O) circle (\R);
+			% 圆外一点P
+			\coordinate (P) at (-2.8,0.8);
+			% 切线PT：先求切点T
+			% P到O的向量为(2.8,-0.8)，距离约2.91，用勾股定理求切线段长
+			% 此处直接取切点坐标近似（尺规：以OP为直径画圆，交圆O于切点）
+			\coordinate (T) at (-0.6,1.38); % 视觉上约在圆左上
+			\draw[thick,red] (P) -- (T);
+			\draw[dashed] (O) -- (T);
+			% 直角标记
+			\coordinate (Tperp) at ($(T)+(0.92,0.4)$);
+			\pic[draw, angle eccentricity=1, angle radius=0.25cm] {right angle = O--T--Tperp};
+			% 割线PAB：过P交圆于A(近点)和B(远点)
+			\coordinate (A) at (-0.3,-0.9);
+			\coordinate (B) at (1.2,0.9);
+			\draw[thick,blue] (P) -- (B);
+			% 标签
+			\fill (O) circle (0.04) node[above] {$O$};
+			\fill (P) circle (0.04) node[left] {$P$};
+			\fill (T) circle (0.04) node[above] {$T$};
+			\fill (A) circle (0.04) node[below] {$A$};
+			\fill (B) circle (0.04) node[right] {$B$};
+			\node[font=\small,red] at (-1.5,1.8) {切线 $PT$};
+			\node[font=\small,blue] at (0.5,1.5) {割线 $PAB$};
+			\node[font=\small] at (0,-2.0) {$PT^2 = PA \cdot PB$};
+		\end{tikzpicture}
+		\caption{切割线定理：切线长与割线满足 $PT^2=PA\cdot PB$。}
+		\label{fig:tangent-secant}
+	\end{figure}
+	
+	\begin{theorem}[托勒密定理]
+		圆内接四边形中，两条对角线的乘积等于两组对边乘积之和。即对于圆内接四边形 $ABCD$：
+		\[
+		AC \cdot BD = AB \cdot CD + AD \cdot BC.
+		\]
+	\end{theorem}
+	
+	托勒密定理是圆内接四边形最重要的度量定理，在三角恒等式证明、几何计算和古代天文学中有广泛应用。其逆命题也成立：若凸四边形的对角线乘积等于两组对边乘积之和，则该四边形必为圆内接四边形。
+	
+	\textbf{证明思路}：在对角线 $AC$ 上取点 $E$，使 $\angle ABE = \angle DBC$。由 $\angle BAC = \angle BDC$（同弧所对圆周角），得 $\triangle ABE \sim \triangle DBC$，故 $\frac{AB}{DB} = \frac{AE}{DC}$，即 $AB \cdot DC = AE \cdot DB$。同理可证 $\triangle ABD \sim \triangle EBC$，得 $AD \cdot BC = EC \cdot DB$。两式相加即得 $AB \cdot CD + AD \cdot BC = AC \cdot BD$。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3,>=Stealth]
+			\coordinate (O) at (0,0);
+			\def\R{1.5}
+			\draw[thick] (O) circle (\R);
+			% 圆内接四边形ABCD（按逆时针顺序）
+			\coordinate (A) at (-1.2,0.9);
+			\coordinate (B) at (1.2,0.9);
+			\coordinate (C) at (1.0,-1.1);
+			\coordinate (D) at (-1.0,-1.1);
+			\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+			% 对角线
+			\draw[dashed,red] (A) -- (C);
+			\draw[dashed,blue] (B) -- (D);
+			% 标签
+			\node[above left] at (A) {$A$};
+			\node[above right] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[below left] at (D) {$D$};
+			\fill (O) circle (0.04);
+			% 定理公式
+			\node at (0,-2.2) {$AC \cdot BD = AB \cdot CD + AD \cdot BC$};
+		\end{tikzpicture}
+		\caption{托勒密定理：圆内接四边形满足 $AC\cdot BD=AB\cdot CD+AD\cdot BC$。}
+		\label{fig:ptolemy}
+	\end{figure}
+	
+	\begin{smallexample}
+		利用托勒密定理证明：在圆内接正五边形中，对角线与边长之比等于黄金比例 $\varphi = \frac{1+\sqrt{5}}{2}$。
+		\textbf{证明：} 设正五边形顶点依次为 $A,B,C,D,E$，边长为 $a$，对角线长为 $d$。在圆内接四边形 $ABCD$ 中应用托勒密定理：
+		\[
+		AC \cdot BD = AB \cdot CD + AD \cdot BC.
+		\]
+		其中 $AC = BD = d$（对角线），$AB = CD = a$（边），$AD = d$（对角线）。代入得 $d^2 = a^2 + a d$，即 $d^2 - a d - a^2 = 0$。解此二次方程得 $\frac{d}{a} = \frac{1+\sqrt{5}}{2} = \varphi$。这正是正五边形对角线与其边长之比，也是黄金分割比例的几何来源之一。
+	\end{smallexample}
+	
+	托勒密定理在三角学中还有一个重要推论——\textbf{两角和的正弦公式}可由该定理在单位圆的圆内接四边形中导出，展示了圆的性质与三角恒等式之间的深层联系。
+	
+	\subsection*{3.4.4 圆中常用二级结论}
+	\label{sec:3.4.4}
+	\addcontentsline{toc}{subsection}{3.4.4 圆中常用二级结论}
+	
+	以下结论均可在已学定理的基础上推导，在解题中可作为已知结论直接使用。
+	
+	\paragraph{一、弦与直径}
+	
+	\begin{theorem}[直径与弦的垂直关系]
+		在圆中，若一条直径垂直于一条非直径的弦，则该直径必平分这条弦，且平分这条弦所对的两段弧（优弧和劣弧）。
+		
+		反之，若一条直径平分一条非直径的弦，则该直径必垂直于这条弦。
+		
+		\textbf{几何解释：} 设 $CD$ 是 $\odot O$ 的一条弦，$AB$ 是直径且 $AB \perp CD$ 于 $M$，则 $M$ 必为 $CD$ 的中点，即 $CM = MD$。这是因为等腰三角形 $OCD$ 中（$OC=OD=R$），底边上的高与底边上的中线重合。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3]
+			\draw[thick] (0,0) circle (1.5);
+			% 直径 AB（水平）
+			\draw[thick] (-1.5,0) -- (1.5,0);
+			\node[above left] at (-1.5,0) {$A$};
+			\node[above right] at (1.5,0) {$B$};
+			% 弦 CD（竖直，被 AB 平分）
+			\draw[thick] (0.9,-1.2) -- (0.9,1.2);
+			\node[below left] at (0.9,-1.2) {$C$};
+			\node[above left] at (0.9,1.2) {$D$};
+			% 圆心 O
+			\fill (0,0) circle (0.04);
+			\node[below right] at (0,0) {$O$};
+			% 交点 M（AB 与 CD 的交点，在 x=0.9 处）
+			\fill (0.9,0) circle (0.04);
+			\node[below right] at (0.9,0) {$M$};
+			% 直角标记
+			\draw (0.9,0) rectangle (0.75,0.15);
+			% 半径标注
+			\draw[blue,dashed] (0,0) -- (0.9,1.2) node[midway,above left] {$R$};
+			\draw[blue,dashed] (0,0) -- (0.9,-1.2) node[midway,below left] {$R$};
+			% 说明
+			\node[font=\small] at (0,-2.0) {$AB \perp CD$ 于 $M$，且 $CM = MD$};
+		\end{tikzpicture}
+		\caption{垂径定理：垂直于弦的直径平分这条弦。}
+		\label{fig:chord-diameter}
+	\end{figure}
+	
+	\begin{theorem}[三弦定理——相交弦定理的扩展]
+		若圆内有三条弦 $A_1B_1$、$A_2B_2$、$A_3B_3$ 均经过同一点 $P$，则每条弦被 $P$ 分成的两段乘积均相等：
+		\[
+		PA_1 \cdot PB_1 = PA_2 \cdot PB_2 = PA_3 \cdot PB_3.
+		\]
+		这个公共值称为点 $P$ 对该圆的\textbf{幂}（见后续圆幂定义）。相交弦定理是三弦定理在 $n=2$ 时的特例。
+	\end{theorem}
+	
+	\begin{smallexample}
+		在 $\odot O$ 中，弦 $AB$ 与弦 $CD$ 交于圆内一点 $P$。已知 $PA = 3$，$PB = 4$，$PC = 2$，求 $PD$ 的长。
+		
+		\textbf{解：} 由相交弦定理（三弦定理的特例），$PA \cdot PB = PC \cdot PD$。代入得 $3 \times 4 = 2 \times PD$，解得 $PD = 6$。
+	\end{smallexample}
+	
+	\paragraph{二、圆周角与圆内接四边形}
+	
+	\begin{theorem}[同弧圆周角相等]
+		同一段弧（或同一条弦）所对的圆周角都相等。更精确地说：
+		\begin{itemize}
+			\item 同一条弦所对的优弧上的圆周角都相等；
+			\item 同一条弦所对的劣弧上的圆周角也都相等；
+			\item 优弧和劣弧上的圆周角互补（和为 $180^\circ$）。
+		\end{itemize}
+		这一性质是证明四点共圆最常用的工具：若能找到两个相等的角同时对着同一条线段，则这四点共圆。
+	\end{theorem}
+	
+	\begin{theorem}[圆内接四边形的判定与性质]
+		四边形 $ABCD$ 的四个顶点在同一圆上的充要条件是：
+		\[
+		\angle A + \angle C = \angle B + \angle D = 180^\circ.
+		\]
+		即圆内接四边形的对角互补。等价地，圆内接四边形的任一外角等于其内对角——这一性质是割线定理证明的核心依据。
+	\end{theorem}
+	
+	\begin{theorem}[托勒密不等式]
+		对任意平面四边形 $ABCD$：
+		\[
+		\boxed{AC \cdot BD \le AB \cdot CD + AD \cdot BC},
+		\]
+		等号成立当且仅当四边形为圆内接四边形（此时即为前文的托勒密定理）。此不等式可用于证明几何中的极值问题。
+	\end{theorem}
+	
+	\begin{smallexample}
+		在圆内接四边形 $ABCD$ 中，$AB = 3$，$BC = 4$，$CD = 5$，$DA = 6$。求对角线 $AC$ 和 $BD$ 的乘积 $AC \cdot BD$。
+		
+		\textbf{解：} 由托勒密定理，$AC \cdot BD = AB \cdot CD + AD \cdot BC = 3 \times 5 + 6 \times 4 = 15 + 24 = 39$。注意此题并未给出对角线各自的长度，但它们的乘积已可直接求出。
+	\end{smallexample}
+	
+	\paragraph{三、点的幂与根轴}
+	
+	\begin{definition}[圆幂]
+		设点 $P$ 到圆心 $O$ 的距离为 $d$，圆的半径为 $R$。点 $P$ 关于该圆的\textbf{幂}定义为
+		\[
+		\boxed{\rho(P) = d^2 - R^2}.
+		\]
+		圆幂的符号由点与圆的位置关系决定：
+		\begin{itemize}
+			\item $P$ 在圆外 $\iff \rho(P) > 0$；
+			\item $P$ 在圆上 $\iff \rho(P) = 0$；
+			\item $P$ 在圆内 $\iff \rho(P) < 0$。
+		\end{itemize}
+		
+		\textbf{圆幂的几何意义：} 过点 $P$ 任作一条直线交圆于 $A,B$ 两点，则
+		\[
+		\rho(P) =
+		\begin{cases}
+			PA \cdot PB, & \text{若 } P \text{ 在圆外},\\
+			-PA \cdot PB, & \text{若 } P \text{ 在圆内}.
+		\end{cases}
+		\]
+		当 $P$ 在圆外且直线与圆相切于 $T$ 时，$\rho(P) = PT^2$。
+		
+		这一事实将相交弦定理、割线定理和切割线定理统一为一个简洁的陈述：\textbf{同一点对同一圆的幂是定值，与所作直线的方向无关}。
+	\end{definition}
+	
+	\begin{definition}[根轴]
+		对于两个不共心的圆 $\odot O_1$ 和 $\odot O_2$，到两圆的幂相等的点的集合是一条垂直于连心线 $O_1O_2$ 的直线，称为两圆的\textbf{根轴}（等幂轴）。
+		
+		三圆的三条根轴必交于同一点（或两两平行），此点称为三圆的\textbf{根心}。这一结论称为\textbf{根心定理}。与之相关，三圆两两的外位似中心共线，这条线称为\textbf{蒙日线}——两者都是解决多圆问题的有力工具。
+	\end{definition}
+	
+	\paragraph{四、圆与三角形的重要定理}
+	
+	\begin{theorem}[九点圆（欧拉圆）]
+		任意三角形中，以下九个点共圆：
+		\begin{itemize}
+			\item 三边的中点；
+			\item 三条高的垂足；
+			\item 三个顶点与垂心连线的中点。
+		\end{itemize}
+		这个圆称为三角形的\textbf{九点圆}（欧拉圆）。其圆心恰为外心与垂心连线的中点，半径等于三角形外接圆半径的一半：$R_{\text{九}} = \frac{R}{2}$。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			% 三角形 A(0,0), B(8,0), C(1,6)：九点圆示意
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (8,0);
+			\coordinate (C) at (1,6);
+			\draw[thick] (A) -- (B) -- (C) -- cycle;
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+			% 关键点坐标（已验算）
+			\coordinate (O) at (4,2.4167);
+			\coordinate (H) at (1,1.1667);
+			\coordinate (N) at (2.5,1.7917);
+			% 欧拉线
+			\draw[dashed, gray, thick] (O) -- (H);
+			% 九点圆（圆心 N，半径 R/2 ≈ 2.337）
+			\draw[green!60!black, dashed, thick] (N) circle (2.337);
+			% 九个点：三边中点、三条高的垂足、顶点与垂心连线的中点
+			\fill[black] (4,0) circle (0.05);
+			\fill[black] (4.5,3) circle (0.05);
+			\fill[black] (0.5,3) circle (0.05);
+			\fill[black] (1,0) circle (0.05);
+			\fill[black] (3.388,3.953) circle (0.05);
+			\fill[black] (0.216,1.297) circle (0.05);
+			\fill[black] (0.5,0.583) circle (0.05);
+			\fill[black] (4.5,0.583) circle (0.05);
+			\fill[black] (1,3.583) circle (0.05);
+			% 三个特殊点
+			\fill[red] (O) circle (0.08);
+			\node[red, anchor=west, font=\small] at (4.22,2.42) {$O$};
+			\fill[orange] (H) circle (0.08);
+			\node[orange, anchor=east, font=\small] at (0.72,1.17) {$H$};
+			\fill[green!60!black] (N) circle (0.08);
+			\node[green!60!black, anchor=north, font=\small] at (2.5,1.62) {$N$};
+		\end{tikzpicture}
+		\caption{九点圆：三边中点、三条高的垂足、顶点与垂心连线的中点（共九个点）落在同一个圆上；圆心 $N$ 是 $OH$ 的中点，半径为外接圆半径的一半。}
+		\label{fig:nine-point-circle}
+	\end{figure}
+
+	\begin{theorem}[西姆松线]
+		过三角形外接圆上任意一点，分别向三边所在直线作垂线，则三个垂足共线。这条直线称为该点的\textbf{西姆松线}。
+		
+		逆命题也成立：若平面上存在一点，它到三角形三边所在直线的垂足共线，则该点必定在三角形的外接圆上。
+	\end{theorem}
+	
+	\begin{theorem}[欧拉线]
+		任意三角形（非等边）的重心 $G$、外心 $O$、垂心 $H$ 三点共线，且重心将外心和垂心之间的线段分为 $OG : GH = 1 : 2$ 的两段。这条直线称为三角形的\textbf{欧拉线}。
+		
+		九点圆的圆心 $N$ 也位于欧拉线上，且 $N$ 恰好是 $OH$ 的中点：$ON : NH = 1 : 1$。
+		
+		\textbf{注：} 等边三角形中，$G,O,H,N$ 四点重合，欧拉线退化为一个点。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			% 三角形 A(0,0), B(10,0), C(3,6)：欧拉线清晰可见
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (10,0);
+			\coordinate (C) at (3,6);
+			\draw[thick] (A) -- (B) -- (C) -- cycle;
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+			% 三个关键点（精确坐标）
+			\coordinate (O) at (5,1.25);
+			\coordinate (G) at (4.3333,2);
+			\coordinate (H) at (3,3.5);
+			% 欧拉线（向两端延伸）
+			\draw[dashed, gray, thick] (5.53,0.65) -- (2.47,4.10);
+			\fill[red] (O) circle (0.08);
+			\node[red, anchor=west, font=\small] at (5.28,1.48) {$O$};
+			\fill[blue] (G) circle (0.08);
+			\node[blue, anchor=east, font=\small] at (4.0,2.0) {$G$};
+			\fill[orange] (H) circle (0.08);
+			\node[orange, anchor=east, font=\small] at (2.62,3.5) {$H$};
+		\end{tikzpicture}
+		\caption{欧拉线：外心 $O$（红）、重心 $G$（蓝）、垂心 $H$（橙）三点共线，且 $OG:GH=1:2$。}
+		\label{fig:euler-line}
+	\end{figure}
+	
+	\paragraph{五、阿波罗尼奥斯圆}
+	
+	\begin{theorem}[阿波罗尼奥斯圆]
+		平面内到两个定点 $A,B$ 的距离之比为常数 $k$（$k>0$，$k\neq 1$）的点的轨迹是一个圆，称为\textbf{阿波罗尼奥斯圆}。
+		
+		该圆的圆心位于直线 $AB$ 上，半径由下式给出：
+		\[
+		\boxed{R = \frac{k \cdot AB}{|k^2-1|}}.
+		\]
+		当 $k=1$ 时，轨迹退化为线段 $AB$ 的垂直平分线（可以看作半径无穷大的圆的极限情形）。
+		
+		阿波罗尼奥斯圆在几何作图和轨迹问题中有广泛应用——它提供了一种用“距离比”来定义圆的优雅方式，与“到定点距离为定值”的标准定义互为补充。
+	\end{theorem}
+	
+	\begin{smallexample}
+		已知两点 $A(0,0)$，$B(6,0)$。求到 $A$ 的距离是到 $B$ 的距离的 $2$ 倍的点的轨迹方程。
+		
+		\textbf{解：} $k = 2$，$AB = 6$。由阿波罗尼奥斯圆公式，半径 $R = \frac{k \cdot AB}{|k^2-1|} = \frac{2 \times 6}{|4-1|} = 4$。圆心在直线 $AB$ 上，且距 $A$ 为 $\frac{k^2 \cdot AB}{k^2-1} = \frac{4\times 6}{3} = 8$，即圆心为 $(8,0)$（位于 $B$ 的外侧）。直接验证：由 $\sqrt{x^2+y^2} = 2\sqrt{(x-6)^2+y^2}$ 化简得 $(x-8)^2+y^2=16$，故轨迹方程为 $(x-8)^2+y^2=16$（半径为 $4$ 的圆）。
+	\end{smallexample}
+	
+	\paragraph{六、内角平分线定理（与圆结合）}
+	
+	\begin{theorem}[内角平分线定理]
+		在 $\triangle ABC$ 中，$\angle A$ 的内角平分线交对边 $BC$ 于点 $D$，则点 $D$ 将对边分为两段，两段长度之比等于两邻边之比：
+		\[
+		\boxed{\frac{BD}{DC} = \frac{AB}{AC}}.
+		\]
+		此结论与圆的性质结合时尤为有力：若 $\triangle ABC$ 有外接圆，则 $\angle A$ 的平分线延长后必过弧 $BC$（不含 $A$ 的那段）的中点。利用这一事实，可以将角平分线问题转化为圆上的弧相等问题，从而大量简化圆内线段的比例计算。
+	\end{theorem}
+	
+	\begin{smallexample}
+		在 $\triangle ABC$ 中，$AB = 8$，$AC = 6$，$\angle A$ 的平分线交 $BC$ 于 $D$。若 $BC = 7$，求 $BD$ 和 $DC$ 的长。
+		
+		\textbf{解：} 由内角平分线定理，$\frac{BD}{DC} = \frac{AB}{AC} = \frac{8}{6} = \frac{4}{3}$。又 $BD + DC = BC = 7$。解得 $BD = 4$，$DC = 3$。
+	\end{smallexample}
+	
+	\paragraph{七、三角形的内切圆与旁切圆}
+	
+	\secref{3.1.7}已经知道：三条内角平分线交于内心 $I$，它到三边的距离相等，因而是三角形\textbf{内切圆}的圆心。设三角形面积为 $S$、半周长为 $p$、内切圆半径为 $r$，则 \secref{3.2.1}中的“内切圆半径公式”给出
+	\[
+	S = pr.
+	\]
+	
+	\begin{definition}[旁心与旁切圆]
+		三角形的一个内角平分线与另外两个外角的平分线交于一点，称为三角形的\textbf{旁心}。旁心到三边所在直线的距离相等，以它为圆心的圆与三角形的一边及另外两边的延长线都相切，称为\textbf{旁切圆}。一个三角形有三个旁心、三个旁切圆。
+	\end{definition}
+	
+	\begin{theorem}[旁切圆半径]
+		设三角形的面积为 $S$、半周长为 $p$，与边 $BC$（长为 $a$）相对（即旁心在 $\angle A$ 的平分线上）的旁切圆半径为
+		\[
+		\boxed{r_a=\frac{S}{p-a}},
+		\]
+		同理 $r_b=\dfrac{S}{p-b}$，$r_c=\dfrac{S}{p-c}$。
+	\end{theorem}
+	
+	\begin{theorem}[直角三角形的内切圆]
+		在直角三角形中，若两直角边为 $a,b$、斜边为 $c$，则内切圆半径为
+		\[
+		\boxed{r=\frac{a+b-c}{2}}.
+		\]
+	\end{theorem}
+	
+	\begin{smallexample}
+		求三边为 $3,4,5$ 的直角三角形的内切圆半径与三个旁切圆半径。
+		
+		\textbf{解：}面积 $S=\frac{1}{2}\times 3\times 4=6$，半周长 $p=\frac{3+4+5}{2}=6$。于是
+		\begin{align*}
+			r=\frac{S}{p}=\frac{6}{6}=1,&\qquad
+			r_a=\frac{6}{6-3}=2,\\
+			r_b=\frac{6}{6-4}=3,&\qquad
+			r_c=\frac{6}{6-5}=6.
+		\end{align*}
+		用直角三角形公式验证：$r=\frac{3+4-5}{2}=1$，与 $S/p$ 一致。
+	\end{smallexample}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.65,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (6,0);
+			\coordinate (C) at (2,3);
+			\draw[thick] (A) -- (B) -- (C) -- cycle;
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+			% 内切圆
+			\coordinate (I) at (2.303,1.232);
+			\draw[blue,thick] (I) circle (1.232);
+			\fill[blue] (I) circle (0.09) node[above right] {$I$};
+			% A-旁切圆（与边 BC 相对）
+			\coordinate (Ia) at (7.303,3.908);
+			\draw[red,dashed,thick] (Ia) circle (3.908);
+			\fill[red] (Ia) circle (0.09) node[above right] {$I_a$};
+			% 半径
+			\draw[blue,dashed] (I) -- (2.303,0) node[midway,left] {$r$};
+			\draw[red,dashed] (Ia) -- (7.303,0) node[midway,right] {$r_a$};
+			\node[blue,font=\small] at (1.0,-0.6) {内切圆};
+			\node[red,font=\small] at (10.2,7.1) {旁切圆};
+		\end{tikzpicture}
+		\caption{三角形的内切圆与旁切圆：内心 $I$、旁心 $I_a$ 与半径 $r$、$r_a$。}
+		\label{fig:incircle-excircle}
+	\end{figure}
+	
+	\begin{remark}
+		连同三个旁心在内，三角形共有五个特殊的“心”（重心、外心、内心、垂心与旁心），旁心常被称为三角形的“第五心”。
+	\end{remark}
+	
+	\chapter*{附章：正十七边形的尺规作图——高斯的遗产}
+	\addcontentsline{toc}{chapter}{附章：正十七边形的尺规作图}
+	\markboth{附章：正十七边形的尺规作图}{}
+	
+	\begin{center}
+		\itshape\large
+		1796年，年仅19岁的高斯证明了：正十七边形可以用尺规作出。这是两千年来尺规作图问题的首个重大突破。本章将从最基础的原理出发，一步步拆解高斯的天才思路，证明正十七边形可构造的代数本质。
+	\end{center}
+	
+	\section*{一、尺规能做什么？——从几何到代数}
+	
+	在开始之前，我们需要先理解尺规作图的“能力边界”。古希腊人用无刻度的直尺和圆规，可以完成哪些操作？
+	
+	\begin{enumerate}
+		\item \textbf{画线}：过两点作一条直线。
+		\item \textbf{画圆}：以一点为圆心，过另一点作圆。
+		\item \textbf{求交点}：两条直线、直线与圆、两个圆的交点。
+	\end{enumerate}
+	
+	笛卡尔创立解析几何后，人们才恍然大悟：这些操作在代数上只对应五种运算：
+	\begin{itemize}
+		\item 求两条直线的交点 $\rightarrow$ \textbf{加减乘除}
+		\item 求直线与圆的交点 $\rightarrow$ \textbf{开平方}
+		\item 求两个圆的交点 $\rightarrow$ \textbf{开平方}
+	\end{itemize}
+	
+	因此，一个几何图形能否用尺规作出，完全取决于它需要的线段长度，能否从整数出发，通过有限次“$+,-,\times,\div,\sqrt{\phantom{1}}$”运算得到。如果一个数只能用更高次的根式（如立方根）表示，那它就超出了尺规的能力范围。
+	
+	\section*{二、问题的转化——从多边形到三角函数}
+	
+	正十七边形的作图，关键是要在单位圆上找到第一个顶点。想象一个单位圆，其17个等分点均匀分布在圆周上。如果能把圆心的周角 $360^\circ$ 平均分成17份，问题就解决了。
+	
+	在数学上，这等价于计算 $\cos(2\pi/17)$ 的值。只要这个值可以用有理数和平方根的嵌套表示出来，我们就赢了。高斯正是发现了这样的表示方法。
+	
+	\section*{三、高斯的“周期法”——化整为零，逐个击破}
+	
+	高斯的突破在于，他不直接面对17个根，而是先把它们巧妙分组，使每组内的根之和满足一个简单的二次方程。解出组之后，再对组内元素进一步分组求解，不断重复，直到得到单个根。
+	
+	为了理解这个分组的妙处，我们首先需要理解方程 $x^{17} = 1$ 的根的性质。这17个根中，除了 $x=1$ 之外，其余16个是复数，它们在复平面上均匀分布，并且满足：
+	\[
+	1 + \zeta + \zeta^2 + \cdots + \zeta^{16} = 0,
+	\]
+	其中 $\zeta = e^{2\pi i / 17}$。
+	
+	这16个根就是我们要处理的对象。高斯的做法是：
+	
+	\begin{enumerate}
+		\item \textbf{第一步：16分8。} 他把16个根交错分成两组，每组8个。定义
+		\[
+		x_1 = \zeta + \zeta^2 + \zeta^4 + \zeta^8 + \zeta^{16} + \zeta^{15} + \zeta^{13} + \zeta^9,
+		\]
+		\[
+		x_2 = \zeta^3 + \zeta^5 + \zeta^6 + \zeta^7 + \zeta^{10} + \zeta^{11} + \zeta^{12} + \zeta^{14}.
+		\]
+		关键性质：所有16个根的和为 $-1$，所以 $x_1 + x_2 = -1$。
+		更神奇的是，经过计算，$x_1 \cdot x_2 = -4$。
+		根据韦达定理，$x_1$ 和 $x_2$ 是二次方程 $x^2 + x - 4 = 0$ 的两个根，立即可解出：
+		\[
+		x_1 = \frac{-1 + \sqrt{17}}{2}, \quad x_2 = \frac{-1 - \sqrt{17}}{2}.
+		\]
+		
+		\item \textbf{第二步：8分4。} 把 $x_1$ 的8个根再分成两组，每组4个：
+		\[
+		y_1 = \zeta + \zeta^4 + \zeta^{16} + \zeta^{13}, \quad
+		y_2 = \zeta^2 + \zeta^8 + \zeta^{15} + \zeta^9.
+		\]
+		同样，$y_1 + y_2 = x_1$，并且经过计算 $y_1 \cdot y_2 = -1$。
+		于是 $y_1, y_2$ 是 $y^2 - x_1 y - 1 = 0$ 的两个根，由 $x_1$ 的值立即可解出 $y_1, y_2$。
+		
+		\item \textbf{第三步：4分2。} 把 $y_1$ 的4个根再分成两组，每组2个：
+		\[
+		z_1 = \zeta + \zeta^{16} = 2\cos\frac{2\pi}{17}, \quad
+		z_2 = \zeta^4 + \zeta^{13}.
+		\]
+		$z_1 + z_2 = y_1$，计算可得 $z_1 \cdot z_2$ 也是已知值。再次解二次方程，最终求出 $z_1 = 2\cos(2\pi/17)$。
+	\end{enumerate}
+	
+	\section*{四、高斯的最终结果}
+	
+	经过层层求解，高斯最终得到：
+	\[
+	\begin{aligned}
+		\cos\frac{2\pi}{17} = \frac{1}{16}\Bigg( -1 &+ \sqrt{17} + \sqrt{34 - 2\sqrt{17}} \\
+		&+ 2\sqrt{ 17 + 3\sqrt{17} - \sqrt{34-2\sqrt{17}} - 2\sqrt{34+2\sqrt{17}} } \Bigg).
+	\end{aligned}
+	\]
+	
+	这个式子只包含整数和一系列平方根的嵌套。根据第一节的结论，这意味着 $\cos(2\pi/17)$ 是可构造的，从而正十七边形可以由尺规作出。
+	
+	\section*{五、历史意义}
+	
+	高斯的这项发现远远超出了一个几何图形的作法本身。他实际上发展了一套通用的方法，用来判断任何一个正多边形能否尺规作图。他最终证明：\textbf{正 $n$ 边形可尺规作图的充要条件是，$n$ 必须是形如 $2^k \cdot p_1 p_2 \cdots p_s$ 的数，其中 $p_i$ 是不同的费马素数。} 17正是费马素数，所以可作。
+	
+	这一成果完美展示了代数工具在几何问题中的强大威力，彻底终结了困扰数学家两千多年的尺规作图问题。高斯在日记中记录下这一刻，并正是受此鼓舞，决心将一生奉献给数学。
+	
+	\begin{center}
+		\rule{0.6\textwidth}{0.4pt}
+	\end{center}
+	
+\chaptermark{几何：从平面到空间}
+	%==================== 3.5 ====================
+	\section{立体几何：从平面到空间}
+	\label{sec:3.5}
+	
+	\subsection*{3.5.1 空间几何的基本要素}
+	\label{sec:3.5.1}
+	\addcontentsline{toc}{subsection}{3.5.1 空间几何的基本要素}
+	
+	\begin{definition}[空间中的基本对象]
+		\begin{itemize}
+			\item \textbf{平面}：无限延伸的二维面，无厚度。通常用希腊字母 $\alpha,\beta,\gamma$ 或平行四边形表示。
+			\item \textbf{异面直线}：空间中既不平行也不相交的两条直线。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[直线与平面的位置关系]
+		\begin{itemize}
+			\item \textbf{平行}：直线与平面无公共点。判定：若平面外的一条直线平行于平面内的一条直线，则该直线平行于该平面。
+			\item \textbf{垂直}：直线垂直于平面内所有过垂足的直线。判定：若一条直线垂直于平面内两条相交直线，则该直线垂直于该平面。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{definition}[平面与平面的位置关系]
+		\begin{itemize}
+			\item \textbf{平行}：两平面无公共点。判定：若一个平面内的两条相交直线分别平行于另一平面内的两条相交直线，则两平面平行。
+			\item \textbf{相交}：两平面有且只有一条公共直线，称为它们的\textbf{交线}；相交两平面形成\textbf{二面角}，其定义与度量见 \secref{3.5.4}（图~\ref{fig:dihedral-angle}）。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.15,>=Stealth]
+			% 两个半平面共享棱 l
+			\coordinate (L1) at (0,0);
+			\coordinate (L2) at (6.2,1.6);
+			% 半平面 α（下方）
+			\draw[thick,fill=gray!10] (L1) -- (L2) -- (7.2,-1.0) -- (1.0,-2.6) -- cycle;
+			% 半平面 β（上方）
+			\draw[thick,fill=gray!5] (L1) -- (L2) -- (7.1,4.0) -- (0.9,2.4) -- cycle;
+			% 棱 l
+			\draw[red,very thick] (L1) -- (L2);
+			\node[red,right,font=\small] at (6.25,1.62) {$l$（棱）};
+			\node[font=\small] at (2.0,-1.1) {$\alpha$};
+			\node[font=\small] at (2.2,2.0) {$\beta$};
+			% 棱上一点 P
+			\coordinate (P) at (2.6,0.671);
+			\fill (P) circle (0.06);
+			\node[above left,font=\small] at (P) {$P$};
+			% 面内垂直于棱的射线 PA、PB
+			\coordinate (A) at (3.645,-0.916);
+			\coordinate (B) at (3.076,2.303);
+			\draw[thick,blue] (P) -- (A) node[midway,below right,font=\small] {$A$};
+			\draw[thick,orange] (P) -- (B) node[midway,right,font=\small] {$B$};
+			% 直角标记
+			\draw[blue] (2.776,0.404) -- (3.086,0.484) -- (2.910,0.751);
+			\draw[orange] (2.690,0.978) -- (3.000,1.058) -- (2.910,0.751);
+			% 平面角 θ
+			\draw (P) ++(-56.6:0.9) arc (-56.6:73.7:0.9);
+			\node[font=\small] at (3.72,0.85) {$\theta$};
+		\end{tikzpicture}
+		\caption{二面角：在棱 $l$ 上取点 $P$，分别在两个半平面内作垂直于棱的射线 $PA$、$PB$，则 $\angle APB$（图中 $\theta$）就是该二面角的平面角，用它来度量二面角的大小。}
+		\label{fig:dihedral-angle}
+	\end{figure}
+	
+	\subsection*{3.5.2 空间中的平行关系}
+	\label{sec:3.5.2}
+	\addcontentsline{toc}{subsection}{3.5.2 空间中的平行关系}
+	
+	\begin{theorem}[直线与平面平行的判定]
+		若平面外的一条直线与平面内的一条直线平行，则该直线与该平面平行。
+	\end{theorem}
+	
+	\begin{theorem}[直线与平面平行的性质]
+		若一条直线与一个平面平行，过该直线的平面与此平面相交，则该直线与交线平行。
+	\end{theorem}
+	
+	\begin{theorem}[平面与平面平行的判定]
+		若一个平面内的两条相交直线分别平行于另一个平面，则这两个平面平行。
+	\end{theorem}
+	
+	\begin{theorem}[平面与平面平行的性质]
+		若两个平行平面同时与第三个平面相交，则它们的交线互相平行。
+	\end{theorem}
+	
+	这组定理构成“平行关系”的完整闭环：每条“判定”回答“如何证明平行”，对应的“性质”回答“平行能推出什么”。使用时要特别注意条件的完整性——“平面外”“相交直线”“过该直线的平面”等条件都不可遗漏。
+	
+	\subsection*{3.5.3 空间中的垂直关系}
+	\label{sec:3.5.3}
+	\addcontentsline{toc}{subsection}{3.5.3 空间中的垂直关系}
+	
+	\begin{theorem}[直线与平面垂直的判定]
+		若一条直线与一个平面内的两条相交直线都垂直，则该直线与该平面垂直。
+	\end{theorem}
+	
+	\begin{theorem}[直线与平面垂直的性质]
+		垂直于同一个平面的两条直线互相平行。
+	\end{theorem}
+	
+	\begin{theorem}[平面与平面垂直的判定]
+		若一个平面经过另一个平面的一条垂线，则这两个平面互相垂直。
+	\end{theorem}
+	
+	\begin{theorem}[平面与平面垂直的性质]
+		若两个平面互相垂直，则在一个平面内垂直于它们交线的直线垂直于另一个平面。
+	\end{theorem}
+	
+	空间中的命题与平面几何常有出入，稍不留神就会把平面中的结论“想当然”地搬进空间：
+	
+	\begin{smallexample}
+		判断下列三个说法是否成立，并说明理由：
+		（1）垂直于同一条直线的两条直线平行；
+		（2）平行于同一个平面的两条直线平行；
+		（3）垂直于同一个平面的两个平面平行。
+		
+		\textbf{解：}三个说法都是\textbf{假命题}。
+		\begin{itemize}
+			\item （1）假。反例：正方体同一个顶点处的三条棱中，任意两条都垂直于第三条，但它们互相垂直，并不平行；
+			\item （2）假。反例：天花板平面内两条相交的直线都平行于地面，但它们彼此并不平行；
+			\item （3）假。反例：房间中两面相邻的墙壁都垂直于地面，但这两面墙相交，并不平行。
+		\end{itemize}
+	\end{smallexample}
+	
+	\subsection*{3.5.4 空间中的角}
+	\label{sec:3.5.4}
+	\addcontentsline{toc}{subsection}{3.5.4 空间中的角}
+	
+	\begin{definition}[异面直线所成的角]
+		设 $a,b$ 是两条异面直线。在空间中任取一点 $O$，过 $O$ 分别作 $a'\parallel a$，$b'\parallel b$，则 $a'$ 与 $b'$ 所成的锐角（或直角）称为异面直线 $a$ 与 $b$ 所成的角，取值范围是 $\left(0,\frac{\pi}{2}\right]$。当所成角为 $\frac{\pi}{2}$ 时，称这两条异面直线互相垂直。
+	\end{definition}
+	
+	\begin{definition}[直线与平面所成的角]
+		设斜线 $l$ 与平面 $\alpha$ 交于点 $P$，$Q$ 是 $l$ 上异于 $P$ 的一点，$Q'$ 是 $Q$ 在 $\alpha$ 内的射影，则 $\angle QPQ'$ 称为直线 $l$ 与平面 $\alpha$ 所成的角。特别地，直线与平面平行或在平面内时规定所成角为 $0$，直线与平面垂直时规定所成角为 $\frac{\pi}{2}$。取值范围是 $\left[0,\frac{\pi}{2}\right]$。
+	\end{definition}
+	
+	\begin{definition}[二面角]
+		由两个半平面（以公共直线为界）组成的图形称为\textbf{二面角}，公共直线称为它的\textbf{棱}。在棱上任取一点 $P$，分别在两个半平面内作垂直于棱的射线 $PA$、$PB$，则 $\angle APB$ 称为二面角的\textbf{平面角}（如图~\ref{fig:dihedral-angle}）。二面角的大小用它的平面角度量，取值范围是 $[0,\pi]$。
+	\end{definition}
+	
+	以正方体为载体，是熟悉空间角的最好方式：
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2,0);
+			\coordinate (C) at (2.6,0.8);
+			\coordinate (D) at (0.6,0.8);
+			\coordinate (A1) at (0,2);
+			\coordinate (B1) at (2,2);
+			\coordinate (C1) at (2.6,2.8);
+			\coordinate (D1) at (0.6,2.8);
+			\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+			\draw[thick] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+			\draw[thick] (A) -- (A1);
+			\draw[thick] (B) -- (B1);
+			\draw[thick] (C) -- (C1);
+			\draw[thick] (D) -- (D1);
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[right] at (C) {$C$};
+			\node[left] at (D) {$D$};
+			\node[above left] at (A1) {$A_1$};
+			\node[anchor=west] at (2.3,2.2) {$B_1$};
+			\node[right] at (C1) {$C_1$};
+			\node[left] at (D1) {$D_1$};
+		\end{tikzpicture}
+		\caption{正方体 $ABCD$-$A_1B_1C_1D_1$：研究空间角（异面直线角、线面角、二面角）的载体。}
+		\label{fig:cuboid-space-angle}
+	\end{figure}
+	
+	\begin{smallexample}
+		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，求：
+		（1）异面直线 $AB$ 与 $B_1C_1$ 所成的角；
+		（2）直线 $A_1C$ 与平面 $ABCD$ 所成的角。
+		
+		\textbf{解：}
+		\begin{itemize}
+			\item （1）因为 $AB\parallel A_1B_1$，所以 $AB$ 与 $B_1C_1$ 所成的角等于 $\angle A_1B_1C_1$。在正方形 $A_1B_1C_1D_1$ 中 $\angle A_1B_1C_1=90^\circ$，故所求角为 $90^\circ$；
+			\item （2）因为 $A_1A\perp$ 平面 $ABCD$，所以 $A_1$ 在平面 $ABCD$ 内的射影是 $A$，$A_1C$ 在平面内的射影是 $AC$。于是 $\angle A_1CA$ 就是所求的角。在直角三角形 $A_1AC$ 中，
+			\[
+			\tan\angle A_1CA=\frac{A_1A}{AC}=\frac{1}{\sqrt{2}}=\frac{\sqrt{2}}{2},
+			\]
+			故所求角为 $\arctan\frac{\sqrt{2}}{2}\approx 35.3^\circ$。
+		\end{itemize}
+	\end{smallexample}
+	
+	\begin{smallexample}
+		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，求二面角 $A_1$-$BD$-$A$ 的大小。
+		
+		\textbf{解：}取 $BD$ 的中点 $O$。在底面正方形中，$AO\perp BD$ 且 $AO=\frac{\sqrt{2}}{2}$；又 $A_1B=A_1D$，所以 $A_1O\perp BD$。因此 $\angle A_1OA$ 是二面角 $A_1$-$BD$-$A$ 的平面角。在直角三角形 $A_1AO$ 中，
+		\[
+		\tan\angle A_1OA=\frac{A_1A}{AO}=\frac{1}{\sqrt{2}/2}=\sqrt{2},
+		\]
+		故二面角 $A_1$-$BD$-$A$ 的大小为 $\arctan\sqrt{2}\approx 54.7^\circ$。
+	\end{smallexample}
+	
+	\subsection*{3.5.5 空间中的距离}
+	\label{sec:3.5.5}
+	\addcontentsline{toc}{subsection}{3.5.5 空间中的距离}
+	
+	空间距离问题都可以归结为"两点间最短连线"的问题，常见的有以下四类。
+	
+	\begin{definition}[点与平面的距离]
+		从平面外一点 $P$ 向平面 $\alpha$ 作垂线，垂足为 $P'$，则线段 $PP'$ 的长度称为点 $P$ 到平面 $\alpha$ 的\textbf{距离}。它也是 $P$ 与平面内任意一点所连线段中最短的一条。
+	\end{definition}
+	
+	\begin{definition}[直线与平面的距离、两平行平面的距离]
+		若直线 $l\parallel$ 平面 $\alpha$，则 $l$ 上任意一点到 $\alpha$ 的距离都相等，这个距离称为\textbf{直线 $l$ 到平面 $\alpha$ 的距离}。类似地，两个平行平面间的距离等于一个平面内任意一点到另一个平面的距离。
+	\end{definition}
+	
+	\begin{definition}[异面直线间的距离]
+		与两条异面直线都垂直相交的直线称为它们的\textbf{公垂线}，公垂线夹在两异面直线之间的线段长度称为这两条异面直线间的\textbf{距离}。可以证明，异面直线的公垂线存在且唯一。
+	\end{definition}
+	
+	求距离的通用思路是“一作、二证、三计算”：先作出表示距离的垂线段，再证明它符合定义，最后在三角形中计算。
+	
+	\begin{smallexample}
+		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中：
+		（1）求点 $A$ 到平面 $A_1BD$ 的距离；（2）求异面直线 $AA_1$ 与 $BC$ 的距离。
+		
+		\textbf{解：}
+		（1）用等体积法。三棱锥 $A_1$-$ABD$ 的体积
+		\[
+		V=\frac{1}{3}\cdot S_{\triangle ABD}\cdot A_1A
+		=\frac{1}{3}\times\frac{1}{2}\times 1=\frac{1}{6}.
+		\]
+		而 $\triangle A_1BD$ 是边长为 $\sqrt{2}$ 的正三角形，面积 $S=\frac{\sqrt{3}}{4}\times 2=\frac{\sqrt{3}}{2}$。设点 $A$ 到平面 $A_1BD$ 的距离为 $d$，由 $V=\frac{1}{3}Sd$ 得
+		\[
+		d=\frac{3V}{S}=\frac{1/2}{\sqrt{3}/2}=\frac{\sqrt{3}}{3}.
+		\]
+		（2）因为 $AA_1\perp$ 平面 $ABCD$，所以 $AA_1\perp AB$；又 $AB\perp BC$，故 $AB$ 是异面直线 $AA_1$ 与 $BC$ 的公垂线，所求距离为 $AB=1$。
+	\end{smallexample}
+	
+	\subsection*{3.5.6 三垂线定理}
+	\label{sec:3.5.6}
+	\addcontentsline{toc}{subsection}{3.5.6 三垂线定理}
+	
+	\begin{theorem}[三垂线定理]
+		设 $PA$ 是平面 $\alpha$ 的斜线（$P\notin\alpha$），$O$ 是 $P$ 在 $\alpha$ 内的射影，$l$ 是 $\alpha$ 内的一条直线。若 $A\in l$ 且 $OA\perp l$，则 $PA\perp l$。
+	\end{theorem}
+	
+	\begin{theorem}[三垂线定理的逆定理]
+		设 $PA$ 是平面 $\alpha$ 的斜线，$O$ 是 $P$ 在 $\alpha$ 内的射影，$l$ 是 $\alpha$ 内的一条直线。若 $A\in l$ 且 $PA\perp l$，则 $OA\perp l$。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			% 平面 α
+			\draw[thick,fill=gray!8] (-1,-0.8) -- (3.6,-0.8) -- (5,1) -- (0.4,1) -- cycle;
+			\node[font=\small] at (0.2,-0.35) {$\alpha$};
+			% 垂线与斜线
+			\coordinate (O) at (2,0);
+			\coordinate (P) at (2,2.6);
+			\coordinate (A) at (3.5,0.5);
+			\draw[dashed] (P) -- (O);
+			\draw[thick] (P) -- (A);
+			\draw[thick] (O) -- (A);
+			% 平面内的直线 l
+			\draw[thick,blue] (2.5,-0.1) -- (4.3,0.98);
+			\node[blue,right,font=\small] at (4.3,0.98) {$l$};
+			% 直角标记
+			\draw[thick] (3.234,0.412) -- (3.474,0.556) -- (3.740,0.644);
+			\draw (2.237,0.079) -- (2.237,0.329) -- (2,0.25);
+			% 标签
+			\fill (O) circle (0.05); \fill (P) circle (0.05); \fill (A) circle (0.05);
+			\node[above] at (P) {$P$};
+			\node[below right,font=\small] at (O) {$O$};
+			\node[below right,font=\small] at (A) {$A$};
+		\end{tikzpicture}
+		\caption{三垂线定理：$PO\perp\alpha$，$l\perp OA\Rightarrow l\perp PA$。}
+		\label{fig:three-perpendicular}
+	\end{figure}
+	
+	三垂线定理把“空间中斜线的垂直”与“平面内射影的垂直”互相转化：要证斜线 $PA\perp l$，只需证射影 $OA\perp l$；反之亦然。它是证明线线垂直的常用工具。
+	
+	\subsection*{3.5.7 三视图与直观图}
+	\label{sec:3.5.7}
+	\addcontentsline{toc}{subsection}{3.5.7 三视图与直观图}
+	
+	\begin{definition}[三视图]
+		把几何体分别向三个互相垂直的平面作正投影（投影光线平行且垂直于投影面）：
+		\begin{itemize}
+			\item 向正前方投影得到的图形称为\textbf{正视图}（主视图）；
+			\item 向侧面投影得到的图形称为\textbf{侧视图}（左视图）；
+			\item 向下投影得到的图形称为\textbf{俯视图}。
+		\end{itemize}
+		三者合称\textbf{三视图}。
+	\end{definition}
+	
+	三视图的摆放规则可以概括为十二个字：\textbf{长对正、高平齐、宽相等}——正视图与俯视图的长对正，正视图与侧视图的高平齐，俯视图与侧视图的宽相等。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			\draw[thick] (0,1) rectangle (1.2,2.2);
+			\node at (0.6,2.55) {正视图};
+			\draw[thick] (2.2,1) rectangle (3.4,2.2);
+			\node at (2.8,2.55) {侧视图};
+			\draw[thick] (0,-1.2) rectangle (1.2,0);
+			\node at (0.6,-1.55) {俯视图};
+			\draw[dashed,gray] (0,1) -- (0,-1.2);
+			\draw[dashed,gray] (1.2,1) -- (1.2,-1.2);
+			\draw[dashed,gray] (0,1) -- (2.2,1);
+			\draw[dashed,gray] (0,2.2) -- (2.2,2.2);
+		\end{tikzpicture}
+		\caption{三视图：正视图、侧视图与俯视图——“长对正、高平齐、宽相等”。}
+		\label{fig:three-views}
+	\end{figure}
+	
+	\paragraph{斜二测画法}
+	
+	把空间图形画在平面上，常用\textbf{斜二测画法}，规则为：
+	\begin{enumerate}[leftmargin=*,itemsep=2pt]
+		\item 在已知图形中取互相垂直的 $x$ 轴与 $y$ 轴，画直观图时把两轴画成夹角 $45^\circ$（或 $135^\circ$）；
+		\item 平行于 $x$ 轴的线段长度不变，平行于 $y$ 轴的线段长度减半；
+		\item 平行于 $z$ 轴（竖直方向）的线段长度不变。
+	\end{enumerate}
+	
+	本书前面柱、锥、台、球的示意图（如 \secref{3.6}的长方体图）采用的都是斜二测（或与之接近的斜投影）画法。
+	
+	\subsection*{3.5.8 截面、展开图与最短路径}
+	\label{sec:3.5.8}
+	\addcontentsline{toc}{subsection}{3.5.8 截面、展开图与最短路径}
+	
+	\paragraph{截面}
+	
+	用平面去截几何体，交线围成的平面图形称为\textbf{截面}。作截面的基本方法是“延长求交”：把同一平面内的两条直线延长求交点，从而逐步确定截面与各个面的交线。两个常用结论：
+	\begin{itemize}
+		\item 平行于底面的截面与底面相似，相似比等于“顶点到截面的距离”与高之比（适用于锥体）；
+		\item 正方体的截面可以是三角形、四边形、五边形或六边形，但\textbf{不可能是七边形}——因为正方体只有 6 个面。
+	\end{itemize}
+	
+	\paragraph{展开图与最短路径}
+	
+	把几何体的表面沿某些棱剪开并铺平，所得的平面图形称为\textbf{展开图}。求“沿表面从一点到另一点的最短路径”的基本方法是：\textbf{把曲面（或若干平面）展开到同一平面内，化归为平面上两点间的线段}。
+	
+	\begin{smallexample}
+		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，一只蚂蚁沿表面从顶点 $A$ 爬到顶点 $C_1$，求最短路程。
+		
+		\textbf{解：}把含 $A$ 与 $C_1$ 的两个相邻面展开到同一平面内，展开后 $A$ 与 $C_1$ 的直线距离为
+		\[
+		\sqrt{1^2+2^2}=\sqrt{5},
+		\]
+		故最短路程为 $\sqrt{5}$。（若允许穿过空间内部，体对角线长为 $\sqrt{3}$，但那不是“沿表面”的路径。）
+	\end{smallexample}
+	
+	\subsection*{3.5.9 内切球与外接球}
+	\label{sec:3.5.9}
+	\addcontentsline{toc}{subsection}{3.5.9 内切球与外接球}
+	
+	多面体的\textbf{外接球}是经过其所有顶点的球，\textbf{内切球}是与它的所有面都相切的球。常见几何体的结论如下。
+	
+	\begin{theorem}[常见几何体的内切球与外接球半径]
+		\begin{itemize}
+			\item 棱长为 $a$ 的\textbf{正方体}：外接球半径 $R=\frac{\sqrt{3}}{2}a$，内切球半径 $r=\frac{1}{2}a$；
+			\item 长、宽、高分别为 $a,b,c$ 的\textbf{长方体}：外接球半径 $R=\frac{1}{2}\sqrt{a^2+b^2+c^2}$（球心是体对角线的中点）；
+			\item 棱长为 $a$ 的\textbf{正四面体}：外接球半径 $R=\frac{\sqrt{6}}{4}a$，内切球半径 $r=\frac{\sqrt{6}}{12}a$；
+			\item 棱长为 $a$ 的正方体，与 12 条棱都相切的球半径 $R'=\frac{\sqrt{2}}{2}a$。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{remark}
+		正四面体的内切球与外接球同心，且 $r:R=1:3$——这个比例也解释了为什么正四面体体积可以写成 $V=\frac{1}{3}S_{\text{全}}\cdot r$。求一般多面体外接球的通法是：先寻找到底面各顶点距离相等的点（底面外心），再沿垂直底面的方向调整到“与顶点等距”的位置，即为球心。
+	\end{remark}
+	
+	\begin{smallexample}
+		求棱长为 $2$ 的正四面体的外接球体积。
+		
+		\textbf{解：}外接球半径
+		\[
+		R=\frac{\sqrt{6}}{4}\times 2=\frac{\sqrt{6}}{2},
+		\]
+		故体积
+		\[
+		V=\frac{4}{3}\pi R^3
+		=\frac{4}{3}\pi\cdot\frac{6\sqrt{6}}{8}
+		=\sqrt{6}\,\pi.
+		\]
+	\end{smallexample}
+	
+	\subsection*{3.5.10 多面体的欧拉公式}
+	\label{sec:3.5.10}
+	\addcontentsline{toc}{subsection}{3.5.10 多面体的欧拉公式}
+	
+	对于简单多面体（表面连续变形可变为球面的凸多面体），其顶点数 $V$、棱数 $E$ 和面数 $F$ 之间满足以下著名关系：
+	
+	\begin{theorem}[欧拉多面体公式]
+		\[
+		\boxed{V - E + F = 2}
+		\]
+	\end{theorem}
+	
+	这一公式是拓扑学中最基本的定理之一，揭示了多面体面、棱、顶点数之间的内在联系。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			\draw[thick] (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle;
+			\draw[thick] (0.6,0.8) -- (2.6,0.8) -- (2.6,2.8) -- (0.6,2.8) -- cycle;
+			\draw[thick] (0,0) -- (0.6,0.8);
+			\draw[thick] (2,0) -- (2.6,0.8);
+			\draw[thick] (2,2) -- (2.6,2.8);
+			\draw[thick] (0,2) -- (0.6,2.8);
+			\node at (1.3,-0.4) {立方体：$V=8,\;E=12,\;F=6$};
+			\node at (1.3,-0.9) {$8 - 12 + 6 = 2$};
+		\end{tikzpicture}
+		\caption{欧拉公式的验证：立方体 $V-E+F=8-12+6=2$。}
+		\label{fig:euler-formula-cube}
+	\end{figure}
+	
+	\begin{smallexample}
+		已知一个简单多面体有 $12$ 个面，每个面都是正五边形，且每个顶点处有三条棱相交。求该多面体的顶点数。
+		\textbf{解：} 每个面 $5$ 条边，$F=12$ 个面，直接计边数重复：$5F = 3V = 2E$（每个顶点 $3$ 条棱，每条棱被两面共用）。由 $5\times 12 = 60 = 2E \Rightarrow E=30$。代入欧拉公式：$V - 30 + 12 = 2 \Rightarrow V = 20$。此为著名的正十二面体。
+	\end{smallexample}
+	
+	%==================== 3.6 ====================
+	\section{柱体}
+	\label{sec:3.6}
+	
+	\subsection*{3.6.1 棱柱}
+	\label{sec:3.6.1}
+	\addcontentsline{toc}{subsection}{3.6.1 棱柱}
+	
+	\begin{definition}[棱柱]
+		有两个面互相平行且全等（称为\textbf{底面}），其余各面都是平行四边形（称为\textbf{侧面}）的多面体称为\textbf{棱柱}。侧棱垂直于底面的棱柱称为\textbf{直棱柱}，否则为\textbf{斜棱柱}。底面为正多边形的直棱柱称为\textbf{正棱柱}。
+	\end{definition}
+	
+	\begin{theorem}[棱柱的侧面积与全面积]
+		设底面周长为 $C$，高（侧棱长）为 $h$，底面面积为 $S_{\text{底}}$：
+		\[
+		\boxed{S_{\text{侧}} = C \cdot h},\qquad
+		\boxed{S_{\text{全}} = 2S_{\text{底}} + S_{\text{侧}}}
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[棱柱的体积]
+		\[
+		\boxed{V = S_{\text{底}} \cdot h}
+		\]
+		这一公式对直棱柱和斜棱柱均适用。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			\draw[thick] (0,0) -- (2,0) -- (2.5,0.8) -- (0.5,0.8) -- cycle;
+			\draw[thick] (0,0) -- (0.6,2.0);
+			\draw[thick] (2,0) -- (2.6,2.0);
+			\draw[thick] (2.5,0.8) -- (3.1,2.8);
+			\draw[thick] (0.5,0.8) -- (1.1,2.8);
+			\draw[thick] (0.6,2.0) -- (2.6,2.0) -- (3.1,2.8) -- (1.1,2.8) -- cycle;
+			\node at (1.5,-0.5) {四棱柱（底面为平行四边形）};
+		\end{tikzpicture}
+		\caption{四棱柱：底面为平行四边形。}
+		\label{fig:prism}
+	\end{figure}
+	
+	\textbf{长方体}：底面为矩形的直棱柱。设长、宽、高分别为 $a,b,c$：
+	\[
+	\boxed{S_{\text{全}} = 2(ab + bc + ca)},\qquad
+	\boxed{V = abc},\qquad
+	\boxed{\text{体对角线 } d = \sqrt{a^2 + b^2 + c^2}}.
+	\]
+	
+	\textbf{正方体}：棱长均为 $a$ 的长方体：
+	\[
+	\boxed{S_{\text{全}} = 6a^2},\qquad
+	\boxed{V = a^3},\qquad
+	\boxed{\text{面对角线 } = a\sqrt{2}},\qquad
+	\boxed{\text{体对角线 } = a\sqrt{3}}.
+	\]
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3]
+			\draw[thick] (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle;
+			\draw[thick] (0.6,0.8) -- (2.6,0.8) -- (2.6,2.8) -- (0.6,2.8) -- cycle;
+			\draw[thick] (0,0) -- (0.6,0.8);
+			\draw[thick] (2,0) -- (2.6,0.8);
+			\draw[thick] (2,2) -- (2.6,2.8);
+			\draw[thick] (0,2) -- (0.6,2.8);
+			\draw[dashed,red] (0,0) -- (2.6,2.8);
+			\node at (1.3,-0.3) {正方体};
+			\node[red] at (2.0,1.8) {体对角线 $a\sqrt{3}$};
+		\end{tikzpicture}
+		\caption{正方体的体对角线长为 $a\sqrt{3}$。}
+		\label{fig:cube-diagonal}
+	\end{figure}
+	
+	\subsection*{3.6.2 圆柱}
+	\label{sec:3.6.2}
+	\addcontentsline{toc}{subsection}{3.6.2 圆柱}
+	
+	\begin{definition}[圆柱]
+		以矩形的一条边为轴旋转一周所得的几何体称为\textbf{圆柱}。也可视为底面边数无限增多的正棱柱的极限情形（此时棱柱的底面趋于圆）。
+	\end{definition}
+	
+	设底面半径为 $r$，高为 $h$：
+	\[
+	\boxed{S_{\text{侧}} = 2\pi r h},\qquad
+	\boxed{S_{\text{全}} = 2\pi r^2 + 2\pi r h = 2\pi r(r+h)},\qquad
+	\boxed{V = \pi r^2 h}.
+	\]
+	
+	圆柱的侧面展开图为矩形：宽为高 $h$，长为底面周长 $2\pi r$。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			\draw[thick] (0,0) ellipse (1.5 and 0.5);
+			\draw[thick] (0,2.5) ellipse (1.5 and 0.5);
+			\draw[thick] (-1.5,0) -- (-1.5,2.5);
+			\draw[thick] (1.5,0) -- (1.5,2.5);
+			\draw[dashed] (-1.5,0) arc (180:360:1.5 and 0.5);
+			\draw[<->] (1.8,0) -- (1.8,2.5) node[midway,right] {$h$};
+			\draw[<->] (0,0) -- (1.5,0) node[midway,below] {$r$};
+			\node at (0,-0.8) {圆柱};
+		\end{tikzpicture}
+		\caption{圆柱：底面半径 $r$ 与高 $h$。}
+		\label{fig:cylinder}
+	\end{figure}
+	
+	%==================== 3.7 ====================
+	\section{锥体}
+	\label{sec:3.7}
+	
+	\subsection*{3.7.1 棱锥}
+	\label{sec:3.7.1}
+	\addcontentsline{toc}{subsection}{3.7.1 棱锥}
+	
+	\begin{definition}[棱锥]
+		有一个面是多边形（称为\textbf{底面}），其余各面是有一个公共顶点的三角形（称为\textbf{侧面}）的多面体称为\textbf{棱锥}。底面为正多边形且顶点在底面中心的垂线上的棱锥称为\textbf{正棱锥}。
+	\end{definition}
+	
+	\begin{definition}[斜高]
+		正棱锥的侧面等腰三角形的高称为\textbf{斜高}（记作 $l$），是从顶点到底面各边中点的垂线段。注意区分：\textbf{高} $h$ 是从顶点到底面的垂线段，\textbf{斜高} $l$ 是从顶点到底面边上的垂线段。
+	\end{definition}
+	
+	\begin{theorem}[正棱锥的侧面积与全面积]
+		设底面周长为 $C$，斜高为 $l$，底面面积为 $S_{\text{底}}$：
+		\[
+		\boxed{S_{\text{侧}} = \frac{1}{2} C l},\qquad
+		\boxed{S_{\text{全}} = S_{\text{底}} + S_{\text{侧}}}
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[棱锥的体积]
+		\[
+		\boxed{V = \frac{1}{3} S_{\text{底}} \cdot h}
+		\]
+		此公式对任意棱锥均成立，与底面形状无关。它揭示了锥体与其对应的柱体之间的体积关系：同底等高的锥体体积是柱体体积的三分之一。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.3]
+			% 底面：平行四边形（斜二测式画法）
+			\coordinate (A) at (-1.5,-0.6);
+			\coordinate (B) at (1.5,-0.6);
+			\coordinate (C) at (2.1,0.6);
+			\coordinate (D) at (-0.9,0.6);
+			\coordinate (M) at (0.3,0);      % 底面中心
+			\coordinate (S) at (0.3,2.6);     % 顶点
+			% 底面边（被遮挡的顶点 D 处的边用虚线）
+			\draw[thick] (A) -- (B) -- (C);
+			\draw[thick,dashed] (C) -- (D) -- (A);
+			% 侧棱
+			\draw[thick] (S) -- (A);
+			\draw[thick] (S) -- (B);
+			\draw[thick] (S) -- (C);
+			\draw[thick,dashed] (S) -- (D);
+			% 高与斜高
+			\draw[dashed] (S) -- (M) node[midway,left] {$h$（高）};
+			\draw[dashed,red] (S) -- (1.8,0) node[midway,right] {$l$（斜高）};
+			\fill (S) circle (0.05) node[above] {顶点};
+			\fill (M) circle (0.05) node[below] {底面中心};
+			\node at (0.3,-1.2) {正四棱锥};
+		\end{tikzpicture}
+		\caption{棱锥的基本元素：顶点、底面、侧棱与高。}
+		\label{fig:pyramid}
+	\end{figure}
+	
+	\begin{smallexample}
+		已知正四棱锥底面边长为 $a$，高为 $h$。求斜高、侧面积和体积。
+		\textbf{解：} 底面为正方形，边长为 $a$。底面中心到底边中点的距离为 $a/2$。由勾股定理，斜高 $l = \sqrt{h^2 + (a/2)^2}$。侧面积 $S_{\text{侧}} = \frac{1}{2} \times 4a \times l = 2al$。体积 $V = \frac{1}{3} a^2 h$。
+	\end{smallexample}
+	
+	\subsection*{3.7.2 圆锥}
+	\label{sec:3.7.2}
+	\addcontentsline{toc}{subsection}{3.7.2 圆锥}
+	
+	\begin{definition}[圆锥]
+		以直角三角形的一条直角边为轴旋转一周所得的几何体称为\textbf{圆锥}。轴为高 $h$，另一条直角边旋转成底面圆（半径为 $r$），斜边旋转成侧面。
+	\end{definition}
+	
+	\begin{definition}[母线]
+		圆锥的顶点到底面圆周上任一点的线段称为\textbf{母线}（记作 $l$）。由勾股定理：
+		\[
+		\boxed{l = \sqrt{r^2 + h^2}}
+		\]
+	\end{definition}
+	
+	\begin{theorem}[圆锥的侧面积与全面积]
+		\[
+		\boxed{S_{\text{侧}} = \pi r l},\qquad
+		\boxed{S_{\text{全}} = \pi r^2 + \pi r l = \pi r(r+l)}
+		\]
+	\end{theorem}
+	
+	圆锥的侧面展开图为扇形：半径为母线 $l$，弧长为底面周长 $2\pi r$。设扇形的圆心角为 $\theta$（弧度），由弧长公式 $2\pi r = l\theta$ 得
+	\[
+	\boxed{\theta = \frac{2\pi r}{l} = 360^\circ\cdot\frac{r}{l}.}
+	\]
+	
+	\begin{theorem}[圆锥的体积]
+		\[
+		\boxed{V = \frac{1}{3} \pi r^2 h}
+		\]
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			\draw[thick] (0,0) ellipse (1.5 and 0.5);
+			\draw[thick] (-1.5,0) -- (0,3);
+			\draw[thick] (1.5,0) -- (0,3);
+			\draw[dashed] (-1.5,0) arc (180:360:1.5 and 0.5);
+			\draw[dashed] (0,0) -- (0,3) node[midway,right] {$h$};
+			\draw[dashed] (0,0) -- (1.5,0) node[midway,below] {$r$};
+			\draw[red,thick] (0,3) -- (1.5,0) node[midway,above right] {$l$（母线）};
+			\fill (0,3) circle (0.05) node[above] {顶点};
+			\node at (0,-0.8) {圆锥};
+		\end{tikzpicture}
+		\caption{圆锥：顶点与母线 $l$。}
+		\label{fig:cone}
+	\end{figure}
+	
+	\begin{smallexample}
+		已知圆锥底面半径为 $5$，母线长为 $13$。求高、侧面积和体积。
+		\textbf{解：} 高 $h = \sqrt{l^2 - r^2} = \sqrt{169 - 25} = \sqrt{144} = 12$。侧面积 $S_{\text{侧}} = \pi \times 5 \times 13 = 65\pi$。体积 $V = \frac{1}{3}\pi \times 5^2 \times 12 = 100\pi$。
+	\end{smallexample}
+	
+	\subsection*{3.7.3 棱台与圆台}
+	\label{sec:3.7.3}
+	\addcontentsline{toc}{subsection}{3.7.3 棱台与圆台}
+	
+	\begin{definition}[棱台]
+		用平行于底面的平面去截棱锥，截面与底面之间的部分称为\textbf{棱台}。原棱锥的底面称为下底面，截面称为上底面，两底面互相平行且相似。
+	\end{definition}
+	
+	\begin{theorem}[正棱台的侧面积]
+		设上、下底面周长分别为 $C_1$ 和 $C_2$，斜高为 $l$：
+		\[
+		\boxed{S_{\text{侧}} = \frac{1}{2}(C_1 + C_2)l}
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[棱台的体积]
+		设上、下底面面积分别为 $S_1$ 和 $S_2$，高为 $h$：
+		\[
+		\boxed{V = \frac{h}{3}\bigl(S_1 + S_2 + \sqrt{S_1 S_2}\bigr)}
+		\]
+	\end{theorem}
+	
+	\begin{definition}[圆台]
+		用平行于底面的平面去截圆锥，截面与底面之间的部分称为\textbf{圆台}。设上、下底面半径分别为 $r$ 和 $R$，高为 $h$，母线为 $l$：
+		\[
+		\boxed{l = \sqrt{h^2 + (R - r)^2}}
+		\]
+	\end{definition}
+	
+	\begin{theorem}[圆台的侧面积与体积]
+		\[
+		\boxed{S_{\text{侧}} = \pi(R + r)l},\qquad
+		\boxed{V = \frac{\pi h}{3}(R^2 + r^2 + Rr)}
+		\]
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2]
+			\draw[thick] (-1.5,0) arc (180:360:1.5 and 0.5);
+			\draw[thick,dashed] (1.5,0) arc (0:180:1.5 and 0.5);
+			\draw[thick] (-1,2) arc (180:360:1 and 0.35);
+			\draw[thick,dashed] (1,2) arc (0:180:1 and 0.35);
+			\draw[thick] (-1.5,0) -- (-1,2);
+			\draw[thick] (1.5,0) -- (1,2);
+			\draw[<->] (1.8,0) -- (1.3,2) node[midway,right] {$l$（母线）};
+			\node at (0,-0.5) {圆台};
+		\end{tikzpicture}
+		\caption{圆台：上下底面与母线 $l$。}
+		\label{fig:frustum}
+	\end{figure}
+	
+	%==================== 3.8 ====================
+	\section{球体}
+	\label{sec:3.8}
+	
+	\subsection*{3.8.1 球面与球体}
+	\label{sec:3.8.1}
+	\addcontentsline{toc}{subsection}{3.8.1 球面与球体}
+	
+	\begin{definition}[球面与球体]
+		\textbf{球面：} 空间中到定点 $O$ 距离等于定长 $R$ 的点的集合称为\textbf{球面}。$O$ 称为\textbf{球心}，$R$ 称为\textbf{半径}。球面的方程为
+		\[
+		x^2 + y^2 + z^2 = R^2 \quad (\text{球心在原点}).
+		\]
+		\textbf{球体：} 球面及其内部所有点的集合称为\textbf{球体}（简称球），即到球心距离不大于 $R$ 的点的集合。
+	\end{definition}
+	
+	球面是二维曲面（尽管嵌在三维空间中），球体则是三维立体。在平面几何中，单位圆上的点满足 $x^2 + y^2 = 1$；在立体几何中，单位球面上的点满足 $x^2 + y^2 + z^2 = 1$——这一推广是维度递进的自然结果。
+	
+	\subsection*{3.8.2 球的表面积与体积}
+	\label{sec:3.8.2}
+	\addcontentsline{toc}{subsection}{3.8.2 球的表面积与体积}
+	
+	\begin{theorem}[球的表面积与体积]
+		设球的半径为 $R$：
+		\[
+		\boxed{S = 4\pi R^2},\qquad
+		\boxed{V = \frac{4}{3}\pi R^3}.
+		\]
+	\end{theorem}
+	
+	\textbf{与圆柱、圆锥的对比：}
+	\begin{itemize}
+		\item 球表面积 $S = 4\pi R^2$ 是同半径圆面积 $\pi R^2$ 的 $4$ 倍。这并非巧合——球的表面积恰好等于其外切圆柱的侧面积（圆柱底面半径 $R$，高 $2R$，侧面积为 $2\pi R \cdot 2R = 4\pi R^2$）。阿基米德将此视为毕生最得意的发现，其墓碑上即刻有球与外切圆柱的图案。
+		\item 球体积 $V = \frac{4}{3}\pi R^3$ 是同半径圆柱体积的 $\frac{2}{3}$（圆柱体积 $\pi R^2 \cdot 2R = 2\pi R^3$），也是同底等高圆锥体积的 $2$ 倍（圆锥体积 $\frac{1}{3}\pi R^2 \cdot 2R = \frac{2}{3}\pi R^3$）。
+	\end{itemize}
+	
+	\textbf{推导思想（微积分视角）}：球的体积可通过“薄圆盘法”求得。将球视为由无数个垂直于某直径的薄圆盘堆积而成。距球心 $x$ 处的截面半径为 $\sqrt{R^2 - x^2}$，圆盘厚度为 $dx$，体积微元为 $dV = \pi(R^2 - x^2)\,dx$。沿 $x$ 从 $-R$ 到 $R$ 积分：
+	\[
+	V = \int_{-R}^{R} \pi(R^2 - x^2)\,dx = \pi\left[ R^2 x - \frac{x^3}{3} \right]_{-R}^{R} = \pi\left( 2R^3 - \frac{2R^3}{3} \right) = \frac{4}{3}\pi R^3.
+	\]
+	表面积公式可由体积对半径求导得到：$S = \frac{dV}{dR} = 4\pi R^2$——球体积的瞬时变化率等于其表面积。这一关系在后续的积分学中会有系统展开。
+	
+	\subsection*{3.8.3 球冠与球缺}
+	\label{sec:3.8.3}
+	\addcontentsline{toc}{subsection}{3.8.3 球冠与球缺}
+	
+	用一平面去截球体，截面将球体分为两部分，每一部分称为一个\textbf{球缺}。球缺的球面部分称为\textbf{球冠}。
+	
+	\begin{definition}[球冠与球缺]
+		设球的半径为 $R$。用与球心距离为 $d$（$0 \le d < R$）的平面截球，球缺（及其球冠）的高 $h$ 定义为\textbf{球冠顶点到截面的距离}：
+		\begin{itemize}
+			\item 截面位于球心与该顶点之间：$h = R - d$；
+			\item 截面位于球心的另一侧：$h = R + d$（此时 $h > R$，球缺为超半球）。
+		\end{itemize}
+		通常讨论 $h \le R$ 的球缺；$h = R$ 时恰为半球。
+	\end{definition}
+	
+	\textbf{关键几何关系：} 设球冠的高为 $h$，截面圆的半径为 $r$。由勾股定理（参见图）：
+	\[
+	\boxed{r^2 = R^2 - (R - h)^2 = 2Rh - h^2}.
+	\]
+	此式连接了球的半径 $R$、球冠高 $h$ 和截面圆半径 $r$，是推导球冠面积与球缺体积的几何基础。
+	
+	\begin{theorem}[球冠面积与球缺体积]
+		\begin{align*}
+			\text{球冠面积：}\quad & \boxed{S_{\text{冠}} = 2\pi R h}, \\[4pt]
+			\text{球缺体积：}\quad & \boxed{V_{\text{缺}} = \frac{\pi h^2}{3}(3R - h)}.
+		\end{align*}
+	\end{theorem}
+	
+	\textbf{公式验证：}
+	\begin{itemize}
+		\item 当 $h = R$（半球），球冠面积 $S_{\text{冠}} = 2\pi R^2$（恰为球表面积的一半），球缺体积 $V_{\text{缺}} = \frac{\pi R^2}{3}(3R - R) = \frac{2}{3}\pi R^3$（恰为半球体积）。
+		\item 当 $h = 2R$（整个球），球冠面积 $S_{\text{冠}} = 4\pi R^2$（整个球表面积），球缺体积 $V_{\text{缺}} = \frac{\pi (2R)^2}{3}(3R - 2R) = \frac{4}{3}\pi R^3$（整个球体积）。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.5, >=Stealth]
+			\def\R{2.0}
+			\def\h{0.8}
+			\pgfmathsetmacro{\d}{\R - \h}
+			\pgfmathsetmacro{\r}{sqrt(\R*\R - \d*\d)}
+			\def\ySection{\d}
+			\draw[thick] (0,0) circle (\R);
+			\draw[dashed, thin, gray] (0,0) ellipse ({\R} and 0.5);
+			\draw[thick]   (-\r,\ySection) arc (180:360:{\r} and 0.3);
+			\draw[dashed, thin] (\r,\ySection) arc (0:180:{\r} and 0.3);
+			\pgfmathsetmacro{\theta}{acos(\d/\R)}
+			\fill[blue!15, opacity=0.4] 
+			(\r,\ySection) arc (\theta:180-\theta:\R)
+			-- (-\r,\ySection) arc (180:360:{\r} and 0.3) -- cycle;
+			\draw[<->, thick] (0,\R) -- (0,\ySection) node[midway, right] {$h$};
+			\draw[<->, thick] (0,0) -- (0,\R) node[midway, left] {$R$};
+			\fill (0,0) circle (0.04) node[below left] {$O$};
+			\fill (0,\ySection) circle (0.04) node[right] {$S$};
+			\node[font=\small] at (0,-2.8) {球体与球冠（尺规作图风格）};
+		\end{tikzpicture}
+		\caption{球与球冠：截面圆把球面分成球冠。}
+		\label{fig:sphere-cap}
+	\end{figure}
+	
+	\begin{smallexample}
+		已知球的半径 $R = 5$，求球的表面积、体积，以及高 $h = 3$ 的球冠的面积。
+		
+		\textbf{解：}
+		\begin{align*}
+			\text{表面积：}\quad S_{\text{球}} &= 4\pi R^{2}
+			= 4\pi \times 5^{2} = 100\pi, \\[4pt]
+			\text{体积：}\quad V_{\text{球}} &= \frac{4}{3}\pi R^{3}
+			= \frac{4}{3}\pi \times 5^{3} = \frac{500\pi}{3}, \\[4pt]
+			\text{球冠面积：}\quad S_{\text{冠}} &= 2\pi R h
+			= 2\pi \times 5 \times 3 = 30\pi.
+		\end{align*}
+	\end{smallexample}
+	
+	\subsection*{3.8.4 球面距离与大圆}
+	\label{sec:3.8.4}
+	\addcontentsline{toc}{subsection}{3.8.4 球面距离与大圆}
+	
+	在球面上，连接两点的最短路径不是直线（直线穿过球内部，不在球面上），而是过这两点的\textbf{大圆}上的一段劣弧。
+	
+	\begin{definition}[大圆与小圆]
+		过球心的平面截球面所得的圆称为\textbf{大圆}（如地球的赤道、经线）。不过球心的平面截球面所得的圆称为\textbf{小圆}（如地球的纬线，除赤道外）。大圆的半径等于球的半径 $R$，是球面上半径最大的圆。
+	\end{definition}
+	
+	\begin{theorem}[球面距离]
+		设球面上两点 $A,B$ 的球心角为 $\theta$（弧度），则 $A,B$ 之间的球面距离为
+		\[
+		\boxed{d = R\theta}.
+		\]
+		其中 $\theta$ 可由两点间直线距离 $AB$（弦长）通过余弦定理求得：$\cos\theta = 1 - \frac{AB^2}{2R^2}$。
+	\end{theorem}
+	
+	球面距离公式与平面几何中的弧长公式 $l = R\theta$ 形式完全相同——不同之处仅在于，这里的圆弧是球面上大圆的一段，而非平面上的圆弧。
+	
+	\begin{smallexample}
+		已知地球半径约为 $6371$ km。求同一经线上纬度相差 $30^\circ$ 的两地之间的球面距离。
+		
+		\textbf{解：} $30^\circ = \frac{\pi}{6}$ rad。同一经线上的两地均在同一大圆（经线）上，球心角恰为纬度差。球面距离：
+		\[
+		d = R\theta = 6371 \times \frac{\pi}{6} \approx 3336\ \text{km}.
+		\]
+	\end{smallexample}
+	
+	%==================== 3.9 ====================
+	\section{向量代数}
+	\label{sec:3.9}
+	
+	\begin{center}
+		\itshape\large
+		向量是把“方向”装进代数运算的第一个载体：有了它，几何图形可以被计算，物理规律可以被简洁地书写。本节从自由向量的直观出发，建立线性运算与坐标表示，再引入数量积、向量积与混合积，最终让距离、夹角、面积、体积都变成可以计算的对象。
+	\end{center}
+	
+	\subsection*{3.9.1 向量的概念}
+	\label{sec:3.9.1}
+	\addcontentsline{toc}{subsection}{3.9.1 向量的概念}
+	
+	\begin{definition}[向量]
+		既有大小又有方向的量称为\textbf{向量}（也称矢量）。向量可以用一条带箭头的线段 $\overrightarrow{AB}$ 表示：线段的长短表示向量的大小，箭头指向表示向量的方向。向量的大小称为它的\textbf{模}，记作 $|\overrightarrow{AB}|$（或 $|\vec{a}|$）。
+		
+		只有大小、没有方向的量称为\textbf{标量}，如长度、面积、质量、温度。
+	\end{definition}
+	
+	位移、速度、加速度、力都是常见的向量；而时间、温度、质量是标量。从标量到向量的这一步，是数学从“计算数值”走向“计算方向”的关键。
+	
+	\begin{definition}[相等向量与自由向量]
+		如果两个向量大小相等、方向相同，就称这两个向量\textbf{相等}，记作 $\vec{a}=\vec{b}$。只要大小与方向相同，向量可以平移到任何位置，这样的向量称为\textbf{自由向量}。本书讨论的都是自由向量。
+	\end{definition}
+	
+	三类特殊向量：
+	\begin{itemize}
+		\item \textbf{零向量} $\vec{0}$：模为 $0$，方向任意，规定 $\vec{0}$ 与任何向量共线；
+		\item \textbf{单位向量}：模为 $1$ 的向量。非零向量 $\vec{a}$ 的单位向量为 $\frac{\vec{a}}{|\vec{a}|}$，它与 $\vec{a}$ 同向；
+		\item \textbf{相反向量} $-\vec{a}$：与 $\vec{a}$ 大小相等、方向相反。
+	\end{itemize}
+	
+	\begin{definition}[共线向量与共面向量]
+		方向相同或相反的向量称为\textbf{共线向量}（又称平行向量），记作 $\vec{a}\parallel\vec{b}$。
+		
+		平行于同一个平面的向量称为\textbf{共面向量}。任意两个向量总是共面的；三个向量不一定共面。
+	\end{definition}
+	
+	\subsection*{3.9.2 向量的线性运算}
+	\label{sec:3.9.2}
+	\addcontentsline{toc}{subsection}{3.9.2 向量的线性运算}
+	
+	向量的加法保留“方向”的信息，它的法则来自位移的合成：先走 $\vec{a}$ 再走 $\vec{b}$，总效果就是从起点到终点的位移。
+	
+	\begin{definition}[向量加法]
+		已知 $\vec{a},\vec{b}$。把 $\vec{b}$ 平移到与 $\vec{a}$ 首尾相接，则从 $\vec{a}$ 的起点到 $\vec{b}$ 的终点的向量称为 $\vec{a}$ 与 $\vec{b}$ 的\textbf{和}，记作 $\vec{a}+\vec{b}$（\textbf{三角形法则}）。若把 $\vec{a},\vec{b}$ 平移到同一起点，以它们为邻边作平行四边形，则从公共起点出发的对角线向量也是 $\vec{a}+\vec{b}$（\textbf{平行四边形法则}）。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0,>=Stealth]
+			% 三角形法则
+			\draw[->,thick,blue] (0,0) -- (1.8,0.6) node[midway,below] {$\vec{a}$};
+			\draw[->,thick,red] (1.8,0.6) -- (2.6,2.0) node[midway,right] {$\vec{b}$};
+			\draw[->,very thick] (0,0) -- (2.6,2.0) node[midway,above left] {$\vec{a}+\vec{b}$};
+			\node at (1.3,-0.9) {三角形法则};
+			% 平行四边形法则
+			\begin{scope}[xshift=5.8cm]
+				\draw[->,thick,blue] (0,0) -- (1.8,0.6) node[midway,below] {$\vec{a}$};
+				\draw[->,thick,red] (0,0) -- (0.8,1.4) node[midway,left] {$\vec{b}$};
+				\draw[gray,dashed] (1.8,0.6) -- (2.6,2.0);
+				\draw[gray,dashed] (0.8,1.4) -- (2.6,2.0);
+				\draw[->,very thick] (0,0) -- (2.6,2.0) node[midway,below right] {$\vec{a}+\vec{b}$};
+				\node at (1.3,-0.9) {平行四边形法则};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{向量加法：三角形法则与平行四边形法则。}
+		\label{fig:vector-addition}
+	\end{figure}
+	
+	\begin{theorem}[加法的运算律]
+		对任意向量 $\vec{a},\vec{b},\vec{c}$：
+		\begin{align*}
+			\vec{a}+\vec{b} &= \vec{b}+\vec{a}, & &(\text{加法交换律})\\
+			(\vec{a}+\vec{b})+\vec{c} &= \vec{a}+(\vec{b}+\vec{c}), & &(\text{加法结合律})\\
+			\vec{a}+\vec{0} &= \vec{a}.
+		\end{align*}
+	\end{theorem}
+	
+	\begin{definition}[向量减法]
+		定义 $\vec{a}-\vec{b}=\vec{a}+(-\vec{b})$。几何上：把 $\vec{a},\vec{b}$ 平移到同一起点 $O$，作 $\overrightarrow{OA}=\vec{a}$，$\overrightarrow{OB}=\vec{b}$，则 $\overrightarrow{BA}=\vec{a}-\vec{b}$——差向量由减向量的终点指向被减向量的终点。
+	\end{definition}
+	
+	\begin{definition}[数乘]
+		实数 $\lambda$ 与向量 $\vec{a}$ 的乘积 $\lambda\vec{a}$ 规定为：模为 $|\lambda|\,|\vec{a}|$；当 $\lambda>0$ 时与 $\vec{a}$ 同向，当 $\lambda<0$ 时与 $\vec{a}$ 反向；当 $\lambda=0$ 或 $\vec{a}=\vec{0}$ 时 $\lambda\vec{a}=\vec{0}$。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			\draw[->,thick,blue] (0,0) -- (1.2,0.6) node[midway,above] {$\vec{a}$};
+			\draw[->,thick,red] (0,0) -- (2.4,1.2) node[pos=0.85,above] {$2\vec{a}$};
+			\draw[->,thick,green!60!black] (0,0) -- (-1.2,-0.6) node[midway,below] {$-\vec{a}$};
+			\draw[gray,dashed] (1.2,0.6) -- (2.4,1.2);
+		\end{tikzpicture}
+		\caption{向量的数乘：$2\vec{a}$ 与 $-\vec{a}$ 的方向与长度。}
+		\label{fig:scalar-multiple}
+	\end{figure}
+	
+	\begin{theorem}[数乘的运算律]
+		对任意实数 $\lambda,\mu$ 与向量 $\vec{a},\vec{b}$：
+		\[
+		\lambda(\mu\vec{a})=(\lambda\mu)\vec{a},\qquad
+		(\lambda+\mu)\vec{a}=\lambda\vec{a}+\mu\vec{a},\qquad
+		\lambda(\vec{a}+\vec{b})=\lambda\vec{a}+\lambda\vec{b}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[共线判定]
+		设 $\vec{a}\neq\vec{0}$，则 $\vec{b}$ 与 $\vec{a}$ 共线，当且仅当存在\emph{唯一}的实数 $\lambda$，使
+		\[
+		\vec{b}=\lambda\vec{a}.
+		\]
+	\end{theorem}
+	
+	\begin{smallexample}
+		用向量证明三角形中位线定理：$\triangle ABC$ 中，$D,E$ 分别是 $AB,AC$ 的中点，证明 $DE\parallel BC$ 且 $DE=\frac{1}{2}BC$。
+		
+		\textbf{证明：}由数乘与向量减法，
+		\[
+		\overrightarrow{DE}=\overrightarrow{AE}-\overrightarrow{AD}
+		=\frac{1}{2}\overrightarrow{AC}-\frac{1}{2}\overrightarrow{AB}
+		=\frac{1}{2}\bigl(\overrightarrow{AC}-\overrightarrow{AB}\bigr)
+		=\frac{1}{2}\overrightarrow{BC}.
+		\]
+		故 $\overrightarrow{DE}$ 与 $\overrightarrow{BC}$ 共线且方向相同，于是 $DE\parallel BC$，且 $|\overrightarrow{DE}|=\frac{1}{2}|\overrightarrow{BC}|$，即 $DE=\frac{1}{2}BC$。
+	\end{smallexample}
+	
+	向量方法的价值正在于此：把一个“作图加比例”的几何证明，压缩成几步纯粹的代数变形。
+	
+	\subsection*{3.9.3 向量的坐标表示}
+	\label{sec:3.9.3}
+	\addcontentsline{toc}{subsection}{3.9.3 向量的坐标表示}
+	
+	取两个不共线的向量作为\textbf{基}。为方便计算，通常取相互垂直的两个单位向量 $\vec{i},\vec{j}$（分别沿 $x$ 轴、$y$ 轴正方向）。此时任一平面向量 $\vec{a}$ 都可以唯一地写成
+	\[
+	\vec{a}=x\vec{i}+y\vec{j},
+	\]
+	称 $(x,y)$ 为 $\vec{a}$ 的\textbf{坐标}，记作 $\vec{a}=(x,y)$。在空间中类似地取 $\vec{i},\vec{j},\vec{k}$，向量记作 $\vec{a}=(x,y,z)$。
+	
+	\begin{theorem}[线性运算的坐标形式]
+		设 $\vec{a}=(x_1,y_1)$，$\vec{b}=(x_2,y_2)$（空间情形完全类似），则
+		\[
+		\vec{a}+\vec{b}=(x_1+x_2,\;y_1+y_2),\qquad
+		\vec{a}-\vec{b}=(x_1-x_2,\;y_1-y_2),\qquad
+		\lambda\vec{a}=(\lambda x_1,\;\lambda y_1).
+		\]
+		即：向量的加减与数乘，逐个坐标进行即可。
+	\end{theorem}
+	
+	\begin{theorem}[模与距离公式]
+		设 $\vec{a}=(x,y)$，则 $|\vec{a}|=\sqrt{x^2+y^2}$；空间向量 $\vec{a}=(x,y,z)$ 的模为
+		\[
+		|\vec{a}|=\sqrt{x^2+y^2+z^2}.
+		\]
+		两点 $A(x_1,y_1),B(x_2,y_2)$ 之间的距离为
+		\[
+		|AB|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[共线判定的坐标形式]
+		设 $\vec{a}=(x_1,y_1)$，$\vec{b}=(x_2,y_2)$，则 $\vec{a}\parallel\vec{b}$ 当且仅当
+		\[
+		\boxed{x_1y_2-x_2y_1=0}.
+		\]
+	\end{theorem}
+	
+	\begin{definition}[中点与定比分点]
+		设 $A(x_1,y_1)$，$B(x_2,y_2)$：
+		\begin{itemize}
+			\item 中点 $M$ 的坐标为 $\left(\frac{x_1+x_2}{2},\;\frac{y_1+y_2}{2}\right)$；
+			\item 若点 $P$ 满足 $\overrightarrow{AP}=\lambda\overrightarrow{PB}$（$\lambda\neq -1$），则 $P$ 的坐标为 $\left(\frac{x_1+\lambda x_2}{1+\lambda},\;\frac{y_1+\lambda y_2}{1+\lambda}\right)$，称 $P$ 为线段 $AB$ 的\textbf{定比分点}。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{smallexample}
+		已知 $A(1,2)$，$B(5,-1)$。求 $|AB|$、线段 $AB$ 中点 $M$ 的坐标，以及与 $\overrightarrow{AB}$ 同向的单位向量。
+		
+		\textbf{解：}$\overrightarrow{AB}=(5-1,\,-1-2)=(4,-3)$，故
+		\[
+		|AB|=\sqrt{4^2+(-3)^2}=5.
+		\]
+		中点 $M\left(\frac{1+5}{2},\frac{2+(-1)}{2}\right)=(3,\,0.5)$。与 $\overrightarrow{AB}$ 同向的单位向量为
+		\[
+		\frac{\overrightarrow{AB}}{|\overrightarrow{AB}|}
+		=\left(\frac{4}{5},\,-\frac{3}{5}\right).
+		\]
+	\end{smallexample}
+	
+	\begin{smallexample}
+		判断三点 $A(1,2)$，$B(3,6)$，$C(4,8)$ 是否共线。
+		
+		\textbf{解：}$\overrightarrow{AB}=(2,4)$，$\overrightarrow{AC}=(3,6)$。因为
+		\[
+		2\times 6-3\times 4=12-12=0,
+		\]
+		所以 $\overrightarrow{AB}\parallel\overrightarrow{AC}$。又两向量有公共点 $A$，故 $A,B,C$ 三点共线。
+	\end{smallexample}
+	
+	\subsection*{3.9.4 数量积（点积）}
+	\label{sec:3.9.4}
+	\addcontentsline{toc}{subsection}{3.9.4 数量积（点积）}
+	
+	加法、减法与数乘都不涉及“角度”；数量积第一次把两个向量的\emph{夹角}纳入运算，而它的结果是一个实数。
+	
+	\begin{definition}[数量积]
+		设两个非零向量 $\vec{a},\vec{b}$ 的夹角为 $\theta$（$0\le\theta\le\pi$），称
+		\[
+		\boxed{\vec{a}\cdot\vec{b}=|\vec{a}|\,|\vec{b}|\cos\theta}
+		\]
+		为 $\vec{a}$ 与 $\vec{b}$ 的\textbf{数量积}（点积、内积）。规定 $\vec{0}\cdot\vec{b}=0$。
+	\end{definition}
+	
+	数量积直接来自物理：恒力 $\vec{F}$ 作用下发生位移 $\vec{s}$，所做的功为 $W=\vec{F}\cdot\vec{s}$——只有沿位移方向的分力才做功，而 $|\vec{F}|\cos\theta$ 恰是分力的大小。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.2,>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (3.2,0);
+			\coordinate (B) at (1.15,1.65);
+			\draw[->,thick,blue] (O) -- (A) node[below] {$\vec{a}$};
+			\draw[->,thick,red] (O) -- (B) node[above left] {$\vec{b}$};
+			\draw[dashed] (B) -- (1.15,0);
+			\draw (1.0,0) rectangle (1.15,0.15);
+			\draw (0.65,0) arc (0:55:0.65);
+			\node at (0.95,0.32) {$\theta$};
+			\draw[gray,very thick] (0,0) -- (1.15,0);
+			\node[gray,below] at (0.575,-0.15) {\small 投影};
+		\end{tikzpicture}
+		\caption{数量积的几何意义：$\vec{b}$ 在 $\vec{a}$ 上的投影。}
+		\label{fig:dot-product}
+	\end{figure}
+	
+	\begin{definition}[投影]
+		称 $|\vec{b}|\cos\theta$ 为 $\vec{b}$ 在 $\vec{a}$ 方向上的\textbf{投影}（数量投影），它可正可负。于是
+		\[
+		\vec{a}\cdot\vec{b}=|\vec{a}|\times(\vec{b}\text{ 在 }\vec{a}\text{ 上的投影}).
+		\]
+	\end{definition}
+	
+	\begin{theorem}[数量积的运算律]
+		对任意向量 $\vec{a},\vec{b},\vec{c}$ 与实数 $\lambda$：
+		\[
+		\vec{a}\cdot\vec{b}=\vec{b}\cdot\vec{a},\qquad
+		(\lambda\vec{a})\cdot\vec{b}=\lambda(\vec{a}\cdot\vec{b}),\qquad
+		(\vec{a}+\vec{b})\cdot\vec{c}=\vec{a}\cdot\vec{c}+\vec{b}\cdot\vec{c}.
+		\]
+		特别地，$\vec{a}\cdot\vec{a}=|\vec{a}|^2$，常简记作 $\vec{a}^2$。
+	\end{theorem}
+	
+	\begin{theorem}[垂直判定与夹角公式]
+		设 $\vec{a},\vec{b}$ 为非零向量，则
+		\[
+		\vec{a}\perp\vec{b}\iff \vec{a}\cdot\vec{b}=0,
+		\]
+		夹角满足
+		\[
+		\boxed{\cos\theta=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[数量积的坐标形式]
+		设 $\vec{a}=(x_1,y_1)$，$\vec{b}=(x_2,y_2)$，则
+		\[
+		\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2;
+		\]
+		空间向量$\vec{a}=(x_1,y_1,z_1)$，$\vec{b}=(x_2,y_2,z_2)$ 的数量积为
+		\[
+		\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2+z_1z_2.
+		\]
+		由此，非零向量 $\vec{a}\perp\vec{b}$ 当且仅当 $x_1x_2+y_1y_2=0$（空间情形再加 $z_1z_2$）。
+	\end{theorem}
+	
+	\begin{smallexample}
+		已知 $\vec{a}=(1,2)$，$\vec{b}=(3,-1)$。求 $\vec{a}\cdot\vec{b}$、两向量的夹角 $\theta$，并判断垂直关系。
+		
+		\textbf{解：}$\vec{a}\cdot\vec{b}=1\times 3+2\times(-1)=1$。又
+		\[
+		|\vec{a}|=\sqrt{5},\qquad |\vec{b}|=\sqrt{10},
+		\]
+		故
+		\[
+		\cos\theta=\frac{1}{\sqrt{5}\cdot\sqrt{10}}
+		=\frac{1}{5\sqrt{2}}=\frac{\sqrt{2}}{10}.
+		\]
+		所以 $\theta=\arccos\frac{\sqrt{2}}{10}$，两向量不垂直。作为对比，$\vec{a}=(1,2)$ 与 $\vec{c}=(2,-1)$ 满足
+		\[
+		\vec{a}\cdot\vec{c}=1\times 2+2\times(-1)=0,
+		\]
+		故 $\vec{a}\perp\vec{c}$。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		用向量方法证明余弦定理：在 $\triangle ABC$ 中，$c=AB$，$\angle C=\theta$，则 $c^2=a^2+b^2-2ab\cos\theta$。
+		
+		\textbf{证明：}记 $\overrightarrow{CB}$ 与 $\overrightarrow{CA}$ 的夹角为 $\theta$，且 $|\overrightarrow{CB}|=a$，$|\overrightarrow{CA}|=b$。因为 $\overrightarrow{AB}=\overrightarrow{CB}-\overrightarrow{CA}$，所以
+		\begin{align*}
+			c^2 &= |\overrightarrow{AB}|^2
+			=\bigl(\overrightarrow{CB}-\overrightarrow{CA}\bigr)^2 \\
+			&= |\overrightarrow{CB}|^2+|\overrightarrow{CA}|^2
+			-2\,\overrightarrow{CB}\cdot\overrightarrow{CA}
+			= a^2+b^2-2ab\cos\theta.
+		\end{align*}
+		这正是 \secref{3.2.2}用几何方法得到的余弦定理。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		证明：菱形的两条对角线互相垂直。
+		
+		\textbf{证明：}设菱形两邻边向量为 $\vec{a},\vec{b}$，则 $|\vec{a}|=|\vec{b}|$；两条对角线向量分别为 $\vec{a}+\vec{b}$ 与 $\vec{a}-\vec{b}$。于是
+		\[
+		(\vec{a}+\vec{b})\cdot(\vec{a}-\vec{b})
+		=\vec{a}^2-\vec{b}^2
+		=|\vec{a}|^2-|\vec{b}|^2=0,
+		\]
+		故两条对角线互相垂直。
+	\end{smallexample}
+	
+	\subsection*{3.9.5 向量积（叉积）}
+	\label{sec:3.9.5}
+	\addcontentsline{toc}{subsection}{3.9.5 向量积（叉积）}
+	
+	数量积把两个向量“压”成一个数；而“两个向量张成的平行四边形的面积”是一个天然的几何量，它需要另一种乘积——结果仍是向量。
+	
+	\begin{definition}[向量积]
+		设 $\vec{a},\vec{b}$ 为两个非零向量，夹角为 $\theta$。规定 $\vec{a}$ 与 $\vec{b}$ 的\textbf{向量积} $\vec{a}\times\vec{b}$ 是一个向量，满足：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 模：$|\vec{a}\times\vec{b}|=|\vec{a}|\,|\vec{b}|\sin\theta$；
+			\item 方向：垂直于 $\vec{a}$ 与 $\vec{b}$ 所确定的平面，且使 $\vec{a},\vec{b},\vec{a}\times\vec{b}$ 构成\textbf{右手系}（右手四指从 $\vec{a}$ 弯向 $\vec{b}$，拇指所指即 $\vec{a}\times\vec{b}$ 的方向）。
+		\end{enumerate}
+		若 $\vec{a},\vec{b}$ 共线（特别地，其中含零向量），规定 $\vec{a}\times\vec{b}=\vec{0}$。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			\draw[->,thick,blue] (0,0) -- (2.6,0.4) node[midway,below] {$\vec{a}$};
+			\draw[->,thick,red] (0,0) -- (0.9,1.9) node[midway,left] {$\vec{b}$};
+			\draw[gray,dashed] (2.6,0.4) -- (3.5,2.3);
+			\draw[gray,dashed] (0.9,1.9) -- (3.5,2.3);
+			\fill[blue!10] (0,0) -- (2.6,0.4) -- (3.5,2.3) -- (0.9,1.9) -- cycle;
+			\node at (1.8,1.2) {$S=|\vec{a}\times\vec{b}|$};
+		\end{tikzpicture}
+		\caption{向量积：$|\vec{a}\times\vec{b}|$ 等于平行四边形的面积。}
+		\label{fig:cross-product}
+	\end{figure}
+	
+	向量积的模恰是以 $\vec{a},\vec{b}$ 为邻边的平行四边形的面积——这是它最重要的几何意义。
+	
+	\begin{theorem}[向量积的运算律]
+		对任意向量 $\vec{a},\vec{b},\vec{c}$ 与实数 $\lambda$：
+		\[
+		\vec{a}\times\vec{b}=-\vec{b}\times\vec{a}\ (\text{反交换律}),\qquad
+		(\lambda\vec{a})\times\vec{b}=\lambda(\vec{a}\times\vec{b}),
+		\]
+		\[
+		\vec{a}\times(\vec{b}+\vec{c})
+		=\vec{a}\times\vec{b}+\vec{a}\times\vec{c}\ (\text{分配律}).
+		\]
+		特别地，$\vec{a}\times\vec{a}=\vec{0}$。
+	\end{theorem}
+	
+	\begin{theorem}[坐标形式：行列式记忆法]
+		设$\vec{a}=(x_1,y_1,z_1)$，$\vec{b}=(x_2,y_2,z_2)$，则
+		\[
+		\boxed{
+		\vec{a}\times\vec{b}=
+		\begin{vmatrix}
+			\vec{i} & \vec{j} & \vec{k}\\
+			x_1 & y_1 & z_1\\
+			x_2 & y_2 & z_2
+		\end{vmatrix}
+		=\bigl(y_1z_2-y_2z_1,\;z_1x_2-z_2x_1,\;x_1y_2-x_2y_1\bigr).}
+		\]
+	\end{theorem}
+	
+	\begin{smallexample}
+		已知 $\vec{a}=(1,2,3)$，$\vec{b}=(4,5,6)$。求 $\vec{a}\times\vec{b}$，并求以 $\vec{a},\vec{b}$ 为邻边的平行四边形与三角形的面积。
+		
+		\textbf{解：}按行列式展开，
+		\begin{align*}
+			\vec{a}\times\vec{b}
+			&=\begin{vmatrix}
+				\vec{i} & \vec{j} & \vec{k}\\
+				1 & 2 & 3\\
+				4 & 5 & 6
+			\end{vmatrix} \\
+			&=(2\times 6-3\times 5,\;3\times 4-1\times 6,\;1\times 5-2\times 4)
+			=(-3,\,6,\,-3).
+		\end{align*}
+		于是
+		\[
+		S_{\text{平行四边形}}=|\vec{a}\times\vec{b}|
+		=\sqrt{(-3)^2+6^2+(-3)^2}=\sqrt{54}=3\sqrt{6},
+		\]
+		\[
+		S_{\text{三角形}}=\frac{1}{2}|\vec{a}\times\vec{b}|=\frac{3\sqrt{6}}{2}.
+		\]
+		顺带验证：$|\vec{a}|^2=14$，$|\vec{b}|^2=77$，$\vec{a}\cdot\vec{b}=32$，而
+		\[
+		|\vec{a}|^2|\vec{b}|^2-(\vec{a}\cdot\vec{b})^2
+		=14\times 77-32^2=1078-1024=54=|\vec{a}\times\vec{b}|^2.
+		\]
+	\end{smallexample}
+	
+	\begin{theorem}[拉格朗日恒等式]
+		对任意向量 $\vec{a},\vec{b}$：
+		\[
+		\boxed{|\vec{a}\times\vec{b}|^2+(\vec{a}\cdot\vec{b})^2
+		=|\vec{a}|^2|\vec{b}|^2}.
+		\]
+	\end{theorem}
+	
+	\begin{proof}
+		设 $\vec{a},\vec{b}$ 的夹角为 $\theta$。由两种乘积的模的定义，
+		\begin{align*}
+			|\vec{a}\times\vec{b}|^2+(\vec{a}\cdot\vec{b})^2
+			&=|\vec{a}|^2|\vec{b}|^2\sin^2\theta+|\vec{a}|^2|\vec{b}|^2\cos^2\theta \\
+			&=|\vec{a}|^2|\vec{b}|^2\bigl(\sin^2\theta+\cos^2\theta\bigr)
+			=|\vec{a}|^2|\vec{b}|^2.
+		\end{align*}
+	\end{proof}
+	
+	\begin{remark}
+		当 $\vec{a},\vec{b}$ 为单位向量时，拉格朗日恒等式退化为 $\sin^2\theta+\cos^2\theta=1$——三角学中最基本的恒等式，在这里只是向量代数的一个特例。
+	\end{remark}
+	
+	\subsection*{3.9.6 混合积与体积}
+	\label{sec:3.9.6}
+	\addcontentsline{toc}{subsection}{3.9.6 混合积与体积}
+	
+	\begin{definition}[混合积]
+		对三个向量 $\vec{a},\vec{b},\vec{c}$，先作向量积、再作数量积，得到的实数 $(\vec{a}\times\vec{b})\cdot\vec{c}$ 称为这三个向量的\textbf{混合积}（三重积）。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2.4,0);
+			\coordinate (C) at (3.2,0.9);
+			\coordinate (D) at (0.8,0.9);
+			\coordinate (A2) at (0.9,2.2);
+			\coordinate (B2) at (3.3,2.2);
+			\coordinate (C2) at (4.1,3.1);
+			\coordinate (D2) at (1.7,3.1);
+			\draw[thick] (A)--(B)--(C)--(D)--cycle;
+			\draw[thick] (A2)--(B2)--(C2)--(D2)--cycle;
+			\draw[thick] (A)--(A2);
+			\draw[thick] (B)--(B2);
+			\draw[thick] (C)--(C2);
+			\draw[thick] (D)--(D2);
+			\draw[->,blue,thick] (A) -- (B) node[midway,below] {$\vec{a}$};
+			\draw[->,red,thick] (A) -- (D) node[midway,left] {$\vec{b}$};
+			\draw[->,green!60!black,thick] (A) -- (A2) node[midway,left] {$\vec{c}$};
+			\node at (2.0,-0.6) {$V=|(\vec{a}\times\vec{b})\cdot\vec{c}|$};
+		\end{tikzpicture}
+		\caption{混合积的几何意义：$|(\vec{a}\times\vec{b})\cdot\vec{c}|$ 等于平行六面体的体积。}
+		\label{fig:triple-product}
+	\end{figure}
+	
+	\begin{theorem}[混合积的几何意义]
+		以 $\vec{a},\vec{b},\vec{c}$ 为棱的平行六面体的体积为
+		\[
+		\boxed{V=|(\vec{a}\times\vec{b})\cdot\vec{c}|}.
+		\]
+		事实上 $(\vec{a}\times\vec{b})\cdot\vec{c}$ 可正可负：绝对值等于体积，符号由 $\vec{a},\vec{b},\vec{c}$ 是否构成右手系决定。
+	\end{theorem}
+	
+	\begin{theorem}[坐标形式与共面判定]
+		设 $\vec{a}=(x_1,y_1,z_1)$，$\vec{b}=(x_2,y_2,z_2)$，$\vec{c}=(x_3,y_3,z_3)$，则
+		\[
+		(\vec{a}\times\vec{b})\cdot\vec{c}=
+		\begin{vmatrix}
+			x_1 & y_1 & z_1\\
+			x_2 & y_2 & z_2\\
+			x_3 & y_3 & z_3
+		\end{vmatrix}.
+		\]
+		因此，$\vec{a},\vec{b},\vec{c}$ 共面（即三向量张成的平行六面体体积为零）当且仅当该行列式为 $0$。
+	\end{theorem}
+	
+	\begin{smallexample}
+		已知 $\vec{a}=(1,0,0)$，$\vec{b}=(0,2,0)$，$\vec{c}=(1,1,3)$。求以它们为棱的平行六面体体积，以及以它们为棱的四面体体积。
+		
+		\textbf{解：}展开行列式
+		\[
+		(\vec{a}\times\vec{b})\cdot\vec{c}=
+		\begin{vmatrix}
+			1 & 0 & 0\\
+			0 & 2 & 0\\
+			1 & 1 & 3
+		\end{vmatrix}
+		=1\times(2\times 3-0\times 1)=6,
+		\]
+		故平行六面体体积 $V=6$。以同一组向量为棱的四面体，体积是平行六面体的六分之一：
+		\[
+		V_{\text{四面体}}=\frac{1}{6}|(\vec{a}\times\vec{b})\cdot\vec{c}|=1.
+		\]
+	\end{smallexample}
+	
+	\begin{smallexample}
+		判断四点 $A(1,0,0)$，$B(0,1,0)$，$C(0,0,1)$，$D(1,1,1)$ 是否共面。
+		
+		\textbf{解：}以 $A$ 为公共起点，
+		\[
+		\overrightarrow{AB}=(-1,1,0),\qquad
+		\overrightarrow{AC}=(-1,0,1),\qquad
+		\overrightarrow{AD}=(0,1,1).
+		\]
+		四点共面等价于三向量 $\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}$ 共面。计算混合积：
+		\begin{align*}
+			(\overrightarrow{AB}\times\overrightarrow{AC})\cdot\overrightarrow{AD}
+			&=\begin{vmatrix}
+				-1 & 1 & 0\\
+				-1 & 0 & 1\\
+				0 & 1 & 1
+			\end{vmatrix} \\
+			&=(-1)\times(0\times 1-1\times 1)-1\times\bigl((-1)\times 1-1\times 0\bigr) \\
+			&=1+1=2\neq 0.
+		\end{align*}
+		故三向量不共面，四点不共面。
+	\end{smallexample}
+	
+	\subsection*{3.9.7 向量方法的应用}
+	\label{sec:3.9.7}
+	\addcontentsline{toc}{subsection}{3.9.7 向量方法的应用}
+	
+	向量不仅让计算变得统一，还能把几何命题直接转化为代数恒等式。下面用位置向量重新证明 \secref{3.1.7}的核心结论。
+	
+	\begin{smallexample}
+		用向量证明：三角形的三条中线交于一点，且交点将每条中线分为 $2:1$。
+		
+		\textbf{证明：}设 $\overrightarrow{OA}=\vec{a}$，$\overrightarrow{OB}=\vec{b}$，$\overrightarrow{OC}=\vec{c}$。边 $BC$ 的中点 $D$ 的位置向量为 $\vec{d}=\frac{\vec{b}+\vec{c}}{2}$。取重心候选点
+		\[
+		\vec{g}=\frac{\vec{a}+\vec{b}+\vec{c}}{3},
+		\]
+		则
+		\[
+		\vec{g}-\vec{a}
+		=\frac{\vec{b}+\vec{c}-2\vec{a}}{3}
+		=\frac{2}{3}\left(\frac{\vec{b}+\vec{c}}{2}-\vec{a}\right)
+		=\frac{2}{3}\bigl(\vec{d}-\vec{a}\bigr),
+		\]
+		即 $\overrightarrow{AG}=\frac{2}{3}\overrightarrow{AD}$。故 $G$ 在中线 $AD$ 上，且 $AG:GD=2:1$。同理，$G$ 也在另外两条中线上。所以三条中线交于一点——这正是 \secref{3.1.7}所述的重心。
+	\end{smallexample}
+	
+	\begin{remark}
+		向量方法的威力来自“把几何翻译成代数”：共线、平行、垂直、面积、体积、交点，都可以用线性运算与乘积表达。向量空间的一般理论将在后续的线性代数内容中展开——届时“向量”将从有向线段升级为更抽象的对象，而本节获得的几何直观仍是最好的向导。
+	\end{remark}
+	
+	\begin{remark}[历史注记]
+		向量的思想萌芽于力的平行四边形法则；19 世纪，哈密顿发明的“四元数”第一次系统处理了带方向的量，此后吉布斯与亥维赛德把其中“向量”的部分提炼成今天的向量分析。如今，向量语言已经是物理、工程与几何的共同基础。
+	\end{remark}
+	
+	\subsection*{3.9.8 从几何向量到 $n$ 维向量}
+	\label{sec:3.9.8}
+	\addcontentsline{toc}{subsection}{3.9.8 从几何向量到 $n$ 维向量}
+	
+	到目前为止，向量都“看得见”——它们生活在平面或空间里。但许多实际问题的维度远不止三两维：一次实验记录 $n$ 个指标，一段音频采样 $n$ 个时刻，一份数据表有 $n$ 列。把这些数据整体看成一个对象，就得到了 $n$ 维向量。
+	
+	\begin{definition}[$n$ 维向量与 $\mathbb{R}^n$]
+		由 $n$ 个实数组成的有序数组
+		\[
+		\vec{a}=(a_1,a_2,\ldots,a_n)
+		\]
+		称为一个\textbf{$n$ 维向量}，其中 $a_i$ 称为它的第 $i$ 个分量。全体 $n$ 维向量的集合记作 $\mathbb{R}^n$。当 $n=2,3$ 时，$\mathbb{R}^2,\mathbb{R}^3$ 就是我们已经熟悉的平面与空间。
+	\end{definition}
+	
+	\begin{definition}[加法与数乘]
+		设 $\vec{a}=(a_1,\ldots,a_n)$，$\vec{b}=(b_1,\ldots,b_n)$，$\lambda\in\mathbb{R}$，规定
+		\[
+		\vec{a}+\vec{b}=(a_1+b_1,\ldots,a_n+b_n),\qquad
+		\lambda\vec{a}=(\lambda a_1,\ldots,\lambda a_n).
+		\]
+		\secref{3.9.2}的运算律在此完全适用——逐分量进行即可。
+	\end{definition}
+	
+	\begin{definition}[数量积、模与距离]
+		定义
+		\[
+		\vec{a}\cdot\vec{b}=\sum_{i=1}^{n}a_ib_i,\qquad
+		|\vec{a}|=\sqrt{\vec{a}\cdot\vec{a}}=\sqrt{\sum_{i=1}^{n}a_i^2},
+		\]
+		两向量之间的距离为 $d(\vec{a},\vec{b})=|\vec{a}-\vec{b}|$。当 $\vec{a},\vec{b}$ 均非零时，夹角由
+		\[
+		\cos\theta=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}
+		\]
+		定义。若 $\vec{a}\cdot\vec{b}=0$，则称 $\vec{a}$ 与 $\vec{b}$ \textbf{正交}（垂直）。
+	\end{definition}
+	
+	要使夹角定义合理，必须保证 $|\vec{a}\cdot\vec{b}|\le|\vec{a}|\,|\vec{b}|$，否则余弦值会“跑出” $[-1,1]$。这个关键不等式对任意维数都成立。
+	
+	\begin{theorem}[柯西–施瓦茨不等式]
+		对任意 $\vec{a},\vec{b}\in\mathbb{R}^n$：
+		\[
+		\boxed{|\vec{a}\cdot\vec{b}|\le|\vec{a}|\,|\vec{b}|,}
+		\]
+		等号成立当且仅当 $\vec{a},\vec{b}$ 共线（即一个是另一个的常数倍）。
+	\end{theorem}
+	
+	\begin{proof}
+		若 $\vec{b}=\vec{0}$，结论显然。设 $\vec{b}\neq\vec{0}$，则对任意实数 $t$，
+		\[
+		0\le|\vec{a}-t\vec{b}|^2
+		=|\vec{a}|^2-2t(\vec{a}\cdot\vec{b})+t^2|\vec{b}|^2.
+		\]
+		右端是关于 $t$ 的二次式且恒非负，故其判别式不超过零：
+		\[
+		4(\vec{a}\cdot\vec{b})^2-4|\vec{a}|^2|\vec{b}|^2\le 0,
+		\]
+		即 $|\vec{a}\cdot\vec{b}|\le|\vec{a}|\,|\vec{b}|$；等号成立当且仅当存在 $t$ 使 $\vec{a}=t\vec{b}$。
+	\end{proof}
+	
+	由此还可推出\textbf{三角不等式}：对 $|\vec{a}+\vec{b}|^2$ 展开并应用柯西–施瓦茨不等式，可得
+	\[
+	|\vec{a}+\vec{b}|\le|\vec{a}|+|\vec{b}|.
+	\]
+	
+	\begin{smallexample}
+		在 $\mathbb{R}^4$ 中，$\vec{a}=(1,2,2,-1)$，$\vec{b}=(2,-1,1,0)$。求 $|\vec{a}|$、$\vec{a}\cdot\vec{b}$，并判断两向量是否正交。
+		
+		\textbf{解：}
+		\[
+		|\vec{a}|=\sqrt{1^2+2^2+2^2+(-1)^2}=\sqrt{10},
+		\]
+		\[
+		\vec{a}\cdot\vec{b}=1\times 2+2\times(-1)+2\times 1+(-1)\times 0=2\neq 0,
+		\]
+		故两向量不正交。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		已知 $\vec{a}=(1,1,1,1)$，求一个与 $\vec{a}$ 正交的非零向量 $\vec{b}$，并求 $\vec{a}$ 与 $\vec{b}$ 之间的距离。
+		
+		\textbf{解：}只需各分量之和为零，取 $\vec{b}=(1,-1,0,0)$，则 $\vec{a}\cdot\vec{b}=1-1+0+0=0$，两者正交。距离
+		\[
+		d(\vec{a},\vec{b})=|\vec{a}-\vec{b}|=|(0,2,1,1)|
+		=\sqrt{0^2+2^2+1^2+1^2}=\sqrt{6}.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		$n$ 维向量的几何直觉仍然来自 2、3 维：加法、数乘、距离与夹角的公式一字未改，只是分量变多了。更深入的内容——线性相关、基与维数、子空间与线性映射——将在后续的线性代数一章中系统展开；届时本节这些具体的计算，将成为一切抽象定义的实例库。
+	\end{remark}
+	
+	%==================== 3.10 ====================
+	\section{解析几何}
+	\label{sec:3.10}
+	
+	\begin{center}
+		\itshape\large
+		解析几何的核心只有一个想法：把点翻译成坐标，把曲线翻译成方程。翻译一旦完成，“找交点”变成“解方程组”，“看形状”变成“算系数”。本节先用坐标法武装直线与圆，再逐个攻下椭圆、双曲线、抛物线，最后用极坐标把它们统一成同一个家族。
+	\end{center}
+	
+	\subsection*{3.10.1 坐标法：从图形到方程}
+	\label{sec:3.10.1}
+	\addcontentsline{toc}{subsection}{3.10.1 坐标法：从图形到方程}
+	
+	在 \secref{3.9}中，我们让向量“长出了坐标”；现在反过来，让整个平面“长出坐标”。在平面上取定两条互相垂直的数轴（$x$ 轴与 $y$ 轴），交点 $O$ 称为\textbf{原点}，这样就建立了一个\textbf{直角坐标系}。平面上的点与有序实数对 $(x,y)$ 建立了一一对应。
+	
+	\begin{definition}[曲线的方程与方程的曲线]
+		在直角坐标系中，如果曲线 $C$ 上每一点的坐标都满足方程 $F(x,y)=0$，且以方程 $F(x,y)=0$ 的解为坐标的点都在曲线 $C$ 上，就称 $F(x,y)=0$ 为曲线 $C$ 的\textbf{方程}，曲线 $C$ 为方程 $F(x,y)=0$ 的\textbf{曲线}（图形）。
+	\end{definition}
+	
+	求曲线方程的一般步骤是：建系、设点、列条件、代入坐标、化简、检验。
+	
+	\begin{smallexample}
+		求到两定点 $A(-1,0)$，$B(1,0)$ 距离相等的点的轨迹方程。
+		
+		\textbf{解：}设动点 $P(x,y)$，由 $|PA|=|PB|$，
+		\[
+		\sqrt{(x+1)^2+y^2}=\sqrt{(x-1)^2+y^2}.
+		\]
+		两边平方化简得 $x=0$，即 $y$ 轴。这恰是线段 $AB$ 的垂直平分线，与几何直观一致。
+	\end{smallexample}
+	
+	\paragraph{坐标平移}
+	
+	若把坐标原点平移到 $O'(h,k)$（坐标轴方向不变），则点 $P$ 的旧坐标 $(x,y)$ 与新坐标 $(x',y')$ 之间满足
+	\[
+	\boxed{x=x'+h,\qquad y=y'+k.}
+	\]
+	平移不改变图形的大小与形状，但能简化方程。例如 $x^2+y^2-2x+4y=0$ 配方为 $(x-1)^2+(y+2)^2=5$，本质上就是把原点平移到圆心 $(1,-2)$，在新坐标系中方程化为最简形式 $x'^2+y'^2=5$。
+	
+	\paragraph{坐标旋转}
+	
+	若把两条坐标轴绕着原点\textbf{逆时针旋转}角 $\theta$，则同一点的旧坐标与新坐标之间满足
+	\[
+	\boxed{x=x'\cos\theta-y'\sin\theta,\qquad y=x'\sin\theta+y'\cos\theta.}
+	\]
+	逆变换为 $x'=x\cos\theta+y\sin\theta$，$y'=-x\sin\theta+y\cos\theta$。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0,>=Stealth]
+			\draw[->] (-0.4,0) -- (3.4,0) node[below] {$x$};
+			\draw[->] (0,-0.4) -- (0,3.4) node[left] {$y$};
+			\draw[->] (-0.4,0) -- (3.2,2.35) node[below right] {$x'$};
+			\draw[->] (0,-0.4) -- (-1.45,1.98) node[left] {$y'$};
+			\draw (0.9,0) arc (0:36:0.9);
+			\node at (1.1,0.45) {$\theta$};
+			\coordinate (P) at (1.5,1.7);
+			\fill (P) circle (0.05) node[right] {$P$};
+		\end{tikzpicture}
+		\caption{坐标旋转：新旧坐标系的夹角为 $\theta$。}
+		\label{fig:rotation-coords}
+	\end{figure}
+	
+	\begin{smallexample}
+		取 $\theta=45^\circ$，把方程 $xy=1$ 化为新坐标系下的标准形式。
+		
+		\textbf{解：}由旋转公式 $x=\frac{\sqrt{2}}{2}(x'-y')$，$y=\frac{\sqrt{2}}{2}(x'+y')$，代入 $xy=1$：
+		\[
+		\frac{1}{2}(x'-y')(x'+y')=1
+		\quad\Longrightarrow\quad
+		x'^2-y'^2=2.
+		\]
+		这是一条等轴双曲线（见 \secref{3.10.6}）。一个看似不属于任何标准型的方程，经过一次旋转就现出了原形——这正是坐标变换的威力。
+	\end{smallexample}
+	
+	\begin{remark}
+		解析几何的诞生通常归于笛卡儿（1637 年《几何学》）与费马的工作：他们第一次让“几何”与“代数”可以互相翻译。此后三百多年，几乎所有的几何问题都能化为方程问题，而方程问题又可以交由代数与微积分处理。
+	\end{remark}
+	
+	\subsection*{3.10.2 直线方程}
+	\label{sec:3.10.2}
+	\addcontentsline{toc}{subsection}{3.10.2 直线方程}
+	
+	\begin{definition}[倾斜角与斜率]
+		$x$ 轴正方向与直线向上方向所成的角 $\alpha$ 称为直线的\textbf{倾斜角}（$0\le\alpha<\pi$）。当 $\alpha\neq\frac{\pi}{2}$ 时，称 $k=\tan\alpha$ 为直线的\textbf{斜率}。竖直线没有斜率。
+	\end{definition}
+	
+	过两点 $A(x_1,y_1)$，$B(x_2,y_2)$（$x_1\neq x_2$）的斜率为
+	\[
+	k=\frac{y_2-y_1}{x_2-x_1}.
+	\]
+	
+	\begin{theorem}[直线方程的常见形式]
+		\begin{itemize}
+			\item \textbf{点斜式}：过 $(x_1,y_1)$、斜率为 $k$：$y-y_1=k(x-x_1)$；
+			\item \textbf{斜截式}：斜率为 $k$、$y$ 截距为 $b$：$y=kx+b$；
+			\item \textbf{两点式}：过 $(x_1,y_1),(x_2,y_2)$：$\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}$；
+			\item \textbf{截距式}：$x$ 截距为 $a$、$y$ 截距为 $b$（$ab\neq 0$）：$\dfrac{x}{a}+\dfrac{y}{b}=1$；
+			\item \textbf{一般式}：$Ax+By+C=0$（$A,B$ 不同时为 $0$），可表示任何直线。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{theorem}[平行与垂直的判定]
+		设两条直线的斜率为 $k_1,k_2$（斜率都存在时）：
+		\[
+		l_1\parallel l_2\iff k_1=k_2;\qquad
+		l_1\perp l_2\iff k_1k_2=-1.
+		\]
+		用一般式 $A_1x+B_1y+C_1=0$ 与 $A_2x+B_2y+C_2=0$ 表达：
+		\[
+		A_1B_2-A_2B_1=0\iff\text{平行或重合};\qquad
+		A_1A_2+B_1B_2=0\iff\text{垂直}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[两直线的夹角]
+		两直线夹角 $\theta\in\left[0,\frac{\pi}{2}\right]$ 满足
+		\[
+		\tan\theta=\left|\frac{k_2-k_1}{1+k_1k_2}\right|.
+		\]
+		更一般地，若两直线的方向向量为 $\vec{u},\vec{v}$，则 $\cos\theta=\dfrac{|\vec{u}\cdot\vec{v}|}{|\vec{u}|\,|\vec{v}|}$（即 \secref{3.9.4}的向量夹角公式）。
+	\end{theorem}
+	
+	\begin{theorem}[点到直线的距离]
+		点 $P(x_0,y_0)$ 到直线 $Ax+By+C=0$ 的距离为
+		\[
+		\boxed{d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}.}
+		\]
+	\end{theorem}
+	
+	\begin{proof}
+		取直线上一点 $Q(x_1,y_1)$，则 $\overrightarrow{QP}=(x_0-x_1,\,y_0-y_1)$。直线的法向量为 $\vec{n}=(A,B)$。距离 $d$ 等于 $\overrightarrow{QP}$ 在 $\vec{n}$ 方向上投影的绝对值，故由 \secref{3.9.4}的投影公式，
+		\[
+		d=\frac{|\overrightarrow{QP}\cdot\vec{n}|}{|\vec{n}|}
+		=\frac{|A(x_0-x_1)+B(y_0-y_1)|}{\sqrt{A^2+B^2}}
+		=\frac{|Ax_0+By_0-(Ax_1+By_1)|}{\sqrt{A^2+B^2}}.
+		\]
+		因 $Q$ 在直线上，$Ax_1+By_1=-C$，代入即得公式。
+	\end{proof}
+	
+	\begin{smallexample}
+		求两条平行线 $l_1:x+2y-3=0$ 与 $l_2:x+2y+7=0$ 之间的距离。
+		
+		\textbf{解：}两直线平行。在 $l_1$ 上取点 $(3,0)$，它到 $l_2$ 的距离即为两线之间的距离：
+		\[
+		d=\frac{|3+0+7|}{\sqrt{1^2+2^2}}=\frac{10}{\sqrt{5}}=2\sqrt{5}.
+		\]
+	\end{smallexample}
+	
+	\begin{smallexample}
+		求点 $P(2,3)$ 关于直线 $l:x+y-1=0$ 的对称点 $P'$。
+		
+		\textbf{解：}设 $P'(x',y')$，需要满足两个条件：
+		\begin{itemize}
+			\item 线段 $PP'$ 的中点在 $l$ 上：$\frac{2+x'}{2}+\frac{3+y'}{2}-1=0$，即 $x'+y'=-3$；
+			\item $PP'\perp l$：直线 $l$ 的法向量为 $(1,1)$，故 $x'-2=y'-3$，即 $x'-y'=-1$。
+		\end{itemize}
+		联立解得 $x'=-2$，$y'=-1$，故 $P'(-2,-1)$。
+	\end{smallexample}
+	
+	\subsection*{3.10.3 圆的方程}
+	\label{sec:3.10.3}
+	\addcontentsline{toc}{subsection}{3.10.3 圆的方程}
+	
+	\secref{3.4}从综合几何的角度研究了圆；现在用坐标法重新刻画它。
+	
+	\begin{theorem}[圆的标准方程]
+		圆心为 $C(a,b)$、半径为 $r$ 的圆的方程为
+		\[
+		\boxed{(x-a)^2+(y-b)^2=r^2}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[圆的一般方程]
+		方程 $x^2+y^2+Dx+Ey+F=0$ 表示一个圆，当且仅当 $D^2+E^2-4F>0$。此时圆心为 $\left(-\frac{D}{2},-\frac{E}{2}\right)$，半径为
+		\[
+		r=\frac{1}{2}\sqrt{D^2+E^2-4F}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[直线与圆的位置关系]
+		设圆心到直线的距离为 $d$，圆的半径为 $r$，则
+		\[
+		d>r\iff\text{相离},\qquad
+		d=r\iff\text{相切},\qquad
+		d<r\iff\text{相交}.
+		\]
+		相交时，直线被圆截得的\textbf{弦长}为
+		\[
+		\boxed{l=2\sqrt{r^2-d^2}}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[两圆的位置关系]
+		设两圆圆心距为 $d$，半径分别为 $r_1,r_2$：
+		\[
+		d>r_1+r_2\ \text{相离};\quad
+		d=r_1+r_2\ \text{外切};\quad
+		|r_1-r_2|<d<r_1+r_2\ \text{相交};
+		\]
+		\[
+		d=|r_1-r_2|\ \text{内切};\quad
+		0\le d<|r_1-r_2|\ \text{内含}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[圆的切线]
+		\begin{itemize}
+			\item 过圆 $x^2+y^2=r^2$ 上一点 $(x_0,y_0)$ 的切线方程为 $x_0x+y_0y=r^2$；
+			\item 过圆 $(x-a)^2+(y-b)^2=r^2$ 上一点 $(x_0,y_0)$ 的切线方程为
+			\[
+			(x_0-a)(x-a)+(y_0-b)(y-b)=r^2;
+			\]
+			\item 从圆外一点 $P$ 引切线，切线长为 $\sqrt{|PC|^2-r^2}$（$C$ 为圆心），与 \secref{3.4.3}的切线长定理一致。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{smallexample}
+		已知圆 $x^2+y^2=25$ 与直线 $3x+4y-5=0$，判断它们的位置关系，并求截得的弦长。
+		
+		\textbf{解：}圆心 $O(0,0)$ 到直线的距离
+		\[
+		d=\frac{|3\times 0+4\times 0-5|}{\sqrt{3^2+4^2}}=\frac{5}{5}=1<5,
+		\]
+		故直线与圆相交。弦长
+		\[
+		l=2\sqrt{25-1^2}=2\sqrt{24}=4\sqrt{6}.
+		\]
+	\end{smallexample}
+	
+	\begin{smallexample}
+		求过圆 $x^2+y^2=25$ 上一点 $P(3,4)$ 的切线方程，并求从点 $Q(5,2)$ 向圆所引切线的长度。
+		
+		\textbf{解：}切点为 $(3,4)$，由切线公式得
+		\[
+		3x+4y=25.
+		\]
+		从 $Q$ 引切线，切线长为
+		\[
+		\sqrt{|OQ|^2-r^2}=\sqrt{(5^2+2^2)-25}=\sqrt{29-25}=2.
+		\]
+	\end{smallexample}
+	
+	\subsection*{3.10.4 直线系与圆系}
+	\label{sec:3.10.4}
+	\addcontentsline{toc}{subsection}{3.10.4 直线系与圆系}
+	
+	\paragraph{直线系：过定点的直线族}
+	
+	\begin{definition}[直线系]
+		具有某种共同性质的一族直线称为\textbf{直线系}。常见的有两类：
+		\begin{itemize}
+			\item 过定点 $P(x_0,y_0)$ 的直线系：$y-y_0=k(x-x_0)$（不含过 $P$ 的竖直线），或写成 $A(x-x_0)+B(y-y_0)=0$；
+			\item 过两直线 $l_1:A_1x+B_1y+C_1=0$ 与 $l_2:A_2x+B_2y+C_2=0$ 交点的直线系：
+			\[
+			A_1x+B_1y+C_1+\lambda(A_2x+B_2y+C_2)=0
+			\]
+			（不含 $l_2$ 本身，$\lambda$ 为参数）。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{smallexample}
+		求过直线 $l_1:x+y-1=0$ 与 $l_2:2x-y+4=0$ 的交点、且与直线 $x-3y+1=0$ 平行的直线方程。
+		
+		\textbf{解：}设所求直线为
+		\[
+		x+y-1+\lambda(2x-y+4)=0,
+		\]
+		即 $(1+2\lambda)x+(1-\lambda)y+(4\lambda-1)=0$。它与 $x-3y+1=0$ 平行，故法向量成比例：
+		\[
+		\frac{1+2\lambda}{1}=\frac{1-\lambda}{-3},
+		\]
+		解得 $\lambda=-\frac{4}{5}$，代入得所求直线为 $x-3y+7=0$。
+	\end{smallexample}
+	
+	\paragraph{圆系：过两圆交点的圆族}
+	
+	\begin{definition}[圆系]
+		过两圆 $C_1:x^2+y^2+D_1x+E_1y+F_1=0$ 与 $C_2:x^2+y^2+D_2x+E_2y+F_2=0$ 交点的圆系方程为
+		\[
+		x^2+y^2+D_1x+E_1y+F_1+\lambda(x^2+y^2+D_2x+E_2y+F_2)=0
+		\]
+		（$\lambda\neq -1$）。当 $\lambda=-1$ 时，方程退化为一次方程，正是两圆的\textbf{根轴}（若两圆相交，即公共弦所在直线）。
+	\end{definition}
+	
+	\begin{smallexample}
+		求两圆 $x^2+y^2-4=0$ 与 $x^2+y^2-4x+2y-4=0$ 的公共弦所在直线的方程。
+		
+		\textbf{解：}把两方程相减（相当于圆系中取 $\lambda=-1$），消去二次项：
+		\[
+		4x-2y=0,
+		\]
+		即公共弦所在直线为 $2x-y=0$。
+	\end{smallexample}
+	
+	\paragraph{点差法：与弦中点有关的问题}
+	
+	若直线与曲线交于 $P_1(x_1,y_1),P_2(x_2,y_2)$ 两点，把两点坐标分别代入曲线方程再相减，就能得到弦的斜率与中点坐标之间的关系——这种方法称为\textbf{点差法}。
+	
+	\begin{smallexample}
+		已知椭圆 $\frac{x^2}{16}+\frac{y^2}{4}=1$ 的一条弦 $AB$ 的中点为 $M(2,1)$，求直线 $AB$ 的斜率。
+		
+		\textbf{解：}设 $A(x_1,y_1),B(x_2,y_2)$，分别代入椭圆方程并相减：
+		\[
+		\frac{(x_1+x_2)(x_1-x_2)}{16}+\frac{(y_1+y_2)(y_1-y_2)}{4}=0.
+		\]
+		由中点坐标得 $x_1+x_2=4$，$y_1+y_2=2$，代入得
+		\[
+		\frac{4}{16}(x_1-x_2)+\frac{2}{4}(y_1-y_2)=0
+		\quad\Longrightarrow\quad
+		k=\frac{y_2-y_1}{x_2-x_1}=-\frac{1}{2}.
+		\]
+	\end{smallexample}
+	
+	\subsection*{3.10.5 椭圆}
+	\label{sec:3.10.5}
+	\addcontentsline{toc}{subsection}{3.10.5 椭圆}
+	
+	\begin{definition}[椭圆]
+		平面内到两个定点 $F_1,F_2$ 的距离之和等于常数（大于 $|F_1F_2|$）的点的轨迹称为\textbf{椭圆}。两个定点称为\textbf{焦点}，两焦点间的距离称为\textbf{焦距}。
+	\end{definition}
+	
+	设 $|PF_1|+|PF_2|=2a$，$|F_1F_2|=2c$（$0<c<a$）。取焦点为 $F_1(-c,0)$，$F_2(c,0)$，则动点 $P(x,y)$ 满足
+	\[
+	\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a.
+	\]
+	经过移项、两边平方、再平方的化简（代数细节从略），可得椭圆的标准方程。
+	
+	\begin{theorem}[椭圆的标准方程]
+		焦点在 $x$ 轴上、中心在原点的椭圆的标准方程为
+		\[
+		\boxed{\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\qquad(a>b>0),}
+		\]
+		其中 $b^2=a^2-c^2$，焦点为 $(\pm c,0)$。若焦点在 $y$ 轴上，标准方程为 $\frac{y^2}{a^2}+\frac{x^2}{b^2}=1$。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=9cm,height=6cm,
+				axis lines=middle,
+				x axis line style={line width=1.2pt},
+				y axis line style={line width=1.2pt},
+				xlabel={$x$},ylabel={$y$},grid=major,
+				xmin=-4.5,xmax=4.5,ymin=-3.4,ymax=3.4,
+				axis equal image,
+				title={椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$}]
+				\addplot[blue,thick,domain=0:360,samples=120] ({3*cos(x)},{2*sin(x)});
+				\addplot[gray,dashed,thin] coordinates {(-2.236,0) (0,2)};
+				\addplot[gray,dashed,thin] coordinates {(2.236,0) (0,2)};
+				\addplot[only marks,mark=*,red] coordinates {(-2.236,0) (2.236,0)};
+				\node[red,above left] at (-2.236,0) {$F_1$};
+				\node[red,above right] at (2.236,0) {$F_2$};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{椭圆 $\frac{x^2}{9}+\frac{y^2}{4}=1$ 及其焦点 $F_1$、$F_2$。}
+		\label{fig:ellipse-foci}
+	\end{figure}
+	
+	\begin{theorem}[椭圆的几何性质]
+		对椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$a>b>0$）：
+		\begin{itemize}
+			\item 范围：$-a\le x\le a$，$-b\le y\le b$；
+			\item 顶点：$(\pm a,0)$ 与 $(0,\pm b)$；
+			\item 对称性：关于两条坐标轴与原点对称；
+			\item 离心率：$e=\frac{c}{a}\in(0,1)$。$e$ 越接近 $1$，椭圆越扁；$e$ 越接近 $0$，椭圆越接近圆（$e=0$ 时退化为圆）。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{smallexample}
+		求椭圆 $9x^2+25y^2=225$ 的长轴长、短轴长、焦点坐标与离心率。
+		
+		\textbf{解：}化为标准形式
+		\[
+		\frac{x^2}{25}+\frac{y^2}{9}=1,
+		\]
+		故 $a=5$，$b=3$，$c=\sqrt{a^2-b^2}=4$。长轴长 $2a=10$，短轴长 $2b=6$，焦点为 $(\pm 4,0)$，离心率 $e=\frac{4}{5}$。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		求焦点为 $(\pm 3,0)$、离心率为 $\frac{3}{5}$ 的椭圆的标准方程。
+		
+		\textbf{解：}由 $c=3$ 与 $e=\frac{c}{a}=\frac{3}{5}$ 得 $a=5$，从而
+		\[
+		b^2=a^2-c^2=25-9=16.
+		\]
+		故椭圆的标准方程为
+		\[
+		\frac{x^2}{25}+\frac{y^2}{16}=1.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		椭圆的光学性质：从一个焦点发出的光线，经椭圆反射后必经过另一个焦点。“耳语廊”与体外碎石机都基于这一性质。
+	\end{remark}
+	
+	\subsection*{3.10.6 双曲线}
+	\label{sec:3.10.6}
+	\addcontentsline{toc}{subsection}{3.10.6 双曲线}
+	
+	\begin{definition}[双曲线]
+		平面内到两个定点 $F_1,F_2$ 的距离之差的绝对值等于常数（小于 $|F_1F_2|$）的点的轨迹称为\textbf{双曲线}。
+	\end{definition}
+	
+	设 $\bigl||PF_1|-|PF_2|\bigr|=2a$，$|F_1F_2|=2c$（$0<a<c$），焦点为 $(\pm c,0)$，经化简可得双曲线的标准方程。
+	
+	\begin{theorem}[双曲线的标准方程]
+		\[
+		\boxed{\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\qquad(a>0,\;b>0),}
+		\]
+		其中 $b^2=c^2-a^2$，焦点为 $(\pm c,0)$。若焦点在 $y$ 轴上，标准方程为 $\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=9cm,height=7cm,
+				axis lines=middle,
+				x axis line style={line width=1.2pt},
+				y axis line style={line width=1.2pt},
+				xlabel={$x$},ylabel={$y$},grid=major,
+				xmin=-4.5,xmax=4.5,ymin=-3.4,ymax=3.4,
+				axis equal image,
+				title={双曲线 $\frac{x^2}{4}-\frac{y^2}{4}=1$ 与渐近线}]
+				\addplot[blue,thick,domain=2.05:3.9,samples=80] {sqrt(x^2-4)};
+				\addplot[blue,thick,domain=2.05:3.9,samples=80] {-sqrt(x^2-4)};
+				\addplot[blue,thick,domain=-3.9:-2.05,samples=80] {sqrt(x^2-4)};
+				\addplot[blue,thick,domain=-3.9:-2.05,samples=80] {-sqrt(x^2-4)};
+				\addplot[red,dashed,thin,domain=-3.4:3.4] {x};
+				\addplot[red,dashed,thin,domain=-3.4:3.4] {-x};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{双曲线 $\frac{x^2}{4}-y^2=1$ 与渐近线 $y=\pm x$。}
+		\label{fig:hyperbola-asymptote}
+	\end{figure}
+	
+	\begin{theorem}[双曲线的几何性质]
+		对双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$：
+		\begin{itemize}
+			\item 范围：$x\le -a$ 或 $x\ge a$（两支）；
+			\item 顶点：$(\pm a,0)$；关于坐标轴与原点对称；
+			\item 渐近线：$y=\pm\frac{b}{a}x$——曲线无限接近但永不相交的两条直线；
+			\item 离心率：$e=\frac{c}{a}>1$，$e$ 越大开口越开阔。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{smallexample}
+		求双曲线 $x^2-4y^2=4$ 的顶点、焦点、离心率与渐近线方程。
+		
+		\textbf{解：}化为标准形式
+		\[
+		\frac{x^2}{4}-y^2=1,
+		\]
+		故 $a=2$，$b=1$，$c=\sqrt{a^2+b^2}=\sqrt{5}$。顶点为 $(\pm 2,0)$，焦点为 $(\pm\sqrt{5},0)$，离心率 $e=\frac{\sqrt{5}}{2}$，渐近线为
+		\[
+		y=\pm\frac{1}{2}x.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		\secref{3.10.1}中 $xy=1$ 经旋转化为 $x'^2-y'^2=2$，即 $\frac{x'^2}{2}-\frac{y'^2}{2}=1$——这是一条等轴双曲线（$a=b=\sqrt{2}$），离心率 $e=\sqrt{2}$，两条渐近线互相垂直。
+	\end{remark}
+	
+	\subsection*{3.10.7 抛物线}
+	\label{sec:3.10.7}
+	\addcontentsline{toc}{subsection}{3.10.7 抛物线}
+	
+	\begin{definition}[抛物线]
+		平面内到定点 $F$ 与到定直线 $l$（$F$ 不在 $l$ 上）距离相等的点的轨迹称为\textbf{抛物线}。$F$ 称为\textbf{焦点}，$l$ 称为\textbf{准线}。
+	\end{definition}
+	
+	\begin{theorem}[抛物线的标准方程]
+		取焦点 $F\left(\frac{p}{2},0\right)$、准线 $x=-\frac{p}{2}$（$p>0$），则抛物线的标准方程为
+		\[
+		\boxed{y^2=2px,}
+		\]
+		焦点为 $\left(\frac{p}{2},0\right)$，准线为 $x=-\frac{p}{2}$。开口向上时标准方程为 $x^2=2py$。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=9cm,height=7cm,
+				axis lines=middle,
+				x axis line style={line width=1.2pt},
+				y axis line style={line width=1.2pt},
+				xlabel={$x$},ylabel={$y$},grid=major,
+				xmin=-3.5,xmax=6,ymin=-4,ymax=4,
+				axis equal image,
+				title={抛物线 $y^2=8x$（$p=4$）}]
+				\addplot[blue,thick,domain=-3.8:3.8,samples=100] ({x*x/8},{x});
+				\addplot[red,dashed,thin] coordinates {(-2,-3.6) (-2,3.6)};
+				\addplot[only marks,mark=*,red] coordinates {(2,0)};
+				\node[red,above right] at (2.1,0.1) {$F$};
+				\node[red,below] at (-2,-3.7) {准线};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{抛物线：焦点 $F(2,0)$ 与准线 $x=-2$。}
+		\label{fig:parabola-focus}
+	\end{figure}
+	
+	\begin{smallexample}
+		求抛物线 $y^2=8x$ 的焦点坐标与准线方程；再求焦点为 $(0,3)$、顶点在原点的抛物线的标准方程。
+		
+		\textbf{解：}对 $y^2=8x$，有 $2p=8$，即 $p=4$，焦点为 $(2,0)$，准线为 $x=-2$。
+		
+		焦点在 $y$ 轴正半轴、顶点在原点，设方程为 $x^2=2py$。由焦点 $\left(0,\frac{p}{2}\right)=(0,3)$ 得 $p=6$，故方程为
+		\[
+		x^2=12y.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		抛物线的光学性质：平行于对称轴的光线经反射后全部汇聚于焦点；反之，焦点处发出的光线经反射后成为平行光束。卫星天线、汽车前照灯、探照灯都是这一性质的工程应用。
+	\end{remark}
+	
+	\subsection*{3.10.8 参数方程与极坐标}
+	\label{sec:3.10.8}
+	\addcontentsline{toc}{subsection}{3.10.8 参数方程与极坐标}
+	
+	\paragraph{参数方程（回顾与补充）}
+	
+	在 \secref{2.2}我们已经见过参数方程。坐标法下最常用的两条参数曲线是
+	\[
+	\text{圆 }(x-a)^2+(y-b)^2=r^2:\quad
+	\begin{cases}
+		x=a+r\cos\theta,\\
+		y=b+r\sin\theta
+	\end{cases}\quad(\theta\in[0,2\pi));
+	\]
+	\[
+	\text{椭圆 }\frac{x^2}{a^2}+\frac{y^2}{b^2}=1:\quad
+	\begin{cases}
+		x=a\cos\theta,\\
+		y=b\sin\theta
+	\end{cases}\quad(\theta\in[0,2\pi)).
+	\]
+	在圆的情形，$\theta$ 有明确的几何意义（圆心角）；在椭圆的情形，$\theta$ 则是“辅助圆”上的对应角。参数方程常能把距离与最值问题化为三角函数问题。
+	
+	\begin{smallexample}
+		把椭圆 $\frac{(x-1)^2}{4}+\frac{y^2}{9}=1$ 化为参数方程。
+		
+		\textbf{解：}对照标准形式，取
+		\[
+		\begin{cases}
+			x=1+2\cos\theta,\\
+			y=3\sin\theta
+		\end{cases}\quad(\theta\in[0,2\pi)).
+		\]
+		验证：$\frac{(2\cos\theta)^2}{4}+\frac{(3\sin\theta)^2}{9}=\cos^2\theta+\sin^2\theta=1$，恰满足椭圆方程。
+	\end{smallexample}
+	
+	\paragraph{极坐标}
+	
+	在平面上取定点 $O$（\textbf{极点}）与一条射线 $Ox$（\textbf{极轴}）。平面上任一点 $P$ 的位置可用一对数 $(\rho,\theta)$ 表示：$\rho$ 是 $|OP|$（\textbf{极径}），$\theta$ 是从极轴到 $OP$ 的角（\textbf{极角}）。这样的坐标系称为\textbf{极坐标系}。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			\draw[->] (-0.5,0) -- (4.2,0) node[below] {极轴};
+			\fill (0,0) circle (0.05) node[below left] {$O$};
+			\draw[->,thick,blue] (0,0) -- (3,1.8) node[midway,above left] {$\rho$};
+			\fill[blue] (3,1.8) circle (0.05) node[right] {$P(\rho,\theta)$};
+			\draw (0.8,0) arc (0:31:0.8);
+			\node at (1.0,0.3) {$\theta$};
+		\end{tikzpicture}
+		\caption{极坐标系：用 $(\rho,\theta)$ 表示点 $P$。}
+		\label{fig:polar-coords}
+	\end{figure}
+	
+	极坐标与直角坐标（极点即原点、极轴即 $x$ 轴正方向）的互化公式为
+	\[
+	\boxed{x=\rho\cos\theta,\qquad y=\rho\sin\theta,}
+	\]
+	以及反向关系
+	\[
+	\rho^2=x^2+y^2,\qquad \tan\theta=\frac{y}{x}\ (x\neq 0).
+	\]
+	
+	\begin{smallexample}
+		把极坐标方程 $\rho=4\cos\theta$ 化为直角坐标方程，并指出它表示什么图形。
+		
+		\textbf{解：}两边同乘 $\rho$：
+		\[
+		\rho^2=4\rho\cos\theta.
+		\]
+		由互化公式得
+		\[
+		x^2+y^2=4x,
+		\]
+		配方为 $(x-2)^2+y^2=4$——圆心在 $(2,0)$、半径为 $2$ 的圆。
+	\end{smallexample}
+	
+	\begin{remark}
+		一些曲线在极坐标下反而更简单：以极点为圆心、半径为 $R$ 的圆为 $\rho=R$；过极点且圆心在极轴上的圆（半径 $a$）为 $\rho=2a\cos\theta$；过极点的直线为 $\theta=\alpha$。
+	\end{remark}
+	
+	\subsection*{3.10.9 圆锥曲线的统一视角（选讲）}
+	\label{sec:3.10.9}
+	\addcontentsline{toc}{subsection}{3.10.9 圆锥曲线的统一视角（选讲）}
+	
+	椭圆、双曲线、抛物线都可以由“平面截圆锥面”得到，因此统称为\textbf{圆锥曲线}。它们还能用同一个“焦点—准线”定义统一起来。
+	
+	\begin{theorem}[圆锥曲线的统一定义]
+		到定点 $F$（焦点）的距离与到定直线 $l$（准线，$F\notin l$）的距离之比为常数 $e$ 的点的轨迹：
+		\[
+		e<1\ \text{为椭圆},\qquad
+		e=1\ \text{为抛物线},\qquad
+		e>1\ \text{为双曲线}.
+		\]
+		这里的 $e$ 正是各自的离心率。
+	\end{theorem}
+	
+	以焦点为极点、对称轴为极轴，圆锥曲线还可写成统一的极坐标方程
+	\[
+	\rho=\frac{ep}{1-e\cos\theta},
+	\]
+	其中 $p$ 为焦点到相应准线的距离。$e=1$ 时即抛物线，$0<e<1$ 时即椭圆；$e>1$ 时对应双曲线（此时需约定 $\rho$ 可取负值，或只取其中一支）。当 $e$ 从 $0$ 连续增大并越过 $1$ 时，曲线从圆（$e=0$）经椭圆、抛物线变为双曲线——三种曲线只是同一个公式的不同参数。
+	
+	\begin{remark}
+		三种圆锥曲线的光学性质（椭圆的“双焦点反射”、抛物线的“聚焦”、双曲线的“虚焦点反射”）在光学、天文、通信与建筑中无处不在。而解析几何开创的“几何代数化”方法，将在后续的线性代数与微积分中继续发展——曲线与曲面将被更抽象的工具重新审视。
+	\end{remark}
+	
+	\subsection*{3.10.10 二次曲线的判别与分类（选讲）}
+	\label{sec:3.10.10}
+	\addcontentsline{toc}{subsection}{3.10.10 二次曲线的判别与分类（选讲）}
+	
+	圆、椭圆、双曲线、抛物线都是二次曲线，它们统一于一般二次方程
+	\[
+	Ax^2+Bxy+Cy^2+Dx+Ey+F=0.
+	\]
+	\secref{3.10.1}的旋转公式可以消去交叉项 $Bxy$，而量 $B^2-4AC$ 决定曲线的类型。
+	
+	\begin{theorem}[二次曲线的判别]
+		对二次方程 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$（$A,B,C$ 不全为零）：
+		\begin{itemize}
+			\item $B^2-4AC<0$：椭圆型（圆与椭圆，或点、虚椭圆等退化情形）；
+			\item $B^2-4AC=0$：抛物型（抛物线，或平行线、重合线等退化情形）；
+			\item $B^2-4AC>0$：双曲型（双曲线，或相交直线等退化情形）。
+		\end{itemize}
+		量 $B^2-4AC$ 称为二次曲线的\textbf{判别式}。
+	\end{theorem}
+	
+	判别式之所以能作分类标准，是因为它在旋转下保持不变：
+	\[
+	B^2-4AC=B'^2-4A'C'.
+	\]
+	于是可以先用旋转消去交叉项（使 $B'=0$），此时方程呈现 $A'x'^2+C'y'^2+\cdots=0$ 的标准形，类型由 $A'C'$ 的符号一目了然：$A'C'>0$ 为椭圆型，$A'C'<0$ 为双曲型，$A'C'=0$ 为抛物型。
+	
+	\begin{smallexample}
+		判断方程 $xy=1$ 的类型，并用旋转把它化为标准形式。
+		
+		\textbf{解：}这里 $A=0$，$B=1$，$C=0$，判别式
+		\[
+		B^2-4AC=1>0,
+		\]
+		属双曲型。取旋转角 $\theta=45^\circ$（\secref{3.10.1}），得 $x'^2-y'^2=2$——一条等轴双曲线，与判别式给出的类型完全一致。这正是 \secref{3.10.1}留下的伏笔的完整解答。
+	\end{smallexample}
+	
+	\begin{remark}
+		二次曲线的一般理论将在后续的线性代数内容中得到统一：方程的二次部分对应一个对称矩阵，判别式恰是它的行列式，“负、零、正”三种情形正是特征值符号的三种分布。这条线索从解析几何一直通向线性代数中的二次型理论。
+	\end{remark}
+	
+	%==================== 3.11 ====================
+	\section{几何证明方法}
+	\label{sec:3.11}
+	
+	\begin{center}
+		\itshape\large
+		几何题目的困难往往不在计算，而在“从哪里开始”。本节把常用的证明方法整理成一套可以照做的流程：用分析法寻找思路，用综合法书写证明，遇到“不可能”用反证法，遇到“唯一性”用同一法，并附上辅助线的常见套路。
+	\end{center}
+	
+	\subsection*{3.11.1 综合法与分析法}
+	\label{sec:3.11.1}
+	\addcontentsline{toc}{subsection}{3.11.1 综合法与分析法}
+	
+	\begin{definition}[综合法]
+		从已知条件出发，逐步推向结论的证明方法称为\textbf{综合法}，书写形式是“因为……所以……”，由因导果。
+	\end{definition}
+	
+	\begin{definition}[分析法]
+		从结论出发，逐步追问“要证它，只需证什么”，直到归结为已知条件或显然成立的事实——这种逆向寻找思路的方法称为\textbf{分析法}，书写形式是“要证……只需证……”。
+	\end{definition}
+	
+	实际解题的标准姿势是：先用分析法找到思路（执果索因），再用综合法写出证明（由因导果）。
+	
+	\begin{smallexample}
+		在 $\triangle ABC$ 中，$AB=AC$，$BE\perp AC$ 于 $E$，$CF\perp AB$ 于 $F$。证明：$BE=CF$。
+		
+		\textbf{分析（执果索因）：}要证 $BE=CF$，只需证它们所在的两个三角形全等；而 $\triangle ABE$ 与 $\triangle ACF$ 已有 $\angle AEB=\angle AFC=90^\circ$、公共角 $\angle A$ 与 $AB=AC$，恰可用 AAS。
+		
+		\textbf{证明（由因导果）：}在 $\triangle ABE$ 与 $\triangle ACF$ 中，
+		\[
+		\angle AEB=\angle AFC=90^\circ,\qquad \angle A=\angle A,\qquad AB=AC,
+		\]
+		由 AAS 得 $\triangle ABE\cong\triangle ACF$，故 $BE=CF$。
+	\end{smallexample}
+	
+	\subsection*{3.11.2 反证法与同一法}
+	\label{sec:3.11.2}
+	\addcontentsline{toc}{subsection}{3.11.2 反证法与同一法}
+	
+	\begin{definition}[反证法]
+		先假设结论不成立（即否定结论），然后从假设出发推出矛盾（与已知条件、公理或已证定理冲突），从而断定假设错误、原结论成立——这种证明方法称为\textbf{反证法}。
+	\end{definition}
+	
+	\begin{smallexample}
+		证明：两条直线被第三条直线所截，若内错角相等，则这两条直线平行。
+		
+		\textbf{证明（反证）：}设直线 $l_1,l_2$ 被直线 $t$ 所截，内错角 $\angle 1=\angle 2$。假设 $l_1$ 与 $l_2$ 不平行，设它们交于点 $P$。于是 $\angle 1$ 与 $\angle 2$ 中，一个是所得三角形的外角，另一个是与它不相邻的内角。由三角形外角定理（\secref{3.1.3}），外角等于两个不相邻内角之和，从而严格大于其中任何一个内角；这与 $\angle 1=\angle 2$ 矛盾。所以 $l_1\parallel l_2$。
+	\end{smallexample}
+	
+	\begin{definition}[同一法]
+		当命题的条件与结论都具有唯一性时，可以另造一个满足结论的对象，再证明它满足题设条件，从而由唯一性判定它就是所要证明的对象——这种方法称为\textbf{同一法}。
+	\end{definition}
+	
+	\begin{smallexample}
+		证明：三角形两边中点的连线平行于第三边。
+		
+		\textbf{证明（同一法）：}设 $D,E$ 分别是 $AB,AC$ 的中点。过 $D$ 作 $DE'\parallel BC$ 交 $AC$ 于点 $E'$。由平行线分线段成比例（\secref{3.1.5}），
+		\[
+		\frac{AE'}{AC}=\frac{AD}{AB}=\frac{1}{2},
+		\]
+		故 $E'$ 是 $AC$ 的中点。而线段中点是唯一的，所以 $E'$ 与 $E$ 重合，从而 $DE\parallel BC$。
+	\end{smallexample}
+	
+	\subsection*{3.11.3 辅助线的常见策略}
+	\label{sec:3.11.3}
+	\addcontentsline{toc}{subsection}{3.11.3 辅助线的常见策略}
+	
+	恰当的辅助线能把“看不见的关系”变成“看得见的关系”。常用的有：
+	\begin{itemize}
+		\item \textbf{见中线，可倍长}：把中线延长一倍，构造平行四边形或全等三角形；
+		\item \textbf{见角平分线，作垂线或截长补短}：向两边作垂线得到等距，或在长边上截取短边构造全等；
+		\item \textbf{见中垂线，连两端}：连接中垂线上的点到线段两端，得到等腰三角形；
+		\item \textbf{见切线，连半径}：过切点连接半径，得到垂直关系；
+		\item \textbf{见两圆，连心线}：连心线垂直平分公共弦；
+		\item \textbf{欲证比例，作平行}：作平行线构造相似三角形（结合 3.1.5 的平行线比例定理）。
+	\end{itemize}
+	
+	\begin{smallexample}
+		证明：直角三角形斜边上的中线等于斜边的一半。
+		
+		\textbf{证明（倍长中线）：}设 $\angle ACB=90^\circ$，$M$ 是斜边 $AB$ 的中点。延长 $CM$ 到 $D$，使 $MD=CM$。
+		
+		因为 $M$ 同时平分 $AB$ 与 $CD$，所以四边形 $ACBD$ 是平行四边形；又 $\angle ACB=90^\circ$，故它是矩形。矩形的对角线相等，于是
+		\[
+		AB=CD=2CM,
+		\]
+		即 $CM=\frac{1}{2}AB$。
+	\end{smallexample}
+	
+	%==================== 3.12 ====================
+	\section{解几何的四种工具}
+	\label{sec:3.12}
+	
+	\begin{center}
+		\itshape\large
+		同一个几何命题，可以用完全不同的语言来证明。本节把四种主要工具各演示一遍——它们不是孤立的技巧，而是同一种思想（用不变量刻画图形）的四种方言。
+	\end{center}
+	
+	\subsection*{3.12.1 四种工具一览}
+	\label{sec:3.12.1}
+	\addcontentsline{toc}{subsection}{3.12.1 四种工具一览}
+	
+	\begin{itemize}
+		\item \textbf{变换法}：寻找使图形“不动”的对称、旋转、平移或位似，用变换的不变性直接得出结论（\secref{3.1.6}）；
+		\item \textbf{向量法}：把线段、平行、垂直翻译成向量等式与数量积（\secref{3.9}）；
+		\item \textbf{坐标法}：建立坐标系，把图形翻译成方程与代数运算（\secref{3.10}）；
+		\item \textbf{三角法}：用正弦、余弦定理与三角恒等式处理边角关系（\secref{3.2.2}）。
+	\end{itemize}
+	
+	\subsection*{3.12.2 四个经典演示}
+	\label{sec:3.12.2}
+	\addcontentsline{toc}{subsection}{3.12.2 四个经典演示}
+	
+	\paragraph{变换法：平行四边形对角线互相平分}
+	
+	设 $M$ 是对角线 $AC$ 的中点。以 $M$ 为中心作 $180^\circ$ 旋转，它把 $A$ 映到 $C$。
+	
+	中心对称把每条直线映成与它平行的直线：直线 $AB$ 的像经过 $C$ 且平行于 $AB$，即直线 $CD$；直线 $BC$ 的像经过 $A$ 且平行于 $BC$，即直线 $AD$。于是 $B$（直线 $AB$ 与 $BC$ 的交点）的像落在直线 $CD$ 与 $AD$ 的交点 $D$ 上，即 $B$ 的像是 $D$。所以 $M$ 也是 $BD$ 的中点——两条对角线互相平分。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (4,0);
+			\coordinate (C) at (4.8,2);
+			\coordinate (D) at (0.8,2);
+			\coordinate (M) at (2.4,1);
+			\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+			\draw[dashed,blue] (A) -- (C);
+			\draw[dashed,blue] (B) -- (D);
+			\fill[red] (M) circle (0.06) node[below right,font=\small] {$M$};
+			\draw[->,red,thick] (2.4,0.45) arc (-90:90:0.55);
+			\node[red,font=\small] at (3.35,0.9) {$180^\circ$};
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above right] at (C) {$C$};
+			\node[above left] at (D) {$D$};
+		\end{tikzpicture}
+		\caption{变换法示例：平行四边形对角线互相平分（$180^\circ$ 中心对称）。}
+		\label{fig:parallelogram-diagonals}
+	\end{figure}
+	
+	\paragraph{向量法：平行四边形恒等式}
+	
+	\begin{theorem}[平行四边形恒等式]
+		任何平行四边形都满足：两条对角线的平方和等于四条边的平方和，即
+		\[
+		|AC|^2+|BD|^2=|AB|^2+|BC|^2+|CD|^2+|DA|^2=2\bigl(|AB|^2+|AD|^2\bigr).
+		\]
+	\end{theorem}
+	
+	\textbf{证明：}设 $\overrightarrow{AB}=\vec{u}$，$\overrightarrow{AD}=\vec{v}$，则 $\overrightarrow{AC}=\vec{u}+\vec{v}$，$\overrightarrow{BD}=\vec{v}-\vec{u}$。由数量积的运算律，
+	\[
+	|AC|^2+|BD|^2
+	=|\vec{u}+\vec{v}|^2+|\vec{v}-\vec{u}|^2
+	=2|\vec{u}|^2+2|\vec{v}|^2,
+	\]
+		这正是 $2(|AB|^2+|AD|^2)$。
+	
+	\paragraph{坐标法：菱形对角线垂直}
+	
+	设菱形 $ABCD$ 中 $AB=AD=a$。以 $A$ 为原点、$AB$ 所在直线为 $x$ 轴建系，设
+	\[
+	B(a,0),\qquad D(b,c),\qquad C(a+b,c),
+	\]
+	其中 $b^2+c^2=a^2$（因为 $|AD|=a$）。则对角线向量
+	\[
+	\overrightarrow{AC}=(a+b,\,c),\qquad \overrightarrow{BD}=(b-a,\,c).
+	\]
+	它们的数量积
+	\[
+	\overrightarrow{AC}\cdot\overrightarrow{BD}=(a+b)(b-a)+c^2=b^2-a^2+c^2=0,
+	\]
+	故 $AC\perp BD$——菱形的两条对角线互相垂直。
+	
+	\paragraph{三角法：角平分线定理的正弦定理证明}
+	
+	在 $\triangle ABC$ 中，$\angle A$ 的平分线交 $BC$ 于 $D$。分别在 $\triangle ABD$ 与 $\triangle ACD$ 中使用正弦定理：
+	\[
+	\frac{BD}{\sin\angle BAD}=\frac{AB}{\sin\angle ADB},\qquad
+	\frac{DC}{\sin\angle CAD}=\frac{AC}{\sin\angle ADC}.
+	\]
+	因为 $\angle BAD=\angle CAD$，且 $\angle ADB$ 与 $\angle ADC$ 互补、正弦相等，两式相除得
+	\[
+	\frac{BD}{DC}=\frac{AB}{AC},
+	\]
+	这正是 \secref{3.4.4}的内角平分线定理——此处用正弦定理给出了一种干净利落的第二证明。
+	
+	\begin{remark}
+		四种工具没有高下之分，只有顺手与否：结构中藏有对称，首选变换；涉及长度与垂直，首选向量或坐标；涉及边角比例，首选三角。真正的功力在于读完题目就能“闻”出该用哪一件工具——这需要把本节的四个演示亲手复演几遍。
+	\end{remark}
+	
+	%==================== 3.13 ====================
+	\section{空间向量法}
+	\label{sec:3.13}
+	
+	\begin{center}
+		\itshape\large
+		\secref{3.5}处理空间角与距离时，靠的是“作—证—算”的辅助线功夫。本节换一套语言：把空间图形放进坐标系，用向量把角与距离一次性翻译成公式——从此不必再“猜”辅助线藏在哪里。
+	\end{center}
+	
+	\subsection*{3.13.1 建立空间直角坐标系}
+	\label{sec:3.13.1}
+	\addcontentsline{toc}{subsection}{3.13.1 建立空间直角坐标系}
+	
+	当图形中存在三条两两垂直且共点的直线时（如正方体从同一顶点出发的三条棱），就可以以交点为原点、三条直线为坐标轴，建立\textbf{空间直角坐标系}，把每个点写成坐标 $(x,y,z)$，把线段写成向量（\secref{3.9.3}）。此后：
+	\begin{itemize}
+		\item 平行与垂直 $\to$ 向量共线（$\vec{u}=\lambda\vec{v}$）与数量积为零（$\vec{u}\cdot\vec{v}=0$）；
+		\item 角与距离 $\to$ 用下面的公式表直接计算。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2,0);
+			\coordinate (C) at (2.6,0.8);
+			\coordinate (D) at (0.6,0.8);
+			\coordinate (A1) at (0,2);
+			\coordinate (B1) at (2,2);
+			\coordinate (C1) at (2.6,2.8);
+			\coordinate (D1) at (0.6,2.8);
+			\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+			\draw[thick] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+			\draw[thick] (A) -- (A1);
+			\draw[thick] (B) -- (B1);
+			\draw[thick] (C) -- (C1);
+			\draw[thick] (D) -- (D1);
+			\draw[->,red,thick] (A) -- (3.0,0) node[below] {$x$};
+			\draw[->,red,thick] (A) -- (0.9,1.2) node[left] {$y$};
+			\draw[->,red,thick] (A) -- (0,2.9) node[left] {$z$};
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[right] at (C) {$C$};
+			\node[left] at (D) {$D$};
+			\node[above left] at (A1) {$A_1$};
+			\node[anchor=west] at (2.3,2.2) {$B_1$};
+			\node[right] at (C1) {$C_1$};
+			\node[left] at (D1) {$D_1$};
+		\end{tikzpicture}
+		\caption{空间直角坐标系：以长方体为载体建立 $x,y,z$ 轴。}
+		\label{fig:space-coordinates}
+	\end{figure}
+	
+	\subsection*{3.13.2 空间角与距离的向量公式}
+	\label{sec:3.13.2}
+	\addcontentsline{toc}{subsection}{3.13.2 空间角与距离的向量公式}
+	
+	\begin{theorem}[空间角与距离的向量公式]
+		设两条直线的方向向量分别为 $\vec{u},\vec{v}$，平面 $\alpha$ 的法向量为 $\vec{n}$，则
+		\begin{itemize}
+			\item \textbf{异面直线所成角} $\theta$：$\cos\theta=\dfrac{|\vec{u}\cdot\vec{v}|}{|\vec{u}|\,|\vec{v}|}$；
+			\item \textbf{直线与平面所成角} $\theta$：$\sin\theta=\dfrac{|\vec{u}\cdot\vec{n}|}{|\vec{u}|\,|\vec{n}|}$（注意用的是正弦）；
+			\item \textbf{二面角} $\theta$：设两个半平面的法向量为 $\vec{n}_1,\vec{n}_2$，先算 $\cos\langle\vec{n}_1,\vec{n}_2\rangle$，再结合图形判断二面角与它相等还是互补；
+			\item \textbf{点到平面的距离}：设 $A$ 为平面 $\alpha$ 内一点，则 $d=\dfrac{|\overrightarrow{AP}\cdot\vec{n}|}{|\vec{n}|}$。
+		\end{itemize}
+	\end{theorem}
+	
+	求平面法向量的方法：设 $\vec{n}=(x,y,z)$，令它同时垂直于平面内两个不共线的向量，得到两个方程，任取一组非零解即可（解的缩放不影响结果）。
+	
+	\subsection*{3.13.3 综合例题}
+	\label{sec:3.13.3}
+	\addcontentsline{toc}{subsection}{3.13.3 综合例题}
+	
+	\begin{smallexample}
+		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，以 $A$ 为原点，以 $\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AA_1}$ 为 $x,y,z$ 轴方向建系。求：
+		（1）异面直线 $A_1B$ 与 $B_1C$ 所成的角；
+		（2）点 $A_1$ 到平面 $BDC_1$ 的距离；
+		（3）二面角 $A_1$-$BD$-$A$ 的大小。
+		
+		\textbf{解：}各顶点坐标为 $A(0,0,0)$，$B(1,0,0)$，$C(1,1,0)$，$D(0,1,0)$，$A_1(0,0,1)$，$B_1(1,0,1)$，$C_1(1,1,1)$。
+		
+		（1）$\overrightarrow{A_1B}=(1,0,-1)$，$\overrightarrow{B_1C}=(0,1,-1)$。于是
+		\[
+		\cos\theta=\frac{|(1,0,-1)\cdot(0,1,-1)|}{\sqrt{2}\times\sqrt{2}}=\frac{1}{2},
+		\]
+		故异面直线 $A_1B$ 与 $B_1C$ 所成的角为 $60^\circ$。
+		
+		（2）平面 $BDC_1$ 内，$\overrightarrow{BD}=(-1,1,0)$，$\overrightarrow{BC_1}=(0,1,1)$。设法向量 $\vec{n}=(x,y,z)$，由
+		\[
+		-x+y=0,\qquad y+z=0
+		\]
+		取 $x=y=1$，得 $\vec{n}=(1,1,-1)$，平面方程为 $x+y-z=1$。故
+		\[
+		d=\frac{|\overrightarrow{BA_1}\cdot\vec{n}|}{|\vec{n}|}
+		=\frac{|(-1,0,1)\cdot(1,1,-1)|}{\sqrt{3}}
+		=\frac{2}{\sqrt{3}}=\frac{2\sqrt{3}}{3}.
+		\]
+		（3）平面 $ABD$ 的法向量 $\vec{n}_1=(0,0,1)$。对平面 $A_1BD$，由 $\vec{n}_2\cdot\overrightarrow{BA_1}=0$ 与 $\vec{n}_2\cdot\overrightarrow{BD}=0$ 得 $-x+z=0$、$-x+y=0$，取 $\vec{n}_2=(1,1,1)$。于是
+		\[
+		\cos\langle\vec{n}_1,\vec{n}_2\rangle=\frac{1}{\sqrt{3}},
+		\]
+		结合图形知该二面角为锐角，故所求二面角为 $\arccos\frac{\sqrt{3}}{3}\approx 54.7^\circ$，与 \secref{3.5.4}用几何方法算得的 $\arctan\sqrt{2}$ 完全一致。
+	\end{smallexample}
+	
+	\begin{remark}
+		空间向量法的威力在于“不需要灵感”：建系、算坐标、代公式，三步到位。代价是计算量——所以聪明的做法是先用几何眼光看清结构，写清坐标后再用向量收尾。
+	\end{remark}
+	
+	%==================== 3.14 ====================
+	\section{经典定理选讲}
+	\label{sec:3.14}
+	
+	\begin{center}
+		\itshape\large
+		平面几何有三件“精密工具”：梅涅劳斯定理判定三点共线，塞瓦定理判定三线共点，斯特瓦尔特定理计算分割线段的长度。本节把它们集中介绍，并各配一个典型应用。
+	\end{center}
+	
+	\subsection*{3.14.1 梅涅劳斯定理（共线判定）}
+	\label{sec:3.14.1}
+	\addcontentsline{toc}{subsection}{3.14.1 梅涅劳斯定理（共线判定）}
+	
+	\begin{theorem}[梅涅劳斯定理]
+		设直线 $l$ 与 $\triangle ABC$ 的三边 $BC,CA,AB$（或其延长线）分别交于点 $D,E,F$，则
+		\[
+		\boxed{\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB}=1}
+		\]
+		（线段按有向线段理解：点位于边的延长线上时相应线段取负值）。
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2.5,0);
+			\coordinate (C) at (0,2.5);
+			\coordinate (D) at (1.25,1.25);
+			\coordinate (E) at (0,1.667);
+			\coordinate (F) at (5,0);
+			\draw[thick] (A) -- (B) -- (C) -- cycle;
+			\draw[thick,blue] (F) -- (-0.35,1.78);
+			\fill (D) circle (0.05) node[above right,font=\small] {$D$};
+			\fill (E) circle (0.05) node[left,font=\small] {$E$};
+			\fill (F) circle (0.05) node[below right,font=\small] {$F$};
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above] at (C) {$C$};
+		\end{tikzpicture}
+		\caption{梅涅劳斯定理：直线截三角形三边所在直线于 $D,E,F$。}
+		\label{fig:menelaus}
+	\end{figure}
+	
+	\begin{smallexample}
+		在 $\triangle ABC$ 中，$D$ 是 $BC$ 的中点，$E$ 在 $CA$ 上且 $CE:EA=1:2$，直线 $DE$ 与 $AB$ 的延长线交于点 $F$。求 $AF:FB$。
+		
+		\textbf{解：}对 $\triangle ABC$ 与截线 $F$-$D$-$E$ 使用梅涅劳斯定理：
+		\[
+		\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB}=1,
+		\]
+		即 $1\times\frac{1}{2}\times\frac{AF}{FB}=1$，故 $AF:FB=2:1$。
+	\end{smallexample}
+	
+	\subsection*{3.14.2 塞瓦定理（共点判定）}
+	\label{sec:3.14.2}
+	\addcontentsline{toc}{subsection}{3.14.2 塞瓦定理（共点判定）}
+	
+	\begin{theorem}[塞瓦定理]
+		设 $D,E,F$ 分别是 $\triangle ABC$ 三边 $BC,CA,AB$ 上的点，则直线 $AD,BE,CF$ 交于一点的充要条件是
+		\[
+		\boxed{\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB}=1}.
+		\]
+	\end{theorem}
+	
+	\begin{smallexample}
+		用塞瓦定理重新证明：三角形的三条角平分线交于一点。
+		
+		\textbf{证明：}设 $AD,BE,CF$ 分别是 $\angle A,\angle B,\angle C$ 的平分线。由内角平分线定理（\secref{3.4.4}），
+		\[
+		\frac{BD}{DC}=\frac{AB}{AC},\qquad
+		\frac{CE}{EA}=\frac{BC}{BA},\qquad
+		\frac{AF}{FB}=\frac{CA}{CB}.
+		\]
+		三式相乘，右边 $=\frac{AB}{AC}\cdot\frac{BC}{BA}\cdot\frac{CA}{CB}=1$，故 $AD,BE,CF$ 交于一点——这正是 \secref{3.1.7}所述的内心 $I$。
+	\end{smallexample}
+	
+	\subsection*{3.14.3 斯特瓦尔特定理（长度计算）}
+	\label{sec:3.14.3}
+	\addcontentsline{toc}{subsection}{3.14.3 斯特瓦尔特定理（长度计算）}
+	
+	\begin{theorem}[斯特瓦尔特定理]
+		设 $D$ 是 $\triangle ABC$ 的边 $BC$ 上一点，$BD=m$，$DC=n$，$AD=d$，且 $BC=a$，$CA=b$，$AB=c$，则
+		\[
+		\boxed{b^2m+c^2n=a(d^2+mn)}.
+		\]
+	\end{theorem}
+	
+	\begin{smallexample}
+		用斯特瓦尔特定理推导三角形的中线长公式。
+		
+		\textbf{解：}取 $D$ 为 $BC$ 的中点，则 $m=n=\frac{a}{2}$，$d$ 即中线长 $m_a$。代入定理：
+		\[
+		b^2\cdot\frac{a}{2}+c^2\cdot\frac{a}{2}
+		=a\left(m_a^2+\frac{a^2}{4}\right),
+		\]
+		两边约去 $a$，得 $\frac{b^2+c^2}{2}=m_a^2+\frac{a^2}{4}$，即
+		\[
+		m_a^2=\frac{2b^2+2c^2-a^2}{4}.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		三个定理可以互相配合：用斯特瓦尔特定理结合角平分线定理，可以推出角平分线长公式 $t_a^2=bc\left[1-\frac{a^2}{(b+c)^2}\right]$；用梅涅劳斯定理可以给出塞瓦定理的一个证明。有兴趣的读者不妨把它们串起来当作练习。
+	\end{remark}
+	
+	%==================== 3.15 ====================
+	\section{微分几何初步}
+	\label{sec:3.15}
+	
+	\begin{center}
+		\itshape\large
+		几何的最后一个问题是：如何用微积分“测量弯曲”？本节是微分几何的入口——它将把 \secref{3.9}的向量工具与\chapref{6}的微积分工具合流，去刻画曲线与曲面在每一点处弯曲的程度。
+	\end{center}
+	
+	\subsection*{3.15.1 从“直线与圆”到“曲率”}
+	\label{sec:3.15.1}
+	\addcontentsline{toc}{subsection}{3.15.1 从“直线与圆”到“曲率”}
+	
+	直线是“不弯曲”的曲线，圆是“均匀弯曲”的曲线。怎样度量一般曲线的弯曲程度？答案藏在圆的半径里：圆越大，弯曲越平缓；圆越小，弯曲越剧烈。于是用“局部最贴合的圆”的半径的倒数来定义\textbf{曲率}。
+	
+	\begin{definition}[曲率（直观版）]
+		曲线在某点处的\textbf{曲率} $k$ 等于该点处“最贴合圆”（曲率圆）半径 $R$ 的倒数：
+		\[
+		k=\frac{1}{R}.
+		\]
+		直线的曲率处处为 $0$；半径 $R$ 的圆曲率处处为 $\frac{1}{R}$。
+	\end{definition}
+	
+	\subsection*{3.15.2 曲线的参数化与弧长}
+	\label{sec:3.15.2}
+	\addcontentsline{toc}{subsection}{3.15.2 曲线的参数化与弧长}
+	
+	先把“曲线”变成可以计算的函数。\secref{3.10}的参数方程在这里升级为向量值函数：
+	\[
+		\vec{r}(t) = \bigl(x(t),\; y(t),\; z(t)\bigr),
+	\]
+	当 $t$ 变化时，点 $\vec{r}(t)$ 划出空间中的曲线（平面曲线是 $z(t) \equiv 0$ 的特例）。本节要用到导数的计算与向量的叉积——分别见\chapref{6}与 \secref{3.9.5}。按本书的排列顺序，它们出现在本节之后；未读到的读者不妨先读 3.15.1 的直观部分，学完相关章节后再回读——这正是本节当初以“预告”形式出现的原因。
+	
+	\begin{definition}[切向量与速率]
+		对参数曲线 $\vec{r}(t)$，导数
+		\[
+			\vec{r}'(t) = \bigl(x'(t),\; y'(t),\; z'(t)\bigr)
+		\]
+		称为曲线的\textbf{切向量}（它总指向曲线前进的方向），其长度 $|\vec{r}'(t)|$ 称为\textbf{速率}。
+	\end{definition}
+	
+	描述曲线前进的“里程”，就有了弧长的概念：从起点到时刻 $t$ 走过的一段路程，是速率对时间的累积（积分，\chapref{8}）：
+	\[
+		s(t) = \int_{t_0}^{t} |\vec{r}'(u)|\,\mathrm{d}u,
+		\qquad \text{微元形式：} \quad \mathrm{d}s = |\vec{r}'(t)|\,\mathrm{d}t.
+	\]
+	用弧长 $s$ 作为参数（自然参数）时，曲线以“单位速率”被重新描述：$|\mathrm{d}\vec{r}/\mathrm{d}s| = 1$——很多微分几何公式在自然参数下最简洁，下面的曲率定义就是如此。
+	
+	\begin{smallexample}
+		求圆柱螺线 $\vec{r}(t) = (a\cos t,\; a\sin t,\; bt)$ 的速率与弧长（从 $t = 0$ 起计时）。
+		
+		\textbf{解：} $\vec{r}'(t) = (-a\sin t,\; a\cos t,\; b)$，故
+		\[
+			|\vec{r}'(t)| = \sqrt{a^2\sin^2 t + a^2\cos^2 t + b^2} = \sqrt{a^2+b^2}
+		\]
+		是常数——螺线以匀速前进；弧长为 $s = t\sqrt{a^2+b^2}$。
+	\end{smallexample}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[thick] (0,0) ellipse (1.2 and 0.35);
+			\draw[thick] (0,3) ellipse (1.2 and 0.35);
+			\draw[thick] (-1.2,0) -- (-1.2,3);
+			\draw[thick] (1.2,0) -- (1.2,3);
+			\draw[red,thick] plot[domain=0:720,samples=200] ({1.2*sin(\x)}, {0.35*cos(\x) + \x/240});
+			\node[red,right,font=\small] at (1.15,2.3) {圆柱螺线};
+		\end{tikzpicture}
+		\caption{圆柱螺线：等曲率、等挠率的空间曲线——它是一根“匀速旋转、匀速上升”的轨迹，本节将把它彻底算清楚。}
+		\label{fig:helix}
+	\end{figure}
+	
+	\subsection*{3.15.3 曲率：从直观到公式}
+	\label{sec:3.15.3}
+	\addcontentsline{toc}{subsection}{3.15.3 曲率：从直观到公式}
+	
+	3.15.1 用“最贴合圆”直观地定义了曲率。现在用导数把它精确化：曲率是\textbf{切向量方向随弧长的变化率}。
+	
+	\begin{definition}[曲率]
+		设曲线以弧长为参数，$\vec{T} = \dfrac{\mathrm{d}\vec{r}}{\mathrm{d}s}$ 是单位切向量，定义曲线的曲率为
+		\[
+			\kappa = \left|\frac{\mathrm{d}\vec{T}}{\mathrm{d}s}\right|.
+		\]
+	\end{definition}
+	
+	用它验证直观定义：半径 $R$ 的圆转一圈，切向量恰好转过 $2\pi$，而弧长为 $2\pi R$，故
+	\[
+		\kappa = \frac{2\pi}{2\pi R} = \frac{1}{R},
+	\]
+	与“最贴合圆半径的倒数”完全一致；直线的切向量方向不变，$\kappa = 0$。
+	
+	\begin{theorem}[曲率的计算公式]
+		对一般参数曲线，
+		\[
+			\kappa = \frac{|\vec{r}'(t) \times \vec{r}''(t)|}{|\vec{r}'(t)|^{3}};
+		\]
+		对平面曲线 $y = f(x)$，它退化为
+		\[
+			\kappa = \frac{|y''|}{\left(1 + (y')^2\right)^{3/2}}.
+		\]
+	\end{theorem}
+	
+	第二个公式正是 \secref{6.5.7}的曲率公式——同一件事的两次推导（微分几何从定义出发、微积分从导数计算出发），在这里互验。
+	
+	\begin{smallexample}
+		求圆柱螺线的曲率。
+		
+		\textbf{解：} 由 $\vec{r}' = (-a\sin t,\; a\cos t,\; b)$、$\vec{r}'' = (-a\cos t,\; -a\sin t,\; 0)$，先算叉积：
+		\[
+			\vec{r}' \times \vec{r}'' = (ab\sin t,\; -ab\cos t,\; a^2),
+			\qquad |\vec{r}' \times \vec{r}''| = a\sqrt{a^2+b^2},
+		\]
+		于是
+		\[
+			\kappa = \frac{a\sqrt{a^2+b^2}}{\left(\sqrt{a^2+b^2}\right)^{3}} = \frac{a}{a^2+b^2}
+		\]
+		——是常数！螺线各处的弯曲程度完全相同。
+	\end{smallexample}
+	
+	\subsection*{3.15.4 挠率与 Frenet 标架}
+	\label{sec:3.15.4}
+	\addcontentsline{toc}{subsection}{3.15.4 挠率与 Frenet 标架}
+	
+	曲率描述曲线“弯”的程度；但空间曲线还会“扭”——不断离开当前的平面。为了同时度量弯曲与扭转，我们在曲线上建立一套“随行”的坐标系。
+	
+	\begin{definition}[Frenet 标架]
+		在曲线的每一点取三个两两垂直的单位向量：
+		\[
+			\vec{T} = \frac{\vec{r}'}{|\vec{r}'|}\ (\text{单位切向量}), \qquad
+			\vec{N} = \frac{\vec{T}'}{|\vec{T}'|}\ (\text{主法向量}),
+		\]
+		\[
+			\vec{B} = \vec{T} \times \vec{N}\ (\text{副法向量}).
+		\]
+		它们构成沿曲线移动的“活动坐标系”，称为 \textbf{Frenet 标架}；由 $\vec{T}$ 与 $\vec{N}$ 张成的平面称为\textbf{密切平面}，曲线在其上“瞬时摆动”。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.1,>=Stealth]
+			\draw[gray!40,->] (-0.2,0) -- (3.3,0);
+			\draw[gray!40,->] (0,-0.3) -- (0,2.6);
+			\draw[blue,thick,domain=0.2:3.0,samples=60] plot (\x, {0.35*\x*\x});
+			\coordinate (P) at (1.8,1.134);
+			\fill (P) circle (0.055) node[below right,font=\small] {$P$};
+			\draw[->,very thick,red] (P) -- (2.55,2.074) node[above right,font=\small] {$\vec{T}$};
+			\draw[->,very thick,green!60!black] (P) -- (0.94,1.818) node[above left,font=\small] {$\vec{N}$};
+			\draw[->,thick,orange,dashed] (P) -- (2.3,0.55) node[right,font=\small] {$\vec{B}$};
+		\end{tikzpicture}
+		\caption{Frenet 标架：$\vec{T}$ 切向量、$\vec{N}$ 主法向量（指向弯曲内侧）、$\vec{B} = \vec{T}\times\vec{N}$ 副法向量（垂直于密切平面，图中以虚线示意）；三者两两正交，构成随曲线移动的活动坐标系。}
+		\label{fig:frenet}
+	\end{figure}
+	
+	\begin{definition}[挠率]
+		称副法向量的“转动速度”为曲线的\textbf{挠率}：
+		\[
+			\tau = -\frac{\mathrm{d}\vec{B}}{\mathrm{d}s}\cdot\vec{N},
+			\qquad
+			\text{等价计算公式：} \quad
+			\tau = \frac{(\vec{r}' \times \vec{r}'')\cdot\vec{r}'''}{|\vec{r}' \times \vec{r}''|^{2}}.
+		\]
+	\end{definition}
+	
+	挠率度量曲线“拧麻花”的快慢：平面曲线的 $\vec{B}$ 方向恒定，挠率恒为 $0$；曲线扭得越厉害，$|\tau|$ 越大。曲率与挠率联合控制着标架的变化——这就是微分几何著名的 Frenet 公式：
+	\[
+		\frac{\mathrm{d}\vec{T}}{\mathrm{d}s} = \kappa\vec{N}, \qquad
+		\frac{\mathrm{d}\vec{N}}{\mathrm{d}s} = -\kappa\vec{T} + \tau\vec{B}, \qquad
+		\frac{\mathrm{d}\vec{B}}{\mathrm{d}s} = -\tau\vec{N}.
+	\]
+	它说：标架的一切变化都由 $\kappa$ 与 $\tau$ 两个数决定。因此“曲线论基本定理”断言：曲率与挠率这两张函数完全决定一条空间曲线的形状（不计其在空间中的位置与朝向）。
+	
+	\begin{smallexample}
+		求圆柱螺线的挠率。
+		
+		\textbf{解：} 前已算得 $\vec{r}' \times \vec{r}'' = (ab\sin t,\; -ab\cos t,\; a^2)$，$|\vec{r}' \times \vec{r}''|^2 = a^2(a^2+b^2)$；又 $\vec{r}''' = (a\sin t,\; -a\cos t,\; 0)$，于是
+		\[
+			(\vec{r}' \times \vec{r}'')\cdot\vec{r}''' = a^2b(\sin^2 t + \cos^2 t) = a^2b,
+		\]
+		\[
+			\tau = \frac{a^2b}{a^2(a^2+b^2)} = \frac{b}{a^2+b^2}
+		\]
+		——同样是常数。
+	\end{smallexample}
+	
+	\subsection*{3.15.5 等曲率、等挠率：圆柱螺线的身份}
+	\label{sec:3.15.5}
+	\addcontentsline{toc}{subsection}{3.15.5 等曲率、等挠率：圆柱螺线的身份}
+	
+	把两个结果并列：
+	\[
+		\kappa = \frac{a}{a^2+b^2}, \qquad \tau = \frac{b}{a^2+b^2}.
+	\]
+	圆柱螺线的曲率与挠率处处为常数——这正是当初预告中所说的“等曲率、等挠率的曲线”。特殊情形一一验证：
+	
+	\begin{itemize}
+		\item $b = 0$：螺线退化为半径 $a$ 的圆，$\kappa = \frac{1}{a}$、$\tau = 0$——圆是平面曲线，与直觉一致；
+		\item $a \to 0$：螺线“塌缩”为直线，$\kappa \to 0$——直线的曲率为零。
+	\end{itemize}
+	
+	反过来，微分几何中还有一个漂亮的反向定理（Lancret 定理的特例）：\textbf{曲率与挠率都是常数的空间曲线，只能是圆柱螺线}。也就是说，“均匀弯曲 + 均匀扭转”的唯一实现就是螺线——DNA 的双螺旋、弹簧、盘山公路、螺旋楼梯，都是它换了尺寸与位置的样子。
+	
+	\subsection*{3.15.6 曲面初览：高斯曲率}
+	\label{sec:3.15.6}
+	\addcontentsline{toc}{subsection}{3.15.6 曲面初览：高斯曲率}
+	
+	从曲线到曲面，方法再次升级：曲面用两个参数描述
+	\[
+		\vec{r}(u,v) = \bigl(x(u,v),\; y(u,v),\; z(u,v)\bigr),
+	\]
+	固定一个参数、变动另一个，得到曲面上两族坐标曲线；两个方向的切向量叉积给出法向量
+	\[
+		\vec{n} = \frac{\vec{r}_u \times \vec{r}_v}{|\vec{r}_u \times \vec{r}_v|}.
+	\]
+	这与 \secref{6.6.3}的切平面完全接轨——那里的偏导数与全微分，在这里加上叉积，就搭起了曲面上的坐标系。
+	
+	曲面的弯曲比曲线复杂：不同方向的弯曲程度可以不同。高斯找到了一个“折中的总账”——\textbf{高斯曲率} $K$，它的符号决定了曲面局部的形状类型：
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[view={125}{28}, width=5.0cm, height=4.0cm,
+				axis lines=center, ticks=none,
+				title={\small 球面局部：$K>0$}]
+				\addplot3[surf, domain=-1:1, samples=11, opacity=0.6,
+					faceted color=blue!50, draw=blue!50] {1-0.5*(x^2+y^2)};
+			\end{axis}
+		\end{tikzpicture}
+		\hspace{0.12cm}
+		\begin{tikzpicture}
+			\begin{axis}[view={125}{28}, width=5.0cm, height=4.0cm,
+				axis lines=center, ticks=none,
+				title={\small 平面：$K=0$}]
+				\addplot3[surf, domain=-1:1, samples=11, opacity=0.6,
+					faceted color=gray!70, draw=gray!70] {0.45*x+0.2};
+			\end{axis}
+		\end{tikzpicture}
+		\hspace{0.12cm}
+		\begin{tikzpicture}
+			\begin{axis}[view={125}{28}, width=5.0cm, height=4.0cm,
+				axis lines=center, ticks=none,
+				title={\small 鞍面：$K<0$}]
+				\addplot3[surf, domain=-1:1, samples=11, opacity=0.6,
+					faceted color=red!50, draw=red!50] {0.6*(x^2-y^2)};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{高斯曲率的三种符号：球面型（$K>0$，各方向同向弯曲）、平面型（$K=0$，可展曲面）、鞍面型（$K<0$，两个方向弯曲相反）。}
+		\label{fig:gauss-curvature}
+	\end{figure}
+	
+	\begin{itemize}
+		\item \textbf{$K > 0$}：球面、椭球面——朝各个方向都朝同一侧弯曲；
+		\item \textbf{$K = 0$}：平面、柱面、圆锥面——“可展曲面”，能由平面纸卷成而无需拉伸；
+		\item \textbf{$K < 0$}：马鞍面（双曲抛物面）——两个方向朝相反侧弯曲。
+	\end{itemize}
+	
+	高斯的天才发现——\textbf{绝妙定理}：$K$ 只依赖曲面自身的度量（如何在曲面上量长度与角度），与它怎样摆放在空间中无关。用一张纸可以卷成圆柱面、圆锥面（$K = 0$ 保持不变），却无论如何折不出一个完整的球面（$K > 0$）——这为地图制图学“球面地图必然变形”的古老难题给出了根本解释。
+	
+	\begin{remark}
+		回望 3.15.1：“曲率是局部最贴合圆半径的倒数”曾经只是一个直观说法；现在它有了精确公式（3.15.3），并能与挠率一起完全刻画一条空间曲线（3.15.4--3.15.5）；曲面一侧的大门也由高斯曲率正式打开（3.15.6）。当初的“预告”到此全部兑现：3.9 的向量、3.10 的坐标、\chapref{4}的线性代数（活动坐标系与正交）与\chapref{6}的微积分（导数与参数方程）在这里汇成一股。完整的微分几何（第一、第二基本形式、测地线、曲面的内蕴几何）已是专门课程的内容；但“用微积分测量弯曲”这条路，你已经走通了入口。
+	\end{remark}
+	
+%==================== 3.16 ====================
+\section{非欧几何：当平行公设“翻车”}
+\label{sec:3.16}
+
+两千年来，《几何原本》的前四条公设都让人心服口服，唯独第五条“平行公设”像个客人——它其实是一条关于“无限远处”的断言。历代数学家试图把它从其余公设推出来，全部失败；十九世纪，高斯、罗巴切夫斯基与波尔约几乎同时意识到：\textbf{否定它，反而得到一门同样自洽的几何}。
+
+\subsection*{3.16.1 平行公设两千年}
+\label{sec:3.16.1}
+\addcontentsline{toc}{subsection}{3.16.1 平行公设两千年}
+
+\begin{itemize}
+	\item \textbf{欧氏版本}：过直线外一点，\emph{恰有}一条平行线；
+	\item \textbf{罗巴切夫斯基版本}：过直线外一点，有\emph{无穷多条}不相交的直线；
+	\item \textbf{黎曼版本}：过直线外一点，\emph{一条也没有}（任何两条“直线”都相交）。
+\end{itemize}
+
+三句话都可以“自洽”——差别只在空间本身的“弯曲方式”。公理不再是“天经地义的真理”，而是定义一种几何的“约定”。
+
+\subsection*{3.16.2 双曲世界与庞加莱圆盘}
+\label{sec:3.16.2}
+\addcontentsline{toc}{subsection}{3.16.2 双曲世界与庞加莱圆盘}
+
+如何“看见”无穷多条平行线？把双曲平面装进一个圆盘（\textbf{庞加莱圆盘模型}）：圆内的点代表双曲点，“直线”是垂直于边界的圆弧；边界上任意一点都在“无穷远”，所以弧线看上去逼近边界、却永远到不了——这正是无穷多条“平行线”的舞台（图 3.56）。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!60,thick] (0,0) circle (2.0);
+	    \draw[blue!70!black,thick] (-1.85,-0.75) .. controls (0,-1.15) .. (1.85,-0.75);
+	    \node[blue!70!black,font=\small] at (1.95,-1.2) {给定“直线”};
+	    \fill[red!70!black] (0,0.75) circle (0.06) node[above right,font=\small] {$P$};
+	    \draw[red!60!black] (-1.9,0.05) .. controls (-0.7,0.983) and (0.7,0.983) .. (1.9,0.05);
+	    \draw[red!60!black] (-1.95,0.55) .. controls (-0.8,0.82) and (0.8,0.82) .. (1.95,0.55);
+	    \draw[red!60!black] (-1.5,1.05) .. controls (-0.6,0.65) and (0.6,0.65) .. (1.5,1.05);
+	    \node[red!60!black,font=\small] at (-1.35,1.55) {无穷多条过 $P$ 的“平行线”};
+	    \node[font=\small] at (0,-2.45) {庞加莱圆盘：圆内是双曲平面，边界在“无穷远”};
+	\end{tikzpicture}
+	\caption{庞加莱圆盘：红色的三条弧都经过 $P$、都不与蓝色“直线”相交——在双曲世界里，它们全是它的平行线。}
+	\label{fig:poincare}
+\end{figure}
+
+\subsection*{3.16.3 双曲世界的三条“惊人定律”}
+\label{sec:3.16.3}
+\addcontentsline{toc}{subsection}{3.16.3 双曲世界的三条“惊人定律”}
+
+一旦放弃第五公设，双曲几何会立刻长出一批“反常识”的定理——每一条都精确、可证，只是与欧氏直觉冲突：
+
+\begin{itemize}
+	\item \textbf{三角形内角和小于 $180^\circ$}，而且缺口是真实的：内角和越小，三角形越大——这个缺口称为\textbf{角亏}；
+	\item \textbf{面积被角亏锁死}：在单位曲率下，$S=\pi-\theta_1-\theta_2-\theta_3$——三角形不能无限大，面积有绝对上限 $\pi$；
+	\item \textbf{只有“全等”，没有“相似”}：两个三角形的三个角分别相等时，它们必全等。
+\end{itemize}
+
+\begin{smallexample}
+	解释：为什么双曲世界容不下“相似三角形”？
+
+	\textbf{解：} 设两个三角形三角对应相等、边长成比例 $k$。角相等意味着角亏相等，由“面积被角亏锁死”知两者面积相等；而按比例放缩会把面积乘 $k^2$，于是 $k^2=1$，即 $k=1$——只能全等。尺度被几何本身“钉死”，放缩不再是自由操作。
+\end{smallexample}
+
+\subsection*{3.16.4 从罗巴切夫斯基到爱因斯坦}
+\label{sec:3.16.4}
+\addcontentsline{toc}{subsection}{3.16.4 从罗巴切夫斯基到爱因斯坦}
+
+让“空间可以弯曲”从数学奇观变成物理现实，中间站着一位巨人——黎曼。他把几何从“定义在空间里的图形”升级为“空间自身的度量”：每条曲线都有长度、每个小区域都有曲率（\secref{3.15} 的高斯曲率被推广到高维）。在他的描述里，欧氏、双曲、椭圆三种几何只是同一个框架在不同曲率下的三张面孔。
+
+再往后一步，就是物理：广义相对论把引力解释为\textbf{时空的弯曲}。行星绕着太阳转，不是因为被一只看不见的手拉扯，而是在太阳周围弯曲的时空里，沿着最直的路径滑行——而“最直”依旧由几何的度量独自决定。你在 \secref{3.15} 里用高斯曲率称量过的“弯曲”，在这里第一次称量了一整个宇宙。
+
+\begin{remark}
+	非欧几何的意义远超几何本身：它宣告“公理不是真理，而是约定”（庞加莱语），开启了现代数学的结构主义（\chapref{5}）；而“空间可以弯曲”这一念头，六十年后被广义相对论采纳——引力，就是时空的曲率。\secref{3.15} 的高斯曲率由此获得宇宙尺度的意义：我们脚下的空间，未必是平的。
+\end{remark}
+
+	\section*{附：欧拉多面体公式——从一次惊奇的发现到拓扑学的诞生}
+	\addcontentsline{toc}{section}{附：欧拉多面体公式——从一次惊奇的发现到拓扑学的诞生}
+	
+	\begin{center}
+		\itshape\large
+		为什么任何一个简单多面体的顶点数 $V$、棱数 $E$ 和面数 $F$，永远满足 $V - E + F = 2$？这个公式看似简单，背后却隐藏着几何学最深刻的革命——它不关心长度和角度，只关心“连接结构”。本附录将追溯这个公式的发现历程，并给出一个“动动手就能懂”的证明。
+	\end{center}
+	
+	\subsection*{一、意外的规律：欧拉的发现}
+	\addcontentsline{toc}{subsection}{一、意外的规律：欧拉的发现}
+	
+	1740年代，欧拉正忙于为普鲁士国王腓特烈大帝编写科学教材。他手中有一大堆多面体的数据：正方体（8个顶点，12条棱，6个面）、四面体（4，6，4）、八面体（6，12，8）……。一天，他偶然把这几组数字排在一起，发现了一个奇怪的规律：把顶点数和面数相加，再减去棱数，结果居然总是2！
+	
+	\[
+	8 + 6 - 12 = 2,\qquad 4 + 4 - 6 = 2,\qquad 6 + 8 - 12 = 2.
+	\]
+	
+	这让他十分震惊：这些多面体的大小、形状完全不同，但这个组合数却恒为2。难道它背后隐藏着某种不受形变影响的“刚性”结构？
+	
+	1750年11月，欧拉在写给哥德巴赫的信中首次透露了这一猜想。两年后（1752年），他发表了两篇论文，正式陈述并试图证明：对于任何“没有洞”的凸多面体，总有 $V - E + F = 2$。这在当时是一个全新的思维方式——以前的几何学家都在研究长度、面积、角度，而欧拉却找到了一个\textbf{只和“数目”有关的不变量}。
+	
+	\textbf{一点小花絮}：笛卡尔早在1630年左右就在一本未公开的笔记里写过一个等价的命题，但那份手稿尘封了200多年，直到19世纪才被发现并出版。所以，尽管灵感可能先出现在笛卡尔的笔下，但数学界仍公认欧拉是第一个将其系统阐述并公之于众的人。
+	
+	\subsection*{二、定理陈述与验证}
+	\addcontentsline{toc}{subsection}{二、定理陈述与验证}
+	
+	\begin{definition}[简单多面体]
+		如果一个多面体的表面可以经过连续变形（不允许撕裂或粘合）变成一个球面，则称该多面体为\textbf{简单多面体}。凸多面体均属于简单多面体。
+	\end{definition}
+	
+	\begin{theorem}[欧拉多面体公式]
+		对于任意简单多面体，设其顶点数为 $V$，棱数为 $E$，面数为 $F$，则恒有
+		\[
+		\boxed{V - E + F = 2}.
+		\]
+	\end{theorem}
+	
+	在进入证明之前，先以几个熟悉的多面体验证该公式的正确性。
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.6}
+		\begin{tabular}{c|c|c|c|c}
+			多面体 & 顶点数 $V$ & 棱数 $E$ & 面数 $F$ & $V - E + F$ \\
+			\hline
+			正四面体 & $4$ & $6$ & $4$ & $2$ \\
+			正方体 & $8$ & $12$ & $6$ & $2$ \\
+			正八面体 & $6$ & $12$ & $8$ & $2$ \\
+			正十二面体 & $20$ & $30$ & $12$ & $2$ \\
+			正二十面体 & $12$ & $30$ & $20$ & $2$ \\
+			四棱锥 & $5$ & $8$ & $5$ & $2$
+		\end{tabular}
+	\end{center}
+	
+	无一例外，全部满足 $V - E + F = 2$。这个公式与多面体的具体大小、棱长、角度毫无关系，只与它的“组合结构”有关——这正是拓扑学思想的萌芽。
+	
+	\subsection*{三、为什么总是2？——柯西的“拆网”证明}
+	\addcontentsline{toc}{subsection}{三、为什么总是2？——柯西的“拆网”证明}
+	
+	欧拉自己的证明比较繁琐，而且还存在一个当时未被发现的漏洞。真正简洁、严谨且直观的证明，来自法国数学家柯西（1813年）。他的方法就像一个聪明的“拆积木”游戏：把多面体压扁成一张网，然后一根一根拆掉它的棱，同时观察那个组合数会不会改变。
+	
+	\subsubsection*{第一步：挖掉一个面，压成一张网}
+	
+	想象多面体的表面是用橡皮做的。挖掉一个面（比如正方体的上底面），然后把剩下的部分沿着缺口的边缘拉伸、铺平在桌面上。你就得到了一张由顶点和棱组成的平面网络（就像把一个拆开的纸盒摊平）。原来的每一个面（除了被挖掉的那个）都变成了网格中的一个多边形区域。
+	
+	现在，多面体有 $V$ 个顶点、$E$ 条棱、$F$ 个面。挖掉一个面并压扁后：
+	\begin{itemize}
+		\item 顶点数和棱数都没变，还是 $V$ 和 $E$。
+		\item 面的个数变成了 $F-1$（因为少了一个面）。
+	\end{itemize}
+	如果我们能证明这张平面网络满足 $V - E + (F-1) = 1$，那么原来的多面体就满足 $V - E + F = 2$。所以目标转化为：证明任何一张连通的平面网络，都有
+	\[
+	\boxed{V - E + R = 1},
+	\]
+	其中 $R$ 是网络中的区域数（即 $F-1$）。
+	
+	\subsubsection*{第二步：拆网游戏——两项神奇的操作}
+	
+	现在，我们手里只剩下一张由顶点和棱连成的平面网。我们要开始拆它，但在拆的过程中，要保证 $V - E + R$ 这个数\textbf{打死都不变}。
+	
+	\textbf{操作A：拆掉一条外边界，合并两个区域。}
+	找到网络最外围的一条棱，它的两边是“网络内部”和“外部无限大区域”。直接把它抽掉！结果：一条棱消失了（$E$ 减少1），同时两个相邻的区域合并成了一个（$R$ 减少1）。顶点数 $V$ 没动。
+	所以 $V - E + R$ 的值：$V - (E-1) + (R-1) = V - E + R$。完全没变！
+	
+	\textbf{操作B：砍掉一个“光杆”顶点和它唯一的棱。}
+	网络里如果有某个顶点只连着一根棱（像一个悬挂的树枝），就把它连同那根棱一起删掉。结果：一个顶点消失（$V$ 减少1），一根棱消失（$E$ 减少1），区域数 $R$ 没动。
+	所以 $V - E + R$ 的值：$(V-1) - (E-1) + R = V - E + R$。还是没变！
+	
+	\subsubsection*{第三步：坚持不懈，直到只剩一个三角形}
+	
+	重复“操作A”和“操作B”。每次操作都会让网络变得更简单，但那个神秘的值 $V - E + R$ 一直倔强地保持不变。最后，所有多余的棱和顶点都被拆光了，我们只会剩下一个三角形。
+	
+	一个三角形：$V=3$，$E=3$，$R=1$（三角形内部是一个区域，外部是另一个，但我们这里约定 $R$ 只计网络内部的有限区域，外部不计。压扁时外部区域就是被挖掉的那个面，不在计数之内）。所以 $V - E + R = 3 - 3 + 1 = 1$。
+	
+	既然每次操作值都不变，最后剩个三角形时值是1，那么最初那张平面网络的 $V - E + R$ 也必然等于1！我们就这样证明了：
+	\[
+	V - E + R = 1.
+	\]
+	把 $R = F - 1$ 代回去，就得到了欧拉的神奇公式：
+	\[
+	\boxed{V - E + F = 2}.
+	\]
+	
+	\subsection*{四、历史价值：第一个拓扑不变量}
+	\addcontentsline{toc}{subsection}{四、历史价值：第一个拓扑不变量}
+	
+	欧拉多面体公式是数学史上一个里程碑式的发现，其意义远超立体几何本身。
+	
+	\textbf{1. 它是人类发现的第一个拓扑不变量。}
+	
+	在欧拉之前，几何学研究的是长度、角度、面积——这些量在拉伸、扭曲下会改变。欧拉公式首次揭示了一个惊人的事实：$V - E + F$ 这个简单的组合数，在连续形变下\emph{保持不变}。只要你不撕裂、不粘合，无论怎样拉扯多面体的表面，这个值永远是 $2$。这是数学第一次捕捉到“形状”的本质特征——不是度量，而是结构。
+	
+	\textbf{2. 它开辟了拓扑学这一全新数学分支。}
+	
+	欧拉的这个公式像一粒种子，在随后两个世纪中生根发芽，最终长成了拓扑学这棵参天大树：
+	
+	\begin{itemize}
+		\item \textbf{后世数学家}在研究曲面的“亏格”时，把欧拉公式推广到有洞的曲面：对于亏格为 $g$ 的闭曲面，$V - E + F = 2 - 2g$。
+		\item \textbf{黎曼}（1857年）在他的开创性论文“论阿贝尔函数”中，系统研究了曲面的连通性，引入了“黎曼面”的概念，为代数函数论奠定了几何基础。
+		\item \textbf{贝蒂}（1871年）和\textbf{庞加莱}（1895年）将欧拉的思想推广到高维空间。庞加莱定义了“同调群”和“基本群”，将 $V - E + F$ 这一简单的交替和，提升为任意维流形的\textbf{欧拉-庞加莱示性数}，成为代数拓扑中最核心的不变量之一。
+	\end{itemize}
+	
+	从欧拉在1750年写下 $V - E + F = 2$ 的那一刻起，人类开始学会用“数字”来捕捉“洞”的个数——这正是现代拓扑学的核心思想。
+	
+	\textbf{3. 它改变了数学家看待几何的方式。}
+	
+	欧拉公式的问世，使数学家意识到：图形除了可以度量，还可以被“计数”。这种从“量”到“数”的视角转换，深刻影响了19世纪以后数学的发展方向。黎曼几何、代数拓扑、乃至当代的数据拓扑分析，都可以追溯到欧拉这个看似简单的公式。
+	
+	\subsection*{五、小结：一个公式，一场革命}
+	\addcontentsline{toc}{subsection}{五、小结：一个公式，一场革命}
+	
+	多面体是古希腊人就已经熟悉的几何形体。两千年来，人们研究它们的棱长、面角和体积，却从未有人问过这样一个问题：顶点、棱和面的个数之间，是否存在某种关系？
+	
+	欧拉第一个提出了这个问题，并给出了完美的回答。他的答案不是一条定理，而是一扇大门——打开了从古典几何走向现代拓扑学的通道。到今天，当我们用计算机图形学渲染三维模型、用拓扑数据分析高维数据时，依然在使用欧拉留下的遗产。
+	
+	\begin{center}
+		\itshape
+		一个简单的公式，\\
+		连接了古希腊的几何与未来的数学。\\
+		这就是欧拉的贡献。
+	\end{center}
+	
+	\vspace{0.5cm}
+	\begin{center}
+		\rule{0.6\textwidth}{0.4pt}
+	\end{center}
+	
+	
+	
+	
+	% =================== 第四章 ===================

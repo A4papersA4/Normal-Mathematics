@@ -1,0 +1,149 @@
+{
+  "source": "source/数学.tex",
+  "source_sha256": "d187e4d94db4bff0cf26eebf4bf9c387089491bac8c4c9b7e88bebe8436cce9d",
+  "source_bytes": 873322,
+  "source_lines": 17369,
+  "parts": [
+    {
+      "path": "config/preamble.tex",
+      "start_line": 1,
+      "end_line": 160,
+      "bytes": 6293,
+      "sha256": "ba8030a7c6f2818696e88731ae16282a67d4586f6fe1734a7612eccba5d60484"
+    },
+    {
+      "path": "config/frontmatter.tex",
+      "start_line": 162,
+      "end_line": 166,
+      "bytes": 92,
+      "sha256": "358dc97fe7943b529327aa49bcba803969522580dfe141bfcbb74e5a47e40bf6"
+    },
+    {
+      "path": "chapters/legacy/01-number-systems.tex",
+      "start_line": 167,
+      "end_line": 564,
+      "bytes": 22456,
+      "sha256": "e914c25cfb4164b39487ea30ca122fff93b65db072f5aa67a778071d8396cb69"
+    },
+    {
+      "path": "chapters/legacy/02-functions.tex",
+      "start_line": 565,
+      "end_line": 3269,
+      "bytes": 136791,
+      "sha256": "6e0914ddcb17122665b4afa5f9750155b02bd58e8731cabf7dc63c0009bb880e"
+    },
+    {
+      "path": "chapters/legacy/03-geometry.tex",
+      "start_line": 3270,
+      "end_line": 8219,
+      "bytes": 230361,
+      "sha256": "58b71d9bbae209faa1e9aa303781c70f737b0baa933c9836f2ee0d68af8e7d70"
+    },
+    {
+      "path": "chapters/legacy/04-linear-algebra.tex",
+      "start_line": 8220,
+      "end_line": 10520,
+      "bytes": 115544,
+      "sha256": "f9f6ab506dbcd64fef6e1782d93fad5e238dc4f82e281addc1550800a092e398"
+    },
+    {
+      "path": "chapters/legacy/05-algebra-discrete.tex",
+      "start_line": 10521,
+      "end_line": 11272,
+      "bytes": 41505,
+      "sha256": "827669cc1a40280e3bde6f4307e7c666a0e428ca24f97cc72f0d251ea99ca17d"
+    },
+    {
+      "path": "chapters/legacy/06-differential-calculus.tex",
+      "start_line": 11273,
+      "end_line": 12920,
+      "bytes": 81131,
+      "sha256": "9c0da6344588551c04ce9b127d687a820e85497366932fda94f955e384d454c3"
+    },
+    {
+      "path": "chapters/legacy/07-sequences-series.tex",
+      "start_line": 12921,
+      "end_line": 13456,
+      "bytes": 26030,
+      "sha256": "52913b3c9c2e9ef875f767ec7351378d6e9599f486fb4e011c84036089236cdf"
+    },
+    {
+      "path": "chapters/legacy/08-integral-calculus.tex",
+      "start_line": 13457,
+      "end_line": 14085,
+      "bytes": 29448,
+      "sha256": "a77d16ebc3f763d6ea7cdf0846d59e2c99c7b08f32d291bd98edd8a0f37e10a8"
+    },
+    {
+      "path": "chapters/legacy/09-ode.tex",
+      "start_line": 14086,
+      "end_line": 14430,
+      "bytes": 17838,
+      "sha256": "802eb4955726d0173df1237048c89a03c685eab7862355882631595e38747506"
+    },
+    {
+      "path": "chapters/legacy/10-variational-calculus.tex",
+      "start_line": 14431,
+      "end_line": 14727,
+      "bytes": 16400,
+      "sha256": "30900e269acd21e9416d422b74db55df61ee04a0ac9bafe97fedcba77869261f"
+    },
+    {
+      "path": "chapters/legacy/11-integral-equations.tex",
+      "start_line": 14728,
+      "end_line": 15338,
+      "bytes": 35836,
+      "sha256": "9100d54aae85e07c649796326216b4b89e959dccc4dd1ae94c8c0c9081e805e7"
+    },
+    {
+      "path": "chapters/legacy/12-functional-analysis.tex",
+      "start_line": 15339,
+      "end_line": 15732,
+      "bytes": 22329,
+      "sha256": "cd2fc55bd08960c03656425bb3a8df6bcfa44495ef4349d6ec2bd9629f1a4cb0"
+    },
+    {
+      "path": "chapters/legacy/13-vector-analysis.tex",
+      "start_line": 15733,
+      "end_line": 16084,
+      "bytes": 18721,
+      "sha256": "9f224790022cbd102fc17f109b9856d44fd7f261c43a39cef93a942b4ad68a1b"
+    },
+    {
+      "path": "chapters/legacy/14-complex-analysis.tex",
+      "start_line": 16085,
+      "end_line": 16482,
+      "bytes": 21229,
+      "sha256": "b96f1800a790ae32693f3edd5aca6496254413d137adfea351be958d28c87f5c"
+    },
+    {
+      "path": "chapters/legacy/15-integral-transforms.tex",
+      "start_line": 16483,
+      "end_line": 16752,
+      "bytes": 14523,
+      "sha256": "fa1323df1c890381a0968114d4c5000aa5ef8344753471a4005f17ed6d0bd79c"
+    },
+    {
+      "path": "chapters/legacy/16-probability.tex",
+      "start_line": 16753,
+      "end_line": 17189,
+      "bytes": 24614,
+      "sha256": "56556c93f4df628db5cb272635efa4ed03a48bcfb1552c6ad980475e46cc3d69"
+    },
+    {
+      "path": "appendices/legacy/A-constructions.tex",
+      "start_line": 17190,
+      "end_line": 17264,
+      "bytes": 5291,
+      "sha256": "89fe08717ee2bdf2d03befb044040b88ee4d1da564209a72f438aeee5dc4eb82"
+    },
+    {
+      "path": "appendices/legacy/B-roadmap.tex",
+      "start_line": 17265,
+      "end_line": 17367,
+      "bytes": 6854,
+      "sha256": "c13188ed590b138ef1e7cfacd6d6bd624fce0023d7489fa4509697c801305477"
+    }
+  ],
+  "note": "原文逐字节分割，数学、图注、章节编号和附章仍按旧稿保留；main.tex 为当前活动入口。"
+}

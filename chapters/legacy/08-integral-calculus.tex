@@ -1,0 +1,629 @@
+	\chapter{积分学：累加与还原}
+	\label{chap:8}
+	
+	\begin{center}
+		\itshape\large
+		微分学走的是“从整体到局部”的路：把一个量拆开，看它在每一点怎样变化。积分学走相反的两条路：从“无穷多个小块”\textbf{累加}出整体（面积、体积、路程），也从“变化率”\textbf{还原}出原来的量（由速度求位移、由导数求函数）。本章的压轴——微积分基本定理——把“累加”与“还原”合二为一，让 \secref{3.15}与\chapref{7}反复引用的那个“积分”终于落到实处。
+	\end{center}
+	
+	%==================== 8.1 ====================
+	\section{从面积到定积分}
+	\label{sec:8.1}
+	
+	\begin{chapterelevator}
+		如何求一块歪七扭八的图形的面积？
+	\end{chapterelevator}
+	
+	\subsection*{8.1.1 曲边梯形与黎曼和}
+	\label{sec:8.1.1}
+	\addcontentsline{toc}{subsection}{8.1.1 曲边梯形与黎曼和}
+	
+	长方形的面积人人会算；曲线围出的“曲边梯形”却无从下手。解决之道是“以直代曲”：把曲边梯形切成一堆窄条，每一条都近似看成矩形——切得越细，误差越小。
+	
+	\begin{definition}[定积分]
+		设 $f(x)$ 在 $[a,b]$ 上有界。把 $[a,b]$ 分成 $n$ 个小区间，分点为
+		\[
+			a = x_0 < x_1 < \cdots < x_n = b,
+		\]
+		在每段 $[x_{i-1}, x_i]$ 上任取一点 $\xi_i$，作和
+		\[
+			S_n = \sum_{i=1}^{n} f(\xi_i)\,\Delta x_i \qquad (\Delta x_i = x_i - x_{i-1}),
+		\]
+		称为\textbf{黎曼和}。当分割越来越细（所有 $\Delta x_i \to 0$）时，若 $S_n$ 的极限存在且与分法、$\xi_i$ 的取法都无关，则称 $f$ 在 $[a,b]$ 上\textbf{可积}，该极限称为 $f$ 在 $[a,b]$ 上的\textbf{定积分}：
+		\[
+			\int_a^b f(x)\,\mathrm{d}x = \lim_{\text{分割越来越细}} \sum_{i=1}^{n} f(\xi_i)\,\Delta x_i.
+		\]
+	\end{definition}
+	
+	“\textbf{分割、近似、求和、取极限}”——四步口诀，也是积分思想的全部。记号里的 $\mathrm{d}x$ 与 $\int$ 分别是“小段”与“求和”（拉长的 S）——莱布尼茨的记号把积分的思想直接写进了符号。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0]
+			\draw[gray!40,->] (0.3,0) -- (3.95,0) node[below] {$x$};
+			\draw[gray!40,->] (0.5,0) -- (0.5,3.95) node[left] {$y$};
+			\foreach \i in {0,...,5} {
+				\pgfmathsetmacro{\xa}{0.5+\i*0.5}
+				\pgfmathsetmacro{\xb}{0.5+(\i+1)*0.5}
+				\pgfmathsetmacro{\hh}{0.5+0.25*\xb*\xb}
+				\fill[blue!15] (\xa,0) rectangle (\xb,\hh);
+				\draw[blue!55] (\xa,0) rectangle (\xb,\hh);
+			}
+			\draw[red,thick,domain=0.5:3.5,samples=60] plot (\x, {0.5+0.25*\x*\x});
+			\node[below,font=\small] at (0.5,-0.12) {$a$};
+			\node[below,font=\small] at (3.5,-0.12) {$b$};
+		\end{tikzpicture}
+		\caption{黎曼和：曲边梯形被切成 $n$ 个窄矩形，总面积 $S_n = \sum f(\xi_i)\Delta x_i$ 是原面积的近似；$n$ 越大、条越细，近似越准——取极限即得定积分。}
+		\label{fig:riemann}
+	\end{figure}
+	
+	\begin{smallexample}
+		用定义计算 $\displaystyle\int_0^1 x^2\,\mathrm{d}x$。
+		
+		\textbf{解：} 把 $[0,1]$ 等分成 $n$ 段，取 $\xi_i = \frac{i}{n}$（右端点）：
+		\[
+			S_n = \sum_{i=1}^{n} \left(\frac{i}{n}\right)^2 \cdot \frac{1}{n}
+			= \frac{1}{n^3}\sum_{i=1}^{n} i^2
+		\]
+		\[
+			= \frac{1}{n^3} \cdot \frac{n(n+1)(2n+1)}{6}
+			= \frac{(n+1)(2n+1)}{6n^2}.
+		\]
+		令 $n \to \infty$：$S_n \to \frac{2}{6} = \frac{1}{3}$，所以
+		\[
+			\int_0^1 x^2\,\mathrm{d}x = \frac{1}{3}.
+		\]
+		这里用到了平方和公式 $\sum i^2 = \frac{n(n+1)(2n+1)}{6}$——积分与求和的血缘关系，在这道题里一目了然。
+	\end{smallexample}
+	
+	\begin{theorem}[定积分的基本性质]
+		设 $f, g$ 在相关区间上可积：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{线性}：$\displaystyle\int_a^b \bigl(\alpha f + \beta g\bigr) = \alpha\int_a^b f + \beta\int_a^b g$；
+			\item \textbf{区间可加}：$\displaystyle\int_a^b f = \int_a^c f + \int_c^b f$（$c$ 可在区间内外）；
+			\item \textbf{保号性}：若 $f \geq 0$，则 $\displaystyle\int_a^b f \geq 0$；
+			\item \textbf{估值}：$m(b-a) \leq \displaystyle\int_a^b f \leq M(b-a)$（$m, M$ 为 $f$ 的最小、最大值）。
+		\end{enumerate}
+	\end{theorem}
+	
+	%==================== 8.2 ====================
+	\section{微积分基本定理}
+	\label{sec:8.2}
+	
+	按定义算积分（像上一个小例那样求和式极限）太费劲。微积分基本定理将给出一个“快得不可思议”的算法——它把积分与导数联系起来。
+	
+	\subsection*{8.2.1 变上限积分}
+	\label{sec:8.2.1}
+	\addcontentsline{toc}{subsection}{8.2.1 变上限积分}
+	
+	固定下限 $a$，让上限动起来，积分就成为一个函数：
+	\[
+		A(x) = \int_a^x f(t)\,\mathrm{d}t
+	\]
+	称为\textbf{变上限积分}。几何上，$A(x)$ 是曲线下从 $a$ 到 $x$ 的面积。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0]
+			\draw[gray!40,->] (0.3,0) -- (4.1,0) node[below] {$x$};
+			\draw[gray!40,->] (0.5,0) -- (0.5,3.5) node[left] {$y$};
+			\fill[blue!12] (0.5,0) -- (2.2,0) -- plot[domain=2.2:0.5,samples=40] (\x, {0.5+0.25*\x*\x}) -- cycle;
+			\fill[blue!35] (2.2,0) -- (2.6,0) -- plot[domain=2.6:2.2,samples=20] (\x, {0.5+0.25*\x*\x}) -- cycle;
+			\draw[red,thick,domain=0.5:3.6,samples=60] plot (\x, {0.5+0.25*\x*\x});
+			\draw[dashed,gray] (2.2,0) -- (2.2,1.71);
+			\draw[dashed,gray] (2.6,0) -- (2.6,2.19);
+			\node[below,font=\small] at (0.5,-0.12) {$a$};
+			\node[below,font=\small] at (2.2,-0.12) {$x$};
+			\node[below,font=\small] at (2.6,-0.12) {$x+h$};
+			\node[blue!70!black,font=\small] at (1.35,0.75) {$A(x)$};
+			\node[font=\small] at (2.95,1.15) {$\Delta A$};
+		\end{tikzpicture}
+		\caption{变上限积分的增量：面积从 $x$ 增加到 $x+h$，新增的细条面积 $\Delta A \approx f(x)\cdot h$——把 $h$ 除过去，就是导数的影子。}
+		\label{fig:ftc}
+	\end{figure}
+	
+\begin{theorem}[积分中值定理]
+	若 $f$ 在 $[a,b]$ 上连续，则存在 $\xi\in[a,b]$，使
+	\[
+	    \int_a^b f(x)\,\mathrm{d}x=f(\xi)\,(b-a).
+	\]
+\end{theorem}
+
+\begin{proof}
+	由最值定理（\secref{6.1.5}），$f$ 取到最小值 $m$ 与最大值 $M$。积分保序给出
+	\[
+	    m(b-a)\le\int_a^b f(x)\,\mathrm{d}x\le M(b-a)
+	    \;\Longrightarrow\;
+	    m\le\frac{1}{b-a}\int_a^b f(x)\,\mathrm{d}x\le M,
+	\]
+	即“积分平均值”介于 $m$ 与 $M$ 之间；再由介值定理（\secref{6.1.5}），必存在 $\xi$ 取到它。
+\end{proof}
+
+读法：\textbf{曲线下的面积，等于某个中间高度乘以底边}——这是连续函数两大基本定理的第一次联合作战。
+
+	\begin{theorem}[微积分基本定理（第一部分）]
+		若 $f$ 在 $[a,b]$ 上连续，则 $A(x) = \displaystyle\int_a^x f(t)\,\mathrm{d}t$ 在 $(a,b)$ 内可导，且
+		\[
+			A'(x) = f(x).
+		\]
+	\end{theorem}
+	
+	\begin{proof}[要点]
+		对增量用积分中值定理：存在 $\xi$ 介于 $x$ 与 $x+h$ 之间，使
+		\[
+			A(x+h) - A(x) = \int_x^{x+h} f(t)\,\mathrm{d}t = f(\xi) \cdot h.
+		\]
+		于是 $\dfrac{A(x+h)-A(x)}{h} = f(\xi)$。当 $h \to 0$ 时 $\xi \to x$，由 $f$ 的连续性得 $f(\xi) \to f(x)$——即 $A'(x) = f(x)$。
+	\end{proof}
+	
+	这条定理石破天惊：\textbf{积分（累加）的导数，就是被积函数本身}——积分与微分互为逆运算。
+	
+	\subsection*{8.2.2 牛顿-莱布尼茨公式}
+	\label{sec:8.2.2}
+	\addcontentsline{toc}{subsection}{8.2.2 牛顿-莱布尼茨公式}
+	
+	\begin{theorem}[微积分基本定理（第二部分）]
+		若 $F(x)$ 是 $f(x)$ 的任意一个原函数（即 $F' = f$），则
+		\[
+			\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a) \;\equiv\; \Bigl[F(x)\Bigr]_a^b.
+		\]
+	\end{theorem}
+	
+	证明只剩一步：由第一部分，$A(x)$ 是 $f$ 的一个原函数；而 $f$ 的任意两个原函数只相差常数，故 $A(x) = F(x) + C$。代入 $x = a$ 得 $0 = F(a)+C$，即 $C = -F(a)$；再代入 $x = b$，得 $A(b) = F(b)-F(a)$。
+	
+	这个公式把“求面积”（无限累加）变成了“找原函数”（求导的逆运算）——计算积分从此不必再求和式极限。我们立刻用它重算 8.1 的例子：
+	\[
+		\int_0^1 x^2\,\mathrm{d}x = \left[\frac{x^3}{3}\right]_0^1 = \frac{1}{3} - 0 = \frac{1}{3},
+	\]
+	与黎曼和的繁复计算完全一致——但只用了三秒。
+	
+	%==================== 8.3 ====================
+	\section{不定积分与基本积分表}
+	\label{sec:8.3}
+	
+	\begin{definition}[原函数与不定积分]
+		若 $F'(x) = f(x)$，则称 $F(x)$ 为 $f(x)$ 的\textbf{原函数}；$f$ 的全体原函数记作
+		\[
+			\int f(x)\,\mathrm{d}x = F(x) + C,
+		\]
+		称为 $f$ 的\textbf{不定积分}（$C$ 为任意常数）。
+	\end{definition}
+	
+	求不定积分就是“反着查导数表”。把基本导数表逐条倒过来（并注意 $+C$），得到：
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.7}
+		\begin{tabular}{ll}
+			$\displaystyle\int x^{\alpha}\,\mathrm{d}x = \frac{x^{\alpha+1}}{\alpha+1} + C\ (\alpha \neq -1)$ & $\displaystyle\int \frac{\mathrm{d}x}{x} = \ln|x| + C$ \\
+			$\displaystyle\int e^x\,\mathrm{d}x = e^x + C$ & $\displaystyle\int a^x\,\mathrm{d}x = \frac{a^x}{\ln a} + C$ \\
+			$\displaystyle\int \sin x\,\mathrm{d}x = -\cos x + C$ & $\displaystyle\int \cos x\,\mathrm{d}x = \sin x + C$ \\
+			$\displaystyle\int \frac{\mathrm{d}x}{\cos^2 x} = \tan x + C$ & $\displaystyle\int \frac{\mathrm{d}x}{1+x^2} = \arctan x + C$ \\
+			$\displaystyle\int \frac{\mathrm{d}x}{\sqrt{1-x^2}} = \arcsin x + C$ & $\displaystyle\int \cosh x\,\mathrm{d}x = \sinh x + C$
+		\end{tabular}
+	\end{center}
+	
+	\begin{smallexample}
+		求下列不定积分：
+		
+		（1）$\displaystyle\int \left(3x^2 - 2x + 1\right)\mathrm{d}x$；（2）$\displaystyle\int \left(e^x + 2\sin x\right)\mathrm{d}x$。
+		
+		\textbf{解：} 逐项“反查表”：
+		\[
+			(1)\; x^3 - x^2 + x + C; \qquad
+			(2)\; e^x - 2\cos x + C.
+		\]
+		验证只需一步：把结果求导，看是否还原为被积函数。
+	\end{smallexample}
+	
+	\begin{remark}
+		求出原函数后\textbf{一定要求导验证}——这是积分计算的“安全绳”。另外注意 $\ln|x|$ 中的绝对值：当 $x<0$ 时 $(\ln(-x))' = \frac{1}{x}$，绝对值让公式在全定义域上有效。
+	\end{remark}
+	
+	%==================== 8.4 ====================
+	\section{积分技巧：换元与分部}
+	\label{sec:8.4}
+	
+	积分比求导“难”——因为求导有确定的法则，而积分常常需要“凑”。两项核心技巧足以应付本章的全部应用。
+	
+	\subsection*{8.4.1 换元积分法}
+	\label{sec:8.4.1}
+	\addcontentsline{toc}{subsection}{8.4.1 换元积分法}
+	
+	链式法则反着用，就是\textbf{换元法}：把复合函数“拆层”为简单积分。
+	
+	\begin{theorem}[换元公式]
+		\[
+			\int f\bigl(g(x)\bigr) g'(x)\,\mathrm{d}x = \int f(u)\,\mathrm{d}u \quad (u = g(x)).
+		\]
+		定积分情形：若 $x = \varphi(t)$ 单调可导，则
+		\[
+			\int_a^b f(x)\,\mathrm{d}x = \int_{\alpha}^{\beta} f\bigl(\varphi(t)\bigr)\varphi'(t)\,\mathrm{d}t,
+		\]
+		其中 $\varphi(\alpha) = a$，$\varphi(\beta) = b$——换元同时换限。
+	\end{theorem}
+	
+	\begin{smallexample}
+		计算：
+		
+		（1）$\displaystyle\int 2x\,e^{x^2}\,\mathrm{d}x$；（2）$\displaystyle\int_0^a \sqrt{a^2 - x^2}\,\mathrm{d}x$（$a > 0$）。
+		
+		\textbf{解：}
+		（1）取 $u = x^2$，则 $\mathrm{d}u = 2x\,\mathrm{d}x$：
+		\[
+			\int 2x\,e^{x^2}\,\mathrm{d}x = \int e^u\,\mathrm{d}u = e^u + C = e^{x^2} + C.
+		\]
+		（2）取 $x = a\sin t$（$t: 0 \to \frac{\pi}{2}$），则 $\mathrm{d}x = a\cos t\,\mathrm{d}t$，$\sqrt{a^2-x^2} = a\cos t$：
+		\[
+			\int_0^a \sqrt{a^2-x^2}\,\mathrm{d}x = a^2\int_0^{\pi/2}\cos^2 t\,\mathrm{d}t = \frac{\pi a^2}{4}.
+		\]
+		结果的几何意义一目了然：这正是半径 $a$ 的四分之一圆面积！积分算出了几何早就知道的事——但这次是“算”出来的。
+	\end{smallexample}
+	
+	\subsection*{8.4.2 分部积分法}
+	\label{sec:8.4.2}
+	\addcontentsline{toc}{subsection}{8.4.2 分部积分法}
+	
+	乘积求导法则反着用，就是\textbf{分部积分法}：
+	\[
+		\int u\,\mathrm{d}v = uv - \int v\,\mathrm{d}u.
+	\]
+	它适用于“多项式 × 指数/三角/对数”型的积分——先“转移”求导的负担，再收拾余项。
+	
+	\begin{smallexample}
+		计算：（1）$\displaystyle\int x e^x\,\mathrm{d}x$；（2）$\displaystyle\int \ln x\,\mathrm{d}x$；（3）$\displaystyle\int_0^{\pi} x\sin x\,\mathrm{d}x$。
+		
+		\textbf{解：}
+		（1）取 $u = x$，$\mathrm{d}v = e^x\mathrm{d}x$：
+		\[
+			\int x e^x\,\mathrm{d}x = x e^x - \int e^x\,\mathrm{d}x = (x-1)e^x + C.
+		\]
+		（2）把 $\ln x$ 看成 $u$，$\mathrm{d}v = \mathrm{d}x$：
+		\[
+			\int \ln x\,\mathrm{d}x = x\ln x - \int x \cdot \frac{1}{x}\,\mathrm{d}x = x\ln x - x + C.
+		\]
+		（3）定积分分部：
+		\[
+			\int_0^{\pi} x\sin x\,\mathrm{d}x = \Bigl[-x\cos x\Bigr]_0^{\pi} + \int_0^{\pi}\cos x\,\mathrm{d}x = \pi + 0 = \pi.
+		\]
+	\end{smallexample}
+	
+	%==================== 8.5 ====================
+	\section{定积分的应用：微元法}
+	\label{sec:8.5}
+	
+	有了基本定理，积分的应用遵循一个通用套路——\textbf{微元法}：
+	
+	\begin{method}[微元法三步]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 选取积分变量 $x$ 与区间 $[a,b]$；
+			\item 在小区间 $[x, x+\mathrm{d}x]$ 上，把待求量写成“小片”的近似式 $\mathrm{d}Q = q(x)\,\mathrm{d}x$；
+			\item 累加取积分：$Q = \displaystyle\int_a^b q(x)\,\mathrm{d}x$。
+		\end{enumerate}
+	\end{method}
+	
+	\subsection*{8.5.1 面积、体积、弧长}
+	\label{sec:8.5.1}
+	\addcontentsline{toc}{subsection}{8.5.1 面积、体积、弧长}
+	
+	\textbf{面积}：若 $f \geq g$，两曲线之间的面积为
+	\[
+		S = \int_a^b \bigl[f(x) - g(x)\bigr]\mathrm{d}x.
+	\]
+	
+	\textbf{旋转体体积}：曲线 $y = f(x)$ 绕 $x$ 轴旋转，每个小段贡献一个薄圆盘（半径 $f(x)$、厚 $\mathrm{d}x$），体积微元 $\mathrm{d}V = \pi f^2(x)\,\mathrm{d}x$：
+	\[
+		V = \pi\int_a^b f^2(x)\,\mathrm{d}x.
+	\]
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9]
+			\draw[gray!40,->] (-0.2,0) -- (4.2,0) node[below] {$x$};
+			\fill[blue!10]
+				(0.5,0.1825) -- plot[domain=0.5:3.4,samples=50] (\x, {0.15+0.13*\x*\x})
+				-- (3.4,0) -- plot[domain=3.4:0.5,samples=50] (\x, {-0.15-0.13*\x*\x}) -- cycle;
+			\draw[blue,thick,domain=0.5:3.4,samples=60] plot (\x, {0.15+0.13*\x*\x});
+			\draw[blue,thick,domain=0.5:3.4,samples=60] plot (\x, {-0.15-0.13*\x*\x});
+			\draw[blue,thick] (3.4,1.653) arc (90:-90:1.653 and 0.3);
+			\fill[blue!40] (2.35,-0.868) rectangle (2.55,0.868);
+			\draw[dashed,gray] (2.35,0) -- (2.35,-0.868);
+			\draw[dashed,gray] (2.55,0) -- (2.55,0.868);
+			\node[font=\small] at (2.8,1.0) {$\mathrm{d}V = \pi f^2(x)\,\mathrm{d}x$};
+			\node[font=\small] at (1.1,-0.55) {$f(x)$};
+		\end{tikzpicture}
+		\caption{旋转体（圆盘法）：曲线 $y = f(x)$ 绕 $x$ 轴旋转，每个微元贡献一个薄圆盘；把全部圆盘“加起来”就是旋转体的体积。}
+		\label{fig:solid-revolution}
+	\end{figure}
+	
+	\begin{smallexample}
+		求半径为 $R$ 的球的体积。
+		
+		\textbf{解：} 球可由半圆 $y = \sqrt{R^2 - x^2}$（$x \in [-R, R]$）绕 $x$ 轴旋转得到：
+		\[
+			V = \pi\int_{-R}^{R}\left(R^2 - x^2\right)\mathrm{d}x
+			= \pi\left[R^2x - \frac{x^3}{3}\right]_{-R}^{R}
+			= \pi\left(\frac{4R^3}{3}\right) = \frac{4}{3}\pi R^3.
+		\]
+		两千年前阿基米德用“穷竭法”艰难求出的结果，现在是一行积分。
+	\end{smallexample}
+	
+	\textbf{弧长}：曲线微元的 $x$ 方向增量 $\mathrm{d}x$ 与 $y$ 方向增量 $\mathrm{d}y$ 勾成直角边，弧长微元是斜边：
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.7,>=Stealth]
+			\draw[blue,thick,domain=0.3:3.2,samples=50] plot (\x, {0.15*\x*\x+0.4});
+			\coordinate (P) at (1.6,0.784);
+			\coordinate (Q) at (2.3,1.1935);
+			\draw[dashed] (P) -- (2.3,0.784) node[midway,below,font=\small] {$\mathrm{d}x$} -- (Q);
+			\draw[very thick,red] (P) -- (Q) node[midway,above left,font=\small] {$\mathrm{d}s$};
+			\draw (2.3,0.784) -- (2.14,0.784) -- (2.14,0.937);
+			\node[below left,font=\small] at (P) {$P$};
+			\node[right,font=\small] at (Q) {$Q$};
+			\node[right,font=\small] at (2.3,0.97) {$\mathrm{d}y$};
+		\end{tikzpicture}
+		\caption{弧长微元：$\mathrm{d}s^2 = \mathrm{d}x^2 + \mathrm{d}y^2$，于是 $\mathrm{d}s = \sqrt{1 + (y')^2}\,\mathrm{d}x$——\secref{3.15}一直在用的弧长公式在这里落地。}
+		\label{fig:arc-length}
+	\end{figure}
+	
+	\[
+		s = \int_a^b \sqrt{1 + (y')^2}\,\mathrm{d}x.
+	\]
+	
+	\begin{smallexample}
+		证明半径为 $R$ 的圆周长为 $2\pi R$。
+		
+		\textbf{解：} 上半圆 $y = \sqrt{R^2 - x^2}$，$y' = \dfrac{-x}{\sqrt{R^2-x^2}}$，于是
+		\[
+			1 + (y')^2 = \frac{R^2}{R^2 - x^2}.
+		\]
+		弧长（两倍上半圆）：
+		\[
+			s = 2\int_{-R}^{R} \frac{R}{\sqrt{R^2 - x^2}}\,\mathrm{d}x
+			  = 2R\Bigl[\arcsin\frac{x}{R}\Bigr]_{-R}^{R}
+			  = 2R\left(\frac{\pi}{2} + \frac{\pi}{2}\right) = 2\pi R.
+		\]
+		注意这次用到了基本积分表里的 $\arcsin$ 条目——积分、反三角函数与圆周长在这里谱成了一支曲子。\secref{3.15}的螺线弧长 $s = t\sqrt{a^2+b^2}$ 同样由 $s = \int|\vec{r}'(t)|\mathrm{d}t$ 给出。
+	\end{smallexample}
+	
+	%==================== 8.6 ====================
+	\section{反常积分与收官}
+	\label{sec:8.6}
+	
+	最后处理两种“越界”的积分：区间无限长，或被积函数无限高。
+	
+	\begin{definition}[反常积分]
+		\[
+			\int_a^{+\infty} f(x)\,\mathrm{d}x = \lim_{b \to +\infty} \int_a^b f(x)\,\mathrm{d}x,
+		\]
+		若极限存在则称积分\textbf{收敛}，否则称\textbf{发散}。对无界函数的类似处理：把瑕点附近的积分取极限。
+	\end{definition}
+	
+	\begin{smallexample}
+		判断下列反常积分的敛散性：
+		
+		（1）$\displaystyle\int_1^{+\infty} \frac{\mathrm{d}x}{x^2}$；（2）$\displaystyle\int_1^{+\infty} \frac{\mathrm{d}x}{x}$；（3）$\displaystyle\int_0^1 \frac{\mathrm{d}x}{\sqrt{x}}$。
+		
+		\textbf{解：}
+		（1）$\displaystyle\int_1^{b}\frac{\mathrm{d}x}{x^2} = \Bigl[-\frac{1}{x}\Bigr]_1^b = 1 - \frac{1}{b} \to 1$，收敛；
+		
+		（2）$\displaystyle\int_1^{b}\frac{\mathrm{d}x}{x} = \ln b \to +\infty$，发散——与调和级数同呼吸；
+		
+		（3）$\displaystyle\int_{\varepsilon}^{1}\frac{\mathrm{d}x}{\sqrt{x}} = \Bigl[2\sqrt{x}\Bigr]_{\varepsilon}^{1} = 2 - 2\sqrt{\varepsilon} \to 2$，收敛。
+	\end{smallexample}
+	
+	\begin{remark}
+		反常积分的敛散性与\chapref{7}的级数判别法如出一辙：$\int_1^{\infty} x^{-p}\,\mathrm{d}x$ 与 $\sum n^{-p}$ 的收敛条件完全相同（$p > 1$ 收敛）。这不是巧合——积分与求和是同一思想的两种实现。还有一个漂亮的彩蛋：用分部积分递推可得
+		\[
+			\int_0^{+\infty} x^n e^{-x}\,\mathrm{d}x = n!,
+		\]
+		阶乘被写成了积分（伽马函数）——离散的“乘下去”与连续的“积起来”在此握手。
+	\end{remark}
+	
+	%==================== 8.7 ====================
+	\section{数值积分初步}
+	\label{sec:8.7}
+	
+	微积分基本定理要求先找到原函数——但大多数函数"积不出来"：$e^{-x^2}$、$\dfrac{\sin x}{x}$ 的原函数都不是初等函数。此时，8.1 节黎曼和的思想重出江湖：\textbf{直接用有限和逼近积分}。这里介绍两种最常用的方法。
+	
+	\subsection*{8.7.1 梯形法与辛普森法}
+	\label{sec:8.7.1}
+	\addcontentsline{toc}{subsection}{8.7.1 梯形法与辛普森法}
+	
+	把曲线下的每个小段分别近似，就得到两种精度递进的公式。
+	
+	\textbf{梯形法}：用直线（梯形）代替曲线。把 $[a,b]$ 等分为 $n$ 段、步长 $h = \frac{b-a}{n}$，则
+	\[
+		T_n = \frac{h}{2}\Bigl[f(a) + 2\sum_{i=1}^{n-1} f(x_i) + f(b)\Bigr].
+	\]
+	
+	\textbf{辛普森法}：用抛物线（三点拟合）代替曲线，精度高得多（$n$ 取偶数）：
+	\[
+		S_n = \frac{h}{3}\Bigl[f(a) + 4\!\!\sum_{i\ \text{奇}}\!\! f(x_i) + 2\!\!\sum_{i\ \text{偶},\,i \neq 0, n}\!\! f(x_i) + f(b)\Bigr].
+	\]
+	口诀是"首尾加，奇四偶二"。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0]
+			\draw[gray!40,->] (0.3,0) -- (3.95,0) node[below] {$x$};
+			\draw[gray!40,->] (0.5,0) -- (0.5,3.7) node[left] {$y$};
+			\foreach \i in {0,...,5} {
+				\pgfmathsetmacro{\xa}{0.5+\i*0.5}
+				\pgfmathsetmacro{\xb}{0.5+(\i+1)*0.5}
+				\pgfmathsetmacro{\fa}{0.5+0.25*\xa*\xa}
+				\pgfmathsetmacro{\fb}{0.5+0.25*\xb*\xb}
+				\fill[blue!15] (\xa,0) -- (\xa,\fa) -- (\xb,\fb) -- (\xb,0) -- cycle;
+				\draw[blue!55] (\xa,0) -- (\xa,\fa) -- (\xb,\fb) -- (\xb,0);
+			}
+			\draw[red,thick,domain=0.5:3.5,samples=60] plot (\x, {0.5+0.25*\x*\x});
+			\node[below,font=\small] at (0.5,-0.12) {$a$};
+			\node[below,font=\small] at (3.5,-0.12) {$b$};
+		\end{tikzpicture}
+		\caption{梯形法：把每小段上的曲边换成直边（梯形），累加所有梯形的面积——把 8.1 节图 8.1 的"矩形"升级为"梯形"，误差显著减小。}
+		\label{fig:trapezoid}
+	\end{figure}
+	
+	\begin{smallexample}
+		分别用梯形法与辛普森法（各取 $n = 4$）计算 $\displaystyle\int_0^1 \frac{4}{1+x^2}\,\mathrm{d}x$——它的精确值是 $\pi$。
+		
+		\textbf{解：} 步长 $h = 0.25$，节点函数值：
+		\[
+			f(0) = 4, \quad f(0.25) \approx 3.7647, \quad f(0.5) = 3.2,
+		\]
+		\[
+			f(0.75) \approx 2.56, \quad f(1) = 2.
+		\]
+		梯形法：
+		\[
+			T_4 = \frac{0.25}{2}\Bigl[4 + 2 \times (3.7647 + 3.2 + 2.56) + 2\Bigr] \approx 3.1312;
+		\]
+		辛普森法（"首尾加，奇四偶二"）：
+		\[
+			S_4 = \frac{0.25}{3}\Bigl[4 + 4 \times 3.7647 + 2 \times 3.2 + 4 \times 2.56 + 2\Bigr] \approx 3.1416.
+		\]
+		与 $\pi \approx 3.141593$ 相比：梯形法的误差约 $0.3\%$，而辛普森法只差 $0.00003$——同一个积分，只是多用了几个函数值。
+	\end{smallexample}
+	
+	\begin{remark}
+		这条"算 $\pi$"的路子历史悠久：古代"割圆术"用正多边形逼近圆，正是它的几何祖先；今天的计算机仍在使用更精细的变体（自适应求积、高斯求积）计算各类积分。9.5 节把"数值方法"列为应对微分方程的三个层次之一——本章的辛普森法，就是那个世界的邀请函。
+	\end{remark}
+	
+%==================== 8.8 ====================
+\section{重积分：给平面与空间“称重”}
+\label{sec:8.8}
+
+定积分把“区间上的累加”做成了极限；把区间换成平面区域、空间立体，就得到\textbf{二重积分}与\textbf{三重积分}——它们是多变量世界的“面积与体积的账本”。
+
+\subsection*{8.8.1 二重积分：平面区域上的累加}
+\label{sec:8.8.1}
+\addcontentsline{toc}{subsection}{8.8.1 二重积分：平面区域上的累加}
+
+把平面区域 $D$ 切成许多小方块（面积 $\Delta A$），每块上取一点算出 $f$ 的值，乘面积求和再取极限：
+\[
+	\iint_D f(x,y)\,\mathrm{d}A=\lim\sum_{i,j} f(x_i,y_j)\,\Delta A .
+\]
+这与 \secref{8.1} 的黎曼和一模一样，只是“分割的对象”从区间升级为区域（图 8.6）。特别地，取 $f\equiv1$ 就数出了面积：
+\[
+	\mathrm{Area}(D)=\iint_D 1\,\mathrm{d}A .
+\]
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=0.95]
+	    \draw[gray!60] (0,0) rectangle (3.2,1.8);
+	    \foreach \x in {0.4,0.8,...,2.8} { \draw[gray!35] (\x,0) -- (\x,1.8); }
+	    \foreach \y in {0.45,0.9,1.35} { \draw[gray!35] (0,\y) -- (3.2,\y); }
+	    \fill[blue!18] (1.2,0.45) rectangle (1.6,0.9);
+	    \fill[blue!70!black] (1.4,0.675) circle (0.045) node[below right,font=\small] {$(x_{ij},y_{ij})$};
+	    \node[font=\small] at (1.6,-0.4) {把 $D$ 切成小方格};
+	    \node[font=\small] at (1.6,2.15) {$\Delta A$：小方块的面积};
+	\end{tikzpicture}
+	\caption{二重积分：把区域切成小方格，用“函数值 × 小面积”求和——黎曼和从一维升到二维。}
+	\label{fig:double-integral}
+\end{figure}
+
+\subsection*{8.8.2 累次积分与换元}
+\label{sec:8.8.2}
+\addcontentsline{toc}{subsection}{8.8.2 累次积分与换元}
+
+怎么具体算？一个方向一个方向来。矩形区域 $[a,b]\times[c,d]$ 上（富比尼定理）：
+\[
+	\iint_{[a,b]\times[c,d]} f\,\mathrm{d}A
+	=\int_a^b\Bigl(\int_c^d f(x,y)\,\mathrm{d}y\Bigr)\mathrm{d}x,
+\]
+——先对 $y$“扫一遍”，再对 $x$ 收账。更一般的区域，把内层积分的上下限换成曲边即可（例如“$x$ 型区域”：$g_1(x)\le y\le g_2(x)$）。
+
+\begin{smallexample}
+	计算 $\displaystyle\iint_{[0,1]\times[0,1]}(x+y)\,\mathrm{d}A$。
+
+	\textbf{解：}
+	\[
+	    \int_0^1\Bigl(\int_0^1 (x+y)\,\mathrm{d}y\Bigr)\mathrm{d}x
+	    =\int_0^1\Bigl(x+\frac12\Bigr)\mathrm{d}x=1 .
+	\]
+\end{smallexample}
+
+\subsection*{8.8.3 极坐标与三重积分}
+\label{sec:8.8.3}
+\addcontentsline{toc}{subsection}{8.8.3 极坐标与三重积分}
+
+圆对称的区域，用极坐标（\secref{3.10}）会事半功倍：面积微元变成
+\[
+	\mathrm{d}A=r\,\mathrm{d}r\,\mathrm{d}\theta .
+\]
+\begin{smallexample}
+	用极坐标求单位圆盘的面积。
+
+	\textbf{解：}
+	\[
+	    \iint_{x^2+y^2\le1}\mathrm{d}A
+	    =\int_0^{2\pi}\!\!\int_0^1 r\,\mathrm{d}r\,\mathrm{d}\theta
+	    =2\pi\cdot\frac12=\pi .
+	\]
+	“圆的面积等于 $\pi$”——这一次，它以积分的形式被算出来。
+\end{smallexample}
+
+	把区域换成空间立体，微元换成体积元 $\mathrm{d}V$，得到\textbf{三重积分} $\iiint_V f\,\mathrm{d}V$；取 $f\equiv1$ 即得体积。\chapref{3} 用微元法算过的球体积，不过是 $\iiint_V\mathrm{d}V$ 的一次排练。
+
+\subsection*{8.8.4 一般区域上的二重积分：I 型与 II 型}
+\label{sec:8.8.4}
+\addcontentsline{toc}{subsection}{8.8.4 一般区域上的二重积分：I 型与 II 型}
+
+累次积分对付一般区域的办法，是“先扫一条线”：
+
+\begin{itemize}
+	\item \textbf{$x$ 型区域}：$g_1(x)\le y\le g_2(x)$（竖线扫描），
+	\[
+	    \iint_D f\,\mathrm{d}A=\int_a^b\Bigl(\int_{g_1(x)}^{g_2(x)}f(x,y)\,\mathrm{d}y\Bigr)\mathrm{d}x ;
+	\]
+	\item \textbf{$y$ 型区域}：$h_1(y)\le x\le h_2(y)$（横线扫描），内层换成对 $x$ 积分。
+\end{itemize}
+两种扫描的结果必然相同（富比尼定理）；选“少分段”的那一种，是计算的手艺。
+
+\begin{smallexample}
+	计算 $\displaystyle\iint_D x\,\mathrm{d}A$，其中 $D$ 由 $y=x$ 与 $y=x^2$ 围成。
+
+	\textbf{解：} 两曲线交于 $x=0,1$，且在 $(0,1)$ 上 $x^2\le x$。按 $x$ 型区域：
+	\[
+	    \iint_D x\,\mathrm{d}A
+	    =\int_0^1\Bigl(\int_{x^2}^{x}x\,\mathrm{d}y\Bigr)\mathrm{d}x
+	    =\int_0^1 x\,(x-x^2)\,\mathrm{d}x
+	    =\frac13-\frac14=\frac{1}{12}.
+	\]
+\end{smallexample}
+
+\subsection*{8.8.5 三重积分的坐标选择：柱面与球面}
+\label{sec:8.8.5}
+\addcontentsline{toc}{subsection}{8.8.5 三重积分的坐标选择：柱面与球面}
+
+三重积分与二重积分共享同一种思想：\textbf{微元换形状，积分换坐标}。
+
+\begin{itemize}
+	\item \textbf{柱面坐标} $(r,\theta,z)$：$\mathrm{d}V=r\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}z$——适合绕 $z$ 轴旋转的立体；
+	\item \textbf{球面坐标} $(\rho,\varphi,\theta)$：$\mathrm{d}V=\rho^{2}\sin\varphi\,\mathrm{d}\rho\,\mathrm{d}\varphi\,\mathrm{d}\theta$——适合球对称与锥面围成的区域。
+\end{itemize}
+
+每个微元里的“放大因子”（$r$ 或 $\rho^{2}\sin\varphi$），都是换元的雅可比行列式在说话——那正是 \chapref{4} 行列式的又一次亮相。
+
+\begin{smallexample}
+	用球面坐标重算球的体积。
+
+	\textbf{解：} 半径为 $R$ 的球体对应 $0\le\rho\le R$、$0\le\varphi\le\pi$、$0\le\theta\le2\pi$：
+	\[
+	    V=\iiint \rho^{2}\sin\varphi\,\mathrm{d}\rho\,\mathrm{d}\varphi\,\mathrm{d}\theta
+	    =\frac{R^{3}}{3}\cdot 2\cdot 2\pi
+	    =\frac{4}{3}\pi R^{3}.
+	\]
+	——第 3 章的微元法、8.8.1 的约定与本章的换元，在同一个答案里握手。
+\end{smallexample}
+
+\begin{remark}
+	重积分与曲线积分合起来，就是 \chapref{13} 的舞台：格林、高斯、斯托克斯三大定理，全部写成“\textbf{区域内部的累加 $=$ 边界上的累加}”——$\iint$ 与 $\iiint$ 正是那两本账本的封面（\secref{13.5}）。
+\end{remark}
+
+	\begin{remark}
+		\chapref{8}为微积分大厦封了顶：极限（6.1）$\to$ 导数（6.2--6.5）$\to$ 积分（8.1--8.4）$\to$ \textbf{微积分基本定理}（8.2）——两千年积累的思想，被一个公式贯通。回望全书：3.15 的弧长与曲率、\chapref{7}的级数、本章的积分在这里汇合；而展望未来——\chapref{9}的微分方程（微分的“反问题”）、\chapref{10}的变分法（积分的“极值问题”），都站在本章铺好的地基之上。
+	\end{remark}
+	
+	% =================== 第九章 ===================

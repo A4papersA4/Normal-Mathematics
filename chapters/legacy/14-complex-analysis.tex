@@ -1,0 +1,398 @@
+\chapter{函数论：复变函数的风景}
+\label{chap:14}
+
+\begin{center}
+	\itshape\large
+	第 1 章里，复数只是“让方程总有解”的代数工具；本章把它展开成一张可以微积分的地图。复变函数的可导比实函数\emph{苛刻}得多——苛刻到“可导一次”就等价于“无穷次可导、可展成级数”。而这份苛刻的回报同样惊人：\textbf{一切积分，最终只由几个“洞”里的数决定}。
+\end{center}
+
+%==================== 14.1 ====================
+\section{复变函数与解析性}
+\label{sec:14.1}
+
+\begin{chapterelevator}
+	实数轴上的“求导”搬进复平面后，为什么一下子变得苛刻无比？苛刻的代价，换来了什么？
+\end{chapterelevator}
+
+\subsection*{14.1.1 复平面速览}
+\label{sec:14.1.1}
+\addcontentsline{toc}{subsection}{14.1.1 复平面速览}
+
+\secref{1.5} 的复数可以写成 $z=x+iy$，与平面上的点 $(x,y)$ 一一对应；极坐标写法 $z=re^{i\theta}$ 里，藏着第 7 章的主角——欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$（\secref{7.6}）。于是“乘以一个复数 $re^{i\theta}$”的几何意义呼之欲出：\textbf{长度拉伸 $r$ 倍，再旋转 $\theta$ 角}。
+
+复变函数 $w=f(z)$ 则把一张复平面（$z$ 平面）映到另一张（$w$ 平面）：$f(z)=z^2$、$f(z)=1/z$、$f(z)=e^{z}$，每一个都把方格网“卷”成新的形状。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.85]
+	    \draw[gray!50] (0,0) rectangle (2.6,2.6);
+	    \foreach \i in {0.65,1.3,1.95} {
+	        \draw[gray!40] (\i,0) -- (\i,2.6);
+	        \draw[gray!40] (0,\i) -- (2.6,\i);
+	    }
+	    \node[font=\small] at (1.3,-0.42) {$z$ 平面};
+	    \draw[->,thick] (3.05,1.3) -- (3.85,1.3) node[midway,above,font=\small] {$f$};
+	    \begin{scope}[xshift=4.3cm]
+	        \draw[gray!50] (0,0) rectangle (2.6,2.6);
+	        \draw[gray!40] (0.4,0) .. controls (0.55,1.2) and (1.0,1.8) .. (0.9,2.6);
+	        \draw[gray!40] (1.3,0) .. controls (1.45,1.1) and (1.85,1.9) .. (1.7,2.6);
+	        \draw[gray!40] (2.15,0) .. controls (2.2,1.0) and (2.5,2.0) .. (2.45,2.6);
+	        \draw[gray!40] (0,0.4) .. controls (1.3,0.5) and (2.0,0.8) .. (2.6,0.6);
+	        \draw[gray!40] (0,1.3) .. controls (1.2,1.2) and (2.2,1.5) .. (2.6,1.4);
+	        \draw[gray!40] (0,2.15) .. controls (1.0,2.0) and (1.9,2.35) .. (2.6,2.3);
+	        \node[font=\small] at (1.3,-0.42) {$w$ 平面（像）};
+	    \end{scope}
+	\end{tikzpicture}
+	\caption{复变函数是一张地图的变形：左——$z$ 平面的方格网；右——它在 $w=f(z)$ 之下的像（示意）。本章要研究的，正是这种变形在无穷小尺度上的规律。}
+	\label{fig:complex-map}
+\end{figure}
+
+\subsection*{14.1.2 可导与柯西-黎曼方程}
+\label{sec:14.1.2}
+\addcontentsline{toc}{subsection}{14.1.2 可导与柯西-黎曼方程}
+
+导数公式照抄实数版：
+\[
+	f'(z)=\lim_{h\to 0}\frac{f(z+h)-f(z)}{h}.
+\]
+但这里 $h$ 是\textbf{复数}——它可以从四面八方趋近于零。要让极限存在，四面八方必须给出同一个答案。这比实数的“左右两侧”苛刻得多，且立刻生出一条硬约束：
+
+\begin{theorem}[柯西-黎曼方程]
+	设 $f(z)=u(x,y)+i\,v(x,y)$ 在一点处可导，则在该点
+	\[
+	    \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},
+	    \qquad
+	    \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}.
+	\]
+	反之，若 $u,v$ 有连续偏导且满足这两条方程，则 $f$ 在该点可导。
+\end{theorem}
+
+（推法很简单：让 $h$ 沿实轴走得到一组等式，沿虚轴走得到另一组，两组必须一致。）若 $f$ 在某个开圆盘内处处可导，称它在其中\textbf{解析}。解析函数的回报从下一节开始兑现——先是积分，后是级数。
+
+\begin{smallexample}
+	验证 $f(z)=z^2$ 解析，并指出 $f(z)=\bar z$ 处处不可导。
+
+	\textbf{解：} 对 $f=z^2$：$u=x^2-y^2$，$v=2xy$，则 $u_x=2x=v_y$，$u_y=-2y=-v_x$，柯西-黎曼方程处处成立。对 $f=\bar z$：$u=x$，$v=-y$，则 $u_x=1$ 而 $v_y=-1$——第一条就失败。“共轭”这个动作偏袒实数方向，复数意义上的导数无法存在。
+\end{smallexample}
+
+%==================== 14.2 ====================
+\section{复平面中的积分}
+\label{sec:14.2}
+
+\subsection*{14.2.1 复积分：沿曲线走一趟}
+\label{sec:14.2.1}
+\addcontentsline{toc}{subsection}{14.2.1 复积分：沿曲线走一趟}
+
+复积分是 \secref{13.2} 曲线积分的复数版：把曲线 $C$ 切小，用“函数值 × 小位移 $dz$”求和：
+\[
+	\int_C f(z)\,\mathrm{d}z=\lim\sum_k f(z_k)\,\Delta z_k .
+\]
+	计算套路与实世界一致：参数化 $z(t)$ 后，化为普通定积分 $\int_\alpha^\beta f(z(t))z'(t)\,\mathrm{d}t$。先看两个立判高下的例子——沿任意路径，
+\[
+	\int_C 1\,\mathrm{d}z=z_{\text{终}}-z_{\text{始}},
+	\qquad
+	\int_C z\,\mathrm{d}z=\frac{z_{\text{终}}^2-z_{\text{始}}^2}{2},
+\]
+与“积分看端点”的直觉一致。但绕原点一圈时，$f(z)=1/z$ 给了所有人一个意外：
+
+\begin{smallexample}
+	计算 $\displaystyle\oint_{|z|=1}\frac{\mathrm{d}z}{z}$（单位圆，逆时针）。
+
+	\textbf{解：} 取 $z=e^{it}$，$\mathrm{d}z=ie^{it}\,\mathrm{d}t$，于是
+	\[
+	    \oint_{|z|=1}\frac{\mathrm{d}z}{z}
+	    =\int_0^{2\pi}\frac{ie^{it}}{e^{it}}\,\mathrm{d}t
+	    =\int_0^{2\pi} i\,\mathrm{d}t=2\pi i .
+	\]
+	路径是闭的，“起点等于终点”，积分却不为零——因为在 $z=0$ 处有一个\emph{洞}（奇点）。这个 $2\pi i$ 是整章故事的种子。
+\end{smallexample}
+
+\subsection*{14.2.2 柯西积分定理与积分公式}
+\label{sec:14.2.2}
+\addcontentsline{toc}{subsection}{14.2.2 柯西积分定理与积分公式}
+
+\begin{theorem}[柯西积分定理]
+	若 $f$ 在简单闭曲线 $C$ 及其内部处处解析，则
+	\[
+	    \oint_C f(z)\,\mathrm{d}z=0 .
+	\]
+\end{theorem}
+
+直觉：解析函数像“无旋又无源”的场，沿闭路的“环量”为零（\secref{13.6} 的势函数味道）。而 $1/z$ 之所以拿到 $2\pi i$，恰恰因为原点是它的“洞”。洞的贡献可以被\textbf{精确称重}：
+
+\begin{theorem}[柯西积分公式]
+	若 $f$ 在闭曲线 $C$ 及其内部解析，$a$ 在 $C$ 内部，则
+	\[
+	    f(a)=\frac{1}{2\pi i}\oint_C\frac{f(z)}{z-a}\,\mathrm{d}z .
+	\]
+\end{theorem}
+
+读法：\textbf{函数在洞里的取值，由边界上的积分完全决定}——解析函数没有“私生活”，边界就是它的全部档案。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (-0.3,0) -- (3.3,0) node[right,font=\small] {$\mathrm{Re}\,z$};
+	    \draw[gray!40,->] (1.4,-0.3) -- (1.4,2.5) node[above,font=\small] {$\mathrm{Im}\,z$};
+	    \draw[red!70!black,very thick,->] (2.25,1.1) arc (0:300:0.85);
+	    \fill[blue!70!black] (1.4,1.1) circle (0.07) node[below right,font=\small] {$a$};
+	    \node[red!70!black,font=\small] at (2.5,2.25) {$C$};
+	\end{tikzpicture}
+	\caption{柯西积分公式的舞台：解析区里挖一个点 $a$，函数在 $a$ 的值由绕 $a$ 一圈的积分给出。“洞”的位置决定一切。}
+	\label{fig:cauchy-contour}
+\end{figure}
+
+\begin{smallexample}
+	计算 $\displaystyle\oint_{|z|=2}\frac{e^{z}}{z-1}\,\mathrm{d}z$。
+
+	\textbf{解：} 被积函数在 $|z|\le 2$ 内除 $z=1$ 外解析，而 $z=1$ 在圆内。套用柯西积分公式（$f=e^z$，$a=1$）：
+	\[
+	    \oint_{|z|=2}\frac{e^{z}}{z-1}\,\mathrm{d}z=2\pi i\,f(1)=2\pi i\,e .
+	\]
+	一个积分值，被一个函数值收买。
+\end{smallexample}
+
+%==================== 14.3 ====================
+\section{解析函数的级数展开}
+\label{sec:14.3}
+
+\subsection*{14.3.1 泰勒级数与洛朗级数}
+\label{sec:14.3.1}
+\addcontentsline{toc}{subsection}{14.3.1 泰勒级数与洛朗级数}
+
+\secref{7.5} 的泰勒公式在复平面获得了最漂亮的形态：\textbf{解析 $\iff$ 可展为幂级数}。
+
+\begin{theorem}[泰勒展开与洛朗展开]
+	设 $f$ 在圆盘 $|z-z_0|<R$ 内解析，则 $f$ 在此圆盘内可展为泰勒级数
+	$$f(z)=\sum_{n\ge0}c_n(z-z_0)^n .$$
+	更一般地，在圆环 $r<|z-z_0|<R$ 内，$f$ 可展为\textbf{洛朗级数}
+	\[
+	    f(z)=\sum_{n=-\infty}^{+\infty}c_n\,(z-z_0)^n
+	    \qquad(\text{含负幂项}).
+	\]
+\end{theorem}
+
+泰勒级数只在“没有洞”的圆盘里干活；一旦环里套着一个奇点，负幂项就登场了——它们记录奇点的全部信息。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (-0.3,0) -- (2.9,0);
+	    \draw[gray!40,->] (1.4,-0.3) -- (1.4,2.5);
+	    \fill[blue!12] (1.4,1.1) circle (0.95);
+	    \draw[blue!60!black,thick] (1.4,1.1) circle (0.95);
+	    \fill[blue!70!black] (1.4,1.1) circle (0.06);
+	    \node[font=\small] at (1.4,-0.48) {泰勒：圆盘};
+	    \begin{scope}[xshift=4.4cm]
+	        \draw[gray!40,->] (-0.3,0) -- (2.9,0);
+	        \draw[gray!40,->] (1.4,-0.3) -- (1.4,2.5);
+	        \fill[red!12] (1.4,1.1) circle (1.15);
+	        \fill[white] (1.4,1.1) circle (0.55);
+	        \draw[red!60!black,thick] (1.4,1.1) circle (1.15);
+	        \draw[red!60!black,thick,dashed] (1.4,1.1) circle (0.55);
+	        \fill[blue!70!black] (1.4,1.1) circle (0.06);
+	        \node[font=\small] at (1.4,-0.48) {洛朗：圆环};
+	    \end{scope}
+	\end{tikzpicture}
+	\caption{两种展开的领土：泰勒级数住在无洞的圆盘里；洛朗级数住在圆环里——中间的洞（奇点）正是负幂项的家。}
+	\label{fig:taylor-laurent}
+\end{figure}
+
+\begin{smallexample}
+	把 $f(z)=\dfrac{1}{z(1-z)}$ 在圆环 $0<|z|<1$ 内展开为洛朗级数。
+
+	\textbf{解：} 用几何级数 $\dfrac{1}{1-z}=1+z+z^2+\cdots$（$|z|<1$），再乘 $1/z$：
+	\[
+	    f(z)=\frac{1}{z}\bigl(1+z+z^2+\cdots\bigr)
+	    =\frac{1}{z}+1+z+z^2+\cdots .
+	\]
+	负幂部分只有一项 $1/z$，它就是 $z=0$ 这个“洞”的身份证。
+\end{smallexample}
+
+\subsection*{14.3.2 奇点的三种类型}
+\label{sec:14.3.2}
+\addcontentsline{toc}{subsection}{14.3.2 奇点的三种类型}
+
+看洛朗级数里负幂部分的长短，奇点分为三类：
+
+\begin{itemize}
+	\item \textbf{可去奇点}：没有负幂项。例：$\dfrac{\sin z}{z}=1-\dfrac{z^2}{3!}+\cdots$——补上 $z=0$ 处的值为 $1$，就光滑了；
+	\item \textbf{极点}：负幂项有限。例：$\dfrac{1}{z^2}$、上例的 $\dfrac{1}{z(1-z)}$——“洞”里放了一根无限高的柱子；
+	\item \textbf{本质奇点}：负幂项无限。例：$e^{1/z}=1+\dfrac{1}{z}+\dfrac{1}{2!z^2}+\cdots$——在它的附近，函数会把每个值取无穷多次（皮卡定理），行为彻底失控。
+\end{itemize}
+%==================== 14.4 ====================
+\section{留数定理：洞的称重法}
+\label{sec:14.4}
+
+\begin{remark}
+	绕一圈的积分，只关心洞里的一个数——“留数”。学会了称洞，就等于拿到了计算一大类实积分的万能钥匙。
+\end{remark}
+
+\subsection*{14.4.1 留数与留数定理}
+\label{sec:14.4.1}
+\addcontentsline{toc}{subsection}{14.4.1 留数与留数定理}
+
+洛朗级数里 $1/z$ 那项的系数格外重要，给它一个专名：
+
+\begin{definition}[留数]
+	设 $z_0$ 是 $f$ 的孤立奇点，$f$ 在环 $0<|z-z_0|<\rho$ 内的洛朗展开中 $\dfrac{1}{z-z_0}$ 的系数记作
+	\[
+	    \operatorname*{Res}_{z=z_0}f(z)=c_{-1},
+	\]
+	称为 $f$ 在 $z_0$ 处的\textbf{留数}。
+\end{definition}
+
+\begin{theorem}[留数定理]
+	若 $f$ 在简单闭曲线 $C$ 及其内部除有限个奇点 $a_1,\dots,a_n$ 外解析，则
+	\[
+	    \oint_C f(z)\,\mathrm{d}z=2\pi i\sum_{k=1}^{n}\operatorname*{Res}_{z=a_k}f(z).
+	\]
+\end{theorem}
+
+（道理在 \secref{14.2.1} 已经埋下：$1/z$ 绕一圈贡献 $2\pi i$，更高次的幂 $\frac{1}{(z-a)^m}$（$m\ge2$）绕一圈都为零——所以每个洞只“称”出它的留数。）一阶极点的留数最好算：
+\[
+	\operatorname*{Res}_{z=a}\frac{g(z)}{z-a}=g(a),
+	\qquad\text{例如}\qquad
+	\operatorname*{Res}_{z=i}\frac{1}{1+z^2}=\frac{1}{z+i}\Big|_{z=i}=\frac{1}{2i}.
+\]
+
+\subsection*{14.4.2 用留数计算实积分}
+\label{sec:14.4.2}
+\addcontentsline{toc}{subsection}{14.4.2 用留数计算实积分}
+
+留数定理最壮观的用途，是反过来“算实数轴上的积分”：把实轴补齐成上半平面的闭围道，让大半圆弧上的贡献趋于零，于是
+\[
+	\int_{-\infty}^{+\infty} f(x)\,\mathrm{d}x
+	=2\pi i\sum_{\text{上半平面内的奇点}}\operatorname*{Res} f .
+\]
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (-2.7,0) -- (2.7,0) node[right,font=\small] {$x$};
+	    \draw[gray!40,->] (0,-0.35) -- (0,2.6) node[above,font=\small] {$y$};
+	    \draw[red!70!black,very thick] (-2.0,0) -- (2.0,0);
+	    \draw[red!70!black,very thick,->] (2.0,0) arc (0:180:2.0);
+	    \fill[blue!70!black] (0,1.0) circle (0.065) node[right,font=\small] {$i$};
+	    \node[font=\small] at (-2.75,-0.38) {$-R$};
+	    \node[font=\small] at (2.45,-0.38) {$R$};
+	    \node[red!70!black,font=\small] at (-1.45,1.9) {$C_R$（半圆）};
+	\end{tikzpicture}
+	\caption{“补围道”策略：实轴上的积分 + 上半平面的半圆 = 闭围道。$R\to\infty$ 时半圆上的贡献消失，整个积分被围道内的留数“打包结账”。}
+	\label{fig:residue-contour}
+\end{figure}
+
+\begin{smallexample}
+	用留数计算 $\displaystyle\int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{1+x^2}$。
+
+	\textbf{解：} 取 $f(z)=\dfrac{1}{1+z^2}$，其在 $|z|=R$ 内、上半平面的奇点只有 $z=i$，且
+	\[
+	    \operatorname*{Res}_{z=i}f=\frac{1}{2i}.
+	\]
+	于是
+	\[
+	    \int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{1+x^2}
+	    =2\pi i\cdot\frac{1}{2i}=\pi .
+	\]
+	这与 \secref{6.3} 里用 $\arctan$ 直接算出的答案完全一致——但留数法的胃口远不止于此：分母升到 $1+x^4$ 甚至 $1+x^6$ 时，原函数已无初等表达式，留数定理却照价全收。
+\end{smallexample}
+
+%==================== 14.5 ====================
+\section{共形映射}
+\label{sec:14.5}
+
+\subsection*{14.5.1 保角性与分式线性变换}
+\label{sec:14.5.1}
+\addcontentsline{toc}{subsection}{14.5.1 保角性与分式线性变换}
+
+解析函数在导数非零处有一个美丽的几何性质：\textbf{保角}——两条曲线相交的夹角，在映射前后原样不变（只不过整体旋转了一个由 $f'(z_0)$ 决定的角）。所以解析映射局部看都是“旋转 + 伸缩”，无一例外。
+
+最实用的一族叫\textbf{分式线性变换}：
+\[
+	w=\frac{az+b}{cz+d},\qquad ad-bc\ne0 .
+\]
+它把“圆或直线”映成“圆或直线”（把直线看作半径无穷的圆，统称广义圆）——与第 3 章的圆族知识直接对接（\secref{3.10}）。
+
+\subsection*{14.5.2 应用：势函数的搬运工}
+\label{sec:14.5.2}
+\addcontentsline{toc}{subsection}{14.5.2 应用：势函数的搬运工}
+
+保角映射的真正威力在应用里：如果某个物理场在“简单形状”（比如圆盘）里容易求，而实际问题的区域很复杂，就用一个共形映射把简单区域“揉”成复杂区域——拉普拉斯方程的解会跟着搬运过去（\secref{13.6.1} 的势函数在此大显身手）。飞机机翼周围的绕流计算（儒可夫斯基变换），流体力学与静电场的一大批解析解，都是这么“搬运”出来的。
+
+\subsection*{14.5.3 三个有用的共形映射}
+\label{sec:14.5.3}
+\addcontentsline{toc}{subsection}{14.5.3 三个有用的共形映射}
+
+共形映射的实用价值藏在具体例子里。三个最常上场的“搬运工”：
+
+\begin{itemize}
+	\item \textbf{$w=z^{2}$}：把上半平面“折叠”成整张平面、把直角扇区变成半平面——直角与直角之间的搬运；
+	\item \textbf{$w=e^{z}$}：把水平带 $0<\mathrm{Im}\,z<2\pi$ 卷成去原点的平面，把“无限长条”变成“几乎整张平面”——指数函数再次充当搬运工（\secref{7.6}）；
+	\item \textbf{儒可夫斯基映射} $w=\dfrac12\left(z+\dfrac1z\right)$：把圆周的外部映射成“机翼”的外部——机翼绕流计算的经典入口，圆的简洁被原样搬运到机翼上。
+\end{itemize}
+
+\begin{smallexample}
+	验证 $w=z^{2}$ 把第一象限映到上半平面，并说明保角性。
+
+	\textbf{解：} 记 $z=re^{i\theta}$（$0<\theta<\pi/2$），则 $w=r^{2}e^{i2\theta}$，辐角落在 $(0,\pi)$——正是上半平面。又 $(z^{2})'=2z$，在除去原点的区域处处非零，故保角（原点是唯一的“例外”，角度在那里被翻倍）。
+\end{smallexample}
+
+\begin{remark}
+	共形映射也是“解方程”的机器：想解复杂区域上的拉普拉斯方程（温度、电势、流函数），先把它共形“搬运”回标准区域（圆盘或上半平面）求解，再搬回来。第 15 章之后你会发现，这与积分变换“换坐标解方程”的哲学同出一门。
+\end{remark}
+
+%==================== 14.6 ====================
+\section{最美的公式与远方}
+\label{sec:14.6}
+
+\subsection*{14.6.1 五军会师：$e^{i\pi}+1=0$}
+\label{sec:14.6.1}
+\addcontentsline{toc}{subsection}{14.6.1 五军会师：$e^{i\pi}+1=0$}
+
+在 $e^{i\theta}=\cos\theta+i\sin\theta$ 里取 $\theta=\pi$，得到
+\[
+	e^{i\pi}+1=0 .
+\]
+这一行里有五个常数，各自代表数学的一座山头：$0$ 与 $1$（代数的起点）、$i$（虚数单位）、$\pi$（圆与周期）、$e$（增长与变化）。一次加法，五军会师——而它们全部站在复平面的同一张地图上。从第 1 章的“解不出方程就扩域”，到第 7 章的欧拉公式，再到本章的解析函数——这条线索到此会师完毕。
+
+\subsection*{14.6.2 $\zeta$ 函数与素数}
+\label{sec:14.6.2}
+\addcontentsline{toc}{subsection}{14.6.2 $\zeta$ 函数与素数}
+
+解析函数还能“翻过边界”继续生长，这叫\textbf{解析延拓}——用它可以认识一位巨星：
+\[
+	\zeta(s)=\sum_{n\ge1}\frac{1}{n^{s}}
+	\qquad(\text{解析延拓到整个平面}).
+\]
+欧拉发现它有一个乘积公式，把每个素数都牵了进来；而 $\zeta(2)=\dfrac{\pi^2}{6}$——正是我们在 \secref{12.3.3} 用帕塞瓦尔恒等式算过的那个级数。关于 $\zeta$ 的零点分布，黎曼提出了一条至今未决的猜想，被公认为数学里最著名的悬赏。复变函数是通向解析数论、流体力学与量子场论共同的十字路口。
+
+\subsection*{14.6.3 欧拉乘积：素数写进级数}
+\label{sec:14.6.3}
+\addcontentsline{toc}{subsection}{14.6.3 欧拉乘积：素数写进级数}
+
+把 $\zeta(s)=\sum_n n^{-s}$ 换一种写法，会出现一个奇迹。对每个素数 $p$，几何级数给出
+\[
+	\frac{1}{1-p^{-s}}=1+\frac{1}{p^{s}}+\frac{1}{p^{2s}}+\cdots ;
+\]
+把所有素数的这些级数乘起来——由算术基本定理（每个整数恰有一种素数分解，\secref{5.7} 的朋友），乘积展开后的每一项恰好对应一个整数 $n$ 的 $1/n^{s}$：
+\[
+	\sum_{n\ge1}\frac{1}{n^{s}}
+	=\prod_{p\ \text{素数}}\frac{1}{1-p^{-s}} .
+\]
+左边是“全体整数”的分析，右边是“全体素数”的算术——等式一立，数论与分析的疆界被打通。它也是“素数有无穷多个”的分析式证明的出发点：若素数只有有限个，右边在 $s=1$ 处是有限数，而左边是发散的调和级数——矛盾。
+
+\subsection*{14.6.4 黎曼的临界线}
+\label{sec:14.6.4}
+\addcontentsline{toc}{subsection}{14.6.4 黎曼的临界线}
+
+$\zeta(s)$ 最初只在 $\mathrm{Re}\,s>1$ 收敛，但它能被\textbf{解析延拓}到整个复平面——这是解析函数的“最大自然生长”。黎曼考察它的零点：一部分是平凡的（负偶数），其余全部躲在\textbf{临界带} $0<\mathrm{Re}\,s<1$ 内。他提出：它们的实部\emph{全都是} $\tfrac12$——这条竖线 $\mathrm{Re}\,s=\tfrac12$ 被称为\textbf{临界线}。这就是悬赏至今的\textbf{黎曼猜想}：一条关于零点的假设，牵动着素数分布的精细规律（素数定理已被证明，但更强的误差估计依旧卡在它身上）。
+
+\begin{remark}
+	从 $\zeta(2)=\pi^2/6$ 的一枚小小见面礼，到临界线上无穷多零点的宏大猜想——级数、积分、复分析、泛函语言，四件工具在这里第一次同时上岗。复变函数的风景，到这里望见了它最远的山脊。
+\end{remark}
+
+\begin{remark}
+	\chapref{14} 到此收束。本章收齐了复分析的整套工具箱：柯西-黎曼方程、柯西定理与积分公式、洛朗展开、留数定理、共形映射——每一样都在把“复平面的几何”翻译成“积分的算术”。而下一站，我们回到一个老朋友身边：把“变换”这个词做大、做系统——傅里叶、拉普拉斯轮番登场，用它们给微分方程“换一套坐标”。第 15 章见。
+\end{remark}
+
+% =================== 第十五章 ===================

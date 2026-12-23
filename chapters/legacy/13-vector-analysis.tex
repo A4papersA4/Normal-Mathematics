@@ -1,0 +1,352 @@
+\chapter{向量分析与向量场：场的微积分}
+\label{chap:13}
+
+\begin{center}
+	\itshape\large
+	第 6 章学会了“对函数求导”，第 8 章学会了“沿区间积分”。本章把两者一起升级到空间中的\textbf{场}：每一点都带着一个数（或一个箭头）的世界。梯度、散度、旋度三兄弟，与格林、高斯、斯托克斯三大定理——它们其实只说着一句话：\textbf{区域内部的导数，等于边界上的积分}。
+\end{center}
+
+%==================== 13.1 ====================
+\section{场：每一点都有一个数或一个箭头}
+\label{sec:13.1}
+
+\begin{chapterelevator}
+	房间里每点的温度是一个数，每点的风速是一个箭头——怎样“微分”和“积分”这样的世界？
+\end{chapterelevator}
+
+\subsection*{13.1.1 标量场与向量场}
+\label{sec:13.1.1}
+\addcontentsline{toc}{subsection}{13.1.1 标量场与向量场}
+
+\begin{definition}[场]
+	若空间的每一点都对应一个实数，称这个对应为一个\textbf{标量场}；若每一点都对应一个向量，称它为\textbf{向量场}。
+\end{definition}
+
+标量场的例子：房间的温度分布 $T(x,y,z)$、大气压强 $p$、电势 $\varphi$。向量场的例子：风速场 $\mathbf{v}$、引力场、电场 $\mathbf{E}$——它们都是“定义在空间上的函数”，只不过取值从数升级成了向量。
+
+\begin{remark}
+	这个升级并非新事物：\secref{9.1} 的\textbf{方向场}就是最好的先例——微分方程 $y'=f(x,y)$ 在平面上每一点插一支小箭头，方程的解就是沿着箭头“顺流而下”的曲线。方向场是向量场的第一张速写；本章只是把这张速写放大成完整的画卷。
+\end{remark}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=0.9]
+	    \begin{scope}
+	        \foreach \x in {0.3,0.8,...,3.3} {
+	            \foreach \y in {0.3,0.8,...,2.3} {
+	                \draw[blue!55,->] (\x,\y) -- +({0.30*(\x-1.8)/1.8},{0.30*(\y-1.3)/1.3});
+	            }
+	        }
+	        \node[blue!70!black,font=\small] at (1.8,-0.35) {源：箭头四散};
+	        \node[font=\small] at (1.8,2.75) {散度 $>0$};
+	    \end{scope}
+	    \begin{scope}[xshift=5.2cm]
+	        \foreach \x in {0.3,0.8,...,3.3} {
+	            \foreach \y in {0.3,0.8,...,2.3} {
+	                \draw[red!60!black,->] (\x,\y) -- +({-0.32*(\y-1.3)/1.3},{0.32*(\x-1.8)/1.8});
+	            }
+	        }
+	        \draw[red!70!black,thick,dashed] (1.8,1.3) circle (1.05);
+	        \node[red!70!black,font=\small] at (1.8,-0.35) {旋：箭头打转};
+	        \node[font=\small] at (1.8,2.75) {旋度 $>0$};
+	    \end{scope}
+	\end{tikzpicture}
+	\caption{向量场的两张脸：左——从中心“涌出”的源场（散度为正）；右——绕着中心打转的旋转场（旋度为正，虚线圆是一条流线）。本章的两个新算子，就是用来量这两件事的。}
+	\label{fig:vector-field}
+\end{figure}
+
+%==================== 13.2 ====================
+\section{曲线积分：沿路累积}
+\label{sec:13.2}
+
+\subsection*{13.2.1 第一类曲线积分：对弧长积分}
+\label{sec:13.2.1}
+\addcontentsline{toc}{subsection}{13.2.1 第一类曲线积分：对弧长积分}
+
+设 $C$ 是平面上一条光滑曲线。把 $C$ 切成许多小段，每段长 $\Delta s$，在段上取一点算 $f$ 的值再乘 $\Delta s$，求和取极限：
+\[
+	\int_C f\,\mathrm{d}s = \lim \sum_k f(x_k,y_k)\,\Delta s_k .
+\]
+这就是\textbf{第一类曲线积分}——它在“弧长”这条尺子上累加。若曲线参数化为 $x=x(t),\,y=y(t)$（$t\in[\alpha,\beta]$），则
+\[
+	\int_C f\,\mathrm{d}s = \int_\alpha^\beta f\bigl(x(t),y(t)\bigr)\,\sqrt{x'(t)^2+y'(t)^2}\;\mathrm{d}t,
+\]
+根号里正是第 8 章弧长公式的老朋友（\secref{8.2} 那套“微元法”的直接移植）。一条质量不均匀的细丝的总质量，就是密度 $\rho$ 的第一类曲线积分。
+
+\subsection*{13.2.2 第二类曲线积分：功与环量}
+\label{sec:13.2.2}
+\addcontentsline{toc}{subsection}{13.2.2 第二类曲线积分：功与环量}
+
+现在让曲线置身于一个向量场 $\mathbf{F}=(P,Q)$ 中。把“位移”换成向量，把“乘积”换成\textbf{点积}（\secref{3.9}），就得到
+\[
+	\int_C P\,\mathrm{d}x + Q\,\mathrm{d}y
+	\;=\;\int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r},
+\]
+称为\textbf{第二类曲线积分}。物理上的读法是：\textbf{功}——力场 $\mathbf{F}$ 推着粒子沿 $C$ 走一趟所做的功。若 $C$ 是闭合曲线，这个积分有了一个更响亮的身份：\textbf{環量}（环流强度）。
+
+\begin{smallexample}
+	求旋转场 $\mathbf{F}=(-y,\,x)$ 沿单位圆（逆时针方向）的环量。
+
+	\textbf{解：} 取参数化 $\mathbf{r}(t)=(\cos t,\,\sin t)$，$t\in[0,2\pi]$。则 $\mathrm{d}\mathbf{r}=(-\sin t,\,\cos t)\,\mathrm{d}t$，而
+	\[
+	    \mathbf{F}\cdot\mathrm{d}\mathbf{r}
+	    =(-y)(-\sin t)\,\mathrm{d}t + x\cos t\,\mathrm{d}t
+	    =(\sin^2 t+\cos^2 t)\,\mathrm{d}t=\mathrm{d}t .
+	\]
+	所以环量 $=\displaystyle\int_0^{2\pi}\mathrm{d}t=2\pi$。逆时针打转的场，恰好在单位圆上“处处顺路”。这个 $2\pi$ 稍后会被斯托克斯定理一击命中（13.5）。
+\end{smallexample}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (-0.35,0.9) -- (3.1,0.9) node[right,font=\small] {$x$};
+	    \draw[gray!40,->] (1.3,-0.35) -- (1.3,2.6) node[above,font=\small] {$y$};
+	    \draw[red!70!black,very thick,->] (2.15,0.9) arc (0:300:0.85);
+	    \draw[red!70!black,thick,->] (2.15,0.9) -- (2.15,1.25);
+	    \draw[red!70!black,thick,->] (1.3,1.75) -- (0.95,1.75);
+	    \draw[red!70!black,thick,->] (0.45,0.9) -- (0.45,0.55);
+	    \draw[blue!55,->] (1.55,1.55) -- (1.85,1.65);
+	    \draw[blue!55,->] (2.35,1.15) -- (2.45,1.45);
+	    \draw[blue!55,->] (0.95,1.3) -- (0.85,1.0);
+	    \node[font=\small] at (1.3,-0.7) {$\displaystyle\oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r}=2\pi$};
+	\end{tikzpicture}
+	\caption{环量：场（蓝色小箭头）沿闭路径 $C$（红色圆）绕一圈的“总顺路程度”。在这个旋转场里处处顺路，环量达到 $2\pi$。}
+	\label{fig:circulation}
+\end{figure}
+
+%==================== 13.3 ====================
+\section{曲面积分：通量的语言}
+\label{sec:13.3}
+
+\subsection*{13.3.1 曲面与它的方向}
+\label{sec:13.3.1}
+\addcontentsline{toc}{subsection}{13.3.1 曲面与它的方向}
+
+曲线有方向，曲面有\textbf{侧}。给曲面每点选一个单位法向量 $\mathbf{n}$，就完成了\textbf{定向}；若能连续地选出一致的侧（内外或上下），称曲面\textbf{可定向}。法向量怎么来？参数化 $(u,v)\mapsto \mathbf{r}(u,v)$ 后，两条切向量 $\mathbf{r}_u,\mathbf{r}_v$ 的\textbf{叉积}（\secref{3.9}）天然给出法向：
+\[
+	\mathbf{n} \parallel \mathbf{r}_u\times\mathbf{r}_v .
+\]
+
+\subsection*{13.3.2 通量：穿过曲面的流量}
+\label{sec:13.3.2}
+\addcontentsline{toc}{subsection}{13.3.2 通量：穿过曲面的流量}
+
+把曲面切成小片，每片近似为小平面，通量贡献 = “场在该片的法向分量 × 面积”。求和取极限：
+\[
+	\Phi=\iint_S \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}S .
+\]
+这就是\textbf{通量}（第二类曲面积分）：单位时间有多少“流体”穿过曲面。若 $S$ 是闭合曲面并取外法向，$\Phi>0$ 表示曲面内部在“出货”（有源），$\Phi<0$ 表示在“进货”（有汇）。
+
+\begin{smallexample}
+	设 $\mathbf{F}(x,y,z)=(x,y,z)$（向外膨胀的场），求它穿过球面 $x^2+y^2+z^2=R^2$（取外法向）的通量。
+
+	\textbf{解：} 在球面上 $\mathbf{n}=\mathbf{r}/R$，故 $\mathbf{F}\cdot\mathbf{n}=(x^2+y^2+z^2)/R=R$，于是
+	\[
+	    \Phi=\iint_S R\,\mathrm{d}S = R\cdot 4\pi R^2=4\pi R^3 .
+	\]
+	妙处在于：它恰好是球体积 $\frac{4}{3}\pi R^3$ 的三倍，而 $\mathbf{F}$ 的散度处处为 $3$——这不是巧合，13.4 与 13.5 会把它变成定理。
+\end{smallexample}
+%==================== 13.4 ====================
+\section{散度与旋度：两个新算子}
+\label{sec:13.4}
+
+\begin{remark}
+	梯度量“爬升”，散度量“涌出”，旋度量“打转”——把 $\nabla$ 这一个符号用好，场的三件事一次说清。
+\end{remark}
+
+\subsection*{13.4.1 梯度回顾与 $\nabla$ 算子}
+\label{sec:13.4.1}
+\addcontentsline{toc}{subsection}{13.4.1 梯度回顾与 $\nabla$ 算子}
+
+\secref{6.6} 已经介绍过梯度：标量场 $f$ 的梯度 $\nabla f$ 指向“最陡上坡”，其长度等于最大方向导数。把偏导打包成一个向量算子：
+\[
+	\nabla=\left(\frac{\partial}{\partial x},\ \frac{\partial}{\partial y},\ \frac{\partial}{\partial z}\right),
+\]
+梯度、散度、旋度就成了 $\nabla$ 与场的三种“乘法”：
+\[
+	\nabla f\quad(\text{数乘场}),\qquad
+	\nabla\cdot\mathbf{F}\quad(\text{点积}),\qquad
+	\nabla\times\mathbf{F}\quad(\text{叉积}).
+\]
+
+\subsection*{13.4.2 散度：源与汇的强度}
+\label{sec:13.4.2}
+\addcontentsline{toc}{subsection}{13.4.2 散度：源与汇的强度}
+
+\begin{definition}[散度]
+	对向量场 $\mathbf{F}=(P,Q,R)$，称标量场
+	\[
+	    \nabla\cdot\mathbf{F}=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}
+	\]
+	为 $\mathbf{F}$ 的\textbf{散度}。
+\end{definition}
+
+它的意义是\textbf{单位体积的净流出}：取一个小盒子，数一数流出与流入的差，再除以体积，极限就是散度。\secref{13.1} 左图中的“源”散度为正；下水道的“汇”散度为负；而 \secref{13.2.2} 的旋转场 $\mathbf{F}=(-y,x,0)$ 经计算
+\[
+	\nabla\cdot\mathbf{F} = 0+0+0=0,
+\]
+“只见打转、不见涌出”——散度为零，流的正是“不可压缩”的旋转。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!60] (1.1,0.7) rectangle (2.5,1.9);
+	    \draw[gray!60] (1.1,1.9) -- (1.55,2.2) -- (2.95,2.2) -- (2.5,1.9);
+	    \draw[gray!60] (2.5,1.9) -- (2.95,2.2);
+	    \draw[gray!60] (2.95,2.2) -- (2.95,1.0) -- (2.5,0.7);
+	    \draw[blue!60,->] (0.75,1.0) -- (0.40,1.0);
+	    \draw[blue!60,->] (0.85,1.6) -- (0.50,1.6);
+	    \draw[blue!60,->] (3.15,1.5) -- (3.50,1.5);
+	    \draw[blue!60,->] (3.05,0.85) -- (3.40,0.85);
+	    \draw[blue!60,->] (1.55,2.30) -- (1.55,2.65);
+	    \draw[blue!60,->] (2.25,2.30) -- (2.25,2.65);
+	    \draw[blue!60,->] (1.6,0.55) -- (1.6,0.20);
+	    \draw[blue!60,->] (2.1,0.75) -- (2.1,0.40);
+	    \node[font=\small] at (2.0,3.05) {净流出 $\approx \nabla\cdot\mathbf{F}\,\Delta V$};
+	\end{tikzpicture}
+	\caption{散度的微元图像：把场装进一个小盒子——流出与流入之差，正比于盒子里的散度。高斯定理（13.5）就是把这件事在整块区域上累加起来。}
+	\label{fig:flux-box}
+\end{figure}
+
+\subsection*{13.4.3 旋度：旋转的度量}
+\label{sec:13.4.3}
+\addcontentsline{toc}{subsection}{13.4.3 旋度：旋转的度量}
+
+\begin{definition}[旋度]
+	对向量场 $\mathbf{F}=(P,Q,R)$，称向量场
+	\[
+	    \nabla\times\mathbf{F}=
+	    \begin{vmatrix}
+	        \mathbf{i} & \mathbf{j} & \mathbf{k}\\[2pt]
+	        \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z}\\[6pt]
+	        P & Q & R
+	    \end{vmatrix}
+	\]
+	为 $\mathbf{F}$ 的\textbf{旋度}——形式上是一个三阶行列式（\chapref{4}的手艺），展开时“导数”负责对每一项作用。
+\end{definition}
+
+旋度的意义是\textbf{单位面积的环量密度}：在一点附近放一只小风车，风车的转速与转向就由旋度给出。旋转场 $\mathbf{F}=(-y,x,0)$ 的旋度：
+\[
+	\nabla\times\mathbf{F}=(0,\ 0,\ \tfrac{\partial x}{\partial x}-\tfrac{\partial(-y)}{\partial y})=(0,0,2),
+\]
+方向朝上（按右手法则与逆时针旋转配套），大小恒为 $2$——这正是 \secref{13.2.2} 小例里那个 $2\pi$ 的“幕后推手”。
+
+\begin{remark}
+	两个恒等式值得当场验证：对任何足够光滑的标量场 $f$ 与向量场 $\mathbf{F}$，
+	\[
+	    \nabla\cdot(\nabla\times\mathbf{F})=0,
+	    \qquad
+	    \nabla\times(\nabla f)=\mathbf{0}.
+	\]
+	读法很舒服：\textbf{“旋场无源，梯场无旋”}。它们不是巧合，而是混合偏导数可交换（$f_{xy}=f_{yx}$）的直接结果——却也是日后电磁学与拓扑学里两个最重要的“零”的源头。
+\end{remark}
+
+\begin{smallexample}
+	验证 $\nabla\cdot(\nabla\times\mathbf{F})=0$（取 $\mathbf{F}=(-y,x,0)$）。
+
+	\textbf{解：} 上面刚算过 $\nabla\times\mathbf{F}=(0,0,2)$，它的散度是 $\frac{\partial 2}{\partial z}=0$。一般情形的证明同样只需逐项计算。
+\end{smallexample}
+
+%==================== 13.5 ====================
+\section{三大定理：边界说了算}
+\label{sec:13.5}
+
+三大定理是同一个信念的三次宣告：\textbf{区域内部的“导数”累加起来，等于边界上的“取值”累加起来。}这句话的原型，正是 \secref{8.2} 的微积分基本定理：
+\[
+	\int_a^b f'(x)\,\mathrm{d}x=f(b)-f(a).
+\]
+左端是“区域内导数”的累加，右端只涉及边界点 $a,b$。把区间升级为平面区域、空间体积、空间曲面，就得到：
+
+\begin{theorem}[格林公式（平面情形）]
+	设 $D$ 是平面有界闭区域，边界 $\partial D$ 为逆时针方向的光滑闭曲线，$P,Q$ 有连续偏导。则
+	\[
+	    \oint_{\partial D} P\,\mathrm{d}x+Q\,\mathrm{d}y
+	    =\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}A .
+	\]
+\end{theorem}
+
+\begin{theorem}[高斯公式（散度定理）]
+	设 $V$ 是空间有界闭区域，边界 $\partial V$ 为外侧的闭曲面，则
+	\[
+	    \iint_{\partial V}\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}S
+	    =\iiint_V \nabla\cdot\mathbf{F}\,\mathrm{d}V .
+	\]
+\end{theorem}
+
+\begin{theorem}[斯托克斯公式]
+	设 $S$ 是可定向曲面，边界 $\partial S$ 为与法向 $\mathbf{n}$ 成右手法则的闭曲线，则
+	\[
+	    \oint_{\partial S}\mathbf{F}\cdot\mathrm{d}\mathbf{r}
+	    =\iint_S (\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}S .
+	\]
+\end{theorem}
+
+三大定理的证明思路一致而漂亮：把区域切成无穷多小块，每块的“内部贡献”在相邻小块的公共边上\textbf{正负相消}，最后只剩下最外圈边界上的净贡献（图 13.4）。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.05]
+	    \draw[fill=blue!10,draw=blue!60!black,thick] plot[smooth cycle] coordinates {(0.6,0.6) (2.2,0.25) (3.5,1.0) (2.9,2.3) (1.1,2.35)};
+	    \node[font=\small] at (1.95,1.3) {$D$（内部）};
+	    \draw[red!70!black,very thick,->] (2.55,0.28) -- (2.95,0.38);
+	    \draw[red!70!black,very thick,->] (0.62,1.6) -- (0.72,2.05);
+	    \node[red!70!black,font=\small] at (3.75,1.55) {$\partial D$（边界）};
+	    \node[font=\small] at (1.95,-0.25) {内部累加“导数”};
+	    \node[font=\small] at (1.95,2.75) {＝ 边界累加“取值”};
+	\end{tikzpicture}
+	\caption{三大定理的统一图像：区域内部的微元贡献，在“内部边界”上两两抵消，只剩最外圈边界。这条“相消”逻辑，与 8.1 节把它做成一维积分的方式一模一样。}
+	\label{fig:boundary-cancel}
+\end{figure}
+
+\begin{smallexample}
+	用斯托克斯公式重算：$\mathbf{F}=(-y,x,0)$ 沿单位圆的环量。
+
+	\textbf{解：} 取单位圆盘为曲面 $S$（法向向上），边界恰为单位圆。由 \secref{13.4.3}，$\nabla\times\mathbf{F}=(0,0,2)$，于是
+	\[
+	    \oint_{\partial S}\mathbf{F}\cdot\mathrm{d}\mathbf{r}
+	    =\iint_S (0,0,2)\cdot(0,0,1)\,\mathrm{d}S
+	    =2\iint_S\mathrm{d}S=2\pi .
+	\]
+	与 \secref{13.2.2} 直接硬算的结果一致——这一次，只用了“曲面面积乘旋度”，这就是定理的威力。
+\end{smallexample}
+
+%==================== 13.6 ====================
+\section{应用与远方：麦克斯韦的两行诗}
+\label{sec:13.6}
+
+\subsection*{13.6.1 无旋场与势函数}
+\label{sec:13.6.1}
+\addcontentsline{toc}{subsection}{13.6.1 无旋场与势函数}
+
+13.4.3 的恒等式“梯场无旋”有一个漂亮的逆命题：在“没有洞”的区域上，\textbf{无旋的场必是某个标量场的梯度}：
+\[
+	\nabla\times\mathbf{F}=\mathbf{0}
+	\quad\Longrightarrow\quad
+	\mathbf{F}=\nabla\varphi .
+\]
+这样的 $\varphi$ 称为\textbf{势函数}，$\mathbf{F}$ 称为保守场。物理里最熟悉的两个例子：重力场与静电场都无旋，都有势能函数——而“无旋 $\Rightarrow$ 沿任意闭路做功为零”也就顺理成章。这一节正是 \secref{6.6} 的梯度与 \secref{10.2} 的能量观点在三维世界的合流。
+
+\begin{remark}
+	有洞的区域会“造反”：在挖去原点的平面上，旋转场 $\mathbf{F}=(-y,x,0)/(x^2+y^2)$ 处处无旋，却绕原点一圈环量非零——它藏着“洞”的信息。这类反常正是第 14 章复变函数（围道积分）与更远的拓扑学的种子。
+\end{remark}
+
+\subsection*{13.6.2 麦克斯韦方程组：四个方程，两行写完}
+\label{sec:13.6.2}
+\addcontentsline{toc}{subsection}{13.6.2 麦克斯韦方程组：四个方程，两行写完}
+
+电场 $\mathbf{E}$ 与磁场 $\mathbf{B}$ 的全部经典规律，用散度与旋度写出来只有两行：
+\[
+	\nabla\cdot\mathbf{E}=\frac{\rho}{\varepsilon_0},\qquad
+	\nabla\cdot\mathbf{B}=0,
+\]
+\[
+	\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t},\qquad
+	\nabla\times\mathbf{B}=\mu_0\mathbf{J}+\mu_0\varepsilon_0\frac{\partial\mathbf{E}}{\partial t}.
+\]
+第一行说“电有源、磁无源”；第二行说“变化的磁场生电、电流与变化的电场生磁”。1865 年，麦克斯韦从这两行里推出了电磁波，并算出它跑得和光一样快——于是人类知道：\textbf{光也是一种电磁波}。第 15 章的积分变换，将来为这些方程“换个频道的坐标”。
+
+\begin{remark}
+	\chapref{13} 到此收束。本章给三维世界配齐了全套微积分工具：从曲线积分、曲面积分，到散度、旋度，再到把内部与边界缝合起来的三大定理。它们的共同灵魂，在 \secref{8.2} 只有一行：$\int f'=f\big|_{\text{边界}}$。而下一个问题很有趣：如果场不是定义在三维空间，而是定义在\textbf{复平面}上，“可导”会变得多么挑剔、又多么强大？——第 14 章见。
+\end{remark}
+
+% =================== 第十四章 ===================

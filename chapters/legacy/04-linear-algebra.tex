@@ -1,0 +1,2301 @@
+	\chapter{线性代数：从消元到空间}
+	\label{chap:4}
+	
+	\begin{center}
+		\itshape\large
+		解一元一次方程只需一步移项，解多元一次方程组却牵出了整座代数大厦：消元法、矩阵、行列式、向量空间、线性映射——它们都是为了回答同一个问题：线性方程组何时有解？有多少解？如何描述全部的解？本章从最朴素的消元法出发，把“解方程”逐步升格为“研究空间”：向量从 \secref{3.9}的有向线段升级为更抽象的对象，矩阵从数字表格升级为线性变换的化身，而 \secref{3.10}二次曲线判别式中“负、零、正”的三种情形，将在这里获得它真正的名字——特征值的符号。本章也为 \secref{3.15}微分几何的完整展开备好了第一件工具。
+	\end{center}
+	
+	%==================== 4.1 ====================
+	\section{线性方程组与高斯消元}
+	\label{sec:4.1}
+	
+	\begin{chapterelevator}
+		同样的三个未知数：为什么方程组的解有时是一个点，有时是一条直线，有时却不存在？
+	\end{chapterelevator}
+	
+	\subsection*{4.1.1 从“鸡兔同笼”说起}
+	\label{sec:4.1.1}
+	\addcontentsline{toc}{subsection}{4.1.1 从“鸡兔同笼”说起}
+	
+	《孙子算经》里有一道著名的问题：今有雉兔同笼，上有三十五头，下有九十四足，问雉兔各几何？
+	
+	设鸡有 $x$ 只，兔有 $y$ 只。头的总数给出一个方程，脚的总数给出另一个方程：
+	\[
+		\begin{cases}
+			x + y = 35, \\
+			2x + 4y = 94.
+		\end{cases}
+	\]
+	把第二个方程两边除以 $2$，得 $x + 2y = 47$；再减去第一个方程，得 $y = 12$；代回第一个方程得 $x = 23$。所以鸡有 $23$ 只，兔有 $12$ 只。
+	
+	这个解法里藏着本章全部内容的种子：把方程组逐步化简，直到某个未知数“单独现身”。这种“逐步化简”的算法，就是\textbf{高斯消元法}。
+	
+	\begin{definition}[线性方程与线性方程组]
+		形如
+		\[
+			a_1x_1 + a_2x_2 + \cdots + a_nx_n = b
+		\]
+		的方程称为\textbf{线性方程}（$n$ 元一次方程），其中 $a_1,\dots,a_n,b$ 是常数，$x_1,\dots,x_n$ 是未知数。
+		
+		由若干个含相同未知数的线性方程联立而成的方程组，称为\textbf{线性方程组}。若一组数 $(x_1,\dots,x_n)$ 同时满足所有方程，就称它是方程组的一个\textbf{解}；全部解组成的集合称为\textbf{解集}。
+	\end{definition}
+	
+	“线性”一词的来源十分直观：二元线性方程 $ax+by=c$ 的图像是一条直线，三元线性方程 $ax+by+cz=d$ 的图像是一张平面。于是“解线性方程组”就是在问：这些直线（或平面）有没有公共点？有几个？
+	
+	\subsection*{4.1.2 二元方程组：三种几何情形}
+	\label{sec:4.1.2}
+	\addcontentsline{toc}{subsection}{4.1.2 二元方程组：三种几何情形}
+	
+	先看最熟悉的二元情形。两个二元线性方程代表平面上的两条直线，它们的公共点就是方程组的解。两条直线的位置关系只有三种，恰好对应方程组的三种结局：
+	
+	\begin{itemize}
+		\item \textbf{相交于一点}：方程组有\textbf{唯一解}；
+		\item \textbf{平行（不重合）}：方程组\textbf{无解}；
+		\item \textbf{重合}：方程组有\textbf{无穷多解}（直线上的每个点都是解）。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			% 情形一：相交
+			\begin{scope}
+				\draw[->] (-0.3,0) -- (2.6,0);
+				\draw[->] (0,-0.3) -- (0,2.6);
+				\draw[blue,thick] (0,0.4) -- (2.4,2.2);
+				\draw[red,thick] (0,2.2) -- (2.4,0.4);
+				\fill (1.2,1.3) circle (0.06);
+				\node at (1.2,-0.7) {相交：唯一解};
+			\end{scope}
+			% 情形二：平行
+			\begin{scope}[xshift=4.2cm]
+				\draw[->] (-0.3,0) -- (2.6,0);
+				\draw[->] (0,-0.3) -- (0,2.6);
+				\draw[blue,thick] (0,0.7) -- (2.4,1.5);
+				\draw[red,thick] (0,1.4) -- (2.4,2.2);
+				\node at (1.2,-0.7) {平行：无解};
+			\end{scope}
+			% 情形三：重合
+			\begin{scope}[xshift=8.4cm]
+				\draw[->] (-0.3,0) -- (2.6,0);
+				\draw[->] (0,-0.3) -- (0,2.6);
+				\draw[blue,thick] (0,0.6) -- (2.4,1.9);
+				\draw[red,dashed,thick] (0,0.6) -- (2.4,1.9);
+				\node at (1.2,-0.7) {重合：无穷多解};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{二元线性方程组解的三种几何情形：两直线相交（唯一解）、平行（无解）与重合（无穷多解）。}
+		\label{fig:linear-system-2d}
+	\end{figure}
+	
+	“无解”和“无穷多解”在直觉上容易被当成“极端情况”，但在实际计算中，它们与“唯一解”一样常见——判断究竟落在哪一种情形，正是消元法要回答的核心问题。
+	
+	\subsection*{4.1.3 高斯消元法：三种初等行变换}
+	\label{sec:4.1.3}
+	\addcontentsline{toc}{subsection}{4.1.3 高斯消元法：三种初等行变换}
+	
+	解方程组时，我们实际上一直在做三件事：把两个方程交换位置；把某个方程两边同乘一个非零数；把某个方程乘以一个数后加到另一个方程上。这三件事都不会改变方程组的解集：
+	
+	\begin{theorem}[初等行变换保持解集不变]
+		对线性方程组做以下三种操作，所得的新方程组与原方程组\textbf{同解}（解集相同）：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{交换}：交换两个方程的位置；
+			\item \textbf{数乘}：用一个非零数乘某个方程的两边；
+			\item \textbf{倍加}：把某个方程乘以一个数后加到另一个方程上。
+		\end{enumerate}
+	\end{theorem}
+	
+	前两条显然成立：交换方程不改变“同时满足”的含义；两边同乘非零数不改变该方程的解。第三条稍微巧妙一些，但一个简单的推理就能说清楚：
+	
+	\begin{proof}[倍加法的合理性]
+		设原方程组含方程 $A$ 与 $B$。若 $(x_1,\dots,x_n)$ 是原方程组的解，则它满足 $A$ 与 $B$，自然满足 $A+kB$，所以它也满足新方程组。
+		
+		反过来，若它满足 $A+kB$ 与 $B$，则它满足 $(A+kB)-kB=A$，所以它也满足原方程组。两个方程组互相包含对方的所有解，因此同解。
+	\end{proof}
+	
+	这样，解方程组就可以完全“机械化”：反复使用三种行变换，把方程组化简成一眼能看出答案的形状。
+	
+	\begin{method}[高斯消元的三个步骤]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{消元（前进）}：从上到下，用第 $1$ 个方程消去其余方程中的 $x_1$，再用第 $2$ 个方程消去下方方程中的 $x_2$，依此类推，直到方程组呈“阶梯形”；
+			\item \textbf{回代（回退）}：从最后一个方程出发，自下而上逐个求出未知数；
+			\item \textbf{检验}：把解代回原方程组验证。
+		\end{enumerate}
+	\end{method}
+	
+	用一个三元方程组完整走一遍这个过程。
+	
+	\begin{smallexample}
+		解方程组
+		\[
+			\begin{cases}
+				x + y + z = 6, \\
+				2x - y + z = 3, \\
+				x + 2y - z = 2.
+			\end{cases}
+		\]
+		
+		\textbf{解：}
+		\begin{itemize}
+			\item 第 2 式减去第 1 式的 $2$ 倍，第 3 式减去第 1 式：
+			\[
+				\begin{cases}
+					x + y + z = 6, \\
+					-3y - z = -9, \\
+					y - 2z = -4.
+				\end{cases}
+			\]
+			\item 第 3 式加上第 2 式的 $\frac{1}{3}$ 倍（消去 $y$）：
+			\[
+				\begin{cases}
+					x + y + z = 6, \\
+					-3y - z = -9, \\
+					-\frac{7}{3}z = -7.
+				\end{cases}
+			\]
+			\item 回代：由第 3 式得 $z = 3$；代入第 2 式得 $-3y - 3 = -9$，即 $y = 2$；代入第 1 式得 $x + 2 + 3 = 6$，即 $x = 1$。
+		\end{itemize}
+		所以原方程组的解为 $(x,y,z) = (1,2,3)$。
+	\end{smallexample}
+	
+	\subsection*{4.1.4 增广矩阵：把系数“打包”}
+	\label{sec:4.1.4}
+	\addcontentsline{toc}{subsection}{4.1.4 增广矩阵：把系数“打包”}
+	
+	细看上面的过程会发现：字母 $x,y,z$ 只是“占位符”，真正在变化的是它们的系数。把系数与常数项按位置排成一张数表，消元过程就能写得更紧凑。
+	
+	\begin{definition}[系数矩阵与增广矩阵]
+		对线性方程组
+		\[
+			\begin{cases}
+				a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1, \\
+				a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2, \\
+				\qquad\vdots \\
+				a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m,
+			\end{cases}
+		\]
+		把系数按原位置排成的矩形数表
+		\[
+			A = \begin{pmatrix}
+				a_{11} & a_{12} & \cdots & a_{1n} \\
+				a_{21} & a_{22} & \cdots & a_{2n} \\
+				\vdots & \vdots & \ddots & \vdots \\
+				a_{m1} & a_{m2} & \cdots & a_{mn}
+			\end{pmatrix}
+		\]
+		称为方程组的\textbf{系数矩阵}；在 $A$ 的右边添上一列常数项得到的
+		\[
+			(A \mid b) = \left(\begin{array}{cccc|c}
+				a_{11} & a_{12} & \cdots & a_{1n} & b_1 \\
+				a_{21} & a_{22} & \cdots & a_{2n} & b_2 \\
+				\vdots & \vdots & \ddots & \vdots & \vdots \\
+				a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
+			\end{array}\right)
+		\]
+		称为方程组的\textbf{增广矩阵}。矩阵中的每个数称为\textbf{元素}，$a_{ij}$ 表示它位于第 $i$ 行、第 $j$ 列。
+	\end{definition}
+	
+	对增广矩阵做与方程组对应的三种初等行变换，就是消元法的“矩阵版本”。上一个小例的过程写成矩阵就是：
+	\[
+		\left(\begin{array}{ccc|c}
+			1 & 1 & 1 & 6 \\
+			2 & -1 & 1 & 3 \\
+			1 & 2 & -1 & 2
+		\end{array}\right)
+		\longrightarrow
+		\left(\begin{array}{ccc|c}
+			1 & 1 & 1 & 6 \\
+			0 & -3 & -1 & -9 \\
+			0 & 1 & -2 & -4
+		\end{array}\right)
+		\longrightarrow
+		\left(\begin{array}{ccc|c}
+			1 & 1 & 1 & 6 \\
+			0 & -3 & -1 & -9 \\
+			0 & 0 & -\frac{7}{3} & -7
+		\end{array}\right).
+	\]
+	最后这个矩阵呈“阶梯”形状：每行第一个非零元素逐行向右移动，且它的左下方全是 $0$。这种形状是消元法追求的目标，称为\textbf{行阶梯形}。
+	
+	\subsection*{4.1.5 行阶梯形与解的判定}
+	\label{sec:4.1.5}
+	\addcontentsline{toc}{subsection}{4.1.5 行阶梯形与解的判定}
+	
+	\begin{definition}[行阶梯形与主元]
+		一个矩阵称为\textbf{行阶梯形矩阵}，如果它满足：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 全零行（如果存在）都排在矩阵的底部；
+			\item 每个非零行的第一个非零元素（称为\textbf{主元}）所在列中，位于主元下方的元素全为 $0$。
+		\end{enumerate}
+		若进一步要求每个主元都是 $1$，且主元所在列的其他元素也全为 $0$，则称为\textbf{行最简形}。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9]
+			% 矩阵网格（4 行 × 3 列系数 + 1 列常数）
+			\foreach \i in {0,...,4} {
+				\draw[gray!50] (\i,0) -- (\i,4);
+			}
+			\foreach \j in {0,...,4} {
+				\draw[gray!50] (0,\j) -- (5,\j);
+			}
+			\draw[thick] (3,0) -- (3,4);
+			% 元素（自上而下四行）
+			\node at (0.5,3.5) {$1$};
+			\node at (1.5,3.5) {$2$};
+			\node at (2.5,3.5) {$-1$};
+			\node at (3.5,3.5) {$3$};
+			\node at (0.5,2.5) {$0$};
+			\node at (1.5,2.5) {$3$};
+			\node at (2.5,2.5) {$1$};
+			\node at (3.5,2.5) {$8$};
+			\node at (0.5,1.5) {$0$};
+			\node at (1.5,1.5) {$0$};
+			\node at (2.5,1.5) {$2$};
+			\node at (3.5,1.5) {$4$};
+			\node at (0.5,0.5) {$0$};
+			\node at (1.5,0.5) {$0$};
+			\node at (2.5,0.5) {$0$};
+			\node at (3.5,0.5) {$0$};
+			% 主元方框
+			\draw[red,thick] (0.08,3.08) rectangle (0.92,3.92);
+			\draw[red,thick] (1.08,2.08) rectangle (1.92,2.92);
+			\draw[red,thick] (2.08,1.08) rectangle (2.92,1.92);
+			\node[red,right,font=\small] at (4.2,3.6) {主元};
+		\end{tikzpicture}
+		\caption{行阶梯形矩阵的“阶梯”结构：主元（红框）逐行右移，主元下方全为 $0$，全零行排在底部。}
+		\label{fig:row-echelon}
+	\end{figure}
+	
+	消元进行到行阶梯形后，方程组解的情况就完全暴露了。观察最后一行：
+	
+	\begin{itemize}
+		\item 若出现形如 $\left(\begin{array}{ccc|c} 0 & 0 & 0 & d \end{array}\right)$ 的行，其中 $d \neq 0$，它代表方程 $0 = d$，自相矛盾——方程组\textbf{无解}；
+		\item 否则，比较主元的个数与未知数的个数：主元个数等于未知数个数时，每个未知数都被唯一确定——方程组有\textbf{唯一解}；主元个数少于未知数个数时，缺少主元的未知数可以自由取值——方程组有\textbf{无穷多解}。
+	\end{itemize}
+	
+	\begin{theorem}[线性方程组解的判定]
+		设线性方程组的增广矩阵经初等行变换化为行阶梯形，其中主元个数为 $r$，未知数个数为 $n$，则：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 若出现形如 $(0\ \cdots\ 0 \mid d)$（$d \neq 0$）的矛盾行，则方程组无解；
+			\item 若无矛盾行且 $r = n$，则方程组有唯一解；
+			\item 若无矛盾行且 $r < n$，则方程组有无穷多解，此时有 $n - r$ 个未知数可以自由取值。
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{remark}
+		主元个数 $r$ 有一个更本质的名字——矩阵的\textbf{秩}。它刻画了矩阵携带的“有效方程数”的信息量，将在 \secref{4.2}中正式定义并深入研究。本章后面会看到：方程组无解、唯一解、无穷多解的分界，完全由系数矩阵与增广矩阵的秩的关系决定。
+	\end{remark}
+	
+	\subsection*{4.1.6 无穷多解与自由变量}
+	\label{sec:4.1.6}
+	\addcontentsline{toc}{subsection}{4.1.6 无穷多解与自由变量}
+	
+	“无穷多解”不是含糊的“很多解”，而是一个可以完整描述的解集——用自由变量把它“参数化”。
+	
+	\begin{smallexample}
+		解方程组
+		\[
+			\begin{cases}
+				x_1 + 2x_2 - x_3 = 3, \\
+				2x_1 + 4x_2 + x_3 = 9.
+			\end{cases}
+		\]
+		
+		\textbf{解：} 第 2 式减去第 1 式的 $2$ 倍：
+		\[
+			\begin{cases}
+				x_1 + 2x_2 - x_3 = 3, \\
+				3x_3 = 3.
+			\end{cases}
+		\]
+		由第 2 式得 $x_3 = 1$；代入第 1 式得 $x_1 = 4 - 2x_2$。这里 $x_2$ 没有受到任何限制，可以取任意实数。令 $x_2 = t$（$t \in \mathbb{R}$），则方程组的全部解为
+		\[
+			\begin{cases}
+				x_1 = 4 - 2t, \\
+				x_2 = t, \\
+				x_3 = 1,
+			\end{cases}
+			\qquad t \in \mathbb{R}.
+		\]
+		$x_2$ 称为\textbf{自由变量}，$t$ 称为\textbf{参数}。几何上，这两个方程代表空间中的两张平面，它们的交是一条直线——解集正是这条直线上的全部点。
+	\end{smallexample}
+	
+	\subsection*{4.1.7 齐次方程组：解的结构之起点}
+	\label{sec:4.1.7}
+	\addcontentsline{toc}{subsection}{4.1.7 齐次方程组：解的结构之起点}
+	
+	常数项全为 $0$ 的线性方程组称为\textbf{齐次线性方程组}。它有一个任何非齐次方程组都不具备的性质：
+	
+	\begin{theorem}[齐次方程组必有零解]
+		齐次线性方程组
+		\[
+			a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n = 0 \qquad (i = 1,\dots,m)
+		\]
+		至少有解 $(x_1,\dots,x_n) = (0,\dots,0)$，称为\textbf{零解}。
+	\end{theorem}
+	
+	因此，对齐次方程组来说，“有没有解”不再是问题，真正的问题是：\textbf{除了零解，还有没有非零解？}
+	
+	\begin{theorem}[齐次方程组非零解的判定]
+		设齐次方程组的系数矩阵化为行阶梯形后主元个数为 $r$，未知数个数为 $n$，则：
+		\begin{itemize}
+			\item 当 $r = n$ 时，方程组只有零解；
+			\item 当 $r < n$ 时，方程组有无穷多解，即存在非零解，解集中有 $n - r$ 个自由变量。
+		\end{itemize}
+	\end{theorem}
+	
+	特别地，当方程个数 $m$ 小于未知数个数 $n$ 时，主元个数 $r \leq m < n$，齐次方程组必有非零解——这个结论将来会以“未知数多、方程少，必有非零解”的直观形式反复出现。
+	
+	\begin{smallexample}
+		判断齐次方程组
+		\[
+			\begin{cases}
+				x_1 + x_2 - x_3 = 0, \\
+				2x_1 - x_2 + x_3 = 0, \\
+				x_1 + 4x_2 - 4x_3 = 0
+			\end{cases}
+		\]
+		是否有非零解。
+		
+		\textbf{解：} 对增广矩阵作初等行变换（常数项全为 $0$，消元过程中保持为 $0$）：
+		\[
+			\left(\begin{array}{ccc|c}
+				1 & 1 & -1 & 0 \\
+				2 & -1 & 1 & 0 \\
+				1 & 4 & -4 & 0
+			\end{array}\right)
+			\longrightarrow
+			\left(\begin{array}{ccc|c}
+				1 & 1 & -1 & 0 \\
+				0 & -3 & 3 & 0 \\
+				0 & 3 & -3 & 0
+			\end{array}\right)
+			\longrightarrow
+			\left(\begin{array}{ccc|c}
+				1 & 1 & -1 & 0 \\
+				0 & -3 & 3 & 0 \\
+				0 & 0 & 0 & 0
+			\end{array}\right).
+		\]
+		主元个数 $r = 2 < n = 3$，所以方程组有非零解。事实上，令 $x_3 = t$，由第 2 式得 $x_2 = t$，再由第 1 式得 $x_1 = 0$，全部解为 $(x_1,x_2,x_3) = (0,t,t)$，$t \in \mathbb{R}$。
+	\end{smallexample}
+	
+	\begin{remark}
+		这个例子预告了线性代数的一个核心思想：\textbf{解的结构}。齐次方程组的解集 $\{(0,t,t) \mid t \in \mathbb{R}\}$ 正是 \secref{3.9}中“数乘”能生成的全部向量——一条过原点的直线。下一节引入矩阵的运算之后，我们将看到“消元”与“变换”是同一件事的两种面孔：矩阵既是方程组的“系数打包”，也是空间变换的“操作说明”。
+	\end{remark}
+	
+	%==================== 4.2 ====================
+	\section{矩阵：运算与逆}
+	\label{sec:4.2}
+	
+	\subsection*{4.2.1 矩阵的定义与家族}
+	\label{sec:4.2.1}
+	\addcontentsline{toc}{subsection}{4.2.1 矩阵的定义与家族}
+	
+	在 \secref{4.1}里，矩阵只是方程组的“系数打包”；从这一节起，它将成为独立的数学对象——线性代数真正的主角。矩阵可以表示数据表、表示方程组、表示变换，而它的全部运算规则，都来自这些用途的共同需求。
+	
+	\begin{definition}[矩阵]
+		由 $m \times n$ 个数排成的 $m$ 行 $n$ 列的数表
+		\[
+			A = \begin{pmatrix}
+				a_{11} & a_{12} & \cdots & a_{1n} \\
+				a_{21} & a_{22} & \cdots & a_{2n} \\
+				\vdots & \vdots & \ddots & \vdots \\
+				a_{m1} & a_{m2} & \cdots & a_{mn}
+			\end{pmatrix}
+		\]
+		称为一个 $m \times n$ \textbf{矩阵}，简记为 $A = (a_{ij})$ 或 $A_{m \times n}$。其中 $a_{ij}$ 称为矩阵的\textbf{元素}，位于第 $i$ 行第 $j$ 列；$m$ 称为行数，$n$ 称为列数。当 $m = n$ 时，称 $A$ 为\textbf{方阵}（$n$ 阶方阵）。
+		
+		两个矩阵相等，当且仅当它们同型（行数、列数分别相同）且对应位置的元素全部相等。
+	\end{definition}
+	
+	矩阵的每一行是一个 $n$ 维行向量，每一列是一个 $m$ 维列向量。因此矩阵可以看作“成建制的向量”——这正是 \secref{3.9}的向量与本章之间的桥梁：向量是特殊的矩阵，矩阵是向量组成的方阵。
+	
+	\begin{definition}[几类特殊矩阵]
+		\begin{itemize}
+			\item \textbf{零矩阵}：所有元素都为 $0$ 的矩阵，记作 $O$；
+			\item \textbf{单位矩阵}：主对角线（从左上到右下）上的元素全为 $1$、其余全为 $0$ 的方阵，记作 $E$（或 $E_n$）；
+			\item \textbf{对角矩阵}：除主对角线外其余元素全为 $0$ 的方阵；
+			\item \textbf{三角矩阵}：主对角线一侧的元素全为 $0$ 的方阵（上三角矩阵、下三角矩阵）；
+			\item \textbf{行矩阵与列矩阵}：只有一行或只有一列的矩阵，分别对应行向量与列向量。
+		\end{itemize}
+	\end{definition}
+	
+	例如，三阶单位矩阵是
+	\[
+		E_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix},
+	\]
+	它在矩阵中的地位相当于数中的 $1$——这一点在 4.2.3 与 \secref{4.2.6}中会反复出现。
+	
+	\subsection*{4.2.2 加法与数乘}
+	\label{sec:4.2.2}
+	\addcontentsline{toc}{subsection}{4.2.2 加法与数乘}
+	
+	矩阵是“数的方阵”，最自然的运算就是：对应位置的数分别相加、分别乘以一个数。
+	
+	\begin{definition}[矩阵的加法与数乘]
+		设 $A = (a_{ij})$ 与 $B = (b_{ij})$ 是同型矩阵（都是 $m \times n$ 矩阵），$\lambda$ 是一个数。规定：
+		\[
+			A + B = (a_{ij} + b_{ij}), \qquad \lambda A = (\lambda a_{ij}).
+		\]
+		即加法把对应位置的元素相加；数乘把每个元素都乘以 $\lambda$。矩阵的减法规定为 $A - B = A + (-1)B$。
+	\end{definition}
+	
+	\begin{theorem}[加法与数乘的运算律]
+		设 $A,B,C$ 是同型矩阵，$\lambda,\mu$ 是数，则：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $A + B = B + A$；
+			\item $(A + B) + C = A + (B + C)$；
+			\item $A + O = A$（$O$ 是与 $A$ 同型的零矩阵）；
+			\item $\lambda(\mu A) = (\lambda\mu)A$；
+			\item $(\lambda + \mu)A = \lambda A + \mu A$；
+			\item $\lambda(A + B) = \lambda A + \lambda B$。
+		\end{enumerate}
+	\end{theorem}
+	
+	这些运算律全部“逐元素”地成立，因为它们不过是把数的加法与乘法用在每个位置上。请留意这六条律的形式——\secref{4.4}中它们将被提炼成“向量空间”的公理，届时研究的对象将远远超出数表。
+	
+	\begin{smallexample}
+		设
+		\[
+			A = \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix}, \qquad
+			B = \begin{pmatrix} 1 & 4 \\ -2 & 1 \end{pmatrix},
+		\]
+		求 $2A - 3B$。
+		
+		\textbf{解：}
+		\[
+			2A = \begin{pmatrix} 4 & -2 \\ 0 & 6 \end{pmatrix}, \qquad
+			3B = \begin{pmatrix} 3 & 12 \\ -6 & 3 \end{pmatrix},
+		\]
+		\[
+			2A - 3B = \begin{pmatrix} 4 - 3 & -2 - 12 \\ 0 + 6 & 6 - 3 \end{pmatrix} = \begin{pmatrix} 1 & -14 \\ 6 & 3 \end{pmatrix}.
+		\]
+	\end{smallexample}
+	
+	\subsection*{4.2.3 矩阵乘法：为什么是“行乘列”}
+	\label{sec:4.2.3}
+	\addcontentsline{toc}{subsection}{4.2.3 矩阵乘法：为什么是“行乘列”}
+	
+	如果类比加法，把乘法定义为“对应位置相乘”，那将是一个无用的运算。矩阵乘法之所以采用看起来古怪的“行乘列”规则，是因为它来自一个真实的需求：\textbf{线性替换的复合}。
+	
+	设变量 $y_1,y_2$ 由 $x_1,x_2$ 通过线性替换得到：
+	\[
+		\begin{cases}
+			y_1 = a_{11}x_1 + a_{12}x_2, \\
+			y_2 = a_{21}x_1 + a_{22}x_2,
+		\end{cases}
+	\]
+	而 $z_1,z_2$ 又由 $y_1,y_2$ 通过另一个线性替换得到：
+	\[
+		\begin{cases}
+			z_1 = b_{11}y_1 + b_{12}y_2, \\
+			z_2 = b_{21}y_1 + b_{22}y_2.
+		\end{cases}
+	\]
+	把第一组代入第二组，得到 $z$ 关于 $x$ 的线性替换：
+	\[
+		\begin{aligned}
+			z_1 &= b_{11}(a_{11}x_1 + a_{12}x_2) + b_{12}(a_{21}x_1 + a_{22}x_2) \\
+			    &= (b_{11}a_{11} + b_{12}a_{21})x_1 + (b_{11}a_{12} + b_{12}a_{22})x_2.
+		\end{aligned}
+	\]
+	注意 $x_1$ 的系数：它是 $B$ 的\textbf{第 1 行}与 $A$ 的\textbf{第 1 列}对应相乘再相加。这正是“行乘列”规则的来源。
+	
+	\begin{definition}[矩阵乘法]
+		设 $A = (a_{ij})$ 是 $m \times s$ 矩阵，$B = (b_{ij})$ 是 $s \times n$ 矩阵（$A$ 的列数等于 $B$ 的行数，否则不能相乘），规定乘积 $AB$ 是 $m \times n$ 矩阵 $C = (c_{ij})$，其中
+		\[
+			c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{is}b_{sj} = \sum_{k=1}^{s} a_{ik}b_{kj}.
+		\]
+		即：乘积的第 $i$ 行第 $j$ 列元素，等于 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列的“对应乘积之和”。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.8]
+			% A 矩阵（2×2）
+			\fill[blue!15] (0,1) rectangle (2,2);
+			\foreach \i in {0,1,2} {
+				\draw[gray!60] (\i,0) -- (\i,2);
+				\draw[gray!60] (0,\i) -- (2,\i);
+			}
+			\node at (0.5,1.5) {$a_{11}$}; \node at (1.5,1.5) {$a_{12}$};
+			\node at (0.5,0.5) {$a_{21}$}; \node at (1.5,0.5) {$a_{22}$};
+			\node[below] at (1,-0.2) {$A$};
+			\node at (2.6,1) {$\times$};
+			% B 矩阵（2×2）
+			\fill[red!15] (3.2,0) rectangle (4.2,2);
+			\foreach \i in {0,1,2} {
+				\draw[gray!60] (3.2+\i,0) -- (3.2+\i,2);
+				\draw[gray!60] (3.2,\i) -- (5.2,\i);
+			}
+			\node at (3.7,1.5) {$b_{11}$}; \node at (4.7,1.5) {$b_{12}$};
+			\node at (3.7,0.5) {$b_{21}$}; \node at (4.7,0.5) {$b_{22}$};
+			\node[below] at (4.2,-0.2) {$B$};
+			\node at (5.8,1) {$=$};
+			% C 矩阵（2×2）
+			\fill[green!20] (6.4,1) rectangle (7.4,2);
+			\foreach \i in {0,1,2} {
+				\draw[gray!60] (6.4+\i,0) -- (6.4+\i,2);
+				\draw[gray!60] (6.4,\i) -- (8.4,\i);
+			}
+			\node at (6.9,1.5) {$c_{11}$}; \node at (7.9,1.5) {$c_{12}$};
+			\node at (6.9,0.5) {$c_{21}$}; \node at (7.9,0.5) {$c_{22}$};
+			\node[below] at (7.4,-0.2) {$C = AB$};
+			% 公式
+			\node[blue] at (4.2,-1.4) {$c_{11} = a_{11}b_{11} + a_{12}b_{21}$};
+		\end{tikzpicture}
+		\caption{矩阵乘法的“行乘列”法则：$A$ 的第 $i$ 行（蓝）与 $B$ 的第 $j$ 列（红）对应乘积之和，得到 $C$ 的元素 $c_{ij}$（绿，图中以 $c_{11}$ 为例）。}
+		\label{fig:matrix-multiplication}
+	\end{figure}
+	
+	\begin{smallexample}
+		设
+		\[
+			A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}, \qquad
+			B = \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix},
+		\]
+		求 $AB$ 与 $BA$。
+		
+		\textbf{解：}
+		\[
+			AB = \begin{pmatrix} 1 \cdot 5 + 2 \cdot 7 & 1 \cdot 6 + 2 \cdot 8 \\ 3 \cdot 5 + 4 \cdot 7 & 3 \cdot 6 + 4 \cdot 8 \end{pmatrix}
+			   = \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix},
+		\]
+		\[
+			BA = \begin{pmatrix} 5 \cdot 1 + 6 \cdot 3 & 5 \cdot 2 + 6 \cdot 4 \\ 7 \cdot 1 + 8 \cdot 3 & 7 \cdot 2 + 8 \cdot 4 \end{pmatrix}
+			   = \begin{pmatrix} 23 & 34 \\ 31 & 46 \end{pmatrix}.
+		\]
+		可见 $AB \neq BA$——矩阵乘法\textbf{不满足交换律}。
+	\end{smallexample}
+	
+	\begin{theorem}[矩阵乘法的运算律]
+		在乘法有意义（可乘）的前提下：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{结合律}：$(AB)C = A(BC)$；
+			\item \textbf{分配律}：$A(B + C) = AB + AC$，$(B + C)A = BA + CA$；
+			\item $\lambda(AB) = (\lambda A)B = A(\lambda B)$；
+			\item $E_mA = A$，$AE_n = A$（单位矩阵的作用如同数 $1$）。
+		\end{enumerate}
+		但乘法\textbf{不满足交换律}：$AB$ 与 $BA$ 一般不相等，甚至可能一个有意义而另一个没有意义（因为可乘条件可能只对其中一个成立）。
+	\end{theorem}
+	
+	矩阵乘法还会出现一种数的乘法绝不会有的现象：两个非零矩阵的乘积可能是零矩阵。
+	
+	\begin{smallexample}
+		设
+		\[
+			A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
+			B = \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix},
+		\]
+		直接计算得 $AB = O$，但 $A \neq O$ 且 $B \neq O$。这说明矩阵乘法\textbf{不满足消去律}：由 $AB = O$ 不能推出 $A = O$ 或 $B = O$；类似地，由 $AB = AC$ 不能推出 $B = C$。
+	\end{smallexample}
+	
+	把方程组写成矩阵形式 $Ax = b$，乘法规则立刻显示出一个重要视角。展开乘法会发现：$Ax$ 恰好是 $A$ 的各个列向量以 $x$ 的分量为系数的“加权和”：
+	\[
+		Ax = x_1\begin{pmatrix} a_{11} \\ a_{21} \\ \vdots \\ a_{m1} \end{pmatrix}
+		   + x_2\begin{pmatrix} a_{12} \\ a_{22} \\ \vdots \\ a_{m2} \end{pmatrix}
+		   + \cdots
+		   + x_n\begin{pmatrix} a_{1n} \\ a_{2n} \\ \vdots \\ a_{mn} \end{pmatrix}.
+	\]
+	于是“解方程组”与“把 $b$ 表示为 $A$ 的列向量的加权和”是同一件事——这个视角将在 \secref{4.4}发展为“线性组合”的概念。
+	
+	\subsection*{4.2.4 转置与对称矩阵}
+	\label{sec:4.2.4}
+	\addcontentsline{toc}{subsection}{4.2.4 转置与对称矩阵}
+	
+	\begin{definition}[转置]
+		把 $m \times n$ 矩阵 $A$ 的行与列互换，得到的 $n \times m$ 矩阵称为 $A$ 的\textbf{转置矩阵}，记作 $A^{\mathrm{T}}$。即 $A^{\mathrm{T}}$ 的第 $i$ 行第 $j$ 列元素等于 $A$ 的第 $j$ 行第 $i$ 列元素。
+	\end{definition}
+	
+	\begin{theorem}[转置的运算律]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $(A^{\mathrm{T}})^{\mathrm{T}} = A$；
+			\item $(A + B)^{\mathrm{T}} = A^{\mathrm{T}} + B^{\mathrm{T}}$；
+			\item $(\lambda A)^{\mathrm{T}} = \lambda A^{\mathrm{T}}$；
+			\item \textbf{$(AB)^{\mathrm{T}} = B^{\mathrm{T}}A^{\mathrm{T}}$}——乘积的转置要“反序”。
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{definition}[对称矩阵与反对称矩阵]
+		如果方阵满足 $A^{\mathrm{T}} = A$，即元素关于主对角线“镜像”对称（$a_{ij} = a_{ji}$），则称 $A$ 为\textbf{对称矩阵}；如果 $A^{\mathrm{T}} = -A$，则称为\textbf{反对称矩阵}。
+	\end{definition}
+	
+	最一般的二阶实对称矩阵形如 $\begin{pmatrix} a & b \\ b & c \end{pmatrix}$。现在回望 \secref{3.10}二次曲线判别式留下的一条伏笔：二元二次方程中，二次部分 $ax^2 + bxy + cy^2$ 可以用对称矩阵写成
+	\[
+		\begin{pmatrix} x & y \end{pmatrix}
+		\begin{pmatrix} a & \frac{b}{2} \\[2pt] \frac{b}{2} & c \end{pmatrix}
+		\begin{pmatrix} x \\ y \end{pmatrix}.
+	\]
+	\secref{3.10.10}中的判别式 $b^2 - 4ac$ 与该矩阵的“行列式”只差一个系数：
+	\[
+		b^2 - 4ac = -4\det\begin{pmatrix} a & \frac{b}{2} \\[2pt] \frac{b}{2} & c \end{pmatrix}.
+	\]
+	于是“负、零、正”三种判别情形，正是这个对称矩阵的行列式的三种符号情形；而它的最终解释——特征值的符号——将在 \secref{4.6}给出。这条从解析几何通向线性代数的线索，终于快要接上了。
+	
+	\subsection*{4.2.5 秩：矩阵的信息量}
+	\label{sec:4.2.5}
+	\addcontentsline{toc}{subsection}{4.2.5 秩：矩阵的信息量}
+	
+	\secref{4.1}的注记曾经预告：主元个数有一个更本质的名字。现在正式定义它。
+	
+	\begin{definition}[矩阵的秩]
+		把矩阵 $A$ 用初等行变换化为行阶梯形，其中非零行的行数（即主元的个数）称为矩阵 $A$ 的\textbf{秩}，记作 $r(A)$。
+	\end{definition}
+	
+	可以证明，无论采用怎样的行变换路径，化出的行阶梯形中非零行的行数都相同——因此“秩”是矩阵自身的属性，与计算过程无关。秩的基本性质：
+	
+	\begin{itemize}
+		\item $0 \leq r(A) \leq \min\{m,n\}$：秩不超过行数，也不超过列数；
+		\item $r(A) = 0$ 当且仅当 $A = O$；
+		\item 初等行变换不改变秩。
+	\end{itemize}
+	
+	有了秩，\secref{4.1.5}的判定定理可以说得更简洁：
+	
+	\begin{theorem}[方程组解的判定（秩的形式）]
+		设线性方程组 $Ax = b$，$A$ 是 $m \times n$ 系数矩阵，$\bar{A} = (A \mid b)$ 是增广矩阵，则：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 若 $r(A) < r(\bar{A})$，方程组无解；
+			\item 若 $r(A) = r(\bar{A}) = n$，方程组有唯一解；
+			\item 若 $r(A) = r(\bar{A}) < n$，方程组有无穷多解。
+		\end{enumerate}
+		特别地，齐次方程组 $Ax = 0$ 有非零解当且仅当 $r(A) < n$。
+	\end{theorem}
+	
+	\begin{smallexample}
+		求矩阵 $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 0 & 1 \end{pmatrix}$ 的秩。
+		
+		\textbf{解：} 第一步，用第 1 行消去第 2 行（第 2 行减去第 1 行的 $2$ 倍）：
+		\[
+			A \longrightarrow
+			\begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 1 & 0 & 1 \end{pmatrix}.
+		\]
+		第二步，用第 1 行消去第 3 行，并调整行序，得到行阶梯形：
+		\[
+			\longrightarrow
+			\begin{pmatrix} 1 & 2 & 3 \\ 0 & -2 & -2 \\ 0 & 0 & 0 \end{pmatrix}.
+		\]
+		非零行有 $2$ 行，所以 $r(A) = 2$。
+	\end{smallexample}
+	
+	\begin{remark}
+		秩的直观含义是矩阵的“有效信息量”：行向量中“真正独立”的方向数目。秩为 $r$ 的矩阵，它的全部行向量都躺在一个 $r$ 维的“平面”里。\secref{4.4}将用“线性相关”与“极大无关组”把这句话精确化。
+	\end{remark}
+	
+	\subsection*{4.2.6 逆矩阵}
+	\label{sec:4.2.6}
+	\addcontentsline{toc}{subsection}{4.2.6 逆矩阵}
+	
+	数的乘法有“倒数”：$a \cdot a^{-1} = 1$。矩阵乘法有单位矩阵 $E$ 扮演数 $1$ 的角色。那么，对给定的方阵 $A$，是否存在矩阵 $B$ 使 $AB = BA = E$？
+	
+	\begin{definition}[逆矩阵]
+		对于 $n$ 阶方阵 $A$，如果存在 $n$ 阶方阵 $B$，使得
+		\[
+			AB = BA = E,
+		\]
+		则称 $A$ 是\textbf{可逆矩阵}（非奇异矩阵），$B$ 称为 $A$ 的\textbf{逆矩阵}，记作 $A^{-1}$；若这样的 $B$ 不存在，则称 $A$ 不可逆（奇异矩阵）。
+	\end{definition}
+	
+	一个矩阵的逆如果存在，则必定唯一：设 $B_1,B_2$ 都是 $A$ 的逆，则 $B_1 = B_1E = B_1(AB_2) = (B_1A)B_2 = EB_2 = B_2$。对二阶矩阵，逆矩阵有明确的计算公式。
+	
+	\begin{theorem}[二阶矩阵的逆]
+		设 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$，记 $D = ad - bc$，则：
+		\begin{itemize}
+			\item 当 $D \neq 0$ 时，$A$ 可逆，且
+			\[
+				A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix};
+			\]
+			\item 当 $D = 0$ 时，$A$ 不可逆。
+		\end{itemize}
+	\end{theorem}
+	
+	第一种情形直接乘回去即可验证：主对角线两个元素互换、副对角线两个元素变号，再除以 $D$，乘积恰好是 $E$。第二种情形的理由：当 $D = 0$ 时，可以说明方程组 $Ax = 0$ 有非零解；倘若 $A$ 可逆，就会推出 $x = A^{-1}0 = 0$，矛盾。这里出现的数 $D = ad - bc$ 称为二阶\textbf{行列式}——\secref{4.3}将把这条“可逆性判据”推广到任意阶。
+	
+	\begin{theorem}[逆矩阵的运算律]
+		在矩阵可逆的前提下：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $(A^{-1})^{-1} = A$；
+			\item $(AB)^{-1} = B^{-1}A^{-1}$——乘积求逆也要“反序”；
+			\item $(A^{\mathrm{T}})^{-1} = (A^{-1})^{\mathrm{T}}$；
+			\item $(\lambda A)^{-1} = \lambda^{-1}A^{-1}$（$\lambda \neq 0$）。
+		\end{enumerate}
+	\end{theorem}
+	
+	逆矩阵最直接的应用，是解“方程个数等于未知数个数”的线性方程组：若 $A$ 可逆，则 $Ax = b$ 的解就是 $x = A^{-1}b$。
+	
+	\begin{smallexample}
+		解方程组
+		\[
+			\begin{cases}
+				2x_1 + x_2 = 3, \\
+				x_1 + x_2 = 2.
+			\end{cases}
+		\]
+		
+		\textbf{解：} 系数矩阵 $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$，$D = 2 \cdot 1 - 1 \cdot 1 = 1 \neq 0$，故
+		\[
+			A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}.
+		\]
+		于是
+		\[
+			\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+			= A^{-1}\begin{pmatrix} 3 \\ 2 \end{pmatrix}
+			= \begin{pmatrix} 1 \cdot 3 + (-1) \cdot 2 \\ (-1) \cdot 3 + 2 \cdot 2 \end{pmatrix}
+			= \begin{pmatrix} 1 \\ 1 \end{pmatrix}.
+		\]
+		与消元法所得结果一致。
+	\end{smallexample}
+	
+	\subsection*{4.2.7 初等变换求逆：算法的视角}
+	\label{sec:4.2.7}
+	\addcontentsline{toc}{subsection}{4.2.7 初等变换求逆：算法的视角}
+	
+	二阶公式不能推广到高阶，但 \secref{4.1}的消元过程可以。关键观察是：对单位矩阵做一次初等行变换，所得的矩阵（称为\textbf{初等矩阵}）正好“记录”了这次变换；用初等矩阵左乘矩阵 $A$，效果恰好是对 $A$ 做同样的行变换——这可以由直接验证得到。
+	
+	因此，“对 $A$ 作一串行变换”就等于“左乘一串初等矩阵”。把这串初等矩阵的乘积记作 $P$：行变换把 $A$ 化为 $E$，就意味着 $PA = E$，于是 $P$ 正是 $A^{-1}$；而 $P = PE$，这正是对 $E$ 做同一串行变换的结果。两者合起来，就得到了一个通用算法。
+	
+	\begin{method}[初等变换求逆法]
+		把 $A$ 与同阶单位矩阵 $E$ 并排拼成增广矩阵 $(A \mid E)$，对它作初等行变换。当左边的 $A$ 化为单位矩阵 $E$ 时，右边的 $E$ 就自动变成了 $A^{-1}$：
+		\[
+			(A \mid E) \xrightarrow{\text{初等行变换}} (E \mid A^{-1}).
+		\]
+		如果左边无论如何都不能化为 $E$（出现了全零行），则 $A$ 不可逆。
+	\end{method}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.8]
+			% 左：(A|E)
+			\foreach \i in {0,1,2,3,4} {
+				\draw[gray!60] (\i,0) -- (\i,2);
+			}
+			\foreach \j in {0,1,2} {
+				\draw[gray!60] (0,\j) -- (4,\j);
+			}
+			\draw[thick] (2,0) -- (2,2);
+			\node at (0.5,1.5) {$a$}; \node at (1.5,1.5) {$b$};
+			\node at (0.5,0.5) {$c$}; \node at (1.5,0.5) {$d$};
+			\node at (2.5,1.5) {$1$}; \node at (3.5,1.5) {$0$};
+			\node at (2.5,0.5) {$0$}; \node at (3.5,0.5) {$1$};
+			\node[below] at (2,-0.25) {$(A \mid E)$};
+			% 箭头
+			\draw[->,thick] (4.35,1) -- (6.05,1) node[midway,above,font=\small] {行变换};
+			% 右：(E|A^{-1})
+			\foreach \i in {6.4,7.4,8.4,9.4,10.4} {
+				\draw[gray!60] (\i,0) -- (\i,2);
+			}
+			\foreach \j in {0,1,2} {
+				\draw[gray!60] (6.4,\j) -- (10.4,\j);
+			}
+			\draw[thick] (8.4,0) -- (8.4,2);
+			\node at (6.9,1.5) {$1$}; \node at (7.9,1.5) {$0$};
+			\node at (6.9,0.5) {$0$}; \node at (7.9,0.5) {$1$};
+			\node at (8.9,1.5) {$p$}; \node at (9.9,1.5) {$q$};
+			\node at (8.9,0.5) {$r$}; \node at (9.9,0.5) {$s$};
+			\node[below] at (8.4,-0.25) {$(E \mid A^{-1})$};
+		\end{tikzpicture}
+		\caption{初等变换求逆：对 $(A \mid E)$ 作行变换，当左块化为单位矩阵，右块自动变为逆矩阵（图中右块元素 $p,q,r,s$ 就是 $A^{-1}$ 的四个元素）。}
+		\label{fig:gauss-jordan-inverse}
+	\end{figure}
+	
+	\begin{smallexample}
+		用初等变换法求 $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ 的逆矩阵。
+		
+		\textbf{解：} 取 $(A \mid E)$ 并作行变换：
+		\[
+			\left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 1 & 1 & 0 & 1 \end{array}\right)
+			\xrightarrow{r_1 \leftrightarrow r_2}
+			\left(\begin{array}{cc|cc} 1 & 1 & 0 & 1 \\ 2 & 1 & 1 & 0 \end{array}\right)
+			\xrightarrow{r_2 - 2r_1}
+			\left(\begin{array}{cc|cc} 1 & 1 & 0 & 1 \\ 0 & -1 & 1 & -2 \end{array}\right),
+		\]
+		\[
+			\xrightarrow{-r_2}
+			\left(\begin{array}{cc|cc} 1 & 1 & 0 & 1 \\ 0 & 1 & -1 & 2 \end{array}\right)
+			\xrightarrow{r_1 - r_2}
+			\left(\begin{array}{cc|cc} 1 & 0 & 1 & -1 \\ 0 & 1 & -1 & 2 \end{array}\right).
+		\]
+		左块已是单位矩阵，所以
+		\[
+			A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix},
+		\]
+		与 \secref{4.2.6}公式所得的结果一致。
+	\end{smallexample}
+	
+	这套算法也顺带回答了“何时可逆”：左块能化为 $E$，等价于 $A$ 的行阶梯形没有零行，即 $r(A) = n$。
+	
+	\begin{theorem}[可逆的判定]
+		对于 $n$ 阶方阵 $A$，下列条件等价：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $A$ 可逆；
+			\item $r(A) = n$（此时称 $A$ 为满秩矩阵）；
+			\item $A$ 可以经过初等行变换化为单位矩阵 $E$；
+			\item 齐次方程组 $Ax = 0$ 只有零解。
+		\end{enumerate}
+	\end{theorem}
+	
+	\subsection*{4.2.8 分块矩阵：把大化小}
+	\label{sec:4.2.8}
+	\addcontentsline{toc}{subsection}{4.2.8 分块矩阵：把大化小}
+	
+	当矩阵规模很大时，把它切成“小方块”分别处理，常常能让计算和推理都变得清晰。这种做法称为\textbf{分块}。
+	
+	\begin{definition}[分块矩阵]
+		用若干条横线和竖线把矩阵 $A$ 分成若干个小矩阵，每个小矩阵称为 $A$ 的一个\textbf{子块}；以子块为元素的“形式矩阵”称为\textbf{分块矩阵}。
+	\end{definition}
+	
+	例如，一个 $4 \times 4$ 矩阵可以按 $2 \times 2$ 的方式分成四块：
+	\[
+		A = \left(\begin{array}{cc|cc}
+			1 & 0 & 2 & 1 \\
+			0 & 1 & 3 & 4 \\ \hline
+			2 & 1 & 1 & 0 \\
+			3 & 2 & 0 & 1
+		\end{array}\right)
+		= \begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix}.
+	\]
+	
+	分块矩阵的加法与数乘按“块对块”进行；分块乘法与普通乘法形式相同，只要左矩阵每块的列数与右矩阵对应块的行数互相匹配。特别地，分块对角矩阵
+	\[
+		\begin{pmatrix} A_1 & O \\ O & A_2 \end{pmatrix}
+	\]
+	的乘法与求逆都可以“分别在块上进行”：若 $A_1,A_2$ 都可逆，则它可逆，且逆矩阵为 $\begin{pmatrix} A_1^{-1} & O \\ O & A_2^{-1} \end{pmatrix}$。
+	
+	\begin{remark}
+		分块是一种“组织技巧”：它不改变任何计算结果，却能把复杂的证明与计算分解成若干互不干扰的小问题。\secref{4.3}行列式的展开、\secref{4.5}线性映射的矩阵表示，都会用到它。
+	\end{remark}
+	
+	%==================== 4.3 ====================
+	\section{行列式}
+	\label{sec:4.3}
+	
+	\subsection*{4.3.1 从解方程组到二阶、三阶行列式}
+	\label{sec:4.3.1}
+	\addcontentsline{toc}{subsection}{4.3.1 从解方程组到二阶、三阶行列式}
+	
+	\secref{4.2.6}中，二阶矩阵 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 可逆的判据是数 $ad - bc \neq 0$。这个数从哪来？答案要回到解方程组。
+	
+	用消元法解二元线性方程组
+	\[
+		\begin{cases}
+			a_{11}x + a_{12}y = b_1, \\
+			a_{21}x + a_{22}y = b_2,
+		\end{cases}
+	\]
+	可得（当分母非零时）
+	\[
+		x = \frac{b_1a_{22} - a_{12}b_2}{a_{11}a_{22} - a_{12}a_{21}}, \qquad
+		y = \frac{a_{11}b_2 - b_1a_{21}}{a_{11}a_{22} - a_{12}a_{21}}.
+	\]
+	两个解的分子与分母都是“四个数交叉相乘再相减”的形式。为了记住这种结构，我们引入一个专门的记号。
+	
+	\begin{definition}[二阶行列式]
+		由四个数构成的记号
+		\[
+			\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc
+		\]
+		称为\textbf{二阶行列式}，即：主对角线（左上到右下）上两数之积，减去副对角线上两数之积。
+	\end{definition}
+	
+	于是上面方程组的解可以写成
+	\[
+		x = \frac{\begin{vmatrix} b_1 & a_{12} \\ b_2 & a_{22} \end{vmatrix}}{\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}}, \qquad
+		y = \frac{\begin{vmatrix} a_{11} & b_1 \\ a_{21} & b_2 \end{vmatrix}}{\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}},
+	\]
+	形式统一、便于记忆——这正是行列式最早的用途。
+	
+	类似的“交叉相减”规律可以推广到三阶。
+	
+	\begin{definition}[三阶行列式]
+		三阶行列式按“对角线法则”（也名沙路法则）展开：
+		\[
+			\begin{vmatrix}
+				a_{11} & a_{12} & a_{13} \\
+				a_{21} & a_{22} & a_{23} \\
+				a_{31} & a_{32} & a_{33}
+			\end{vmatrix}
+			= a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}
+		\]
+		\[
+			- a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}.
+		\]
+		即：三条“平行于主对角线”的连线上的乘积取正号（共 $3$ 项），三条“平行于副对角线”的连线上的乘积取负号（共 $3$ 项）。
+	\end{definition}
+	
+	\begin{smallexample}
+		计算行列式
+		\[
+			\det A = \begin{vmatrix}
+				1 & 2 & 3 \\
+				4 & 5 & 6 \\
+				7 & 8 & 10
+			\end{vmatrix}.
+		\]
+		
+		\textbf{解：} 正项：$1 \cdot 5 \cdot 10 + 2 \cdot 6 \cdot 7 + 3 \cdot 4 \cdot 8 = 50 + 84 + 96 = 230$；
+		
+		负项：$3 \cdot 5 \cdot 7 + 1 \cdot 6 \cdot 8 + 2 \cdot 4 \cdot 10 = 105 + 48 + 80 = 233$。
+		
+		所以 $\det A = 230 - 233 = -3$。
+	\end{smallexample}
+	
+	\begin{remark}
+		对角线法则\textbf{只对二阶、三阶行列式成立}。四阶行列式按类似思路展开会出现 $4! = 24$ 项，五阶有 $120$ 项——单靠“画线”已经不可能记住。因此我们需要更系统的定义与计算工具。
+	\end{remark}
+	
+	\subsection*{4.3.2 余子式与 $n$ 阶行列式的递归定义}
+	\label{sec:4.3.2}
+	\addcontentsline{toc}{subsection}{4.3.2 余子式与 $n$ 阶行列式的递归定义}
+	
+	观察三阶行列式的对角线展开式，把它按第一行重新分组：
+	\[
+			det A = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31})
+		\]
+		\[
+			\qquad + a_{13}(a_{21}a_{32} - a_{22}a_{31}).
+	\]
+	括号里的三个式子恰好都是二阶行列式：它们分别是划去 $a_{11}$、$a_{12}$、$a_{13}$ 所在的行与列后剩下的部分。由此可以“从二阶造三阶，从三阶造四阶”，一路递归下去。
+	
+	\begin{definition}[余子式与代数余子式]
+		在 $n$ 阶行列式中，划去元素 $a_{ij}$ 所在的第 $i$ 行与第 $j$ 列，剩下的 $(n-1)$ 阶行列式称为 $a_{ij}$ 的\textbf{余子式}，记作 $M_{ij}$；再乘上符号因子 $(-1)^{i+j}$，得到
+		\[
+			A_{ij} = (-1)^{i+j} M_{ij},
+		\]
+		称为元素 $a_{ij}$ 的\textbf{代数余子式}。
+	\end{definition}
+	
+	符号因子 $(-1)^{i+j}$ 的效果是“棋盘式”的正负交替：
+	\[
+		\begin{pmatrix}
+			+ & - & + & \cdots \\
+			- & + & - & \cdots \\
+			+ & - & + & \cdots \\
+			\vdots & \vdots & \vdots & \ddots
+		\end{pmatrix}.
+	\]
+	
+	\begin{definition}[$n$ 阶行列式]
+		一阶行列式规定为 $|a_{11}| = a_{11}$。对于 $n \geq 2$，$n$ 阶行列式定义为按第一行的展开式：
+		\[
+			\begin{vmatrix}
+				a_{11} & a_{12} & \cdots & a_{1n} \\
+				a_{21} & a_{22} & \cdots & a_{2n} \\
+				\vdots & \vdots & \ddots & \vdots \\
+				a_{n1} & a_{n2} & \cdots & a_{nn}
+			\end{vmatrix}
+			= a_{11}A_{11} + a_{12}A_{12} + \cdots + a_{1n}A_{1n}
+			= \sum_{j=1}^{n} a_{1j}A_{1j}.
+		\]
+	\end{definition}
+	
+	\begin{smallexample}
+		用递归定义重新计算 \secref{4.3.1}的三阶行列式：按第一行展开得
+		\[
+			\det A = 1 \cdot \begin{vmatrix} 5 & 6 \\ 8 & 10 \end{vmatrix}
+					- 2 \cdot \begin{vmatrix} 4 & 6 \\ 7 & 10 \end{vmatrix}
+					+ 3 \cdot \begin{vmatrix} 4 & 5 \\ 7 & 8 \end{vmatrix}
+		\]
+		\[
+				   = 1 \cdot 2 - 2 \cdot (-2) + 3 \cdot (-3)
+				   = 2 + 4 - 9 = -3,
+		\]
+		与对角线法则的结果一致。
+	\end{smallexample}
+	
+	\subsection*{4.3.3 行列式的性质}
+	\label{sec:4.3.3}
+	\addcontentsline{toc}{subsection}{4.3.3 行列式的性质}
+	
+	按定义计算 $n$ 阶行列式要展开 $n!$ 项，代价极高。实用的计算路线是：先利用\textbf{性质}把行列式变形（尤其是制造大量的 $0$），再用\textbf{展开定理}降阶。以下是行列式最常用的性质。
+	
+	\begin{theorem}[行列式的基本性质]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{转置不变}：$\det(A^{\mathrm{T}}) = \det A$——行与列的地位完全平等，下面关于“行”的每条性质对“列”同样成立；
+			\item \textbf{交换两行，值变号}：交换行列式的两行，行列式等于原值的相反数；
+			\item \textbf{某行有公因子可提出}：某一行所有元素都乘 $k$，行列式值乘 $k$；特别地，某行全为 $0$ 则行列式为 $0$；
+			\item \textbf{倍加不变}：把某一行加上另一行的 $k$ 倍，行列式值不变；
+			\item \textbf{两行相同或成比例，值为 $0$}：特别地，两行成比例的行列式必为零。
+		\end{enumerate}
+	\end{theorem}
+	
+	这些性质中，交换变号与倍加不变同样来自“消元”：行列式正是为度量“方程组的信息”而生，它必须对初等行变换有明确的响应。下面这条定理则给出了降阶计算的钥匙。
+	
+	\begin{theorem}[展开定理]
+		行列式等于它的任意一行（或列）的各元素与其代数余子式乘积之和：
+		\[
+			\det A = a_{i1}A_{i1} + a_{i2}A_{i2} + \cdots + a_{in}A_{in} \qquad (\text{对任意固定的 } i).
+		\]
+		而“错行展开”恒为零：当 $i \neq k$ 时，
+		\[
+			a_{i1}A_{k1} + a_{i2}A_{k2} + \cdots + a_{in}A_{kn} = 0.
+		\]
+	\end{theorem}
+	
+	错行展开为零的直观解释：把第 $k$ 行换成第 $i$ 行，所得行列式有两行相同，值为 $0$；而按第 $k$ 行展开时，代数余子式不变。这条结论马上就会在伴随矩阵里派上用场。
+	
+	\begin{smallexample}
+		利用性质计算
+		\[
+			\begin{vmatrix}
+				1 & 2 & 3 \\
+				2 & 4 & 6 \\
+				7 & 8 & 10
+			\end{vmatrix}.
+		\]
+		
+		\textbf{解：} 第 $2$ 行是第 $1$ 行的 $2$ 倍（两行成比例），由性质 5，行列式值为 $0$——无需任何展开。
+	\end{smallexample}
+	
+	\subsection*{4.3.4 计算技法：化三角形}
+	\label{sec:4.3.4}
+	\addcontentsline{toc}{subsection}{4.3.4 计算技法：化三角形}
+	
+	最实用的计算策略，与解方程组如出一辙：用倍加与交换，把行列式化为上三角形式，然后只需读对角线。
+	
+	\begin{method}[化三角形法]
+		用初等行变换把行列式化为上三角行列式：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 优先用\textbf{倍加}（不改变值）制造 $0$；
+			\item 必要时用\textbf{交换}（每交换一次，值变号，最后乘回 $(-1)^k$）；
+			\item 化为上三角后，行列式等于主对角线上元素的乘积。
+		\end{enumerate}
+	\end{method}
+	
+	\begin{smallexample}
+		计算行列式
+		\[
+			\det A = \begin{vmatrix}
+				2 & 1 & 1 \\
+				4 & 3 & 3 \\
+				8 & 7 & 9
+			\end{vmatrix}.
+		\]
+		
+		\textbf{解：} 用倍加逐步制造零：
+		\[
+			\det A = \begin{vmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{vmatrix}
+			\xrightarrow{r_2 - 2r_1}
+			\begin{vmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 8 & 7 & 9 \end{vmatrix}
+			\xrightarrow{r_3 - 4r_1}
+			\begin{vmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 3 & 5 \end{vmatrix},
+		\]
+		\[
+			\xrightarrow{r_3 - 3r_2}
+			\begin{vmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{vmatrix}
+			= 2 \times 1 \times 2 = 4.
+		\]
+		对角线之积给出 $\det A = 4$。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		计算含参数的行列式
+		\[
+			\det A = \begin{vmatrix}
+				k & 1 & 1 \\
+				1 & k & 1 \\
+				1 & 1 & k
+			\end{vmatrix}.
+		\]
+		
+		\textbf{解：} 三行元素之和都是 $k+2$。把第 $2$、$3$ 行都加到第 $1$ 行上，第 $1$ 行就变成了同一个数：
+		\[
+			\det A = \begin{vmatrix} k+2 & k+2 & k+2 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix}
+			= (k+2)\begin{vmatrix} 1 & 1 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{vmatrix},
+		\]
+		\[
+			= (k+2)\begin{vmatrix} 1 & 1 & 1 \\ 0 & k-1 & 0 \\ 0 & 0 & k-1 \end{vmatrix}
+			= (k+2)(k-1)^2.
+		\]
+		这一“行和相等”的技巧在对称结构的行列式中经常出现。
+	\end{smallexample}
+	
+	\subsection*{4.3.5 克拉默法则}
+	\label{sec:4.3.5}
+	\addcontentsline{toc}{subsection}{4.3.5 克拉默法则}
+	
+	回到 \secref{4.3.1}的启发：方程组的解可以用行列式表示。这个想法在 $n$ 元情形下依然成立。
+	
+	\begin{theorem}[克拉默法则]
+		设 $n$ 元线性方程组 $Ax = b$ 的系数行列式 $D = \det A \neq 0$，则方程组有唯一解
+		\[
+			x_1 = \frac{D_1}{D}, \quad x_2 = \frac{D_2}{D}, \quad \cdots, \quad x_n = \frac{D_n}{D},
+		\]
+		其中 $D_j$ 是把 $D$ 的第 $j$ 列替换为常数项列 $b$ 后得到的行列式。
+	\end{theorem}
+	
+	\begin{smallexample}
+		用克拉默法则解方程组
+		\[
+			\begin{cases}
+				2x + y = 3, \\
+				x + y = 2.
+			\end{cases}
+		\]
+		
+		\textbf{解：} 系数行列式
+		\[
+			D = \begin{vmatrix} 2 & 1 \\ 1 & 1 \end{vmatrix} = 1 \neq 0,
+			\quad
+			D_1 = \begin{vmatrix} 3 & 1 \\ 2 & 1 \end{vmatrix} = 1,
+			\quad
+			D_2 = \begin{vmatrix} 2 & 3 \\ 1 & 2 \end{vmatrix} = 1,
+		\]
+		所以 $x = D_1/D = 1$，$y = D_2/D = 1$——与 \secref{4.2.6}逆矩阵法的结果一致。
+	\end{smallexample}
+	
+	\begin{remark}
+		克拉默法则的理论价值大于计算价值：它直接说清了“$D \neq 0$ $\Longleftrightarrow$ 唯一解”，与 \secref{4.2.5}“$r(A) = n$”的判定完全吻合。但当 $D = 0$ 时，它无法区分“无解”与“无穷多解”，必须回到消元法；对大型方程组，其计算量也远大于消元法。
+	\end{remark}
+	
+	行列式还能把 \secref{4.2.6}的求逆公式写成通用形式。为此引入一个新矩阵。
+	
+	\begin{definition}[伴随矩阵]
+		设 $A = (a_{ij})$ 是 $n$ 阶方阵，$A_{ij}$ 是元素 $a_{ij}$ 的代数余子式。把代数余子式按“转置”的位置排成矩阵
+		\[
+			\operatorname{adj}(A) = \begin{pmatrix}
+				A_{11} & A_{21} & \cdots & A_{n1} \\
+				A_{12} & A_{22} & \cdots & A_{n2} \\
+				\vdots & \vdots & \ddots & \vdots \\
+				A_{1n} & A_{2n} & \cdots & A_{nn}
+			\end{pmatrix},
+		\]
+		称为 $A$ 的\textbf{伴随矩阵}。
+	\end{definition}
+	
+	\begin{theorem}[伴随矩阵与逆矩阵]
+		对任意 $n$ 阶方阵 $A$，都有
+		\[
+			A \cdot \operatorname{adj}(A) = \operatorname{adj}(A) \cdot A = (\det A)\, E,
+		\]
+		因此当 $\det A \neq 0$ 时，
+		\[
+			A^{-1} = \frac{1}{\det A}\operatorname{adj}(A).
+		\]
+	\end{theorem}
+	
+	验证要点：乘积 $A \cdot \operatorname{adj}(A)$ 的第 $i$ 行第 $j$ 列元素是 $\sum_k a_{ik}A_{jk}$——当 $i = j$ 时它是展开定理（等于 $\det A$），当 $i \neq j$ 时它是错行展开（等于 $0$）。二阶情形验证一下：$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 的伴随矩阵是 $\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$，除以 $\det A = ad - bc$，正是 \secref{4.2.6}的公式。
+	
+	\subsection*{4.3.6 几何意义：面积、体积与混合积}
+	\label{sec:4.3.6}
+	\addcontentsline{toc}{subsection}{4.3.6 几何意义：面积、体积与混合积}
+	
+	行列式不只是记号，它是一个有几何意义的数。先看二阶。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[->] (-0.4,0) -- (4.6,0) node[below] {$x$};
+			\draw[->] (0,-0.4) -- (0,3.4) node[left] {$y$};
+			\coordinate (O) at (0,0);
+			\coordinate (U) at (3,1);
+			\coordinate (V) at (1,2);
+			\coordinate (W) at (4,3);
+			\fill[blue!15] (O) -- (U) -- (W) -- (V) -- cycle;
+			\draw[->,thick,blue] (O) -- (U) node[midway,below right] {$\vec{u}$};
+			\draw[->,thick,red] (O) -- (V) node[midway,above left] {$\vec{v}$};
+			\draw[gray,dashed] (U) -- (W);
+			\draw[gray,dashed] (V) -- (W);
+			\node[font=\small] at (2,-0.7) {面积 $= |\vec{u}$ 与 $\vec{v}$ 的行列式$|$};
+		\end{tikzpicture}
+		\caption{二阶行列式的几何意义：以列向量 $\vec{u} = (3,1)$、$\vec{v} = (1,2)$ 为邻边的平行四边形，其面积等于 $|\det(\vec{u},\vec{v})| = |3 \times 2 - 1 \times 1| = 5$。}
+		\label{fig:det-area}
+	\end{figure}
+	
+	\begin{theorem}[二阶行列式与面积]
+		以 $\vec{u} = (a,c)$、$\vec{v} = (b,d)$ 为邻边的平行四边形面积为
+		\[
+			S = \left|\begin{vmatrix} a & b \\ c & d \end{vmatrix}\right| = |ad - bc|.
+		\]
+		特别地，两向量共线（平行）当且仅当行列式为 $0$。
+	\end{theorem}
+	
+	三阶情形的推广极为自然：把两维面积升级为三维体积。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85,>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (P) at (2.4,0);
+			\coordinate (Q) at (1.1,0.9);
+			\coordinate (R) at (0,2.2);
+			\coordinate (PQ) at (3.5,0.9);
+			\coordinate (PR) at (2.4,2.2);
+			\coordinate (QR) at (1.1,3.1);
+			\coordinate (PQR) at (3.5,3.1);
+			% 面填充
+			\fill[blue!10] (O) -- (P) -- (PQ) -- (Q) -- cycle;
+			\fill[gray!15] (P) -- (PQ) -- (PQR) -- (PR) -- cycle;
+			\fill[gray!8] (Q) -- (PQ) -- (PQR) -- (QR) -- cycle;
+			% 棱
+			\draw[thick] (O) -- (P) -- (PQ) -- (Q) -- cycle;
+			\draw[thick] (R) -- (PR) -- (PQR) -- (QR) -- cycle;
+			\draw[thick] (O) -- (R);
+			\draw[thick] (P) -- (PR);
+			\draw[thick] (Q) -- (QR);
+			\draw[thick] (PQ) -- (PQR);
+			% 三个棱向量
+			\draw[->,thick,blue] (O) -- (P) node[midway,below] {$\vec{a}$};
+			\draw[->,thick,red] (O) -- (Q) node[midway,above left] {$\vec{b}$};
+			\draw[->,thick,green!60!black] (O) -- (R) node[midway,left] {$\vec{c}$};
+		\end{tikzpicture}
+		\caption{三阶行列式的几何意义：以三个列向量 $\vec{a},\vec{b},\vec{c}$ 为棱的平行六面体，其体积等于 $|\det(\vec{a},\vec{b},\vec{c})|$——这正是 \secref{3.9.6}混合积 $|(\vec{a}\times\vec{b})\cdot\vec{c}|$ 的矩阵写法。}
+		\label{fig:det-volume}
+	\end{figure}
+	
+	\begin{theorem}[三阶行列式与体积、混合积]
+		以 $\vec{a},\vec{b},\vec{c}$ 为棱的平行六面体体积为
+		\[
+			V = |\det(\vec{a},\vec{b},\vec{c})| = |(\vec{a} \times \vec{b}) \cdot \vec{c}|.
+		\]
+		三个向量共面（线性相关）当且仅当 $\det(\vec{a},\vec{b},\vec{c}) = 0$。
+	\end{theorem}
+	
+	把 \secref{3.9.6}的混合积与这里的行列式对照会发现：它们本来就是同一个东西——行列式正是混合积的“矩阵写法”。\secref{3.9}用向量推导的一切结论（共面判定、平行六面体体积），现在都成了行列式的性质。
+	
+	\begin{smallexample}
+		已知三角形顶点 $A(1,1)$、$B(4,2)$、$C(2,5)$，求它的面积。
+		
+		\textbf{解：} 以 $A$ 为起点，$\overrightarrow{AB} = (3,1)$，$\overrightarrow{AC} = (1,4)$，则
+		\[
+			S = \frac{1}{2}\left|\begin{vmatrix} 3 & 1 \\ 1 & 4 \end{vmatrix}\right|
+			  = \frac{1}{2}|3 \times 4 - 1 \times 1|
+			  = \frac{11}{2}.
+		\]
+		这种“坐标行列式”求面积的方法，比作高线再计算要省力得多。
+	\end{smallexample}
+	
+	\subsection*{4.3.7 行列式与可逆性：画上句号}
+	\label{sec:4.3.7}
+	\addcontentsline{toc}{subsection}{4.3.7 行列式与可逆性：画上句号}
+	
+	最后，把行列式与 \secref{4.2}的一系列结论合并，给“可逆性”一个完整的刻画。
+	
+	\begin{theorem}[行列式的乘法定理]
+		若 $A,B$ 是同阶方阵，则
+		\[
+			\det(AB) = \det A \cdot \det B.
+		\]
+		于是还有：$\det(A^{-1}) = \dfrac{1}{\det A}$（当 $A$ 可逆时）；$\det(kA) = k^n \det A$（$n$ 阶方阵）。
+	\end{theorem}
+	
+	\begin{smallexample}
+		用 \secref{4.2.3}的矩阵验证乘法定理：
+		\[
+			A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}, \quad
+			B = \begin{pmatrix} 5 & 6 \\ 7 & 8 \end{pmatrix}, \quad
+			AB = \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}.
+		\]
+		$\det A = -2$，$\det B = -2$，$\det(AB) = 19 \times 50 - 22 \times 43 = 950 - 946 = 4 = (-2) \times (-2)$。
+	\end{smallexample}
+	
+	乘法定理的几何解读：两个矩阵分别代表两种变换，$\det$ 是“体积的缩放倍数”；先做 $B$ 再做 $A$，缩放倍数相乘——与直觉完全一致。
+	
+	\begin{theorem}[可逆性的完整判定]
+		对于 $n$ 阶方阵 $A$，下列条件全部等价：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $A$ 可逆；
+			\item $\det A \neq 0$；
+			\item $r(A) = n$（满秩）；
+			\item 齐次方程组 $Ax = 0$ 只有零解；
+			\item $A$ 的行（列）向量组的行列式不为零，即行（列）向量不“退化”。
+		\end{enumerate}
+	\end{theorem}
+	
+	至此，从 \secref{4.2.6} $D = ad - bc$ 的猜想、\secref{4.2.7}的算法判定，到 \secref{4.3}行列式的系统理论，可逆性问题被彻底解决：可逆的本质是“不压缩信息”，而 $\det A$ 正是信息量的数值化。
+	
+	\begin{remark}
+		行列式还有更深的故事：把 $E$ 的倍乘与 $A$ 结合，会得到 $\det(\lambda E - A)$——一个关于 $\lambda$ 的多项式。它的根被称为 $A$ 的\textbf{特征值}，\secref{4.6}将用它解开 3.10.10 与 \secref{4.2.4}埋下的最后一道伏笔。
+	\end{remark}
+	
+	%==================== 4.4 ====================
+	\section{向量空间}
+	\label{sec:4.4}
+	
+	\subsection*{4.4.1 向量空间：从几何到公理}
+	\label{sec:4.4.1}
+	\addcontentsline{toc}{subsection}{4.4.1 向量空间：从几何到公理}
+	
+	\secref{3.9}的向量是“有向线段”——看得见、画得出。但在 \secref{4.2}我们看到：矩阵的每一行、每一列也是向量，甚至连“矩阵的全体”本身都满足与向量一样的运算律。这提示了一个关键事实：\textbf{“向量”的本质不是箭头，而是运算结构}。把这种结构抽象出来，就得到了本章最核心的概念。
+	
+	\begin{definition}[向量空间]
+		设 $V$ 是一个非空集合，在其中定义了加法与数乘两种运算（任意两元素之和、任意数与元素的乘积都仍在 $V$ 中）。如果对任意 $\vec{\alpha},\vec{\beta},\vec{\gamma} \in V$ 与任意数 $k,l$，下列八条规则全部成立：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $\vec{\alpha} + \vec{\beta} = \vec{\beta} + \vec{\alpha}$；
+			\item $(\vec{\alpha} + \vec{\beta}) + \vec{\gamma} = \vec{\alpha} + (\vec{\beta} + \vec{\gamma})$；
+			\item $V$ 中存在零元素 $\vec{0}$，使 $\vec{\alpha} + \vec{0} = \vec{\alpha}$；
+			\item 对每个 $\vec{\alpha}$，$V$ 中存在负元素 $-\vec{\alpha}$，使 $\vec{\alpha} + (-\vec{\alpha}) = \vec{0}$；
+			\item $k(l\vec{\alpha}) = (kl)\vec{\alpha}$；
+			\item $1 \cdot \vec{\alpha} = \vec{\alpha}$；
+			\item $(k + l)\vec{\alpha} = k\vec{\alpha} + l\vec{\alpha}$；
+			\item $k(\vec{\alpha} + \vec{\beta}) = k\vec{\alpha} + k\vec{\beta}$，
+		\end{enumerate}
+		则称 $V$ 为一个\textbf{向量空间}（又称线性空间），$V$ 中的元素统称为\textbf{向量}。
+	\end{definition}
+	
+	请回看 \secref{4.2.2}矩阵加法与数乘的六条运算律——它们正是这份清单的前身。事实上，满足上述规则的集合远不止一种：
+	
+	\begin{itemize}
+		\item $\mathbb{R}^n$（$n$ 维实向量的全体，配备通常的加法与数乘）是向量空间；
+		\item 全体 $m \times n$ 实矩阵（配备矩阵的加法与数乘）是向量空间；
+		\item 全体次数不超过 $n$ 的实多项式（配备多项式加法与数乘）也是向量空间。
+	\end{itemize}
+	
+	同一个定义能装下这么多对象，是因为公理只关心“运算如何运作”，不关心“元素长什么样”。从本节起，凡是满足八条规则的集合，其中的元素我们都称为“向量”——这正是线性代数“一招通吃”的力量所在。
+	
+	\subsection*{4.4.2 线性组合与张成}
+	\label{sec:4.4.2}
+	\addcontentsline{toc}{subsection}{4.4.2 线性组合与张成}
+	
+	\begin{definition}[线性组合与张成]
+		设 $\vec{\alpha}_1, \vec{\alpha}_2, \dots, \vec{\alpha}_s$ 是向量空间 $V$ 中的一组向量。形如
+		\[
+			k_1\vec{\alpha}_1 + k_2\vec{\alpha}_2 + \cdots + k_s\vec{\alpha}_s
+		\]
+		的向量（$k_1,\dots,k_s$ 为任意数）称为这组向量的一个\textbf{线性组合}。
+		
+		如果 $V$ 中的向量 $\vec{\beta}$ 能写成 $\vec{\alpha}_1,\dots,\vec{\alpha}_s$ 的线性组合，就说 $\vec{\beta}$ 可由这组向量\textbf{线性表出}。一组向量的全部线性组合构成的集合称为它们\textbf{张成}的集合，记作
+		\[
+			\operatorname{span}\{\vec{\alpha}_1,\dots,\vec{\alpha}_s\}
+			= \{\, k_1\vec{\alpha}_1 + \cdots + k_s\vec{\alpha}_s \mid k_1,\dots,k_s \text{ 为任意数} \,\}.
+		\]
+	\end{definition}
+	
+	\secref{4.2.3}的伏笔在这里正式兑现：方程组 $Ax = b$ 有解，当且仅当 $b$ 可由 $A$ 的列向量线性表出，即
+	\[
+		b \in \operatorname{span}\{\text{$A$ 的各列向量}\}.
+	\]
+	“解方程”与“把 $b$ 表示成组合”是同一件事——而后者更几何、更直观。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85,>=Stealth]
+			\draw[gray!40,->] (-0.8,0) -- (5.2,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-0.8) -- (0,4.2) node[left] {$y$};
+			% 网格点：a·u + b·v
+			\foreach \a in {-1,0,1,2} {
+				\foreach \b in {-1,0,1,2} {
+					\fill[blue!50] ({\a*1.8+\b*0.8},{\a*0.6+\b*1.6}) circle (0.05);
+				}
+			}
+			% 基向量
+			\draw[->,very thick,blue] (0,0) -- (1.8,0.6) node[midway,below right] {$\vec{u}$};
+			\draw[->,very thick,red] (0,0) -- (0.8,1.6) node[midway,above left] {$\vec{v}$};
+			\node[font=\small] at (3.6,0.9) {$a\vec{u} + b\vec{v}$};
+		\end{tikzpicture}
+		\caption{两个不共线向量 $\vec{u},\vec{v}$ 的线性组合铺满整个平面：图中每个蓝点都是一个组合 $a\vec{u} + b\vec{v}$（$a,b$ 取整数），让 $a,b$ 取遍实数便得到平面上的一切点。}
+		\label{fig:span-plane}
+	\end{figure}
+	
+	平面上两个不共线的向量可以张成整个平面；而如果它们共线，就只能张成一条直线。这种“张成的规模”正是下一小节要用“线性相关”来精确刻画的东西。
+	
+	\subsection*{4.4.3 线性相关与线性无关}
+	\label{sec:4.4.3}
+	\addcontentsline{toc}{subsection}{4.4.3 线性相关与线性无关}
+	
+	\begin{definition}[线性相关与线性无关]
+		设 $\vec{\alpha}_1, \dots, \vec{\alpha}_s$ 是向量空间 $V$ 中的一组向量。如果存在\textbf{不全为零}的数 $k_1, \dots, k_s$，使得
+		\[
+			k_1\vec{\alpha}_1 + k_2\vec{\alpha}_2 + \cdots + k_s\vec{\alpha}_s = \vec{0},
+		\]
+		则称这组向量\textbf{线性相关}；如果只有 $k_1 = k_2 = \cdots = k_s = 0$ 才能使上式成立，则称这组向量\textbf{线性无关}。
+	\end{definition}
+	
+	直观理解：线性相关意味着“有向量是多余的”——至少有一个向量可由其余向量表出；线性无关则“谁也少不了”。以线性相关为例：若 $k_1 \neq 0$，则
+	\[
+		\vec{\alpha}_1 = -\frac{k_2}{k_1}\vec{\alpha}_2 - \cdots - \frac{k_s}{k_1}\vec{\alpha}_s,
+	\]
+	即 $\vec{\alpha}_1$ 是其余向量的线性组合，删去它也不损失任何“张成能力”（这一点在 \secref{4.4.4}会精确化）。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85,>=Stealth]
+			% 左：不共线（无关）
+			\begin{scope}
+				\draw[gray!40,->] (-0.4,0) -- (2.6,0);
+				\draw[gray!40,->] (0,-0.4) -- (0,2.2);
+				\draw[->,very thick,blue] (0,0) -- (2.0,0.8) node[right] {$\vec{u}$};
+				\draw[->,very thick,red] (0,0) -- (0.8,1.8) node[above] {$\vec{v}$};
+				\node at (1.1,-0.75) {不共线：线性无关};
+			\end{scope}
+			% 右：共线（相关）
+			\begin{scope}[xshift=4.6cm]
+				\draw[gray!40,->] (-0.4,0) -- (2.6,0);
+				\draw[gray!40,->] (0,-0.4) -- (0,2.2);
+				\draw[->,very thick,blue] (0,0) -- (1.2,0.6) node[below right] {$\vec{u}$};
+				\draw[->,very thick,red] (0,0) -- (2.4,1.2) node[above left] {$\vec{v} = 2\vec{u}$};
+				\node at (1.1,-0.75) {共线：线性相关};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{相关性的几何直观：两个向量不共线时线性无关（左）；共线时线性相关（右）。推广到三个向量：共面即相关，不共面才无关。}
+		\label{fig:dependent-independent}
+	\end{figure}
+	
+	如何判定？把定义中的等式改写成矩阵方程。以 $\vec{\alpha}_1,\dots,\vec{\alpha}_s$ 为列向量组成矩阵 $A$，记 $k = (k_1,\dots,k_s)^{\mathrm{T}}$，则
+	\[
+		k_1\vec{\alpha}_1 + \cdots + k_s\vec{\alpha}_s = \vec{0}
+		\quad \Longleftrightarrow \quad
+		A k = \vec{0}.
+	\]
+	于是“是否存在不全为零的系数”就变成了“齐次方程组是否有非零解”——四个小节前埋下的问题，在这里变成了相关性判定的工具。
+	
+	\begin{theorem}[相关性的判定]
+		向量组 $\vec{\alpha}_1,\dots,\vec{\alpha}_s$ 线性相关，当且仅当以它们为列向量组成的矩阵 $A$ 满足 $r(A) < s$（即齐次方程组 $Ak = \vec{0}$ 有非零解）；线性无关当且仅当 $r(A) = s$。
+	\end{theorem}
+	
+	\begin{theorem}[相关性的基本性质]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 含零向量的向量组必线性相关；
+			\item 若一组向量线性相关，则包含它的任何更大向量组也线性相关；反之，若一组向量线性无关，则它的任何部分组也线性无关；
+			\item 两个向量线性相关，当且仅当它们成比例（共线）；
+			\item $\mathbb{R}^n$ 中任意 $n+1$ 个向量必线性相关。
+		\end{enumerate}
+	\end{theorem}
+	
+	（第 4 条的说明：把 $n+1$ 个向量作为列排成 $n \times (n+1)$ 矩阵，行数 $n$ 限制了秩 $r \leq n < n+1$，由判定定理必相关。这条性质把 \secref{3.9}“$n$ 维空间最多 $n$ 个独立方向”的直觉变成了定理。）
+	
+	\begin{smallexample}
+		判断向量组 $\vec{\alpha}_1 = (1,2,3)$、$\vec{\alpha}_2 = (2,4,6)$、$\vec{\alpha}_3 = (1,0,1)$ 的相关性。
+		
+		\textbf{解：} 观察发现 $\vec{\alpha}_2 = 2\vec{\alpha}_1$，于是
+		\[
+			2\vec{\alpha}_1 - \vec{\alpha}_2 + 0 \cdot \vec{\alpha}_3 = \vec{0},
+		\]
+		系数 $(2,-1,0)$ 不全为零，所以该向量组线性相关。反过来，$\mathbb{R}^3$ 中的标准单位向量组 $\vec{\varepsilon}_1 = (1,0,0)$、$\vec{\varepsilon}_2 = (0,1,0)$、$\vec{\varepsilon}_3 = (0,0,1)$ 线性无关：由 $k_1\vec{\varepsilon}_1 + k_2\vec{\varepsilon}_2 + k_3\vec{\varepsilon}_3 = (k_1,k_2,k_3)^{\mathrm{T}} = \vec{0}$ 立刻得到 $k_1 = k_2 = k_3 = 0$。
+	\end{smallexample}
+	
+	\subsection*{4.4.4 极大无关组与秩}
+	\label{sec:4.4.4}
+	\addcontentsline{toc}{subsection}{4.4.4 极大无关组与秩}
+	
+	一组相关的向量里有“多余的成员”。把所有多余的都删掉，留下来的就是一组“最精干的代表队”。
+	
+	\begin{definition}[极大无关组与秩]
+		设向量组 $T$ 中的部分向量 $\vec{\alpha}_{i_1}, \dots, \vec{\alpha}_{i_r}$ 满足：
+		\begin{itemize}
+			\item 它们线性无关；
+			\item 再添加 $T$ 中任何其余向量，新的向量组都线性相关，
+		\end{itemize}
+		则称 $\vec{\alpha}_{i_1}, \dots, \vec{\alpha}_{i_r}$ 为 $T$ 的一个\textbf{极大线性无关组}（简称极大无关组）。极大无关组所含向量的个数 $r$ 称为向量组 $T$ 的\textbf{秩}，记作 $r(T)$。
+	\end{definition}
+	
+	可以证明：同一向量组的任何极大无关组所含向量的个数都相同——因此“秩”是向量组自身的属性。它的含义正是“有效信息的规模”：极大无关组与 $T$ 相互表出（$T$ 中每个向量都能由极大无关组表出），所以它在“张成能力”上与整个向量组完全等价，但成员不能再少。
+	
+	\begin{theorem}[向量组的秩与矩阵的秩]
+		向量组的秩，等于以这组向量为行（或列）排成的矩阵的秩：
+		\[
+			r(\vec{\alpha}_1,\dots,\vec{\alpha}_s) = r(A).
+		\]
+	\end{theorem}
+	
+	这条定理把 \secref{4.2.5}“矩阵的秩”与本节“向量组的秩”合而为一：它们本来就是同一概念的两种说法。统一它们的工具仍然是消元法——初等行变换不改变行向量之间的线性关系，所以化简过程中“保留”下来的独立方向数不变。
+	
+	\begin{smallexample}
+		求向量组 $\vec{\alpha}_1 = (1,2,0)$、$\vec{\alpha}_2 = (0,1,1)$、$\vec{\alpha}_3 = (2,5,1)$ 的秩与一个极大无关组。
+		
+		\textbf{解：} 以它们为行向量排成矩阵并作行变换：
+		\[
+			\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 2 & 5 & 1 \end{pmatrix}
+			\xrightarrow{r_3 - 2r_1}
+			\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix}
+			\xrightarrow{r_3 - r_2}
+			\begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix}.
+		\]
+		非零行有 $2$ 行，所以 $r(T) = 2$，$\{\vec{\alpha}_1, \vec{\alpha}_2\}$ 是一个极大无关组。事实上 $\vec{\alpha}_3 = 2\vec{\alpha}_1 + \vec{\alpha}_2$，它确实是“多余”的那个。
+	\end{smallexample}
+	
+	\subsection*{4.4.5 基、维数与坐标}
+	\label{sec:4.4.5}
+	\addcontentsline{toc}{subsection}{4.4.5 基、维数与坐标}
+	
+	\begin{definition}[基与维数]
+		向量空间 $V$ 中的向量组 $\vec{\varepsilon}_1, \dots, \vec{\varepsilon}_n$ 如果满足：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 它们线性无关；
+			\item $V$ 中每个向量都可由它们线性表出，
+		\end{enumerate}
+		则称它们为 $V$ 的一组\textbf{基}。基所含向量的个数 $n$ 称为 $V$ 的\textbf{维数}，记作 $\dim V = n$。
+	\end{definition}
+	
+	基就是“张成整个空间”的极大无关组——它是向量空间的坐标系。有了基，每个向量都能用一串系数来记录。
+	
+	\begin{theorem}[坐标的存在唯一性]
+		设 $\vec{\varepsilon}_1,\dots,\vec{\varepsilon}_n$ 是 $V$ 的一组基，则每个 $\vec{\alpha} \in V$ 都能唯一地表示为
+		\[
+			\vec{\alpha} = x_1\vec{\varepsilon}_1 + x_2\vec{\varepsilon}_2 + \cdots + x_n\vec{\varepsilon}_n,
+		\]
+		系数 $x_1,\dots,x_n$ 称为 $\vec{\alpha}$ 在这组基下的\textbf{坐标}。
+	\end{theorem}
+	
+	唯一性的理由很直接：若有两种表示，相减就得到零向量的一个线性组合；由基的线性无关性，所有系数必须为零，两种表示完全相同。
+	
+	$\mathbb{R}^n$ 中最省事的基是\textbf{标准基}：
+	\[
+		\vec{\varepsilon}_1 = (1,0,\dots,0), \quad
+		\vec{\varepsilon}_2 = (0,1,\dots,0), \quad \dots, \quad
+		\vec{\varepsilon}_n = (0,\dots,0,1),
+	\]
+	此时向量的坐标恰好就是它的各个分量——\secref{3.9}起我们一直默认使用的“坐标”，其实是标准基下的坐标。而 \secref{3.10}“坐标法”的自由，本质上来自“基可以选择”的自由：换一组基，同一个向量的坐标会变，但它永远是同一个向量；空间的维数则与基的选取无关。
+	
+	\begin{smallexample}
+		验证 $\vec{\beta}_1 = (1,1,1)$、$\vec{\beta}_2 = (1,1,0)$、$\vec{\beta}_3 = (1,0,0)$ 是 $\mathbb{R}^3$ 的一组基，并求 $\vec{v} = (2,3,4)$ 在这组基下的坐标。
+		
+		\textbf{解：} 三个向量线性无关（可以验证对应的行列式为 $-1 \neq 0$，或直接由 $k_1\vec{\beta}_1 + k_2\vec{\beta}_2 + k_3\vec{\beta}_3 = (k_1+k_2+k_3,\; k_1+k_2,\; k_1) = \vec{0}$ 推出 $k_1 = k_2 = k_3 = 0$），而 $\mathbb{R}^3$ 中三个线性无关的向量必是一组基。
+		
+		设 $\vec{v} = x\vec{\beta}_1 + y\vec{\beta}_2 + z\vec{\beta}_3$，即
+		\[
+			\begin{cases}
+				x + y + z = 2, \\
+				x + y = 3, \\
+				x = 4,
+			\end{cases}
+		\]
+		解得 $x = 4$，$y = -1$，$z = -1$。所以 $\vec{v}$ 在这组基下的坐标是 $(4,-1,-1)$。
+	\end{smallexample}
+	
+	\subsection*{4.4.6 子空间}
+	\label{sec:4.4.6}
+	\addcontentsline{toc}{subsection}{4.4.6 子空间}
+	
+	\begin{definition}[子空间]
+		设 $W$ 是向量空间 $V$ 的非空子集。如果 $W$ 对 $V$ 的加法与数乘都封闭（$W$ 中任意两个向量之和仍在 $W$ 中；$W$ 中任意向量与任意数之积仍在 $W$ 中），则称 $W$ 是 $V$ 的一个\textbf{子空间}。
+	\end{definition}
+	
+	子空间必须含有零向量（取任意 $\vec{\alpha} \in W$，由数乘封闭 $0 \cdot \vec{\alpha} = \vec{0} \in W$），并且子空间本身就是一个小型的向量空间——八条公理都自动继承。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.8,>=Stealth]
+			% ① 零子空间
+			\begin{scope}
+				\draw[gray!40,->] (-0.5,0) -- (2.2,0);
+				\draw[gray!40,->] (0,-0.5) -- (0,2.2);
+				\fill[blue] (0,0) circle (0.08);
+				\node at (0.9,-0.95) {$\{\vec{0}\}$：零子空间};
+			\end{scope}
+			% ② 过原点的直线
+			\begin{scope}[xshift=4.4cm]
+				\draw[gray!40,->] (-0.5,0) -- (2.2,0);
+				\draw[gray!40,->] (0,-0.5) -- (0,2.2);
+				\draw[red,very thick] (1.9,1.52) -- (-0.5,-0.4);
+				\node at (0.9,-0.95) {过原点的直线};
+			\end{scope}
+			% ③ 过原点的平面
+			\begin{scope}[xshift=8.8cm]
+				\draw[gray!40,->] (-0.5,0) -- (2.2,0);
+				\draw[gray!40,->] (0,-0.5) -- (0,2.2);
+				\fill[blue!15] (0,0) -- (1.8,0.5) -- (1.2,1.9) -- (-0.6,1.4) -- cycle;
+				\node at (0.9,-0.95) {过原点的平面};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{$\mathbb{R}^3$ 中的子空间示例（示意）：只含零向量的零子空间、过原点的直线、过原点的平面——它们都“经过原点”且对加法与数乘封闭。}
+		\label{fig:subspaces}
+	\end{figure}
+	
+	子空间最重要的例子藏在方程组里：
+	
+	\begin{theorem}[齐次方程组的解空间]
+		设 $A$ 是 $m \times n$ 矩阵，$r(A) = r$。齐次方程组 $Ax = \vec{0}$ 的全部解构成 $\mathbb{R}^n$ 的一个子空间（称为\textbf{解空间}），并且其维数为
+		\[
+			\dim = n - r.
+		\]
+	\end{theorem}
+	
+	验证封闭性只需一行：若 $x,y$ 都是解，则 $A(x+y) = Ax + Ay = \vec{0}$，$A(kx) = kAx = \vec{0}$。维数等于自由变量的个数 $n - r$——这正是 \secref{4.1.6}“解集的参数化”在空间语言下的说法。
+	
+	这个定理为 \secref{4.1.7}的伏笔画上了句号：齐次方程组的解集不是一堆散点，而是一个子空间。回看 4.1.7 的例子：$n = 3$，$r = 2$，解空间维数为 $1$——解集恰是 $\operatorname{span}\{(0,1,1)\}$，一条过原点的直线。当时我们只能用“自由变量”描述它，现在它有了名字与维数。
+	
+	\begin{remark}
+		本节的每个概念都能在矩阵上找到化身：矩阵的列向量张成“列空间”，行向量张成“行空间”，齐次方程组的解集是“解空间”，而矩阵的秩正是这些空间维数的度量。至此，3.9、3.10 与 4.1--\secref{4.3}的所有伏笔都已回收完毕。下一节将研究向量空间之间的映射——线性映射：届时矩阵将从“数表”升级为“变换”，而 \secref{4.2.3}“矩阵乘法源于变换复合”的直觉将被完全兑现。
+	\end{remark}
+	
+	%==================== 4.5 ====================
+	\section{线性映射}
+	\label{sec:4.5}
+	
+	矩阵有两副面孔：\secref{4.2}说“矩阵乘法来自变换的复合”，\secref{4.4}说“矩阵是成建制的向量”。本节把“变换”这一面正式化：定义线性映射，并证明有限维空间之间的线性映射与矩阵一一对应——两副面孔在这里完全合一。
+	
+	\subsection*{4.5.1 线性映射的定义}
+	\label{sec:4.5.1}
+	\addcontentsline{toc}{subsection}{4.5.1 线性映射的定义}
+	
+	\chapref{2}曾指出：线性代数中的线性映射满足 $f(ax+by) = af(x)+bf(y)$。现在给它下正式定义。
+	
+	\begin{definition}[线性映射]
+		设 $V, W$ 是向量空间，映射 $T: V \to W$ 如果对任意 $\vec{\alpha}, \vec{\beta} \in V$ 与任意数 $k$ 都满足
+		\[
+			T(\vec{\alpha} + \vec{\beta}) = T(\vec{\alpha}) + T(\vec{\beta}), \qquad
+			T(k\vec{\alpha}) = k\,T(\vec{\alpha}),
+		\]
+		则称 $T$ 为从 $V$ 到 $W$ 的\textbf{线性映射}；从 $V$ 到自身的线性映射称为\textbf{线性变换}。
+	\end{definition}
+	
+	两条要求可以合并为一条：$T(a\vec{\alpha}+b\vec{\beta}) = aT(\vec{\alpha}) + bT(\vec{\beta})$——\textbf{“保持线性组合”}。直观地说，线性映射是“不破坏向量加法和数乘结构”的映射：先组合再映射，等于先映射再组合。由此立即可得：线性映射把零向量映为零向量，把直线映为直线（或一点），保持“平行、比例”等一切线性关系。
+	
+	线性映射的例子随处可见：
+	
+	\begin{itemize}
+		\item \textbf{数乘变换}：$T(\vec{\alpha}) = k\vec{\alpha}$；
+		\item \textbf{投影}：$T(x,y) = (x,0)$（把平面上的点投影到 $x$ 轴）；
+		\item \textbf{求导}：$T(f) = f'$ 是多项式空间到自身的线性映射（导数的和差与数乘性质！）；
+		\item \textbf{矩阵映射}：$T(x) = Ax$——\secref{4.2}乘法性质保证它是线性的。
+	\end{itemize}
+	
+	最后一个例子是普适的。反过来，有限维空间上的\textbf{每个}线性映射都能写成 $T(x) = Ax$——这正是下一小节的核心定理。
+	
+	\subsection*{4.5.2 线性映射的矩阵表示}
+	\label{sec:4.5.2}
+	\addcontentsline{toc}{subsection}{4.5.2 线性映射的矩阵表示}
+	
+	\begin{theorem}[线性映射的矩阵表示]
+		设 $T: \mathbb{R}^n \to \mathbb{R}^m$ 是线性映射，$\vec{\varepsilon}_1,\dots,\vec{\varepsilon}_n$ 是 $\mathbb{R}^n$ 的标准基。以 $T(\vec{\varepsilon}_1),\dots,T(\vec{\varepsilon}_n)$ 为列向量组成矩阵
+		\[
+			A = \bigl(T(\vec{\varepsilon}_1) \;\; T(\vec{\varepsilon}_2) \;\; \cdots \;\; T(\vec{\varepsilon}_n)\bigr),
+		\]
+		则对一切 $x \in \mathbb{R}^n$ 都有
+		\[
+			T(x) = A x.
+		\]
+		并且这样的 $A$ 是唯一的。
+	\end{theorem}
+	
+	\begin{proof}[要点]
+		把 $x$ 按标准基拆开：$x = x_1\vec{\varepsilon}_1 + \cdots + x_n\vec{\varepsilon}_n$。由线性性，
+		\[
+			T(x) = x_1 T(\vec{\varepsilon}_1) + \cdots + x_n T(\vec{\varepsilon}_n),
+		\]
+		而右边正是矩阵 $A$ 与列向量 $x$ 的乘积（$Ax$ 是 $A$ 各列以 $x_i$ 为系数的线性组合，见 \secref{4.2.3}）。唯一性：若另一矩阵 $B$ 也满足 $Bx = T(x)$，取 $x = \vec{\varepsilon}_j$ 得 $B$ 的第 $j$ 列 $= T(\vec{\varepsilon}_j)$，逐列相同，故 $B = A$。
+	\end{proof}
+	
+	这条定理妙在“\textbf{列向量即基向量的像}”：要写出一个线性映射的矩阵，只要看它把基向量送到哪里。更一般地，向量空间 $V$ 取定一组基后，$V$ 上的线性变换与 $n$ 阶方阵一一对应——“空间的语言”与“数表的语言”从此可以自由互译。
+	
+	\subsection*{4.5.3 核与像}
+	\label{sec:4.5.3}
+	\addcontentsline{toc}{subsection}{4.5.3 核与像}
+	
+	\begin{definition}[核与像]
+		设 $T: V \to W$ 是线性映射。集合
+		\[
+			\ker T = \{\vec{\alpha} \in V \mid T(\vec{\alpha}) = \vec{0}\},
+			\qquad
+			\operatorname{im} T = \{T(\vec{\alpha}) \mid \vec{\alpha} \in V\}
+		\]
+		分别称为 $T$ 的\textbf{核}（零空间）与\textbf{像}（值域）。
+	\end{definition}
+	
+	\begin{theorem}[核与像的基本性质]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $\ker T$ 是 $V$ 的子空间，$\operatorname{im} T$ 是 $W$ 的子空间；
+			\item $T$ 是单射当且仅当 $\ker T = \{\vec{0}\}$；
+			\item \textbf{维数关系}：若 $V$ 是 $n$ 维空间，则
+			\[
+				\dim \ker T + \dim \operatorname{im} T = n.
+			\]
+		\end{enumerate}
+	\end{theorem}
+	
+	这三条都可以在矩阵语言里“对上号”：对 $T(x) = Ax$ 而言，$\ker T$ 恰是齐次方程组 $Ax = \vec{0}$ 的解空间（维数 $n - r$），$\operatorname{im} T$ 恰是 $A$ 的列空间（维数 $r$，\secref{4.4}铺垫过）。于是维数关系正是 \secref{4.4.6}“解空间维数 $n-r$”的另一种说法。单射与可逆的判据也随之贯通：$T$ 单射 $\iff \ker T = \{\vec{0}\} \iff r(A) = n$——又一次回到 \secref{4.2.7}的“可逆判定”清单。
+	
+	\subsection*{4.5.4 复合与矩阵乘法}
+	\label{sec:4.5.4}
+	\addcontentsline{toc}{subsection}{4.5.4 复合与矩阵乘法}
+	
+	线性映射可以复合：先作 $T$ 再作 $S$，得到 $S \circ T$（仍线性）。那么复合的矩阵是什么？
+	
+	\begin{theorem}[复合的矩阵]
+		设线性映射 $T(x) = Ax$，$S(y) = By$，则
+		\[
+			(S \circ T)(x) = B A x.
+		\]
+	\end{theorem}
+	
+	证明只用一行：$(S \circ T)(x) = S(T(x)) = S(Ax) = B(Ax) = (BA)x$。这条“一行证明”说明了一件大事：\textbf{\secref{4.2.3}矩阵乘法的“行乘列”规则，正是为了自动完成变换的复合}——当初“为什么这样定义乘法”的问题，至此得到最终解答。矩阵乘法不满足交换律，也正因为“先旋转再投影”与“先投影再旋转”一般是两件事。
+	
+	\subsection*{4.5.5 基变换与坐标变换}
+	\label{sec:4.5.5}
+	\addcontentsline{toc}{subsection}{4.5.5 基变换与坐标变换}
+	
+	同一向量，在不同基下坐标不同；同一线性变换，在不同基下矩阵不同。两件事由同一张矩阵——过渡矩阵——联系在一起。
+	
+	\begin{definition}[过渡矩阵]
+		设 $\vec{\alpha}_1,\dots,\vec{\alpha}_n$ 与 $\vec{\beta}_1,\dots,\vec{\beta}_n$ 是同一空间的两组基。若
+		\[
+			\vec{\beta}_j = p_{1j}\vec{\alpha}_1 + p_{2j}\vec{\alpha}_2 + \cdots + p_{nj}\vec{\alpha}_n,
+		\]
+		则以 $p_{ij}$ 为元素组成的矩阵 $P$ 称为从旧基到新基的\textbf{过渡矩阵}。此时
+		\[
+			x_{\text{旧}} = P\, x_{\text{新}},
+			\qquad
+			B = P^{-1} A P,
+		\]
+		其中 $A, B$ 分别是同一线性变换在旧基与新基下的矩阵。
+		\end{definition}
+	
+	\begin{smallexample}
+		在 $\mathbb{R}^2$ 中取新基 $\vec{\beta}_1 = (1,1)$、$\vec{\beta}_2 = (1,-1)$。求向量 $v = (3,1)$ 在新基下的坐标。
+		
+		\textbf{解：} 过渡矩阵 $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$。设 $v = a\vec{\beta}_1 + b\vec{\beta}_2$，则
+		\[
+			\begin{cases}
+				a + b = 3, \\
+				a - b = 1,
+			\end{cases}
+		\]
+		解得 $a = 2$，$b = 1$，即 $v$ 在新基下的坐标为 $(2,1)$。与标准基坐标 $(3,1)$ 不同，但 $v$ 还是同一个向量——坐标是“语言”，向量是“事实”。
+	\end{smallexample}
+	
+	关系式 $B = P^{-1}AP$ 引出一个重要概念：若存在可逆矩阵 $P$ 使 $B = P^{-1}AP$，则称 $A$ 与 $B$ \textbf{相似}。相似矩阵是“同一个线性变换在不同基下的两套记法”。那么，能不能选一组“最好的基”，让矩阵最简单？——这就是下一节特征值理论要回答的问题。
+	
+	\subsection*{4.5.6 几何变换的矩阵}
+	\label{sec:4.5.6}
+	\addcontentsline{toc}{subsection}{4.5.6 几何变换的矩阵}
+	
+	把 \secref{3.1.6}的几何变换“翻译”成矩阵，一切都变得可计算。以 $\mathbb{R}^2$ 为例，写出几个基本变换的矩阵（方法：看基向量的像）：
+	
+	\begin{itemize}
+		\item \textbf{旋转}（逆时针 $\theta$）：$\vec{\varepsilon}_1 \mapsto (\cos\theta, \sin\theta)$，$\vec{\varepsilon}_2 \mapsto (-\sin\theta, \cos\theta)$，故
+		\[
+			R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix};
+		\]
+		\item \textbf{投影到 $x$ 轴}：$\vec{\varepsilon}_1 \mapsto \vec{\varepsilon}_1$，$\vec{\varepsilon}_2 \mapsto \vec{0}$，故 $P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$；
+		\item \textbf{剪切}：$\vec{\varepsilon}_1 \mapsto \vec{\varepsilon}_1$，$\vec{\varepsilon}_2 \mapsto (k,1)$，故 $S = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$。
+	\end{itemize}
+	
+	用矩阵做几何，立刻能“算”出一些只能靠画图发现的结论：例如旋转 $90^\circ$ 两次等于旋转 $180^\circ$：
+	\[
+		R_{90^\circ}^2 = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}^2
+		= \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -E.
+	\]
+	而 \secref{4.3.6}的“行列式 = 面积缩放倍数”也有了新解读：$\det R_\theta = \cos^2\theta + \sin^2\theta = 1$（旋转不改变面积）；$\det P = 0$（投影把平面“压扁”成一条线，面积清零——也正是它不可逆的原因）。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85,>=Stealth]
+			% 左：原网格
+			\begin{scope}
+				\foreach \c in {0,0.8,1.6,2.4,3.2} {
+					\draw[gray!40] (\c,0) -- (\c,3.2);
+					\draw[gray!40] (0,\c) -- (3.2,\c);
+				}
+				\fill[blue!15] (0,0) -- (0.8,0) -- (0.8,0.8) -- (0,0.8) -- cycle;
+				\node[font=\small] at (1.6,-0.6) {原像};
+			\end{scope}
+			% 箭头
+			\draw[->,thick] (3.6,1.6) -- (4.4,1.6);
+			\node[font=\small] at (4.0,2.0) {$T$};
+			% 右：像网格（剪切）
+			\begin{scope}[xshift=5.2cm]
+				\foreach \c in {0,0.8,1.6,2.4,3.2} {
+					\draw[gray!40] (\c,0) -- ({\c+0.6*3.2},3.2);
+					\draw[gray!40] ({0.6*\c},\c) -- ({3.2+0.6*\c},\c);
+				}
+				\fill[blue!15] (0,0) -- (0.8,0) -- ({0.8+0.48},0.8) -- ({0.48},0.8) -- cycle;
+				\node[font=\small] at (2.7,-0.6) {像（形变后的网格）};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{线性映射把“网格”变成“网格”：正方形格子被剪切成平行四边形格子，直线仍是直线、平行线仍平行——这正是“线性”的几何含义。（图中变换为剪切 $T(x,y) = (x+0.6y,\; y)$。）}
+		\label{fig:linear-map-grid}
+	\end{figure}
+	
+	%==================== 4.6 ====================
+	\section{特征值与特征向量}
+	\label{sec:4.6}
+	
+	\secref{4.5.5}留下一个问题：能否选一组“最好的基”，让线性变换的矩阵尽可能简单？对相当多的矩阵，答案是肯定的——钥匙是“特征值与特征向量”。它们不仅是线性代数的技术核心，也是 \secref{3.10}二次曲线判别式伏笔的最终答案。
+	
+	\subsection*{4.6.1 特征值与特征向量的定义}
+	\label{sec:4.6.1}
+	\addcontentsline{toc}{subsection}{4.6.1 特征值与特征向量的定义}
+	
+	先看一个例子。矩阵 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 作用于向量：一般向量（如 $(1,0)$）被它作用后会“转向”到 $(2,1)$；但有些向量方向不变：
+	\[
+		A\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 3 \end{pmatrix} = 3\begin{pmatrix} 1 \\ 1 \end{pmatrix},
+		\qquad
+		A\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix} = 1 \cdot \begin{pmatrix} 1 \\ -1 \end{pmatrix}.
+	\]
+	$(1,1)$ 被“拉长”为 $3$ 倍，$(1,-1)$ 原地不动——这类“方向不变、只被伸缩”的向量，就是特征向量。
+	
+	\begin{definition}[特征值与特征向量]
+		设 $A$ 为 $n$ 阶方阵。如果存在数 $\lambda$ 与非零向量 $v$，使
+		\[
+			A v = \lambda v,
+		\]
+		则称 $\lambda$ 为 $A$ 的\textbf{特征值}，$v$ 为 $A$ 对应于 $\lambda$ 的\textbf{特征向量}。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[gray!40,->] (-0.6,0) -- (3.6,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-1.4) -- (0,3.6) node[left] {$y$};
+			% 特征向量 (1,1) -> 3(1,1)
+			\draw[->,thick,gray] (0,0) -- (1,1) node[midway,above left,font=\small] {$v$};
+			\draw[->,very thick,red] (0,0) -- (3,3) node[above right,font=\small] {$Av = 3v$};
+			% 特征向量 (1,-1) -> 1(1,-1)
+			\draw[->,thick,gray] (0,0) -- (1,-1) node[midway,below left,font=\small] {$w$};
+			\fill[green!60!black] (1,-1) circle (0.06);
+			\node[green!60!black,right,font=\small] at (1.05,-1.05) {$Aw = w$};
+			% 一般向量 (1,0) -> (2,1)
+			\draw[->,thick,gray] (0,0) -- (1,0) node[below,font=\small] {$u$};
+			\draw[->,very thick,blue] (0,0) -- (2,1) node[right,font=\small] {$Au$（方向改变）};
+		\end{tikzpicture}
+		\caption{特征向量的几何意义：矩阵 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 把红色向量拉长为 $3$ 倍、绿色向量保持不动（都是“方向不变”的特征向量），而一般的蓝色向量被扭转了方向。}
+		\label{fig:eigenvector}
+	\end{figure}
+	
+	\begin{remark}
+		“特征”一词译自德语 \textit{eigen}，原意是“自己的、固有的”。特征值就是矩阵“自己的”伸缩因子——它刻画了一个变换最深层的几何本质。
+	\end{remark}
+	
+	\subsection*{4.6.2 特征值与特征向量的求法}
+	\label{sec:4.6.2}
+	\addcontentsline{toc}{subsection}{4.6.2 特征值与特征向量的求法}
+	
+	把 $Av = \lambda v$ 改写为 $(A - \lambda E)v = \vec{0}$：这是齐次方程组，要有\textbf{非零}解，系数矩阵必须不可逆——由 \secref{4.2.7}的可逆判定，这等价于行列式为零。
+	
+	\begin{theorem}[特征方程]
+		$\lambda$ 是 $A$ 的特征值，当且仅当
+		\[
+			\det(A - \lambda E) = 0.
+		\]
+		左端是关于 $\lambda$ 的 $n$ 次多项式（称为\textbf{特征多项式}），该方程称为\textbf{特征方程}。
+	\end{theorem}
+	
+	\begin{smallexample}
+		求 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 的全部特征值与特征向量。
+		
+		\textbf{解：} 计算特征多项式：
+		\[
+			\begin{aligned}
+				\det(A-\lambda E) &= \begin{vmatrix} 2-\lambda & 1 \\ 1 & 2-\lambda \end{vmatrix} = (2-\lambda)^2 - 1 \\
+				&= \lambda^2 - 4\lambda + 3 = (\lambda-1)(\lambda-3).
+			\end{aligned}
+		\]
+		特征值为 $\lambda_1 = 3$、$\lambda_2 = 1$。
+		
+		对 $\lambda_1 = 3$：解 $(A - 3E)v = \vec{0}$，即 $\begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix}v = \vec{0}$，得 $v = k\begin{pmatrix} 1 \\ 1 \end{pmatrix}$（$k \neq 0$）；
+		
+		对 $\lambda_2 = 1$：解得 $v = k\begin{pmatrix} 1 \\ -1 \end{pmatrix}$（$k \neq 0$）。
+	\end{smallexample}
+	
+	特征向量不唯一（成比例的都行），但方向唯一——所以描述特征向量时只需给出一个代表。
+	
+	\subsection*{4.6.3 特征值与特征向量的性质}
+	\label{sec:4.6.3}
+	\addcontentsline{toc}{subsection}{4.6.3 特征值与特征向量的性质}
+	
+	\begin{theorem}[特征值与迹、行列式]
+		设 $n$ 阶方阵 $A$ 的特征值（按重数计）为 $\lambda_1,\dots,\lambda_n$，则
+		\[
+			\lambda_1 + \lambda_2 + \cdots + \lambda_n = \operatorname{tr}(A) := a_{11} + a_{22} + \cdots + a_{nn},
+			\qquad
+			\lambda_1 \lambda_2 \cdots \lambda_n = \det A.
+		\]
+	\end{theorem}
+	
+	验证前例：$\lambda_1+\lambda_2 = 4 = 2+2$（迹），$\lambda_1\lambda_2 = 3 = \det A$。这两条把 \secref{4.3}的行列式、矩阵的迹与特征值串成一体；也立刻给出一个推论：\textbf{$A$ 可逆当且仅当所有特征值都不为零}——\secref{4.2.7}的判定再添一种说法。
+	
+	\begin{theorem}[特征向量的独立性]
+		属于不同特征值的特征向量线性无关。
+	\end{theorem}
+	
+	这条定理（证明从略）保证：只要特征值互不相同，就能凑出足够多的独立特征向量——这正是对角化的前提。
+	
+	\subsection*{4.6.4 相似对角化}
+	\label{sec:4.6.4}
+	\addcontentsline{toc}{subsection}{4.6.4 相似对角化}
+	
+	\begin{definition}[相似矩阵]
+		若存在可逆矩阵 $P$ 使 $B = P^{-1}AP$，则称 $A$ 与 $B$ \textbf{相似}。
+	\end{definition}
+	
+	由 \secref{4.5.5}，相似矩阵正是“同一线性变换在不同基下的矩阵”。既然基可以选择，就选让矩阵最简单的基——对角矩阵。
+	
+	\begin{theorem}[可对角化的条件]
+		$n$ 阶方阵 $A$ 相似于对角矩阵，当且仅当 $A$ 有 $n$ 个线性无关的特征向量。此时
+		\[
+			P^{-1}AP = \Lambda = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix},
+		\]
+		其中 $P$ 的列就是对应的特征向量，$\Lambda$ 的对角线上是相应的特征值。
+	\end{theorem}
+	
+	验证前例：取 $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$（列为特征向量），则
+	\[
+		P^{-1}AP = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix},
+		\qquad
+		\text{即} \qquad A = P\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}P^{-1}.
+	\]
+	相似矩阵还有一条重要性质：它们有相同的特征值（因为 $\det(B-\lambda E) = \det(P^{-1}(A-\lambda E)P) = \det(A-\lambda E)$）——对角化不改变“本质”，只是换了最简的记法。
+	
+	\subsection*{4.6.5 实对称矩阵与二次曲线判别式：伏笔闭合}
+	\label{sec:4.6.5}
+	\addcontentsline{toc}{subsection}{4.6.5 实对称矩阵与二次曲线判别式：伏笔闭合}
+	
+	一般矩阵不一定能对角化，但有一类矩阵一定可以——而且还能做得更好。
+	
+	\begin{theorem}[实对称矩阵的对角化]
+		设 $A$ 为实对称矩阵，则：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $A$ 的特征值全为实数；
+			\item 存在\textbf{正交矩阵} $Q$（即 $Q^{\mathrm{T}}Q = E$，$Q^{-1} = Q^{\mathrm{T}}$）使
+			\[
+				Q^{\mathrm{T}} A Q = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}.
+			\]
+		\end{enumerate}
+	\end{theorem}
+	
+	现在回到那条埋了很久的伏笔。\secref{4.2.4}指出：二次部分 $ax^2+bxy+cy^2$ 对应对称矩阵 $A = \begin{pmatrix} a & \frac{b}{2} \\[2pt] \frac{b}{2} & c \end{pmatrix}$，且判别式满足 $b^2-4ac = -4\det A$。用正交矩阵换基（相当于旋转坐标轴），二次型化为标准形
+	\[
+		\lambda_1 X^2 + \lambda_2 Y^2,
+	\]
+	于是曲线的类型完全由\textbf{两个特征值的符号}决定：
+	
+	\begin{itemize}
+		\item $\lambda_1,\lambda_2$ \textbf{同号}（$\det A > 0$，即 $b^2-4ac < 0$）：\textbf{椭圆型}；
+		\item $\lambda_1,\lambda_2$ \textbf{异号}（$\det A < 0$，即 $b^2-4ac > 0$）：\textbf{双曲型}；
+		\item \textbf{有一个特征值为零}（$\det A = 0$，即 $b^2-4ac = 0$）：\textbf{抛物型}。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.8,>=Stealth]
+			% 椭圆
+			\begin{scope}
+				\draw[gray!40,->] (-1.6,0) -- (1.6,0);
+				\draw[gray!40,->] (0,-1.2) -- (0,1.2);
+				\draw[blue,thick] (0,0) ellipse (1.2 and 0.8);
+				\node[font=\small] at (0,-1.7) {$\lambda_1,\lambda_2$ 同号};
+				\node[font=\small] at (0,-2.2) {椭圆型};
+			\end{scope}
+			% 双曲线
+			\begin{scope}[xshift=4.6cm]
+				\draw[gray!40,->] (-1.6,0) -- (1.6,0);
+				\draw[gray!40,->] (0,-1.2) -- (0,1.2);
+				\draw[blue,thick,domain=-1.1:1.1,samples=60] plot ({1.1*cosh(\x)*0.75},{0.75*sinh(\x)});
+				\draw[blue,thick,domain=-1.1:1.1,samples=60] plot ({-1.1*cosh(\x)*0.75},{0.75*sinh(\x)});
+				\node[font=\small] at (0,-1.7) {$\lambda_1,\lambda_2$ 异号};
+				\node[font=\small] at (0,-2.2) {双曲型};
+			\end{scope}
+			% 抛物线
+			\begin{scope}[xshift=9.2cm]
+				\draw[gray!40,->] (-1.6,0) -- (1.6,0);
+				\draw[gray!40,->] (0,-1.2) -- (0,1.2);
+				\draw[blue,thick,domain=-1.1:1.1,samples=60] plot (\x, {0.8*\x*\x - 0.8});
+				\node[font=\small] at (0,-1.7) {某个 $\lambda$ 为零};
+				\node[font=\small] at (0,-2.2) {抛物型};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{二次曲线的三种类型与特征值符号：同号（椭圆型）、异号（双曲型）、含零（抛物型）。\secref{3.10.10}判别式“负、零、正”的三种情形，到此获得了最终解释——特征值的符号分布。}
+		\label{fig:eigen-conic}
+	\end{figure}
+	
+	\secref{3.10}、\secref{4.2.4}、\secref{4.3}的三条线索在这里汇成一句话：\textbf{二次曲线的类型 = 判别式的符号 = 行列式的符号 = 特征值的符号}。这就是当初承诺的“最终解释”。
+	
+	\subsection*{4.6.6 应用：矩阵的幂与长期行为}
+	\label{sec:4.6.6}
+	\addcontentsline{toc}{subsection}{4.6.6 应用：矩阵的幂与长期行为}
+	
+	对角化不只是理论上的漂亮，它让“矩阵的高次幂”变得容易。由 $A = P\Lambda P^{-1}$ 得
+	\[
+		A^k = P\,\Lambda^k\,P^{-1},
+		\]
+	而对角矩阵的幂只需把对角线元素逐个取幂。
+	
+	\begin{smallexample}
+		计算 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 的 $k$ 次幂。
+		
+		\textbf{解：} 由前例 $A = P\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}P^{-1}$，其中 $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$，$P^{-1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$。于是
+		\[
+			A^k = P\begin{pmatrix} 3^k & 0 \\ 0 & 1 \end{pmatrix}P^{-1}
+			= \begin{pmatrix} \dfrac{3^k+1}{2} & \dfrac{3^k-1}{2} \\[6pt] \dfrac{3^k-1}{2} & \dfrac{3^k+1}{2} \end{pmatrix}.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		当 $k$ 很大时，$3^k$ 项“主宰”了结果——最大的特征值决定了长期增长的速度。这一观察是马尔可夫链、种群模型、数值迭代与数据科学的共同基础（“主特征值求法”即著名的幂法）：一个复杂系统的长期行为，往往被它的最大特征值所支配。剩余的二次型理论与应用将在 4.7、\secref{4.8}收尾；本章与微积分（\chapref{6}）在 \secref{3.15}微分几何处的会师，已具备全部前提。
+	\end{remark}
+	
+	%==================== 4.7 ====================
+	\section{二次型}
+	\label{sec:4.7}
+	
+	\secref{4.6.5}已经看到：二次曲线分类的钥匙是“对称矩阵的特征值符号”。把这一现象推广到任意多个变量，就是二次型理论——它把“二次齐次多项式”转化为对称矩阵的语言，是线性代数通往最优化、统计学与曲面理论的大门。
+	
+	\subsection*{4.7.1 二次型的定义与矩阵表示}
+	\label{sec:4.7.1}
+	\addcontentsline{toc}{subsection}{4.7.1 二次型的定义与矩阵表示}
+	
+	\begin{definition}[二次型]
+		只含二次项（每项都是两个变量的乘积）的 $n$ 元多项式
+		\[
+			f(x_1,\dots,x_n) = \sum_{i \leq j} a_{ij}\, x_i x_j
+		\]
+		称为 $n$ 元\textbf{二次型}。
+	\end{definition}
+	
+	把交叉项 $a_{ij}x_ix_j$（$i \neq j$）的系数“对半分配”，可以把它写成对称矩阵的形式：
+	\[
+		f(x) = x^{\mathrm{T}} A x, \qquad A^{\mathrm{T}} = A,
+	\]
+	其中 $A$ 称为二次型的\textbf{矩阵}。例如二元二次型 $ax^2+bxy+cy^2$ 的矩阵是 $\begin{pmatrix} a & \frac{b}{2} \\[2pt] \frac{b}{2} & c \end{pmatrix}$——这正是 \secref{4.2.4}与 \secref{4.6.5}反复出现的那个对称矩阵。
+	
+	\begin{smallexample}
+		写出二次型 $f = x_1^2 + 2x_2^2 + 3x_3^2 - 2x_1x_2 + 4x_1x_3$ 的矩阵。
+		
+		\textbf{解：} 对角线上依次是平方项系数 $1,2,3$；交叉项 $x_ix_j$ 的系数分给 $a_{ij}$ 与 $a_{ji}$ 各一半：
+		\[
+			A = \begin{pmatrix}
+				1 & -1 & 2 \\
+				-1 & 2 & 0 \\
+				2 & 0 & 3
+			\end{pmatrix}.
+		\]
+	\end{smallexample}
+	
+	\subsection*{4.7.2 化标准形：正交变换法}
+	\label{sec:4.7.2}
+	\addcontentsline{toc}{subsection}{4.7.2 化标准形：正交变换法}
+	
+	$A$ 是对称矩阵——\secref{4.6.5}的定理说它一定能被正交矩阵对角化。把这个结论翻译成二次型的语言，就得到本节的中心定理。
+	
+	\begin{theorem}[二次型的标准形]
+		对任意二次型 $f(x) = x^{\mathrm{T}}Ax$，都存在正交变换 $x = Qy$（$Q$ 为正交矩阵），把它化为\textbf{标准形}
+		\[
+			f = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2,
+		\]
+		其中 $\lambda_1,\dots,\lambda_n$ 是 $A$ 的全部特征值。
+	\end{theorem}
+	
+	\begin{proof}[要点]
+		由 \secref{4.6.5}，存在正交矩阵 $Q$ 使 $Q^{\mathrm{T}}AQ = \Lambda$（对角线上为特征值）。令 $x = Qy$，则
+		\[
+			f = x^{\mathrm{T}}Ax = (Qy)^{\mathrm{T}}A(Qy) = y^{\mathrm{T}}(Q^{\mathrm{T}}AQ)\,y = y^{\mathrm{T}}\Lambda y = \lambda_1y_1^2 + \cdots + \lambda_ny_n^2.
+		\]
+	\end{proof}
+	
+	几何意义：正交变换相当于\textbf{旋转坐标轴}，标准形就是“把斜放的二次曲线转到正位置”——交叉项消失，只剩纯平方项。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.7,>=Stealth]
+			\draw[gray!40,->] (-1.25,0) -- (1.25,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-1.25) -- (0,1.25) node[left] {$y$};
+			\draw[blue,thick,domain=0:360,samples=120]
+				plot ({0.408*cos(\x)+0.707*sin(\x)}, {0.408*cos(\x)-0.707*sin(\x)});
+			\draw[red,dashed] (-0.9,-0.9) -- (0.9,0.9) node[above right,font=\small] {$X$};
+			\draw[green!60!black,dashed] (-0.85,0.85) -- (0.85,-0.85) node[below right,font=\small] {$Y$};
+		\end{tikzpicture}
+		\caption{正交变换 = 旋转坐标轴：椭圆 $2x^2+2xy+2y^2=1$（关于旧轴倾斜）在新坐标轴 $X,Y$ 下化为标准形 $3X^2+Y^2=1$——交叉项被“转”掉了。}
+		\label{fig:quadratic-form}
+	\end{figure}
+	
+	\begin{smallexample}
+		用正交变换化 $f = 2x^2 + 2xy + 2y^2$ 为标准形。
+		
+		\textbf{解：} 矩阵 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$，\secref{4.6}已算得特征值 $\lambda_1 = 3$、$\lambda_2 = 1$，单位特征向量为 $\frac{1}{\sqrt{2}}(1,1)$ 与 $\frac{1}{\sqrt{2}}(1,-1)$。取
+		\[
+			Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+			\quad (\text{列为特征向量}),
+		\]
+		则正交变换 $x = Qy$ 把二次型化为标准形
+		\[
+			f = 3y_1^2 + y_2^2.
+		\]
+	\end{smallexample}
+	
+	\subsection*{4.7.3 惯性定理}
+	\label{sec:4.7.3}
+	\addcontentsline{toc}{subsection}{4.7.3 惯性定理}
+	
+	正交变换是一种“刚性”变换；如果允许更一般的可逆线性变换，标准形可以更“极端”——只剩 $+1$ 与 $-1$ 系数的“规范形”。但无论怎么变，有一组数字始终不变。
+	
+	\begin{theorem}[惯性定理]
+		二次型的标准形（在可逆线性变换下）中，正平方项的个数 $p$、负平方项的个数 $q$ 由二次型本身唯一决定，与变换的选择无关。$p$ 称为\textbf{正惯性指数}，$q$ 称为\textbf{负惯性指数}，$p - q$ 称为符号差。
+	\end{theorem}
+	
+	例如 $f = x^2 + 2xy = (x+y)^2 - y^2$：配方得到标准形 $(x+y)^2 - y^2$，$p = 1$、$q = 1$；换任何其他方法，也不可能把它变成“两个正项”或“两个负项”——正负项的个数是二次型的“指纹”。这条“惯性”现象说明：二次型的本质由两个数字 $(p, q)$ 完全刻画。
+	
+	\subsection*{4.7.4 正定二次型}
+	\label{sec:4.7.4}
+	\addcontentsline{toc}{subsection}{4.7.4 正定二次型}
+	
+	\begin{definition}[正定、负定与不定]
+		对二次型 $f(x) = x^{\mathrm{T}}Ax$：
+		\begin{itemize}
+			\item 若对一切 $x \neq \vec{0}$ 都有 $f(x) > 0$，则称 $f$（及矩阵 $A$）\textbf{正定}；
+			\item 若对一切 $x \neq \vec{0}$ 都有 $f(x) < 0$，则称\textbf{负定}；
+			\item 若 $f(x)$ 既能取正值又能取负值，则称\textbf{不定}。
+		\end{itemize}
+	\end{definition}
+	
+	\begin{theorem}[正定的判定]
+		设 $A$ 为实对称矩阵，则下列条件等价：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $A$ 正定（即二次型 $x^{\mathrm{T}}Ax$ 正定）；
+			\item $A$ 的全部特征值为正；
+			\item $A$ 的全部\textbf{顺序主子式}都大于零。
+		\end{enumerate}
+		负定的判据是把“正”换为“负”（或 $-A$ 正定）。
+	\end{theorem}
+	
+	特征值判据来自标准形（$f = \lambda_1y_1^2+\cdots$ 恒正 $\iff$ 所有 $\lambda_i > 0$）；顺序主子式判据（Hurwitz 判据）的优势是不必计算特征值。例：$f = 2x^2+2xy+2y^2$ 的矩阵顺序主子式为 $2 > 0$、$\det A = 3 > 0$，故正定——与特征值 $3,1 > 0$ 一致；而 $f = x^2 - y^2$ 的特征值为 $1, -1$，不定。
+	
+	\subsection*{4.7.5 应用：Hesse 矩阵与多元极值判别}
+	\label{sec:4.7.5}
+	\addcontentsline{toc}{subsection}{4.7.5 应用：Hesse 矩阵与多元极值判别}
+	
+	二次型与微积分的会师点在多元极值。\secref{6.6.6}的判别法 $AC - B^2$ 其实是一个二次型问题。在驻点处，把二阶偏导数排成\textbf{Hesse 矩阵}
+	\[
+		H = \begin{pmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{pmatrix}
+		\quad (A = f_{xx},\; B = f_{xy},\; C = f_{yy}),
+	\]
+	则
+	\[
+		\det H = AC - B^2, \qquad \text{首项} = A.
+	\]
+	用二次型的语言，\secref{6.6.6}的判别法可以重述为：
+	
+	\begin{itemize}
+		\item $H$ \textbf{正定}（$A>0$ 且 $\det H>0$）$\Longrightarrow$ 驻点是极小值点；
+		\item $H$ \textbf{负定}（$A<0$ 且 $\det H>0$）$\Longrightarrow$ 极大值点；
+		\item $H$ \textbf{不定}（$\det H<0$）$\Longrightarrow$ 鞍点。
+	\end{itemize}
+	
+	这样，\secref{6.6}那张“$AC-B^2$ 的判别表”就成了二次型正定性的特例；对更多变量的函数，只需把 Hesse 矩阵换成 $n$ 阶，用“顺序主子式全正”判定正定——多元极值的判别法从此有了统一的代数形式。图~\ref{fig:saddle} 中“碗”与“马鞍面”的区别，本质上就是二次型 $x^2+y^2$ 与 $x^2-y^2$ 的正定与不定。
+	
+	%==================== 4.8 ====================
+	\section{应用与展望}
+	\label{sec:4.8}
+	
+	\subsection*{4.8.1 一条主线：从消元到变换}
+	\label{sec:4.8.1}
+	\addcontentsline{toc}{subsection}{4.8.1 一条主线：从消元到变换}
+	
+	回顾\chapref{4}的旅程：一切始于一个朴素的问题——“方程组怎么解”。消元法引出了矩阵，矩阵引出了行列式与秩；为了描述“解的全集”，我们又发现了向量空间；为了理解“矩阵乘法为什么这样定义”，我们把矩阵看成线性变换；为了寻找“最简单的基”，特征值与特征向量登场；最后，二次型把这一切编织成一个整体。矩阵的三副面孔——\textbf{数表、变换、空间}——到此完全合一：同一件东西，从三个角度看，就是三种工具。
+	
+	\subsection*{4.8.2 应用巡礼}
+	\label{sec:4.8.2}
+	\addcontentsline{toc}{subsection}{4.8.2 应用巡礼}
+	
+	线性代数之所以成为现代数学的“通用语言”，是因为它的应用无处不在：
+	
+	\begin{itemize}
+		\item \textbf{数据与统计}：最小二乘（\secref{6.6.8}）的推广——主成分分析，本质是对数据协方差矩阵做特征值分解；
+		\item \textbf{搜索引擎}：Google 的 PageRank 算法把网页排名问题化为“求链接矩阵的主特征向量”；
+		\item \textbf{计算机图形学}：旋转、投影、缩放（\secref{4.5.6}）全部由矩阵执行，渲染管线就是矩阵乘法流水线；
+		\item \textbf{物理与工程}：振动系统的固有频率、量子力学的能级，都是特征值问题；
+		\item \textbf{数值计算}：解方程的迭代法、微分方程的稳定性分析，都归结为矩阵的谱（特征值的分布）。
+	\end{itemize}
+	
+	\subsection*{4.8.3 通向后续章节}
+	\label{sec:4.8.3}
+	\addcontentsline{toc}{subsection}{4.8.3 通向后续章节}
+	
+	本章与后续章节的接口已经全部预留：
+	
+	\begin{itemize}
+		\item \textbf{与微积分（\chapref{6}）的会师}：多元微分的切平面、Hesse 矩阵、隐函数求导，本质都是线性代数——而 \secref{3.15}预告的微分几何（曲率、Frenet 标架、高斯曲率），需要的“线性代数 + 微积分”双工具至此齐备；
+		\item \textbf{与积分的接口}：\chapref{8}多元积分的换元公式中，会出现连接两套坐标的体积缩放因子——那正是本章的行列式；
+		\item \textbf{与代数结构的接口}：\chapref{5}将抽象出群、环、域；而可逆矩阵全体在乘法下恰好构成“矩阵群”，是抽象代数最生动的实例库。
+	\end{itemize}
+	
+%==================== 4.9 ====================
+\section{矩阵分解：把一个矩阵拆成三件事}
+\label{sec:4.9}
+
+本章一路走来，其实都在做同一件事：\textbf{换基、消元、对角化}。最后让我们把这些手艺“打包”——同一个矩阵，可以拆成几个“极简零件”的乘积，每个零件只负责一件事。
+
+\subsection*{4.9.1 LU 分解：消元的存档}
+\label{sec:4.9.1}
+\addcontentsline{toc}{subsection}{4.9.1 LU 分解：消元的存档}
+
+\secref{4.1} 的高斯消元把 $A$ 变成上三角；把消元过程“存档”，就得到
+\[
+	A=LU,
+\]
+$L$ 是记录消元步骤的下三角（对角线全为 $1$），$U$ 是消元的结果。解 $Ax=b$ 于是分成两步“顺路”的代入：$Ly=b$（自上而下）、$Ux=y$（自下而上）——这是计算机求解线性方程组的标准姿势。
+
+\begin{smallexample}
+	对 $A=\begin{pmatrix}2&1\\4&3\end{pmatrix}$ 做 LU 分解。
+
+	\textbf{解：} 第二行减去第一行的 $2$ 倍：$U=\begin{pmatrix}2&1\\0&1\end{pmatrix}$，“存档”得 $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$。验证：$LU=\begin{pmatrix}2&1\\4&3\end{pmatrix}$。
+\end{smallexample}
+
+\subsection*{4.9.2 QR 分解与施密特正交化}
+\label{sec:4.9.2}
+\addcontentsline{toc}{subsection}{4.9.2 QR 分解与施密特正交化}
+
+\secref{4.7} 的正交化可以做成流水线：把 $A$ 的列逐一“减去在已有正交方向上的投影”，就得到一组标准正交方向——这就是\textbf{施密特正交化}。打包写成
+\[
+	A=QR,
+\]
+$Q$ 的列标准正交，$R$ 是上三角。它是“最小二乘”（\secref{6.6}）与数值特征值算法的发动机。
+
+\subsection*{4.9.3 SVD：谱的顶峰}
+\label{sec:4.9.3}
+\addcontentsline{toc}{subsection}{4.9.3 SVD：谱的顶峰}
+
+最强的分解留到最后：
+\[
+	A=U\Sigma V^{\mathrm{T}},
+\]
+其中 $U,V$ 正交，$\Sigma$ 对角、奇异值从大到小排列。几何读法只有三步：\textbf{旋转 $\to$ 沿坐标轴伸缩 $\to$ 再旋转}——任何矩阵的“作用”，无非如此（图 4.14）。奇异值等于 $A^{\mathrm{T}}A$ 特征值的平方根（\secref{4.6}）；丢掉最小的那些，就得到最佳低秩近似——数据压缩、推荐系统、图像去噪的共同引擎。它也是 \chapref{11}、\chapref{12} 里“谱”的故事在有限维的压轴演出。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=0.95]
+	    \draw[gray!40,->] (-1.6,0) -- (1.6,0);
+	    \draw[gray!40,->] (0,-1.4) -- (0,1.4);
+	    \draw[blue!70!black,thick] (0,0) circle (0.9);
+	    \draw[->,thick,red!70!black] (0,0) -- (0.9,0);
+	    \draw[->,thick,red!70!black] (0,0) -- (0,0.9);
+	    \node[font=\small] at (0,-1.75) {单位圆上的正交方向};
+	    \draw[->,very thick] (2.05,0) -- (2.95,0) node[midway,above,font=\small] {$A$};
+	    \begin{scope}[xshift=5.0cm]
+	        \draw[gray!40,->] (-1.7,0) -- (1.7,0);
+	        \draw[gray!40,->] (0,-1.4) -- (0,1.4);
+	        \draw[blue!70!black,thick,rotate=30] (0,0) ellipse (1.45 and 0.62);
+	        \draw[->,thick,red!70!black,rotate=30] (0,0) -- (1.45,0);
+	        \draw[->,thick,red!70!black,rotate=30] (0,0) -- (0,0.62);
+	        \node[font=\small] at (0,-1.75) {像：旋转 $+$ 伸长 $+$ 旋转};
+	    \end{scope}
+	\end{tikzpicture}
+	\caption{SVD 的几何：单位圆被 $A$ 映成椭圆——先旋转（$V^{\mathrm{T}}$）、沿坐标轴伸缩（$\Sigma$）、再旋转（$U$）。奇异值就是两条半轴的长度。}
+	\label{fig:svd}
+\end{figure}
+
+\subsection*{4.9.4 奇异值的清单：条件数与最佳近似}
+\label{sec:4.9.4}
+\addcontentsline{toc}{subsection}{4.9.4 奇异值的清单：条件数与最佳近似}
+
+奇异值不只给出几何图像，还提供一份“矩阵体检报告”：
+
+\begin{itemize}
+	\item \textbf{最大奇异值} $\sigma_1$ 是矩阵的“最大放大率”——即算子范数（\chapref{12} 的语言）；
+	\item \textbf{条件数} $\kappa(A)=\sigma_1/\sigma_{\min}$ 衡量“病态程度”：$\kappa$ 很大时，输入的小误差会被放大成输出的大误差——这是数值求解线性方程组（\secref{4.1}）与最小二乘（\secref{6.6}）最需要警惕的敌人；
+	\item \textbf{最佳低秩近似}（Eckart--Young 定理）：保留最大的前 $k$ 个奇异值、其余置零，得到的是所有秩 $k$ 矩阵中与原矩阵“距离”最小者。
+\end{itemize}
+
+最后一条是数据科学的核心引擎：一张图、一段音频、一个推荐矩阵，丢掉小奇异值就能在不“伤筋动骨”的前提下大幅压缩——\textbf{“重要的事情”对应大奇异值，“噪声”对应小奇异值}，谱把它们分得清清楚楚。
+
+\begin{smallexample}
+	设 $A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$。写出它的奇异值与条件数，并给出最佳的秩 $1$ 近似。
+
+	\textbf{解：} 奇异值 $\sigma_1=3$、$\sigma_2=1$；条件数 $\kappa=3$。最佳秩 $1$ 近似为把 $\sigma_2$ 置零：
+	\[
+	    A_1=\begin{pmatrix}3&0\\0&0\end{pmatrix},
+	\]
+	信息量从“两个方向”压缩为一个方向——一次最小的降维演习。
+\end{smallexample}
+
+\begin{remark}
+	从 LU 到 QR 到 SVD，分解越“贵”、结构越“美”：得到的正交性与对角性越多，对问题的洞察也越深。而所有分解共用同一句台词：\textbf{把复杂作用拆成简单作用}。这句话，你会在 \chapref{11} 的积分算子世界里再听一遍。
+\end{remark}
+
+	\begin{remark}
+		\chapref{4}到此收官。如果只带走三句话：\textbf{解方程就是找线性组合}（4.1--4.4）；\textbf{矩阵就是变换}（4.5）；\textbf{最好的坐标系是特征向量给出的}（4.6--4.7）。线性代数不是一堆算法，而是“把结构翻译成空间与变换”的思维方式——后面的每一章，都会用到这门语言。
+	\end{remark}
+	
+	% =================== 第五章 ===================

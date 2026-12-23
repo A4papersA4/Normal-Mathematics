@@ -1,0 +1,270 @@
+\chapter{积分变换：换个坐标看世界}
+\label{chap:15}
+
+\begin{center}
+	\itshape\large
+	第 4 章的对角化、第 7 章的傅里叶级数、第 11 章里“拉普拉斯变换”的预告——都指向同一个念头：与其硬啃难题，不如\textbf{换一套坐标}。本章把“换坐标”做成两件通用兵器：傅里叶变换与拉普拉斯变换；它们把微积分题变成代数题，把卷积变成乘法。
+\end{center}
+
+%==================== 15.1 ====================
+\section{变换：给函数换一套坐标}
+\label{sec:15.1}
+
+\begin{chapterelevator}
+	如果一个变换能把“求导”变成“数乘”、把“卷积”变成“乘法”，它到底动了什么手脚？
+\end{chapterelevator}
+
+\subsection*{15.1.1 从对角化到广义傅里叶}
+\label{sec:15.1.1}
+\addcontentsline{toc}{subsection}{15.1.1 从对角化到广义傅里叶}
+
+\secref{4.6} 的对角化教会了我们一件事：\textbf{选对基，矩阵变成一串数。} \secref{7.7} 的傅里叶级数则是在函数空间里做同样的事：把函数按正交系 $\{e^{i n x}\}$ 展开（\secref{12.3} 的投影语言）。现在把周期推向无穷大——级数的求和变成积分，系数变成一整条函数：
+\[
+	F(\omega)=\int_{-\infty}^{+\infty} f(x)\,e^{-i\omega x}\,\mathrm{d}x .
+\]
+这就是\textbf{傅里叶变换}：$F(\omega)$ 可以读作“$f$ 在频率 $\omega$ 方向的投影坐标”，而 $e^{i\omega x}$ 就是那套遍布整个实轴的“基”。
+
+\begin{remark}
+	为什么指数函数能当“万能基”？因为它们是\textbf{微分算子的特征函数}（\secref{12.5} 的谱语言）：
+	\[
+	    \frac{\mathrm{d}}{\mathrm{d}x}e^{i\omega x}=i\omega\, e^{i\omega x}.
+	\]
+	求导这只“猛兽”，在指数基上只是乘一个数 $i\omega$。本章的全部魔法——把微积分变成代数——都源自这一行。
+\end{remark}
+
+%==================== 15.2 ====================
+\section{傅里叶变换}
+\label{sec:15.2}
+
+\subsection*{15.2.1 变换与逆变换}
+\label{sec:15.2.1}
+\addcontentsline{toc}{subsection}{15.2.1 变换与逆变换}
+
+定义如 15.1 所述；它的逆运算把频率拼回时间：
+\[
+	f(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty} F(\omega)\,e^{i\omega x}\,\mathrm{d}\omega .
+\]
+两条公式互为“翻译词典”：$f$ 与 $F$ 携带同样的信息，只是站在时间轴与频率轴上各说各话。（不同教材把 $2\pi$ 藏在不同位置，本质完全一样。）
+
+\begin{smallexample}
+	求 $f(x)=e^{-|x|}$ 的傅里叶变换。
+
+	\textbf{解：} 拆成两半积分：
+	\[
+	\begin{aligned}
+	    F(\omega)&=\int_{-\infty}^{0}e^{(1-i\omega)x}\,\mathrm{d}x
+	    +\int_{0}^{+\infty}e^{-(1+i\omega)x}\,\mathrm{d}x \\[2pt]
+	    &=\frac{1}{1-i\omega}+\frac{1}{1+i\omega}
+	    =\frac{2}{1+\omega^{2}} .
+	\end{aligned}
+	\]
+	时间轴上尖尖的“帐篷”，在频率轴上化成一条圆润的钟形曲线——这个“形状互换”的舞蹈，就是 15.4 节“对偶”的预告。
+\end{smallexample}
+
+\subsection*{15.2.2 性质与卷积定理}
+\label{sec:15.2.2}
+\addcontentsline{toc}{subsection}{15.2.2 性质与卷积定理}
+
+变换的“运算表”极其好记——微积分越麻烦的操作，在频域越简单：
+
+\begin{itemize}
+	\item \textbf{线性}：$af+bg \leftrightarrow aF+bG$；
+	\item \textbf{位移}：$f(x-a) \leftrightarrow e^{-i\omega a}F(\omega)$（搬动不改频谱，只加一个相位）；
+	\item \textbf{求导}：$f'(x) \leftrightarrow i\omega F(\omega)$——求导变成数乘（15.1 的伏笔在此兑现）；
+	\item \textbf{卷积定理}：$f*g \leftrightarrow F(\omega)\,G(\omega)$，其中
+	\[
+	    (f*g)(x)=\int_{-\infty}^{+\infty} f(t)\,g(x-t)\,\mathrm{d}t .
+	\]
+\end{itemize}
+
+\begin{remark}
+	卷积定理值得反复咀嚼：时域里的“滑动加权平均”（滤波、模糊、系统响应）是麻烦的积分；到频域里只是两个函数\textbf{逐点相乘}。所以工程师修图、滤音、去噪时，都先“换场”再说。
+\end{remark}
+
+%==================== 15.3 ====================
+\section{拉普拉斯变换}
+\label{sec:15.3}
+
+\subsection*{15.3.1 定义与常用变换}
+\label{sec:15.3.1}
+\addcontentsline{toc}{subsection}{15.3.1 定义与常用变换}
+
+傅里叶变换要求 $f$ 在无穷远处“足够乖”；工程里的信号常常不乖。给它乘上一个衰减因子 $e^{-\sigma t}$、只看向“未来”（$t\ge0$），就得到\textbf{拉普拉斯变换}：
+\[
+	F(s)=\mathcal{L}[f](s)=\int_{0}^{+\infty} f(t)\,e^{-st}\,\mathrm{d}t,
+	\qquad s=\sigma+i\omega .
+\]
+当 $\sigma=0$ 时它与傅里叶变换在“半边世界”重逢——所以两者是同一家族的两兄弟。几个最常用的变换（当作乘法口诀背下来）：
+
+\begin{center}
+	\begin{tabular}{llll}
+	    \toprule
+	    $f(t)$ & $1$ & $e^{at}$ & $\sin\omega t$ \\
+	    \midrule
+	    $F(s)$ & $\dfrac{1}{s}$ & $\dfrac{1}{s-a}$ & $\dfrac{\omega}{s^2+\omega^2}$ \\
+	    \bottomrule
+	\end{tabular}
+\end{center}
+
+\begin{smallexample}
+	验证 $\mathcal{L}[e^{at}](s)=\dfrac{1}{s-a}$（$s>a$）。
+
+	\textbf{解：}
+	\[
+	    \int_{0}^{+\infty} e^{at}e^{-st}\,\mathrm{d}t
+	    =\int_{0}^{+\infty} e^{-(s-a)t}\,\mathrm{d}t
+	    =\frac{1}{s-a} .
+	\]
+	当 $s>a$ 时指数衰减，积分收敛；$s=a$ 附近的“爆点”，正是 15.3.2 中系统共振的预告。
+\end{smallexample}
+
+\subsection*{15.3.2 用变换解微分方程}
+\label{sec:15.3.2}
+\addcontentsline{toc}{subsection}{15.3.2 用变换解微分方程}
+
+拉普拉斯变换的两条“求导法则”（用分部积分一次即得）：
+\[
+	\mathcal{L}[f']=sF(s)-f(0),
+	\qquad
+	\mathcal{L}[f'']=s^{2}F(s)-s\,f(0)-f'(0).
+\]
+它们把“导数”翻译成“乘 $s$ 加上初值”——微分方程因此变成代数方程（图 15.2）。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[rounded corners,fill=blue!10,draw=blue!60!black] (0,0.5) rectangle (2.3,1.6);
+	    \node[font=\small,align=center] at (1.15,1.05) {微分方程\\（难）};
+	    \draw[rounded corners,fill=green!10,draw=green!60!black] (4.1,0.5) rectangle (6.4,1.6);
+	    \node[font=\small,align=center] at (5.25,1.05) {代数方程\\（易）};
+	    \draw[->,thick] (2.45,1.05) -- (3.95,1.05) node[midway,above,font=\small] {$\mathcal{L}$};
+	    \draw[->,thick] (6.55,1.05) -- (8.05,1.05) node[midway,above,font=\small] {解出};
+	    \draw[rounded corners,fill=blue!10,draw=blue!60!black] (8.2,0.5) rectangle (10.5,1.6);
+	    \node[font=\small,align=center] at (9.35,1.05) {原方程的解\\$y(t)$};
+	    \draw[->,thick] (7.3,-0.25) -- (1.3,-0.25) node[midway,below,font=\small] {$\mathcal{L}^{-1}$（逆变换回去）};
+	\end{tikzpicture}
+	\caption{变换法的流水线：微分方程经 $\mathcal{L}$ 变成代数方程，解出代数答案后再经 $\mathcal{L}^{-1}$ 变换回来。第 9 章要“猜”的解，这里被“算”出来。}
+	\label{fig:laplace-flow}
+\end{figure}
+
+\begin{smallexample}
+	用拉普拉斯变换解初值问题 $y'=y$，$y(0)=1$。
+
+	\textbf{解：} 两边变换，记 $Y(s)=\mathcal{L}[y]$：
+	\[
+	    sY-1=Y
+	    \quad\Longrightarrow\quad
+	    Y=\frac{1}{s-1}
+	    \quad\Longrightarrow\quad
+	    y(t)=e^{t} .
+	\]
+	最后一步用的是 15.3.1 的口诀表。整个过程没有一次“猜测”，只有代数运算与查表——这正是变换法的宣言。
+\end{smallexample}
+%==================== 15.4 ====================
+\section{能量守恒与时频对偶}
+\label{sec:15.4}
+
+\begin{remark}
+	变换前算出的“能量”，变换后必须一个不少；而时间上的“窄”与频率上的“宽”，永远手拉手。
+\end{remark}
+
+\subsection*{15.4.1 帕塞瓦尔恒等式，连续版}
+\label{sec:15.4.1}
+\addcontentsline{toc}{subsection}{15.4.1 帕塞瓦尔恒等式，连续版}
+
+\secref{12.3.3} 的帕塞瓦尔恒等式说“各分量能量之和 = 总能量”；把级数换成积分，它就升级为傅里叶变换的能量守恒：
+\[
+	\int_{-\infty}^{+\infty}\bigl|f(x)\bigr|^{2}\,\mathrm{d}x
+	=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\bigl|F(\omega)\bigr|^{2}\,\mathrm{d}\omega .
+\]
+左右两边是同一份能量的两种记账方式——时域账本与频域账本。信号处理里“能量谱”这个词，就来自右边。
+
+\subsection*{15.4.2 窄与宽的舞蹈：不确定原理}
+\label{sec:15.4.2}
+\addcontentsline{toc}{subsection}{15.4.2 窄与宽的舞蹈：不确定原理}
+
+在 $f(x)=e^{-|x|}$ 的例子（15.2.1）里，我们已经看到“集中的时间 $\leftrightarrow$ 散开的频率”。这条规律会被傅里叶对偶量化成一条不等式：
+\[
+	\Delta x\,\cdot\,\Delta\omega \ \ge\ \frac{1}{2},
+\]
+其中 $\Delta x$ 与 $\Delta\omega$ 分别衡量信号在时间与频率上的“宽度”。\textbf{信号不可能同时在两边都极窄}：想定准一个瞬间，就必须动用无穷多种频率。量子力学把它读作“位置与动量的不确定性原理”——同一条数学，换了一个物理舞台。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=0.92]
+	    \begin{scope}
+	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$x$};
+	        \draw[gray!40,->] (0,0) -- (0,1.5);
+	        \draw[blue!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-30*(\x-1.2)*(\x-1.2))});
+	        \node[font=\small] at (1.2,-0.42) {窄脉冲};
+	        \draw[->,thick] (2.75,0.6) -- (3.55,0.6) node[midway,above,font=\small] {$\mathcal{F}$};
+	    \end{scope}
+	    \begin{scope}[xshift=4.1cm]
+	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$\omega$};
+	        \draw[gray!40,->] (0,0) -- (0,1.5);
+	        \draw[red!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-1.6*(\x-1.2)*(\x-1.2))});
+	        \node[font=\small] at (1.2,-0.42) {宽频谱};
+	    \end{scope}
+	    \begin{scope}[yshift=-2.6cm]
+	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$x$};
+	        \draw[gray!40,->] (0,0) -- (0,1.5);
+	        \draw[blue!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-1.6*(\x-1.2)*(\x-1.2))});
+	        \node[font=\small] at (1.2,-0.42) {宽波包};
+	        \draw[->,thick] (2.75,0.6) -- (3.55,0.6) node[midway,above,font=\small] {$\mathcal{F}$};
+	    \end{scope}
+	    \begin{scope}[xshift=4.1cm,yshift=-2.6cm]
+	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$\omega$};
+	        \draw[gray!40,->] (0,0) -- (0,1.5);
+	        \draw[red!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-30*(\x-1.2)*(\x-1.2))});
+	        \node[font=\small] at (1.2,-0.42) {窄频谱};
+	    \end{scope}
+	\end{tikzpicture}
+	\caption{时频对偶：窄脉冲的频谱宽，宽波包的频谱窄——两行的“宽窄”恰好互换。把它写成一个不等式，就是 $\Delta x\,\Delta\omega\ge\frac{1}{2}$。}
+	\label{fig:time-frequency}
+\end{figure}
+
+%==================== 15.5 ====================
+\section{应用巡礼}
+\label{sec:15.5}
+
+%==================== 15.5.1 ====================
+\subsection*{15.5.1 一台变换，四个世界}
+\label{sec:15.5.1}
+\addcontentsline{toc}{subsection}{15.5.1 一台变换，四个世界}
+
+\begin{itemize}
+	\item \textbf{信号处理}：滤波 = 在频域“剪裁”频谱再变换回来——低通、高通、去噪，全是 15.2.2 卷积定理的日常形态。
+	\item \textbf{微分方程与系统}：$\mathcal{L}$ 把方程变成传递函数 $H(s)$；工程师盯着 $H(s)$ 的“极点位置”（\secref{14.4} 的留数居民）就能预判系统的稳定与振荡。
+	\item \textbf{成像}：\secref{11.6} 的 CT 重建，核心步骤正是“滤波反投影”——先傅里叶变换、在频域修正、再变换回去；MRI 更是直接在“k 空间”（频域）里采集数据。
+	\item \textbf{概率论}：随机变量 $X$ 的\textbf{特征函数} $\varphi_X(t)=\mathbb{E}\bigl[e^{itX}\bigr]$ 就是它分布的傅里叶变换——独立随机变量之和的分布 = 卷积，而变换把它变成乘法。第 16 章将用这把钥匙打开中心极限定理。
+\end{itemize}
+
+\subsection*{15.5.2 采样定理：数字世界的守门人}
+\label{sec:15.5.2}
+\addcontentsline{toc}{subsection}{15.5.2 采样定理：数字世界的守门人}
+
+信号要进入计算机，第一步是\textbf{采样}：每隔时间 $T$ 记录一次，得到序列 $f(nT)$。看似无损，却有一条铁律守门：
+
+\begin{theorem}[奈奎斯特采样定理]
+	若信号不含高于 $f_{\max}$ 的频率，则当采样频率 $f_s>2f_{\max}$ 时，可由采样序列完全恢复原信号；否则高频会“冒名顶替”低频——称为\textbf{混叠}。
+\end{theorem}
+
+从频域看，这条定理是傅里叶变换的必然结论：采样相当于把频谱以 $f_s$ 为周期“复制粘贴”；若复制品彼此重叠（信号频率太高、或采样太慢），重叠处的频率就永久混淆、无法分离——声音变怪叫、车轮在视频里倒转，都是混叠的实况。一行不等式，守住了整个数字音频与视频世界的秩序：CD 采用 $44.1\ \mathrm{kHz}$ 采样，正是因为人耳听觉上限约 $20\ \mathrm{kHz}$，需要两倍以上、再留余量。
+
+\begin{remark}
+	四项应用，一个套路：\textbf{难算的领域里出题，好算的领域里答题，最后翻译回来}。从热传导到图像修复，从雷达测距到股票定阶，“变换思维”是现代应用数学的通用语法。
+\end{remark}
+
+%==================== 15.6 ====================
+\section{收束与下一站}
+\label{sec:15.6}
+
+\begin{remark}
+	\chapref{15} 到此收束。本章造好了“换坐标”的成套工具：傅里叶变换（频率的坐标）、拉普拉斯变换（复频率的坐标），以及它们的心法——指数基把求导变成乘数、把卷积变成乘法；帕塞瓦尔守住能量；不确定原理守着对偶。这些工具是纯数学送给所有应用学科的公共粮仓。
+\end{remark}
+
+\begin{remark}
+	下一站：\textbf{第 16 章 概率论}。你可能会惊讶——上面“特征函数 = 傅里叶变换”的那半句话，将成为那里最有威力的一步棋：把“独立与求和”翻译成“相乘”，让大数定律与中心极限定理的证明变得轻快。概率论不是随机数表，它是“不确定性”的微积分。
+\end{remark}
+
+% =================== 第十六章 ===================

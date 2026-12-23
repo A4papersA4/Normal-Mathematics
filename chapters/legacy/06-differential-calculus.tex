@@ -1,0 +1,1648 @@
+	\chapter{微分学：变化率的数学}
+	\label{chap:6}
+	
+	\begin{center}
+		\itshape\large
+		前面的章节研究了“是什么”：数、函数、图形与线性关系。但世界真正的主角是“怎么变”：速度不是常数，曲线不是直线，绝大多数变化都是非线性的。微分学就是处理“变化”与“弯曲”的数学——它用极限把“瞬时”变得精确，用导数把“变化快慢”变成一个可以计算的数。本章从极限出发，建立导数的概念与运算法则，经中值定理走向应用；\secref{3.10}的切线问题与 \secref{3.15}预告的曲率，都将在这里找到它们的计算引擎。
+	\end{center}
+	
+	%==================== 6.1 ====================
+	\section{极限与连续}
+	\label{sec:6.1}
+	
+	\begin{chapterelevator}
+		瞬时速度究竟是“多短时间”内的平均速度？
+	\end{chapterelevator}
+	
+	\subsection*{6.1.1 无限逼近：极限的直观}
+	\label{sec:6.1.1}
+	\addcontentsline{toc}{subsection}{6.1.1 无限逼近：极限的直观}
+	
+	先看一个“不能直接代入”的例子：
+	\[
+		\frac{x^2 - 1}{x - 1}.
+	\]
+	当 $x = 1$ 时，分子分母同时为 $0$，式子没有意义。但让 $x$ 从附近“逼近” $1$：$x = 0.9$ 时比值为 $1.9$，$x = 1.01$ 时为 $2.01$，$x = 1.001$ 时为 $2.001$——比值的趋势清晰可见：无论从哪一侧逼近，它都无限接近 $2$。
+	
+	把这种“趋势”写成精确的语言，就是微积分的第一块基石。
+	
+	\begin{definition}[函数极限]
+		设函数 $f(x)$ 在点 $x_0$ 的附近有定义（在 $x_0$ 处可以无定义）。如果当 $x$ 无限接近 $x_0$（但不等于 $x_0$）时，$f(x)$ 的值无限接近一个确定的常数 $A$，则称 $A$ 为 $f(x)$ 当 $x \to x_0$ 时的\textbf{极限}，记作
+		\[
+			\lim_{x \to x_0} f(x) = A.
+		\]
+		类似地可以定义 $x \to \infty$ 时的极限、以及左极限 $f(x_0^-)$ 与右极限 $f(x_0^+)$。
+	\end{definition}
+	
+	极限只关心“逼近的过程”，不关心“终点”：这正是它能处理 $0/0$ 这类“没有定义的点”的原因——上例中
+	\[
+		\lim_{x \to 1} \frac{x^2 - 1}{x - 1} = \lim_{x \to 1} \frac{(x-1)(x+1)}{x-1} = \lim_{x \to 1} (x+1) = 2.
+	\]
+	
+	\begin{remark}
+		直观描述背后的严格语言是“$\varepsilon$-$\delta$ 定义”：任给精度 $\varepsilon > 0$，都存在接近程度 $\delta > 0$，只要 $0 < |x - x_0| < \delta$，就有 $|f(x) - A| < \varepsilon$。它把“无限接近”翻译成了可以验证的不等式，是 19 世纪数学严密化的标志。本书后续的计算依靠直观即可，但请不要把“极限”误解为“近似”——它刻画的是精确的趋势。
+	\end{remark}
+	
+	\subsection*{6.1.2 极限的运算与无穷小}
+	\label{sec:6.1.2}
+	\addcontentsline{toc}{subsection}{6.1.2 极限的运算与无穷小}
+	
+	\begin{theorem}[极限的四则运算]
+		若 $\lim\limits_{x \to x_0} f(x) = A$，$\lim\limits_{x \to x_0} g(x) = B$，则
+		\[
+			\lim_{x \to x_0} (f \pm g) = A \pm B, \qquad
+			\lim_{x \to x_0} (f \cdot g) = A \cdot B, \qquad
+			\lim_{x \to x_0} \frac{f}{g} = \frac{A}{B} \quad (B \neq 0).
+		\]
+	\end{theorem}
+	
+	\begin{smallexample}
+		求 $\lim\limits_{x \to 2} (3x^2 - 2x + 1)$ 与 $\lim\limits_{x \to \infty} \dfrac{2x^2 + x}{x^2 + 3}$。
+		
+		\textbf{解：} 前者直接代入：$3 \cdot 4 - 2 \cdot 2 + 1 = 9$。
+		
+		后者同时除以最高次幂 $x^2$：
+		\[
+			\lim_{x \to \infty} \frac{2x^2 + x}{x^2 + 3}
+			= \lim_{x \to \infty} \frac{2 + \frac{1}{x}}{1 + \frac{3}{x^2}}
+			= \frac{2 + 0}{1 + 0} = 2.
+		\]
+	\end{smallexample}
+	
+	在处理极限时，有一种“趋于零”的量出现得格外频繁，值得给它一个名字。
+	
+	\begin{definition}[无穷小]
+		如果 $\lim\limits_{x \to x_0} \alpha(x) = 0$，则称 $\alpha(x)$ 是当 $x \to x_0$ 时的\textbf{无穷小}。
+	\end{definition}
+	
+	\begin{theorem}[无穷小的性质]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item $\lim\limits_{x \to x_0} f(x) = A$ 的充要条件是 $f(x) = A + \alpha(x)$，其中 $\alpha$ 是无穷小；
+			\item 有限个无穷小的和、积仍是无穷小；
+			\item \textbf{有界函数与无穷小之积是无穷小}。
+		\end{enumerate}
+	\end{theorem}
+	
+	第 3 条的性质在振荡型的函数上大显身手。例如当 $x \to 0$ 时，$x$ 是无穷小，而 $\sin\frac{1}{x}$ 虽然有界但剧烈振荡；两者的乘积
+	\[
+		\lim_{x \to 0} x \sin\frac{1}{x} = 0,
+	\]
+	因为振荡被“压扁”到了零。无穷小是理解极限的“显微镜”：后面求导数的每一个步骤，本质上都是在处理一个无穷小。
+	
+	\subsection*{6.1.3 两个重要极限}
+	\label{sec:6.1.3}
+	\addcontentsline{toc}{subsection}{6.1.3 两个重要极限}
+	
+	有两类极限在微积分中反复出现，值得单独记住。
+	
+	\begin{theorem}[两个重要极限]
+		\[
+			\lim_{x \to 0} \frac{\sin x}{x} = 1, \qquad
+			\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^{x} = e.
+		\]
+	\end{theorem}
+	
+	第一个极限来自一个漂亮的面积比较。在单位圆中，设圆心角 $x$（弧度，$0 < x < \frac{\pi}{2}$），比较三角形、扇形与三角形的面积：
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=2.4,>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (1,0);
+			\coordinate (B) at (40:1);
+			\coordinate (C) at (1,{tan(40)});
+			% 三层填充（由外到内）
+			\fill[green!10] (O) -- (A) -- (C) -- cycle;
+			\fill[red!12] (O) -- (1,0) arc (0:40:1) -- cycle;
+			\fill[blue!18] (O) -- (A) -- (B) -- cycle;
+			\draw[gray] (O) circle (1);
+			\draw[thick] (O) -- (A);
+			\draw[thick] (O) -- (B);
+			\draw[thick] (O) -- (C);
+			\draw[thick] (A) -- (C);
+			\draw[thick] (B) -- (A);
+			\draw (0.28,0) arc (0:40:0.28);
+			\node at (0.4,0.1) {$x$};
+			\node[below left] at (O) {$O$};
+			\node[below] at (A) {$A$};
+			\node[above right] at (B) {$B$};
+			\node[right] at (C) {$C$};
+		\end{tikzpicture}
+		\caption{夹逼的几何：$\triangle OAB$（蓝）$\subset$ 扇形 $OAB$（红）$\subset$ $\triangle OAC$（绿），面积比较给出 $\sin x < x < \tan x$，于是 $\cos x < \frac{\sin x}{x} < 1$，由夹逼得 $\lim\limits_{x \to 0}\frac{\sin x}{x} = 1$。}
+		\label{fig:squeeze-sinx}
+	\end{figure}
+	
+	第二个极限是 \secref{2.5.4} $e$ 的“出生证明”：那里我们把 $e$ 定义为“连续复利”的极限值，正是这个极限。下面的图显示了 $(1+\frac{1}{x})^x$ 随 $x$ 增大而单调地逼近 $e$。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=8.6cm,height=5.2cm,
+				xlabel={$x$},ylabel={$y$},
+				domain=1:12,samples=200,
+				ymin=1.9,ymax=3.0,
+				grid=major,
+				legend pos=south east,legend style={font=\small}]
+				\addplot[blue,thick] {(1+1/x)^x};
+				\addplot[red,dashed,thick,domain=1:12] {2.71828};
+				\legend{$(1+\frac{1}{x})^x$,\;$e$}
+			\end{axis}
+		\end{tikzpicture}
+		\caption{$(1+\frac{1}{x})^x$ 随 $x$ 增大单调递增并趋近于 $e \approx 2.71828$（红色虚线）。}
+		\label{fig:limit-e}
+	\end{figure}
+	
+	这两个极限的变形在计算中经常出现：
+	
+	\begin{smallexample}
+		求 $\lim\limits_{x \to 0} \dfrac{\sin 3x}{x}$ 与 $\lim\limits_{x \to \infty} \left(1 + \dfrac{1}{x}\right)^{2x}$。
+		
+		\textbf{解：} 第一个需凑出标准形式 $\frac{\sin \square}{\square}$：
+		\[
+			\lim_{x \to 0} \frac{\sin 3x}{x} = \lim_{x \to 0} \left(3 \cdot \frac{\sin 3x}{3x}\right) = 3 \times 1 = 3.
+		\]
+		第二个是第二个重要极限的幂次变形：
+		\[
+			\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^{2x}
+			= \left[\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^{x}\right]^{2} = e^2.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		由第一个重要极限立刻得到：当 $x \to 0$ 时 $\sin x \sim x$（两者相差一个趋于 $1$ 的因子）。这类“等价无穷小代换”是后续简化极限与导数计算的常用工具。
+	\end{remark}
+	
+	\subsection*{6.1.4 连续与间断}
+	\label{sec:6.1.4}
+	\addcontentsline{toc}{subsection}{6.1.4 连续与间断}
+	
+	\begin{definition}[连续]
+		设函数 $f(x)$ 在 $x_0$ 附近有定义。如果
+		\[
+			\lim_{x \to x_0} f(x) = f(x_0),
+		\]
+		则称 $f(x)$ 在点 $x_0$ 处\textbf{连续}，$x_0$ 称为 $f$ 的连续点；否则称 $f$ 在 $x_0$ 处\textbf{间断}。
+	\end{definition}
+	
+	这个等式里含着三条要求：$f$ 在 $x_0$ 处有定义；极限存在；两者相等。任何一条不满足，就产生一个\textbf{间断点}：
+	
+	\begin{itemize}
+		\item \textbf{可去间断}：$\frac{x^2-1}{x-1}$ 在 $x = 1$ 处无定义，但极限为 $2$——只要补充定义 $f(1)=2$ 即可“修复”；
+		\item \textbf{跳跃间断}：符号函数 $\operatorname{sgn} x$ 在 $x=0$ 处左极限为 $-1$、右极限为 $1$，左右“断开”；
+		\item \textbf{无穷间断}：$\frac{1}{x}$ 在 $x=0$ 附近无界，极限不存在。
+	\end{itemize}
+	
+	\begin{remark}
+		基本初等函数（幂、指、对、三角、反三角）在其定义区间的每一点都连续，而初等函数在其定义区间上也连续——所以“求初等函数在定义区间内的极限”往往可以“直接代入”。连续性是微积分中一切“局部推理”的安全底线：下一节的导数，正是建立在连续概念之上的。
+	\end{remark}
+	
+\subsection*{6.1.5 闭区间上的连续函数：四大定理}
+\label{sec:6.1.5}
+\addcontentsline{toc}{subsection}{6.1.5 闭区间上的连续函数：四大定理}
+
+连续性一旦遇上\textbf{闭区间}，会立刻显出四种“过硬”的性质。它们是整个分析学的地基，也是本章后文中值定理家族的源头。
+
+\begin{theorem}[最值定理]
+	闭区间 $[a,b]$ 上的连续函数必取到最大值与最小值。
+\end{theorem}
+
+直观地说：曲线在两根竖线之间连续地画出来，就必然有最高点与最低点（图 6.14）。严格证明要动用实数的完备性（\secref{1.4}）——本质上是“连续 + 完备 = 不漏掉任何极限”。
+
+\begin{theorem}[介值定理]
+	若 $f$ 在 $[a,b]$ 上连续，则它取遍最小值与最大值之间的每一个中间值。
+\end{theorem}
+
+证明思想是\textbf{二分法}：要找到取某中间值 $c$ 的点，就让区间两头“夹住”它，不断对半剖分——被夹的区间越来越短，两边端点处的函数值向同一个极限靠拢，连续性保证极限点恰好取到 $c$。
+
+\begin{theorem}[零点定理]
+	若 $f$ 在 $[a,b]$ 上连续，且 $f(a)$ 与 $f(b)$ \textbf{异号}，则存在 $\xi\in(a,b)$ 使 $f(\xi)=0$。
+\end{theorem}
+
+（零点定理是介值定理的直系推论：$0$ 是介于 $f(a)$ 与 $f(b)$ 之间的中间值。）
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (-0.2,0) -- (5.0,0) node[right,font=\small] {$x$};
+	    \draw[gray!40,->] (0,-0.2) -- (0,2.7);
+	    \draw[blue!70!black,thick] plot[smooth] coordinates {(0.4,1.9) (1.0,0.9) (2.0,2.2) (3.0,0.8) (4.6,1.9)};
+	    \draw[red!70!black,dashed] (0.25,1.5) -- (4.75,1.5);
+	    \fill[red!70!black] (0.64,1.5) circle (0.05);
+	    \fill[red!70!black] (4.0,1.5) circle (0.05);
+	    \fill[blue!70!black] (2.0,2.2) circle (0.05) node[above,font=\small] {最大};
+	    \fill[blue!70!black] (3.0,0.8) circle (0.05) node[below,font=\small] {最小};
+	    \node[font=\small] at (0.25,0.35) {$a$};
+	    \node[font=\small] at (4.65,0.35) {$b$};
+	    \node[red!70!black,font=\small,anchor=west] at (2.55,1.72) {中间值总能取到};
+	\end{tikzpicture}
+	\caption{四大定理的画面：连续曲线在闭区间上必有最高点与最低点（最值定理）；任意一条水平的“中间值”线都必与曲线相交（介值定理）——异号端点的情形下，交点正是方程的根（零点定理）。}
+	\label{fig:ivt}
+\end{figure}
+
+\begin{smallexample}
+	证明方程 $x=\cos x$ 在 $(0,1)$ 内有解。
+
+	\textbf{证明：} 令 $f(x)=x-\cos x$。$f$ 连续，且
+	\[
+	    f(0)=-1<0,\qquad f(1)=1-\cos 1\approx 0.46>0,
+	\]
+	端点异号。由零点定理，存在 $\xi\in(0,1)$ 使 $f(\xi)=0$，即 $\xi=\cos\xi$。
+\end{smallexample}
+
+\begin{remark}
+	第四位成员是\textbf{一致连续}（康托尔定理）：闭区间上的连续函数不仅处处连续，而且“整体地”连续——任意两只脚的间距可以统一地控制。这个词将在 \chapref{12} 的度量空间语言里获得精确形态。而当区间换成开区间，定理立刻失效：$f(x)=1/x$ 在 $(0,1)$ 上连续，却无界、也非一致连续。\textbf{闭区间，是一个有魔力的紧致舞台。}
+\end{remark}
+
+	%==================== 6.2 ====================
+	\section{导数的概念}
+	\label{sec:6.2}
+	
+	\subsection*{6.2.1 两个经典问题}
+	\label{sec:6.2.1}
+	\addcontentsline{toc}{subsection}{6.2.1 两个经典问题}
+	
+	微积分诞生于两个看似无关的问题。
+	
+	\textbf{问题一：瞬时速度。} 自由落体的位移为 $s(t) = t^2$（取单位使表达式最简单）。求 $t = 1$ 秒时的瞬时速度。
+	
+	平均速度容易算：在时间段 $[1, 1+\Delta t]$ 内，
+	\[
+		\bar{v} = \frac{s(1+\Delta t) - s(1)}{\Delta t}
+			   = \frac{(1+\Delta t)^2 - 1}{\Delta t}
+			   = 2 + \Delta t.
+	\]
+	让 $\Delta t$ 越来越小：$0.1$ 秒内的平均速度是 $2.1$，$0.01$ 秒内是 $2.01$……平均速度无限逼近 $2$。于是瞬时速度就定义为这个极限：
+	\[
+		v(1) = \lim_{\Delta t \to 0} \frac{s(1+\Delta t) - s(1)}{\Delta t} = 2.
+	\]
+	
+	\textbf{问题二：切线斜率。} 曲线 $y = x^2$ 在点 $P(1,1)$ 处的切线斜率是多少？
+	
+	在曲线上另取一点 $Q(1+\Delta x, (1+\Delta x)^2)$，割线 $PQ$ 的斜率为
+	\[
+		k_{PQ} = \frac{(1+\Delta x)^2 - 1}{\Delta x} = 2 + \Delta x.
+	\]
+	当 $Q$ 沿曲线趋近 $P$（$\Delta x \to 0$）时，割线的极限位置就是切线，于是切线斜率为
+	\[
+		k = \lim_{\Delta x \to 0} \frac{(1+\Delta x)^2 - 1}{\Delta x} = 2.
+	\]
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[gray!40,->] (-0.3,0) -- (4.5,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-0.5) -- (0,3.6) node[left] {$y$};
+			\draw[blue,thick,domain=0.2:3.9,samples=80] plot (\x, {0.22*\x*\x+0.3});
+			\coordinate (P) at (1.5,0.795);
+			\coordinate (Q) at (3.2,{0.22*3.2*3.2+0.3});
+			\draw[red,thick] (0.9,0.175) -- (3.9,3.277) node[right,font=\small,red] {割线 $PQ$};
+			\draw[orange,thick,dashed] (0.7,0.267) -- (4.2,2.577) node[right,font=\small,orange] {切线};
+			\fill (P) circle (0.06) node[left] {$P$};
+			\fill (Q) circle (0.06) node[right] {$Q$};
+			\draw[<->] (1.5,-0.35) -- (3.2,-0.35) node[midway,below,font=\small] {$\Delta x$};
+		\end{tikzpicture}
+		\caption{割线到切线：当 $Q$ 沿曲线无限接近 $P$ 时，割线 $PQ$ 的极限位置就是曲线在 $P$ 处的切线。}
+		\label{fig:secant-tangent}
+	\end{figure}
+	
+	两个问题，一个是物理，一个是几何，但把它们“翻译”成数学后，出现了\textbf{完全相同的算式}：
+	\[
+		\lim_{\Delta x \to 0} \frac{\text{函数值的改变量}}{\text{自变量的改变量}}.
+	\]
+	这不是巧合，而是“变化率”这一概念的普遍性——把它抽象出来，就是导数。
+	
+	\subsection*{6.2.2 导数的定义}
+	\label{sec:6.2.2}
+	\addcontentsline{toc}{subsection}{6.2.2 导数的定义}
+	
+	\begin{definition}[导数]
+		设函数 $y = f(x)$ 在点 $x_0$ 的附近有定义。如果极限
+		\[
+			\lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}
+		\]
+		存在，则称 $f(x)$ 在 $x_0$ 处\textbf{可导}，该极限值称为 $f(x)$ 在 $x_0$ 处的\textbf{导数}，记作
+		\[
+			f'(x_0), \qquad y'\big|_{x = x_0}, \qquad \left.\frac{\mathrm{d}y}{\mathrm{d}x}\right|_{x = x_0}.
+		\]
+		如果 $f$ 在区间内每一点都可导，则得到一个\textbf{导函数}（简称导数）$f'(x)$；极限不存在时，称 $f$ 在 $x_0$ 处不可导。
+	\end{definition}
+	
+	定义式也可以写成对称的形式：
+	\[
+		f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0},
+	\]
+	两者完全等价——前者强调“改变量之比”，后者强调“两点之间的平均变化率的极限”。记号 $\frac{\mathrm{d}y}{\mathrm{d}x}$（莱布尼茨记号）提醒我们：导数是两个无穷小改变量之比的极限。
+	
+	\subsection*{6.2.3 几何意义与物理意义}
+	\label{sec:6.2.3}
+	\addcontentsline{toc}{subsection}{6.2.3 几何意义与物理意义}
+	
+	\begin{theorem}[导数的意义]
+		\begin{itemize}
+			\item \textbf{几何意义}：$f'(x_0)$ 是曲线 $y = f(x)$ 在点 $(x_0, f(x_0))$ 处切线的斜率；曲线在该点的切线方程为
+			\[
+				y - f(x_0) = f'(x_0)(x - x_0).
+			\]
+			\item \textbf{物理意义}：$f'(x_0)$ 是量 $y = f(x)$ 在 $x_0$ 处的\textbf{瞬时变化率}——位移的导数是速度，速度的导数是加速度；一般的“边际”“灵敏度”概念，都是导数。
+		\end{itemize}
+	\end{theorem}
+	
+	\begin{smallexample}
+		求曲线 $y = x^2$ 在点 $(1,1)$ 处的切线方程。
+		
+		\textbf{解：} 在 \secref{6.2.1}中已算出该处切线斜率为 $2$，所以切线方程为
+		\[
+			y - 1 = 2(x - 1), \quad \text{即} \quad y = 2x - 1.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		用极限来描述瞬时变化，其实是把“局部”放大后的结果：在 $x_0$ 附近，曲线与它的切线几乎重合——我们用一个线性函数“局部地冒充”原来的函数。这一“局部线性化”思想在 \secref{3.15}预告的微分几何里会被推向一般曲面，也是 \secref{6.4}“微分”概念的出发点。
+	\end{remark}
+	
+	\subsection*{6.2.4 可导与连续}
+	\label{sec:6.2.4}
+	\addcontentsline{toc}{subsection}{6.2.4 可导与连续}
+	
+	导数与连续有一个单向的关系。
+	
+	\begin{theorem}[可导必连续]
+		若 $f(x)$ 在 $x_0$ 处可导，则 $f(x)$ 在 $x_0$ 处必连续。
+	\end{theorem}
+	
+	\begin{proof}
+		对 $x \neq x_0$ 有
+		\[
+			f(x) - f(x_0) = \frac{f(x) - f(x_0)}{x - x_0} \cdot (x - x_0).
+		\]
+		令 $x \to x_0$：右边的第一因子趋于 $f'(x_0)$（有限数），第二因子趋于 $0$，所以 $f(x) - f(x_0) \to 0$，即 $f(x) \to f(x_0)$——这正是连续。
+	\end{proof}
+	
+	反过来不成立：连续推不出可导。最经典的例子是 $y = |x|$，它在 $x = 0$ 处连续（图像一笔画成），但导数不存在：
+	\[
+		\lim_{x \to 0^-} \frac{|x| - 0}{x - 0} = -1, \qquad
+		\lim_{x \to 0^+} \frac{|x| - 0}{x - 0} = 1,
+	\]
+	左右极限不相等（图像在此处出现“尖角”），所以导数不存在。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[gray!40,->] (-2.4,0) -- (2.4,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-0.4) -- (0,2.6) node[left] {$y$};
+			\draw[blue,very thick] (-2,2) -- (0,0) -- (2,2);
+			\fill[red] (0,0) circle (0.07);
+			\node[red,right,font=\small] at (0.1,0.15) {尖点：连续但不可导};
+			\node[blue,right,font=\small] at (1.55,1.75) {$y=|x|$};
+		\end{tikzpicture}
+		\caption{连续但不处处可导的例子：$y=|x|$ 在 $x=0$ 处连续，但左右两侧的“变化率”不同，导数不存在。}
+		\label{fig:abs-corner}
+	\end{figure}
+	
+	直观地说：连续是“不断开”，可导是“不尖、不抖”——可导是比连续更强的光滑性要求。
+	
+	\subsection*{6.2.5 用定义求导数}
+	\label{sec:6.2.5}
+	\addcontentsline{toc}{subsection}{6.2.5 用定义求导数}
+	
+	定义不仅是概念，也是最原始的算法。对简单函数，直接用定义即可求出导数。
+	
+	\begin{smallexample}
+		求 $f(x) = x^2$ 的导函数。
+		
+		\textbf{解：} 按定义，对任意 $x$，
+		\[
+			\begin{aligned}
+				f'(x) &= \lim_{\Delta x \to 0} \frac{(x + \Delta x)^2 - x^2}{\Delta x} \\
+				       &= \lim_{\Delta x \to 0} \frac{2x\Delta x + (\Delta x)^2}{\Delta x} \\
+				       &= \lim_{\Delta x \to 0} (2x + \Delta x) = 2x.
+			\end{aligned}
+		\]
+		
+		顺带得到：常值函数 $f(x) = C$ 的导数为 $f'(x) = 0$（改变量恒为 $0$）。
+	\end{smallexample}
+	
+	\begin{smallexample}
+		求 $f(x) = \dfrac{1}{x}$（$x \neq 0$）的导函数。
+		
+		\textbf{解：}
+		\[
+			\begin{aligned}
+				f'(x) &= \lim_{\Delta x \to 0} \frac{\dfrac{1}{x + \Delta x} - \dfrac{1}{x}}{\Delta x} \\
+				       &= \lim_{\Delta x \to 0} \frac{\dfrac{x - (x + \Delta x)}{x(x+\Delta x)}}{\Delta x} \\
+				       &= \lim_{\Delta x \to 0} \frac{-1}{x(x + \Delta x)} = -\frac{1}{x^2}.
+			\end{aligned}
+		\]
+	\end{smallexample}
+	
+	这两个结果（$(x^2)' = 2x$ 与 $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$）是最早的“求导公式”。如果每次求导都回到定义，计算量将无法承受——下一节将建立一套求导法则，把初等函数的导数一网打尽。
+	
+	\begin{remark}
+		本节只完成了“导数是什么”。接下来的路线图是：\secref{6.3}建立求导法则（四则、复合、反函数）；\secref{6.4}引入高阶导数与微分；\secref{6.5}以中值定理为桥梁，研究单调性、极值与最优化；\secref{6.6}把导数推广到多元函数。\secref{3.15}预告的曲率，将在高阶导数与微分几何的合流处正式登场。
+	\end{remark}
+	
+	%==================== 6.3 ====================
+	\section{求导法则}
+	\label{sec:6.3}
+	
+	回到定义求导是一种理论上的“万能法”，但每次都要算极限，效率太低。本节把求导的技巧系统化：四则运算、复合（链式）、反函数、隐函数与参数方程，最后汇成一张基本初等函数的导数总表——此后求导将成为“查表加套法则”的机械操作。
+	
+	\subsection*{6.3.1 四则运算}
+	\label{sec:6.3.1}
+	\addcontentsline{toc}{subsection}{6.3.1 四则运算}
+	
+	\begin{theorem}[导数的四则运算]
+		设 $u(x)$ 与 $v(x)$ 都可导，则
+		\[
+			(u \pm v)' = u' \pm v', \qquad
+			(uv)' = u'v + uv', \qquad
+			\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2} \quad (v \neq 0).
+		\]
+	\end{theorem}
+	
+	\begin{proof}[积的法则的证明]
+		按定义，
+		\[
+			(uv)' = \lim_{\Delta x \to 0} \frac{u(x+\Delta x)v(x+\Delta x) - u(x)v(x)}{\Delta x}.
+		\]
+		在分子中“加一项、减一项”，把它拆成两组改变量：
+		\[
+			\underbrace{\frac{u(x+\Delta x)-u(x)}{\Delta x}}_{\to\, u'(x)} \cdot v(x+\Delta x)
+			+ u(x) \cdot \underbrace{\frac{v(x+\Delta x)-v(x)}{\Delta x}}_{\to\, v'(x)}.
+		\]
+		第一项趋于 $u'(x)v(x)$（用到 $v$ 可导因而连续，$v(x+\Delta x) \to v(x)$）；第二项趋于 $u(x)v'(x)$。两式相加即得 $(uv)' = u'v + uv'$。商的法则同样可由定义证明。
+	\end{proof}
+	
+	\begin{smallexample}
+		求下列函数的导数：
+		
+		（1）$f(x) = 3x^4 - 2x^2 + 5x - 7$；（2）$f(x) = (x^2+1)(x-3)$；（3）$f(x) = \dfrac{x^2}{x+1}$。
+		
+		\textbf{解：}
+		（1）逐项求导：$f'(x) = 12x^3 - 4x + 5$。
+		
+		（2）用积的法则：$f'(x) = 2x(x-3) + (x^2+1) \cdot 1 = 3x^2 - 6x + 1$。
+		
+		（3）用商的法则：
+		\[
+			f'(x) = \frac{2x(x+1) - x^2 \cdot 1}{(x+1)^2} = \frac{x^2 + 2x}{(x+1)^2}.
+		\]
+	\end{smallexample}
+	
+	\subsection*{6.3.2 幂函数与三角函数的导数}
+	\label{sec:6.3.2}
+	\addcontentsline{toc}{subsection}{6.3.2 幂函数与三角函数的导数}
+	
+	用四则运算加上两个重要极限，就能攻下第一组基本函数的导数公式。
+	
+	\begin{theorem}[幂函数与正、余弦的导数]
+		\[
+			(x^n)' = n x^{n-1} \quad (\text{$n$ 为正整数}), \qquad
+			(\sin x)' = \cos x, \qquad
+			(\cos x)' = -\sin x.
+		\]
+		幂函数的公式其实对任意实数 $n$ 都成立（如 $n = \frac{1}{2}, -1$ 的情形）。
+	\end{theorem}
+	
+	\begin{proof}
+		（1）由二项式定理，$(x+\Delta x)^n = x^n + nx^{n-1}\Delta x + \cdots$（省略项都含 $(\Delta x)^2$），于是
+		\[
+			\frac{(x+\Delta x)^n - x^n}{\Delta x} = nx^{n-1} + (\text{含 } \Delta x \text{ 的项}) \to nx^{n-1}.
+		\]
+		（2）利用和差化积公式，
+		\[
+			\frac{\sin(x+\Delta x) - \sin x}{\Delta x}
+			= \sin x \cdot \frac{\cos \Delta x - 1}{\Delta x} + \cos x \cdot \frac{\sin \Delta x}{\Delta x}.
+		\]
+		当 $\Delta x \to 0$ 时，$\frac{\sin\Delta x}{\Delta x} \to 1$（重要极限）；而 $\cos\Delta x - 1 = -2\sin^2\frac{\Delta x}{2}$，与 $\frac{1}{\Delta x}$ 相乘后趋于 $0$。所以极限为 $\cos x$。同法可得 $(\cos x)' = -\sin x$。
+	\end{proof}
+	
+	有了正、余弦的导数，正切的导数只需商法则：
+	\[
+		(\tan x)' = \frac{\cos x \cdot \cos x - \sin x \cdot (-\sin x)}{\cos^2 x} = \frac{1}{\cos^2 x}.
+	\]
+	幂函数公式还立刻解释了 \secref{6.2.5}的两个结果：$(\sqrt{x})' = (x^{1/2})' = \dfrac{1}{2\sqrt{x}}$，$\left(\dfrac{1}{x}\right)' = (x^{-1})' = -\dfrac{1}{x^2}$——与定义法所得完全一致。
+	
+	\begin{smallexample}
+		求 $f(x) = x^2 \sin x$ 的导数。
+		
+		\textbf{解：} 用积的法则：$f'(x) = 2x\sin x + x^2\cos x$。
+	\end{smallexample}
+	
+	\subsection*{6.3.3 链式法则：复合函数的导数}
+	\label{sec:6.3.3}
+	\addcontentsline{toc}{subsection}{6.3.3 链式法则：复合函数的导数}
+	
+	现实中大多数函数是复合而成的（回忆 \secref{2.3}的“洋葱结构”）。链式法则指出：复合函数的导数等于各层导数之积。
+	
+	\begin{theorem}[链式法则]
+		设 $y = f(u)$ 在 $u$ 处可导，$u = g(x)$ 在 $x$ 处可导，则复合函数 $y = f(g(x))$ 在 $x$ 处可导，且
+		\[
+			\frac{\mathrm{d}y}{\mathrm{d}x} = f'(u) \cdot g'(x),
+			\qquad \text{即} \qquad
+			\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}y}{\mathrm{d}u} \cdot \frac{\mathrm{d}u}{\mathrm{d}x}.
+		\]
+	\end{theorem}
+	
+	直观上，它说的是“变化率相乘”：若 $x$ 变化 $1$ 个单位会使 $u$ 变化约 $g'(x)$ 个单位，而 $u$ 变化 $1$ 个单位会使 $y$ 变化约 $f'(u)$ 个单位，则 $x$ 变化 $1$ 个单位使 $y$ 变化约 $f'(u) \cdot g'(x)$ 个单位。莱布尼茨记号让这条法则看起来像“分数约分”，这正是它好用的原因。
+	
+	\begin{smallexample}
+		求下列函数的导数：
+		
+		（1）$y = \sin(x^2+1)$；（2）$y = (2x+1)^{10}$；（3）$y = \sin^2 x$。
+		
+		\textbf{解：}
+		（1）设 $u = x^2+1$：$y' = \cos u \cdot 2x = 2x\cos(x^2+1)$。
+		
+		（2）设 $u = 2x+1$：$y' = 10u^9 \cdot 2 = 20(2x+1)^9$。
+		
+		（3）$y = (\sin x)^2$：$y' = 2\sin x \cdot \cos x = \sin 2x$。
+	\end{smallexample}
+	
+	\subsection*{6.3.4 指数与对数函数的导数}
+	\label{sec:6.3.4}
+	\addcontentsline{toc}{subsection}{6.3.4 指数与对数函数的导数}
+	
+	两个重要极限的“第二件”工具现在派上用场。
+	
+	\begin{theorem}[指数与对数的导数]
+		\[
+			(e^x)' = e^x, \qquad (\ln x)' = \frac{1}{x}, \qquad
+			(a^x)' = a^x \ln a, \qquad (\log_a x)' = \frac{1}{x \ln a}.
+		\]
+	\end{theorem}
+	
+	\begin{proof}[要点]
+		（1）对 $y = e^x$：$\dfrac{e^{x+\Delta x} - e^x}{\Delta x} = e^x \cdot \dfrac{e^{\Delta x} - 1}{\Delta x}$，而由 $\left(1+\frac{1}{x}\right)^x \to e$ 可推出 $\lim\limits_{\Delta x \to 0}\dfrac{e^{\Delta x}-1}{\Delta x} = 1$，故 $(e^x)' = e^x$。
+		
+		（2）对 $y = \ln x$：
+		\[
+			\frac{\ln(x+\Delta x) - \ln x}{\Delta x}
+			= \frac{1}{x}\ln\left(1 + \frac{\Delta x}{x}\right)^{x/\Delta x}
+			\to \frac{1}{x} \ln e = \frac{1}{x}.
+		\]
+		
+		（3）由 $a^x = e^{x\ln a}$ 与链式法则：$(a^x)' = e^{x\ln a} \cdot \ln a = a^x \ln a$；同理 $(\log_a x)' = \dfrac{1}{x \ln a}$。
+	\end{proof}
+	
+	\begin{smallexample}
+		求下列函数的导数：
+		
+		（1）$y = x e^x$；（2）$y = \ln(x^2+1)$；（3）$y = e^{\sin x}$。
+		
+		\textbf{解：}
+		（1）积的法则：$y' = e^x + xe^x = (1+x)e^x$。
+		
+		（2）链式法则：$y' = \dfrac{2x}{x^2+1}$。
+		
+		（3）链式法则：$y' = e^{\sin x} \cdot \cos x$。
+	\end{smallexample}
+	
+	\subsection*{6.3.5 反函数的导数与导数总表}
+	\label{sec:6.3.5}
+	\addcontentsline{toc}{subsection}{6.3.5 反函数的导数与导数总表}
+	
+	反函数的求导有一个漂亮的几何事实：$y = f(x)$ 与 $x = f^{-1}(y)$ 的图像关于直线 $y = x$ 对称，对称位置上的两条切线斜率互为倒数。
+	
+	\begin{theorem}[反函数的导数]
+		设 $y = f(x)$ 可导且 $f'(x) \neq 0$，则反函数 $x = f^{-1}(y)$ 可导，且
+		\[
+			(f^{-1})'(y) = \frac{1}{f'(x)}.
+		\]
+	\end{theorem}
+	
+	\begin{proof}
+		在恒等式 $f(f^{-1}(y)) = y$ 两边对 $y$ 求导，由链式法则得
+		\[
+			f'(x) \cdot (f^{-1})'(y) = 1,
+		\]
+		解出即得。这不是一条新法则，而是链式法则的直接推论。
+	\end{proof}
+	
+	用它可以从正弦的导数推出反正弦的导数：设 $y = \arcsin x$（$-\frac{\pi}{2} < y < \frac{\pi}{2}$），则 $x = \sin y$，于是
+	\[
+		(\arcsin x)' = \frac{1}{(\sin y)'} = \frac{1}{\cos y} = \frac{1}{\sqrt{1-\sin^2 y}} = \frac{1}{\sqrt{1-x^2}}.
+	\]
+	同理可得 $(\arctan x)' = \dfrac{1}{1+x^2}$。
+	
+	至此，基本初等函数的导数全部到齐。下表值得逐条记住：
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabular}{cc}
+			$(C)' = 0$ & $(x^{\alpha})' = \alpha x^{\alpha-1}$ \\
+			$(a^x)' = a^x \ln a$ & $(e^x)' = e^x$ \\
+			$(\log_a x)' = \dfrac{1}{x \ln a}$ & $(\ln x)' = \dfrac{1}{x}$ \\
+			$(\sin x)' = \cos x$ & $(\cos x)' = -\sin x$ \\
+			$(\tan x)' = \dfrac{1}{\cos^2 x}$ & $(\arcsin x)' = \dfrac{1}{\sqrt{1-x^2}}$ \\
+			$(\arccos x)' = -\dfrac{1}{\sqrt{1-x^2}}$ & $(\arctan x)' = \dfrac{1}{1+x^2}$
+		\end{tabular}
+	\end{center}
+	
+	有了法则与表格，求导就成了机械操作——真正的难点只剩“识别结构”：看清一个函数由哪些层复合而成、由哪些部分乘除而成。
+	
+	\begin{smallexample}
+		求 $y = \arcsin 2x$ 与 $y = \arctan(x^2)$ 的导数。
+		
+		\textbf{解：} 反函数公式与链式法则配合：
+		\[
+			y' = \frac{1}{\sqrt{1-(2x)^2}} \cdot 2 = \frac{2}{\sqrt{1-4x^2}}, \qquad
+			y' = \frac{1}{1+(x^2)^2} \cdot 2x = \frac{2x}{1+x^4}.
+		\]
+	\end{smallexample}
+	
+	\subsection*{6.3.6 隐函数与参数方程的导数}
+	\label{sec:6.3.6}
+	\addcontentsline{toc}{subsection}{6.3.6 隐函数与参数方程的导数}
+	
+	有些函数关系不是以 $y = f(x)$ 的形式给出的。\secref{3.10}已经见过两类：方程形式与参数方程形式。它们的求导，都靠链式法则打通。
+	
+	\textbf{隐函数求导。} 若 $x,y$ 满足方程 $F(x,y) = 0$，把 $y$ 看成 $x$ 的函数，在方程两边对 $x$ 求导（遇到 $y$ 就用链式法则），再解出 $y'$。以单位圆为例：
+	\[
+		x^2 + y^2 = 1 \quad \Longrightarrow \quad 2x + 2y \cdot y' = 0
+		\quad \Longrightarrow \quad y' = -\frac{x}{y}.
+	\]
+	结果里含 $y$ 是正常的——圆上不同点的切线斜率本来就依赖点在哪里。在点 $\left(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right)$ 处，$y' = -1$，与几何直觉吻合。
+	
+	\textbf{参数方程求导。} 若曲线由 $\begin{cases} x = x(t), \\ y = y(t) \end{cases}$ 给出，则由链式法则
+	\[
+		\frac{\mathrm{d}y}{\mathrm{d}x}
+		= \frac{\mathrm{d}y / \mathrm{d}t}{\mathrm{d}x / \mathrm{d}t}
+		= \frac{y'(t)}{x'(t)}.
+	\]
+	例如椭圆的参数方程 $x = a\cos t$，$y = b\sin t$，则切线的斜率为
+	\[
+		\frac{\mathrm{d}y}{\mathrm{d}x} = \frac{b\cos t}{-a\sin t} = -\frac{b}{a}\cot t.
+	\]
+	\secref{3.10}只能算出椭圆在顶点处的切线，现在可以算出它上面\textbf{每一点}的切线方向——这正是 \secref{3.15}“用微积分测量弯曲”的第一步。
+	
+	%==================== 6.4 ====================
+	\section{高阶导数与微分}
+	\label{sec:6.4}
+	
+	导数是变化的速率，而速率本身还在变化。本节把这一观察精确化：对导数再求导，得到高阶导数；把“变化的线性近似”独立成概念，得到微分。
+	
+	\subsection*{6.4.1 高阶导数}
+	\label{sec:6.4.1}
+	\addcontentsline{toc}{subsection}{6.4.1 高阶导数}
+	
+	\begin{definition}[高阶导数]
+		对 $y = f(x)$ 的导函数 $f'(x)$ 再求导，所得函数称为 $f$ 的\textbf{二阶导数}，记作 $f''(x)$ 或 $\frac{\mathrm{d}^2y}{\mathrm{d}x^2}$；类似地可以定义三阶导数 $f'''(x)$ 与一般的 $n$ 阶导数 $f^{(n)}(x)$。二阶及以上的导数统称\textbf{高阶导数}。
+	\end{definition}
+	
+	高阶导数有清晰的物理意义：位移的导数是速度，速度的导数是加速度——\textbf{加速度是位移的二阶导数}。几何上，二阶导数将用来判断曲线“弯向哪边”（\secref{6.5}）。
+	
+	\begin{smallexample}
+		求 $y = x^4$、$y = e^x$ 的二阶导数，以及 $y = \sin x$ 的三阶导数。
+		
+		\textbf{解：}
+		
+		$y = x^4$：$y' = 4x^3$，$y'' = 12x^2$；
+		
+		$y = e^x$：$y' = e^x$，$y'' = e^x$（所有阶导数都是自身）；
+		
+		$y = \sin x$：$y' = \cos x$，$y'' = -\sin x$，$y''' = -\cos x$（每求四阶循环一次）。
+	\end{smallexample}
+	
+	一般地，$(x^n)^{(n)} = n!$，而超过 $n$ 阶的导数全为零——多项式是“有限阶光滑”的典型。
+	
+	\subsection*{6.4.2 微分的概念}
+	\label{sec:6.4.2}
+	\addcontentsline{toc}{subsection}{6.4.2 微分的概念}
+	
+	回到增量语言：当 $\Delta x$ 很小时，$\Delta y = f(x+\Delta x) - f(x)$ 与 $f'(x)\Delta x$ 有多接近？答案是相差一个比 $\Delta x$ 高阶的无穷小：
+	\[
+		\Delta y = f'(x)\,\Delta x + o(\Delta x).
+	\]
+	把其中的线性部分独立出来，就得到微分的概念。
+	
+	\begin{definition}[微分]
+		对可导函数 $y = f(x)$，$f'(x)\Delta x$ 称为 $f$ 在 $x$ 处的\textbf{微分}，记作
+		\[
+			\mathrm{d}y = f'(x)\,\Delta x.
+		\]
+		又把自变量的增量 $\Delta x$ 记作 $\mathrm{d}x$（自变量的微分），于是
+		\[
+			\mathrm{d}y = f'(x)\,\mathrm{d}x.
+		\]
+		这正是 \secref{6.2.2}的记号 $\frac{\mathrm{d}y}{\mathrm{d}x}$ 的来源：现在它真的成了“两个微分之比”。可导与可微是同一件事。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.95,>=Stealth]
+			\draw[gray!40,->] (-0.2,0) -- (3.6,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-0.5) -- (0,3.5) node[left] {$y$};
+			\draw[blue,thick,domain=0.3:3.3,samples=80] plot (\x, {0.3*\x*\x});
+			\draw[orange,thick,dashed] (0.9,0.135) -- (3.2,2.205);
+			\draw[gray,dashed] (1.5,0.675) -- (3.0,0.675);
+			\fill (1.5,0.675) circle (0.055) node[below left] {$P$};
+			\fill (2.9,2.523) circle (0.055) node[above] {$Q$};
+			\draw[<->,blue] (2.9,0.675) -- (2.9,2.523) node[midway,right,font=\small] {$\Delta y$};
+			\draw[<->,orange] (2.72,0.675) -- (2.72,1.935) node[midway,left,font=\small] {$\mathrm{d}y$};
+			\draw[<->] (1.5,-0.35) -- (2.9,-0.35) node[midway,below,font=\small] {$\Delta x$};
+			\node[orange,right,font=\small] at (3.2,2.2) {切线};
+		\end{tikzpicture}
+		\caption{微分的几何意义：$\Delta y$ 是曲线从 $P$ 到 $Q$ 的实际增量，$\mathrm{d}y$ 是切线在同一点处的增高量；$\Delta y = \mathrm{d}y + o(\Delta x)$——用切线“代替”曲线，代价是比 $\Delta x$ 更高阶的误差。}
+		\label{fig:differential}
+	\end{figure}
+	
+	\begin{smallexample}
+		对 $y = x^2$，取 $x = 1$、$\Delta x = 0.1$，比较 $\Delta y$ 与 $\mathrm{d}y$。
+		
+		\textbf{解：} $\Delta y = 1.1^2 - 1 = 0.21$；而 $\mathrm{d}y = 2 \times 1 \times 0.1 = 0.2$。两者相差 $0.01 = (\Delta x)^2$——恰是“比 $\Delta x$ 高阶的无穷小”的现身。
+	\end{smallexample}
+	
+	\subsection*{6.4.3 微分的运算法则}
+	\label{sec:6.4.3}
+	\addcontentsline{toc}{subsection}{6.4.3 微分的运算法则}
+	
+	微分与导数只差一个因子 $\mathrm{d}x$，所以导数的一切法则都可以“平移”成微分法则：
+	\[
+		\mathrm{d}(u \pm v) = \mathrm{d}u \pm \mathrm{d}v, \qquad
+		\mathrm{d}(uv) = u\,\mathrm{d}v + v\,\mathrm{d}u, \qquad
+		\mathrm{d}\left(\frac{u}{v}\right) = \frac{v\,\mathrm{d}u - u\,\mathrm{d}v}{v^2}.
+	\]
+	更值得注意的是复合函数的微分。设 $y = f(u)$：无论 $u$ 是自变量还是中间变量，都有
+	\[
+		\mathrm{d}y = f'(u)\,\mathrm{d}u.
+	\]
+	这称为一阶微分形式的不变性。它的好处是让“换元”变得随心所欲——\chapref{8}积分换元法正是靠它成立的。
+	
+	\subsection*{6.4.4 微分的应用：近似计算}
+	\label{sec:6.4.4}
+	\addcontentsline{toc}{subsection}{6.4.4 微分的应用：近似计算}
+	
+	把 $\Delta y \approx \mathrm{d}y$ 展开，就得到一个实用的近似公式：
+	\[
+		f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\,\Delta x \qquad (|\Delta x| \text{ 很小}).
+	\]
+	
+	\begin{smallexample}
+		计算 $\sqrt{1.02}$ 的近似值。
+		
+		\textbf{解：} 取 $f(x) = \sqrt{x}$，$x_0 = 1$，$\Delta x = 0.02$。由 $f'(x) = \frac{1}{2\sqrt{x}}$，
+		\[
+			\sqrt{1.02} \approx \sqrt{1} + \frac{1}{2\sqrt{1}} \times 0.02 = 1.01.
+		\]
+		精确值为 $1.00995\cdots$，误差在十万分之一量级。
+	\end{smallexample}
+	
+	常用的近似还有 $\sin x \approx x$、$\ln(1+x) \approx x$、$(1+x)^{\alpha} \approx 1 + \alpha x$（$|x|$ 很小），它们都是同一个公式在 $x_0 = 0$ 处的特例。例如 $(1.01)^{10} \approx 1 + 10 \times 0.01 = 1.1$（精确值约为 $1.105$）。
+	
+	\begin{remark}
+		“用切线代替曲线”的思想具有普适性：在三维曲面上，它升级为“用切平面代替曲面”（\secref{6.6}）；在 \secref{3.15}预告的微分几何中，它还是曲率的出发点——比较曲线与切线的偏离程度，正是测量“弯曲”的方法。微分不只是一套计算技巧，它是微积分看待世界的根本方式：\textbf{复杂的东西在足够小的局部，都近似是线性的}。
+	\end{remark}
+	
+	%==================== 6.5 ====================
+	\section{中值定理与导数的应用}
+	\label{sec:6.5}
+	
+	到此为止，导数还只是一个“局部的”工具：它描述某一点附近的变化快慢。中值定理将把导数从“局部”连接到“整体”——它是导数全部应用的总开关：函数的单调性、极值、凹凸性、最优化，全都要从它这里出发。
+	
+	\subsection*{6.5.1 费马引理与罗尔定理}
+	\label{sec:6.5.1}
+	\addcontentsline{toc}{subsection}{6.5.1 费马引理与罗尔定理}
+	
+	先看一个几何直觉：山坡的“最高点”处，地面的切线是水平的。把它翻译成导数的语言，就是微分学的第一块基石。
+	
+	\begin{theorem}[费马引理]
+		设函数 $f(x)$ 在点 $x_0$ 处取得极值（极大或极小），且 $f(x)$ 在 $x_0$ 处可导，则
+		\[
+			f'(x_0) = 0.
+		\]
+	\end{theorem}
+	
+	\begin{proof}[要点]
+		以极大值为例。在 $x_0$ 左侧附近，差商 $\dfrac{f(x)-f(x_0)}{x-x_0} \geq 0$，于是左导数 $\geq 0$；在右侧附近差商 $\leq 0$，于是右导数 $\leq 0$。因为可导，左、右导数相等，只能同时为零，故 $f'(x_0) = 0$。
+	\end{proof}
+	
+	使 $f'(x) = 0$ 的点称为 $f$ 的\textbf{驻点}。费马引理说：可导函数的极值点必是驻点。把这条引理用在“两端等高”的情形，就得到罗尔定理。
+	
+	\begin{theorem}[罗尔定理]
+		设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f(a) = f(b)$，则在 $(a,b)$ 内至少存在一点 $\xi$，使
+		\[
+			f'(\xi) = 0.
+		\]
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85,>=Stealth]
+			% 左：罗尔
+			\begin{scope}
+				\draw[gray!40,->] (-0.3,0) -- (4.0,0);
+				\draw[gray!40,->] (0,-0.4) -- (0,2.6);
+				\draw[blue,thick,domain=0.7:3.3,samples=60] plot (\x, {2-(\x-2)*(\x-2)});
+				\draw[red,dashed] (0.7,0.31) -- (3.3,0.31);
+				\draw[green!60!black,dashed] (1.6,2) -- (2.4,2);
+				\fill (0.7,0.31) circle (0.05) node[left,font=\small] {$a$};
+				\fill (3.3,0.31) circle (0.05) node[right,font=\small] {$b$};
+				\fill (2,2) circle (0.05) node[above,font=\small] {$\xi$};
+				\node[font=\small] at (2,-0.75) {罗尔：$f(a)=f(b)$};
+			\end{scope}
+			% 右：拉格朗日
+			\begin{scope}[xshift=5.4cm]
+				\draw[gray!40,->] (-0.3,0) -- (4.0,0);
+				\draw[gray!40,->] (0,-0.4) -- (0,2.6);
+				\draw[blue,thick,domain=0.6:3.6,samples=60] plot (\x, {0.6+0.9*\x-0.18*\x*\x});
+				\draw[red,dashed] (0.6,1.075) -- (3.6,1.507);
+				\draw[green!60!black,dashed] (1.55,1.617) -- (2.65,1.775);
+				\fill (0.6,1.075) circle (0.05) node[left,font=\small] {$a$};
+				\fill (3.6,1.507) circle (0.05) node[right,font=\small] {$b$};
+				\fill (2.1,1.696) circle (0.05) node[above left,font=\small] {$\xi$};
+				\node[font=\small] at (2,-0.75) {拉格朗日：割线 $\parallel$ 切线};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{中值定理的几何意义：罗尔定理（左）——两端等高的曲线上必有一条水平切线；拉格朗日定理（右）——曲线上必有一点，其切线平行于两端点的连线。}
+		\label{fig:mean-value}
+	\end{figure}
+	
+	证明罗尔定理只需用到最值定理：连续函数 $f$ 在闭区间 $[a,b]$ 上必取得最大值 $M$ 与最小值 $m$。若 $M = m$，则 $f$ 恒为常数，处处导数为零；若 $M > m$，由于 $f(a) = f(b)$，最值不可能同时都在端点取到，至少有一个最值在内部某点 $\xi$ 取到，由费马引理 $f'(\xi) = 0$。
+	
+	\begin{smallexample}
+		验证函数 $f(x) = x^2 - 2x$ 在 $[0,2]$ 上满足罗尔定理，并求出定理中的 $\xi$。
+		
+		\textbf{解：} $f$ 是多项式，连续且处处可导；且 $f(0) = 0 = f(2)$，满足罗尔定理的条件。令 $f'(x) = 2x - 2 = 0$，得 $\xi = 1 \in (0,2)$。
+	\end{smallexample}
+	
+	\subsection*{6.5.2 拉格朗日中值定理}
+	\label{sec:6.5.2}
+	\addcontentsline{toc}{subsection}{6.5.2 拉格朗日中值定理}
+	
+	罗尔定理要求“两端等高”，这个限制太强。把两端“拉平”的想法稍作改造——减去连接两端点的直线——就得到微分学中最核心的定理。
+	
+	\begin{theorem}[拉格朗日中值定理]
+		设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，则在 $(a,b)$ 内至少存在一点 $\xi$，使
+		\[
+			f(b) - f(a) = f'(\xi)\, (b-a).
+		\]
+	\end{theorem}
+	
+	\begin{proof}
+		连接两端点的直线为 $\ell(x) = f(a) + \dfrac{f(b)-f(a)}{b-a}(x-a)$。构造辅助函数
+		\[
+			\varphi(x) = f(x) - \ell(x),
+		\]
+		则 $\varphi$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $\varphi(a) = \varphi(b) = 0$。由罗尔定理，存在 $\xi \in (a,b)$ 使 $\varphi'(\xi) = 0$，即
+		\[
+			f'(\xi) = \frac{f(b)-f(a)}{b-a},
+		\]
+		移项即得所证。
+	\end{proof}
+	
+	定理的几何意义（图~\ref{fig:mean-value} 右）：曲线上总有一点，它的切线平行于两端点的连线。物理意义：无论一段运动的平均速度是多少，中间必有某个瞬间的瞬时速度恰好等于这个平均值——所以它也叫\textbf{平均速度定理}。若记 $\Delta x = b-a$、$\Delta y = f(b)-f(a)$，则公式化为简洁的“有限增量形式”：
+	\[
+		\Delta y = f'(\xi)\,\Delta x \qquad (\xi \text{ 介于 } a, b \text{ 之间}).
+	\]
+	
+	\begin{theorem}[两个常用推论]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 若在区间 $I$ 上恒有 $f'(x) = 0$，则 $f$ 在 $I$ 上恒为常数；
+			\item 若在区间 $I$ 上恒有 $f'(x) = g'(x)$，则 $f(x) = g(x) + C$（$C$ 为常数）。
+		\end{enumerate}
+	\end{theorem}
+	
+	证明只需对任意两点用中值定理。这两个推论是“证明恒等式”的有力工具：
+	
+	\begin{smallexample}
+		证明：对任意 $x \in (-1,1)$，都有
+		\[
+			\arcsin x + \arccos x = \frac{\pi}{2}.
+		\]
+		
+		\textbf{证明：} 设 $F(x) = \arcsin x + \arccos x$。由 \secref{6.3.5}的导数公式，
+		\[
+			F'(x) = \frac{1}{\sqrt{1-x^2}} + \left(-\frac{1}{\sqrt{1-x^2}}\right) = 0,
+		\]
+		所以 $F$ 为常数。取 $x = 0$：$F(0) = 0 + \frac{\pi}{2} = \frac{\pi}{2}$，故 $F(x) \equiv \frac{\pi}{2}$。
+	\end{smallexample}
+	
+	\begin{remark}
+		拉格朗日中值定理几乎支撑着后续的一切：判断单调性、证明不等式、乃至\chapref{8}积分学的核心公式——它把“整体差”翻译成“某点处的导数”。务必把它记成“两句话”：条件（闭区间连续、开区间可导）与结论（某点导数值 = 平均变化率）。
+	\end{remark}
+	
+	\subsection*{6.5.3 柯西中值定理与洛必达法则}
+	\label{sec:6.5.3}
+	\addcontentsline{toc}{subsection}{6.5.3 柯西中值定理与洛必达法则}
+	
+	把拉格朗日定理中的两个端点升级为两条曲线的参数点，就得到更一般的柯西中值定理——它最著名的应用是求极限的洛必达法则。
+	
+	\begin{theorem}[柯西中值定理]
+		设 $f(x), g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $g'(x) \neq 0$，则存在 $\xi \in (a,b)$ 使
+		\[
+			\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(\xi)}{g'(\xi)}.
+		\]
+	\end{theorem}
+	
+	\begin{theorem}[洛必达法则]
+		设 $f, g$ 在 $x_0$ 附近（除 $x_0$ 外）可导，$g'(x) \neq 0$。若 $\dfrac{f(x)}{g(x)}$ 呈 $\dfrac{0}{0}$ 型或 $\dfrac{\infty}{\infty}$ 型，且 $\lim\limits_{x \to x_0} \dfrac{f'(x)}{g'(x)}$ 存在（或为无穷大），则
+		\[
+			\lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} \frac{f'(x)}{g'(x)}.
+		\]
+		（$x \to \infty$ 的情形同样成立。）
+	\end{theorem}
+	
+	\begin{smallexample}
+		求下列极限：
+		
+		（1）$\lim\limits_{x \to 0} \dfrac{e^x - 1 - x}{x^2}$；（2）$\lim\limits_{x \to +\infty} \dfrac{\ln x}{x}$；（3）$\lim\limits_{x \to 0^+} x \ln x$。
+		
+		\textbf{解：}
+		（1）$\dfrac{0}{0}$ 型，连用两次洛必达：
+		\[
+			\lim_{x \to 0} \frac{e^x-1-x}{x^2}
+			= \lim_{x \to 0} \frac{e^x-1}{2x}
+			= \lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}.
+		\]
+		（2）$\dfrac{\infty}{\infty}$ 型：
+		\[
+			\lim_{x \to +\infty} \frac{\ln x}{x} = \lim_{x \to +\infty} \frac{1/x}{1} = 0.
+		\]
+		（3）先化为 $\dfrac{\infty}{\infty}$ 型：$x\ln x = \dfrac{\ln x}{1/x}$，于是
+		\[
+			\lim_{x \to 0^+} x\ln x = \lim_{x \to 0^+} \frac{\ln x}{1/x} = \lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0.
+		\]
+	\end{smallexample}
+	
+	\begin{remark}
+		洛必达法则也有失灵的时候：若 $\lim \frac{f'}{g'}$ 不存在（也不趋于无穷），法则失效，此时需改用其他方法（如夹逼或恒等变形）。它是“工具”而不是“万能钥匙”。
+	\end{remark}
+	
+	\subsection*{6.5.4 单调性与极值}
+	\label{sec:6.5.4}
+	\addcontentsline{toc}{subsection}{6.5.4 单调性与极值}
+	
+	中值定理的第一个大应用是判定单调性。
+	
+	\begin{theorem}[单调性判定]
+		设 $f$ 在区间 $I$ 上可导。若在 $I$ 上恒有 $f'(x) > 0$，则 $f$ 在 $I$ 上严格递增；若恒有 $f'(x) < 0$，则严格递减。
+	\end{theorem}
+	
+	\begin{proof}
+		任取 $x_1 < x_2$。由拉格朗日中值定理，$f(x_2) - f(x_1) = f'(\xi)(x_2-x_1)$，其中 $\xi \in (x_1,x_2)$。当 $f' > 0$ 时右边为正，故 $f(x_2) > f(x_1)$；$f' < 0$ 时同理。
+	\end{proof}
+	
+	\begin{smallexample}
+		讨论 $f(x) = x^3 - 3x$ 的单调性。
+		
+		\textbf{解：} $f'(x) = 3x^2 - 3 = 3(x-1)(x+1)$。列表讨论符号：
+		\begin{itemize}
+			\item 当 $x < -1$ 或 $x > 1$ 时 $f'(x) > 0$，$f$ 递增；
+			\item 当 $-1 < x < 1$ 时 $f'(x) < 0$，$f$ 递减。
+		\end{itemize}
+		所以 $f$ 的单调递增区间为 $(-\infty,-1)$ 与 $(1,+\infty)$，单调递减区间为 $(-1,1)$。
+	\end{smallexample}
+	
+	\begin{definition}[极值]
+		设 $f$ 在 $x_0$ 的某邻域内有定义。若对该邻域内的一切 $x \neq x_0$ 都有 $f(x) < f(x_0)$，则称 $f$ 在 $x_0$ 处取\textbf{极大值}，$x_0$ 称为\textbf{极大值点}；反之称\textbf{极小值}与\textbf{极小值点}。极大值与极小值统称\textbf{极值}。
+	\end{definition}
+	
+	费马引理告诉我们：可导的极值点必是驻点。但驻点未必是极值点（例如 $y = x^3$ 在 $x=0$ 处）。判定的方法有两种。
+	
+	\begin{theorem}[极值的充分条件]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{第一充分条件}：若 $f'(x_0) = 0$，且 $f'$ 在 $x_0$ 两侧由正变负，则 $x_0$ 为极大值点；由负变正，则为极小值点；
+			\item \textbf{第二充分条件}：若 $f'(x_0) = 0$ 且 $f''(x_0) \neq 0$，则 $f''(x_0) < 0$ 时为极大值点，$f''(x_0) > 0$ 时为极小值点。
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{smallexample}
+		求 $f(x) = x^3 - 3x$ 的极值。
+		
+		\textbf{解：} 由前例，$f$ 在 $x = -1$ 由增转减，取极大值 $f(-1) = 2$；在 $x = 1$ 由减转增，取极小值 $f(1) = -2$。
+		
+		也可用第二充分条件：$f''(x) = 6x$。$f''(-1) = -6 < 0$（极大），$f''(1) = 6 > 0$（极小），结论一致。
+	\end{smallexample}
+	
+	\begin{remark}
+		注意区分\textbf{极值}与\textbf{最值}：极值是“局部冠军”（只在自己的小邻域内最大或最小），最值是“全局冠军”（在整个定义域或指定区间上）。一个函数可以有多个极值，但最值至多各有一个。
+	\end{remark}
+	
+	\subsection*{6.5.5 凹凸性、拐点与函数作图}
+	\label{sec:6.5.5}
+	\addcontentsline{toc}{subsection}{6.5.5 凹凸性、拐点与函数作图}
+	
+	一阶导数描述函数的升降，二阶导数则描述函数的“弯曲方向”。
+	
+	\begin{definition}[凹凸性]
+		设 $f$ 在区间 $I$ 上二阶可导。若在 $I$ 上恒有 $f''(x) > 0$，则称曲线 $y = f(x)$ 在 $I$ 上是\textbf{下凸}的（形如 $\cup$，切线斜率递增，曲线位于切线上方）；若恒有 $f''(x) < 0$，则称\textbf{上凸}的（形如 $\cap$）。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[gray!40,->] (-0.2,0) -- (4.2,0);
+			\draw[gray!40,->] (0,-0.5) -- (0,2.9);
+			\draw[blue,thick,domain=0.3:3.3,samples=80] plot (\x, {0.35*(\x-1.8)*(\x-1.8)*(\x-1.8)+1.4});
+			\draw[orange,dashed] (1.1,1.4) -- (2.5,1.4);
+			\fill (1.8,1.4) circle (0.055) node[above,font=\small] {拐点};
+			\node[font=\small] at (0.85,2.1) {上凸：$f''<0$};
+			\node[font=\small] at (3.0,2.1) {下凸：$f''>0$};
+		\end{tikzpicture}
+		\caption{凹凸性与拐点：左侧上凸（开口向下），右侧下凸（开口向上），凹凸性改变的分界点称为拐点——拐点处若二阶可导，则 $f'' = 0$。}
+		\label{fig:concavity}
+	\end{figure}
+	
+	\begin{definition}[拐点]
+		曲线凹凸性的分界点称为\textbf{拐点}。
+	\end{definition}
+	
+	寻找拐点：先求 $f''(x) = 0$ 的点（以及 $f''$ 不存在的点），再看 $f''$ 在该点两侧是否变号——变号才是拐点。
+	
+	\begin{smallexample}
+		求 $f(x) = x^3 - 3x$ 的拐点。
+		
+		\textbf{解：} $f''(x) = 6x = 0$ 得 $x = 0$。当 $x<0$ 时 $f''<0$（上凸），$x>0$ 时 $f''>0$（下凸），符号改变，所以 $(0,0)$ 是拐点。
+	\end{smallexample}
+	
+	把以上信息汇总，就有了\textbf{函数作图}的标准流程：
+	
+	\begin{method}[函数作图五步]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 确定定义域、奇偶性与周期性；
+			\item 求 $f'$，定出单调区间与极值点；
+			\item 求 $f''$，定出凹凸区间与拐点；
+			\item 考察端点行为与渐近线（如 $x \to \pm\infty$ 的趋势）；
+			\item 描出关键点，按以上信息连线成图。
+		\end{enumerate}
+	\end{method}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.62,>=Stealth]
+			\draw[gray!40,->] (-2.7,0) -- (2.9,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-4.8) -- (0,4.8) node[left] {$y$};
+			\draw[blue,thick,domain=-2.2:2.4,samples=100] plot (\x, {\x*\x*\x-3*\x});
+			\draw[gray,dashed] (-1,0) -- (-1,2);
+			\draw[gray,dashed] (1,0) -- (1,-2);
+			\fill (-1,2) circle (0.09) node[above left,font=\small] {极大 $(-1,2)$};
+			\fill (1,-2) circle (0.09) node[below right,font=\small] {极小 $(1,-2)$};
+			\fill (0,0) circle (0.09) node[below left,font=\small] {拐点};
+		\end{tikzpicture}
+		\caption{函数作图示例：$y = x^3 - 3x$ 的关键点——极大值点 $(-1,2)$、极小值点 $(1,-2)$ 与拐点 $(0,0)$。一阶、二阶导数的信息在这张图上完全“可视化”。}
+		\label{fig:cubic-sketch}
+	\end{figure}
+	
+	\subsection*{6.5.6 最优化问题}
+	\label{sec:6.5.6}
+	\addcontentsline{toc}{subsection}{6.5.6 最优化问题}
+	
+	闭区间上连续函数的最值，是把极值“升级”为全局比较得到的。
+	
+	\begin{theorem}[闭区间上的最值]
+		若 $f$ 在 $[a,b]$ 上连续，则 $f$ 必取得最大值与最小值；最值只能在“驻点、不可导点、区间端点”这三类点中产生。
+	\end{theorem}
+	
+	因此求最值的步骤是：求出所有驻点与不可导点，连同端点比较函数值，最大者即最大值。
+	
+	\begin{smallexample}
+		用边长为 $a$ 的正方形纸板制作无盖方盒：在四角剪去边长为 $x$ 的小正方形，再折起四边。$x$ 取多少时盒子的容积最大？
+		
+		\textbf{解：} 盒底是边长为 $a-2x$ 的正方形，高为 $x$，容积
+		\[
+			V(x) = x(a-2x)^2, \qquad 0 < x < \frac{a}{2}.
+		\]
+		求导：
+		\[
+			V'(x) = (a-2x)^2 - 4x(a-2x) = (a-2x)(a-6x).
+		\]
+		令 $V'(x) = 0$，得 $x = \frac{a}{6}$（$x = \frac{a}{2}$ 是端点，舍去）。且当 $x < \frac{a}{6}$ 时 $V' > 0$、当 $x > \frac{a}{6}$ 时 $V' < 0$，所以 $x = \frac{a}{6}$ 是最大值点。此时
+		\[
+			V_{\max} = \frac{a}{6}\left(\frac{2a}{3}\right)^2 = \frac{2a^3}{27}.
+		\]
+	\end{smallexample}
+	
+	\begin{smallexample}
+		用长为 $L$ 的篱笆靠着一面墙围出一块矩形菜地，问长、宽各取多少时面积最大？
+		
+		\textbf{解：} 设垂直于墙的两边长为 $x$，则平行于墙的一边长为 $L - 2x$（$0 < x < \frac{L}{2}$）。面积
+		\[
+			S(x) = x(L-2x) = Lx - 2x^2.
+		\]
+		由 $S'(x) = L - 4x = 0$ 得 $x = \frac{L}{4}$；又 $S'' = -4 < 0$，故为极大值点即最大值点。此时菜地为长 $\frac{L}{2}$、宽 $\frac{L}{4}$ 的矩形，最大面积为 $\frac{L^2}{8}$。
+	\end{smallexample}
+	
+	\begin{remark}
+		应用题建模的通用套路：设变量 $\to$ 写出目标函数并确定定义域 $\to$ 求导找驻点 $\to$ 判定（端点比较或第二充分条件）$\to$ 回答原问题。求导是把“最大”“最小”这些字眼变成代数操作的翻译器。
+	\end{remark}
+	
+	\subsection*{6.5.7 曲率初探：兑现 3.15 的预告}
+	\label{sec:6.5.7}
+	\addcontentsline{toc}{subsection}{6.5.7 曲率初探：兑现 3.15 的预告}
+	
+	\secref{3.15}曾说：用“局部最贴合的圆”的半径倒数来定义曲率。现在有了导数，这个“最贴合”终于可以计算了。
+	
+	\begin{definition}[曲率]
+		对二阶可导的曲线 $y = f(x)$，它在点 $x$ 处的\textbf{曲率}为
+		\[
+			k = \frac{|y''|}{\left(1 + (y')^2\right)^{3/2}}.
+		\]
+		曲率的倒数 $R = \frac{1}{k}$ 称为\textbf{曲率半径}，对应的圆（与该点处曲线“最贴合”的圆）称为\textbf{曲率圆}。
+	\end{definition}
+	
+	\begin{smallexample}
+		验证：直线的曲率处处为 $0$；半径为 $R_0$ 的圆曲率处处为 $\frac{1}{R_0}$；抛物线 $y = x^2$ 在顶点处的曲率为 $2$。
+		
+		\textbf{解：}
+		
+		直线 $y = kx+b$：$y'' = 0$，所以 $k = 0$——直线“不弯曲”。
+		
+		圆在最高点处：$y' = 0$、$y'' = -\frac{1}{R_0}$，代入公式得 $k = \frac{1/R_0}{1^{3/2}} = \frac{1}{R_0}$。
+		
+		抛物线 $y = x^2$：$y'' = 2$，在顶点 $x = 0$ 处 $y' = 0$，故 $k = 2$，曲率半径 $R = \frac{1}{2}$——顶点处最贴合的圆半径恰为 $\frac{1}{2}$，与 \secref{3.15}的直观完全一致。
+	\end{smallexample}
+	
+	\begin{remark}
+		曲率公式的严格推导需要“弧长”与“切线转角”的概念，属于微分几何的系统内容（\secref{3.15}）；但公式本身已经把“弯曲程度”变成了一阶、二阶导数的计算——这正是 \secref{3.15}所预告的“用微积分测量弯曲”的第一件成品。至此，\secref{6.5}把导数从“计算工具”升级为“研究函数的完整理论”：单调、极值、凹凸、最值、曲率与数值求根，都是它的应用分支。
+	\end{remark}
+	
+	\subsection*{6.5.8 牛顿迭代法：用导数解方程}
+	\label{sec:6.5.8}
+	\addcontentsline{toc}{subsection}{6.5.8 牛顿迭代法：用导数解方程}
+	
+	最后一招把 6.4 节的"局部线性化"变成一台\textbf{解方程机器}。大多数方程（如 $x = \cos x$、$x^5 - x - 1 = 0$）没有求根公式，但用切线可以一步一步逼近根。
+	
+	\textbf{算法}：要解 $f(x) = 0$，从初始猜测 $x_0$ 出发，在点 $\bigl(x_n, f(x_n)\bigr)$ 处作切线，用切线的零点作为下一个近似：
+	\[
+		x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+	\]
+	推导只有一行：切线为 $y = f(x_n) + f'(x_n)(x - x_n)$，令 $y = 0$ 即得。几何上，切线是曲线的"临时替身"，切线的根就是真根的更好近似。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0,>=Stealth]
+			\draw[gray!40,->] (-0.2,0) -- (3.6,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-1.2) -- (0,3.1) node[left] {$y$};
+			\draw[blue,thick,domain=0:3.2,samples=60] plot (\x, {0.4*\x*\x-1});
+			\draw[red,dashed] (1.62,-0.72) -- (3.25,3.16);
+			\draw[orange,dashed] (1.42,-0.20) -- (2.15,0.84);
+			\draw[gray,dashed] (3,0) -- (3,2.6);
+			\fill (3,2.6) circle (0.05);
+			\fill (1.9167,0.4694) circle (0.05);
+			\draw[gray,dashed] (1.9167,0) -- (1.9167,0.4694);
+			\fill (1.5811,0) circle (0.06);
+			\node[below,font=\small] at (3,-0.05) {$x_0$};
+			\node[below right,font=\small] at (1.94,-0.06) {$x_1$};
+			\node[below left,font=\small] at (1.56,-0.06) {$x_2$};
+			\node[blue,font=\small] at (0.75,-0.75) {$y = f(x)$};
+			\node[red,font=\small] at (2.75,1.9) {切线};
+		\end{tikzpicture}
+		\caption{牛顿迭代法的几何：在 $x_n$ 处作切线，切线交 $x$ 轴于 $x_{n+1}$；每一轮都把近似"推"向真正的根——切线是曲线的替身，替身的根是更好的近似。}
+		\label{fig:newton}
+	\end{figure}
+	
+	\begin{smallexample}
+		用牛顿法计算 $\sqrt{2}$（即解方程 $f(x) = x^2 - 2 = 0$）。
+		
+		\textbf{解：} $f'(x) = 2x$，迭代式为
+		\[
+			x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right).
+		\]
+		取 $x_0 = 1$：
+		\[
+			x_1 = 1.5, \quad x_2 \approx 1.41667, \quad x_3 \approx 1.414216, \quad x_4 \approx 1.41421356.
+		\]
+		四步就与 $\sqrt{2} = 1.41421356\cdots$ 完全对上——有效数字大约\textbf{每步翻倍}（这叫"二次收敛"），是牛顿法最著名的特质。
+	\end{smallexample}
+	
+	\begin{remark}
+		牛顿法对初始值敏感：初值太远可能不收敛，甚至"跳"到别的根；遇到 $f'(x_n) = 0$ 迭代直接失效。但它的思想——\textbf{用线性近似迭代地逼近非线性问题}——是数值计算的第一哲学。9.5 节把"数值方法"列为应对微分方程的三个层次之一；而牛顿法的多维版本（求解方程组）正是现代机器学习中各种优化算法（如梯度下降家族）的远亲。
+	\end{remark}
+	
+	%==================== 6.6 ====================
+	\section{多元微分}
+	\label{sec:6.6}
+	
+	世界上的变化很少只由一个变量驱动：气温依赖时间与位置，产量依赖投入的多种要素，误差依赖一组参数。要描述“多因素的变化率”，需要把导数推广到多元函数。本节的路线与一元情形平行：从极限与连续出发，建立偏导数与全微分，研究复合求导、方向导数与梯度，最终走向多元极值、条件极值与数据拟合——并在此与 3.10 的曲面、3.15 的微分几何正式接头。
+	
+	\subsection*{6.6.1 二元函数的极限与连续}
+	\label{sec:6.6.1}
+	\addcontentsline{toc}{subsection}{6.6.1 二元函数的极限与连续}
+	
+	以两个自变量的函数 $z = f(x,y)$ 为例。它的定义域是 $xy$ 平面上的一个区域，图像则是空间中的一张曲面（\secref{3.10}见过大量例子）。
+	
+	\begin{definition}[二元函数的极限与连续]
+		当点 $(x,y)$ 以\textbf{任意方式}趋近 $(x_0,y_0)$ 时，$f(x,y)$ 都无限接近常数 $A$，则称 $A$ 为 $f$ 当 $(x,y)\to(x_0,y_0)$ 时的极限；若进一步有 $A = f(x_0,y_0)$，则称 $f$ 在 $(x_0,y_0)$ 处\textbf{连续}。
+	\end{definition}
+	
+	与一元情形最重要的差别是“任意方式”四个字：点 $(x,y)$ 可以沿直线、折线、抛物线等无穷多条路径趋近 $(x_0,y_0)$，极限必须对\textbf{所有}路径都相同才存在。
+	
+	\begin{smallexample}
+		考察 $f(x,y) = \dfrac{xy}{x^2+y^2}$ 在原点附近的极限。
+		
+		\textbf{解：} 沿 $x$ 轴（$y=0$）：$f = 0 \to 0$；沿直线 $y = x$：$f = \dfrac{x^2}{2x^2} = \dfrac{1}{2}$。两条路径的极限不同，所以 $\lim\limits_{(x,y)\to(0,0)} f(x,y)$ \textbf{不存在}。
+	\end{smallexample}
+	
+	这个例子说明：多元函数中存在大量“看着合理、其实没极限”的情形，处理时必须小心。本节的后续内容主要研究“光滑”（偏导数连续）的函数，它们不会有这类病态行为。
+	
+	\subsection*{6.6.2 偏导数}
+	\label{sec:6.6.2}
+	\addcontentsline{toc}{subsection}{6.6.2 偏导数}
+	
+	研究多元函数最朴素的办法，是“固定其他变量，只看一个变量的变化率”。
+	
+	\begin{definition}[偏导数]
+		设 $z = f(x,y)$。若极限
+		\[
+			\lim_{\Delta x \to 0} \frac{f(x+\Delta x, y) - f(x,y)}{\Delta x}
+		\]
+		存在，则称其为 $f$ 对 $x$ 的\textbf{偏导数}，记作 $\dfrac{\partial z}{\partial x}$ 或 $f_x(x,y)$；类似地可以定义对 $y$ 的偏导数 $\dfrac{\partial z}{\partial y} = f_y(x,y)$。
+	\end{definition}
+	
+	求偏导数的方法与一元求导完全一样：\textbf{对一个变量求导时，把另一个变量当成常数}。
+	
+	\begin{smallexample}
+		设 $z = x^2y + xy^2 + y^3$，求 $z_x$ 与 $z_y$。
+		
+		\textbf{解：} 求 $z_x$ 时把 $y$ 当作常数：
+		\[
+			z_x = 2xy + y^2;
+		\]
+		求 $z_y$ 时把 $x$ 当作常数：
+		\[
+			z_y = x^2 + 2xy + 3y^2.
+		\]
+	\end{smallexample}
+	
+	偏导数的几何意义：$f_x(x_0,y_0)$ 是曲面被平面 $y = y_0$ 截出的曲线在该点处切线的斜率——它只反映“沿 $x$ 方向”的变化率，$f_y$ 则负责“沿 $y$ 方向”。两个方向的变化率叠加不够？这正是全微分要解决的问题。
+	
+	对偏导数再求偏导，得到四个\textbf{二阶偏导数} $f_{xx}, f_{xy}, f_{yx}, f_{yy}$。一个常用结论是：当 $f_{xy}$ 与 $f_{yx}$ 都连续时，它们相等（求导次序可以交换）：
+	\[
+		f_{xy} = f_{yx}.
+	\]
+	例如 $z = x^3y - x^2y^2$：$z_{xy} = 3x^2 - 4xy = z_{yx}$。
+	
+	\subsection*{6.6.3 全微分与切平面}
+	\label{sec:6.6.3}
+	\addcontentsline{toc}{subsection}{6.6.3 全微分与切平面}
+	
+	\secref{6.4}的核心思想是“函数在局部近似是线性的”。对二元函数，这个线性近似就是\textbf{全微分}。
+	
+	\begin{definition}[全微分与可微]
+		设 $z = f(x,y)$ 在 $(x_0,y_0)$ 附近有定义。若
+		\[
+			\Delta z = f(x_0+\Delta x, y_0+\Delta y) - f(x_0,y_0)
+		\]
+		可以写成
+		\[
+			\Delta z = A\,\Delta x + B\,\Delta y + o(\rho), \qquad \rho = \sqrt{(\Delta x)^2 + (\Delta y)^2},
+		\]
+		则称 $f$ 在 $(x_0,y_0)$ 处\textbf{可微}，线性部分 $A\Delta x + B\Delta y$ 称为\textbf{全微分}，记作 $\mathrm{d}z$。
+	\end{definition}
+	
+	\begin{theorem}[可微的条件与形式]
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 若 $f$ 可微，则 $A = f_x(x_0,y_0)$，$B = f_y(x_0,y_0)$，于是
+			\[
+				\mathrm{d}z = f_x\,\mathrm{d}x + f_y\,\mathrm{d}y;
+			\]
+			\item （充分条件）若 $f_x, f_y$ 在 $(x_0,y_0)$ 附近存在且连续，则 $f$ 可微。
+		\end{enumerate}
+	\end{theorem}
+	
+	与一元情形一样，“可微”的几何意义是：曲面在局部可以被一张平面“贴着代替”。这张平面就是\textbf{切平面}，其方程为
+	\[
+		z - z_0 = f_x(x_0,y_0)\,(x - x_0) + f_y(x_0,y_0)\,(y - y_0).
+	\]
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[view={125}{28}, width=8.6cm, height=6cm,
+				axis lines=center, ticks=none,
+				xlabel={$x$}, ylabel={$y$}, zlabel={$z$}]
+				\addplot3[surf, domain=-1.3:1.3, samples=16, opacity=0.6,
+					faceted color=blue!50, draw=blue!50] {0.45*(x^2+y^2)};
+				\addplot3[surf, domain=0:1.6, samples=2, opacity=0.45,
+					draw=orange, color=orange] {0.72*x + 0.72*y - 0.576};
+				\addplot3[only marks, mark=*, mark size=1.6pt, color=red]
+					coordinates {(0.8,0.8,0.576)};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{全微分的几何意义：曲面 $z = f(x,y)$ 在一点附近可以用它的\textbf{切平面}代替（图中曲面为 $z = 0.45(x^2+y^2)$，橙色平面为它在点 $(0.8,0.8)$ 处的切平面）——这是 \secref{6.4}“局部线性化”在二维的升级。}
+		\label{fig:tangent-plane}
+	\end{figure}
+	
+	\begin{smallexample}
+		求 $z = x^2y$ 在点 $(1,2)$ 处的全微分与切平面方程。
+		
+		\textbf{解：} $z_x = 2xy$、$z_y = x^2$，在 $(1,2)$ 处 $z_x = 4$、$z_y = 1$、$z_0 = 2$。所以
+		\[
+			\mathrm{d}z = 4\,\mathrm{d}x + \mathrm{d}y,
+		\]
+		切平面方程为 $z - 2 = 4(x-1) + (y-2)$，即 $z = 4x + y - 4$。
+	\end{smallexample}
+	
+	\subsection*{6.6.4 复合函数与隐函数的求导}
+	\label{sec:6.6.4}
+	\addcontentsline{toc}{subsection}{6.6.4 复合函数与隐函数的求导}
+	
+	多元的链式法则可以概括为一句口诀：“\textbf{沿每一条路径相乘，再把所有路径相加}”。以 $z = f(u,v)$，而 $u = u(x,y)$、$v = v(x,y)$ 为例：
+	\[
+		\frac{\partial z}{\partial x} = \frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}
+		+ \frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}.
+	\]
+	
+	\begin{smallexample}
+		设 $z = u^2 + v^2$，$u = x+y$，$v = x-y$，求 $\dfrac{\partial z}{\partial x}$。
+		
+		\textbf{解：} 用链式法则：
+		\[
+			\frac{\partial z}{\partial x} = 2u \cdot 1 + 2v \cdot 1 = 2(x+y) + 2(x-y) = 4x,
+		\]
+		与先代入 $z = 2x^2+2y^2$ 再求导的结果一致。
+	\end{smallexample}
+	
+	隐函数的求导公式也顺理成章。设 $F(x,y,z) = 0$ 确定 $z = z(x,y)$，两边对 $x$ 求偏导（用到链式法则，把 $z$ 视为 $x$ 的函数）：
+	\[
+		F_x + F_z \cdot \frac{\partial z}{\partial x} = 0
+		\quad \Longrightarrow \quad
+		\frac{\partial z}{\partial x} = -\frac{F_x}{F_z} \quad (F_z \neq 0).
+	\]
+	
+	\begin{smallexample}
+		设 $x^2 + y^2 + z^2 = 1$，求 $\dfrac{\partial z}{\partial x}$。
+		
+		\textbf{解：} 令 $F = x^2+y^2+z^2-1$：$F_x = 2x$，$F_z = 2z$，所以
+		\[
+			\frac{\partial z}{\partial x} = -\frac{2x}{2z} = -\frac{x}{z},
+		\]
+		与 \secref{6.3.6}一元隐函数（单位圆）的结果同型——球面的偏导数不过是圆的结果“升级一维”。
+	\end{smallexample}
+	
+	\subsection*{6.6.5 方向导数与梯度}
+	\label{sec:6.6.5}
+	\addcontentsline{toc}{subsection}{6.6.5 方向导数与梯度}
+	
+	偏导数只测量两个特殊方向。若想沿任意方向 $\vec{l}$（单位向量）测量变化率，就需要方向导数。
+	
+	\begin{definition}[方向导数与梯度]
+		设 $f(x,y)$ 可微，$\vec{l} = (\cos\alpha, \cos\beta)$ 是单位向量，则 $f$ 沿 $\vec{l}$ 的\textbf{方向导数}为
+		\[
+			\frac{\partial f}{\partial \vec{l}} = f_x\cos\alpha + f_y\cos\beta.
+		\]
+		向量 $\nabla f = (f_x, f_y)$ 称为 $f$ 的\textbf{梯度}。
+	\end{definition}
+	
+	把方向导数写成内积形式 $\dfrac{\partial f}{\partial \vec{l}} = \nabla f \cdot \vec{l}$，立刻读出两条重要结论：
+	
+	\begin{itemize}
+		\item 当 $\vec{l}$ 与 $\nabla f$ \textbf{同向}时方向导数最大，最大值为 $|\nabla f|$——\textbf{梯度方向是函数增长最快的方向}；
+		\item 当 $\vec{l}$ 与 $\nabla f$ \textbf{垂直}时方向导数为零——沿等值线 $f = C$ 走，函数值不变，所以\textbf{梯度处处垂直于等值线}。
+	\end{itemize}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9,>=Stealth]
+			\draw[gray!40,->] (-2.9,0) -- (2.9,0) node[below] {$x$};
+			\draw[gray!40,->] (0,-2.9) -- (0,2.9) node[left] {$y$};
+			\foreach \r in {1,1.8} { \draw[gray!45] (0,0) circle (\r); }
+			\node[gray,font=\small] at (0.66,0.66) {$f=C$};
+			\draw[->,thick,red] (1,0) -- (1.75,0);
+			\draw[->,thick,red] (0,1) -- (0,1.75);
+			\draw[->,thick,red] (-1.27,-1.27) -- (-2.2,-2.2);
+			\node[red,right,font=\small] at (1.78,0.06) {$\nabla f$};
+			\coordinate (P) at (-1.8,0);
+			\draw[->,very thick,blue] (P) -- (-0.15,-1.55) node[midway,above left,font=\small] {$\vec{l}$};
+			\fill (P) circle (0.06) node[above left,font=\small] {$P$};
+			\node[font=\small] at (0,-2.45) {梯度 $\perp$ 等值线};
+		\end{tikzpicture}
+		\caption{梯度与等值线：红色箭头是各点的梯度 $\nabla f$（垂直于等值线、指向函数增大的方向）；蓝色箭头是某一任意方向 $\vec{l}$——方向导数就是梯度在 $\vec{l}$ 上的投影。}
+		\label{fig:gradient}
+	\end{figure}
+	
+	\begin{smallexample}
+		设 $f(x,y) = x^2+y^2$，求它在点 $(1,1)$ 处的梯度、最大方向导数及沿方向 $(1,0)$ 的方向导数。
+		
+		\textbf{解：} $\nabla f = (2x, 2y)$，在 $(1,1)$ 处 $\nabla f = (2,2)$，最大方向导数为 $|\nabla f| = 2\sqrt{2}$；沿 $(1,0)$ 的方向导数为 $\nabla f \cdot (1,0) = 2$。
+	\end{smallexample}
+	
+	\subsection*{6.6.6 多元函数的极值}
+	\label{sec:6.6.6}
+	\addcontentsline{toc}{subsection}{6.6.6 多元函数的极值}
+	
+	\begin{definition}[多元极值]
+		若 $f(x,y)$ 在 $(x_0,y_0)$ 的某邻域内满足 $f(x,y) \leq f(x_0,y_0)$（或 $\geq$），则称 $f$ 在该点取\textbf{极大值}（或\textbf{极小值}）。
+	\end{definition}
+	
+	与一元情形类似：可微的极值点必是\textbf{驻点}，即
+	\[
+		\nabla f = \vec{0}, \qquad \text{即} \qquad f_x = 0 \text{ 且 } f_y = 0.
+	\]
+	但驻点未必是极值点——还可能是“鞍点”。判定需要用二阶偏导数。
+	
+	\begin{theorem}[极值的判别法]
+		设 $f$ 在驻点 $(x_0,y_0)$ 的某邻域内二阶偏导连续，记
+		\[
+			A = f_{xx}(x_0,y_0), \quad B = f_{xy}(x_0,y_0), \quad C = f_{yy}(x_0,y_0).
+		\]
+		则：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item 若 $AC - B^2 > 0$，则该点是极值点：$A < 0$ 时取极大值，$A > 0$ 时取极小值；
+			\item 若 $AC - B^2 < 0$，则不是极值点（鞍点）；
+			\item 若 $AC - B^2 = 0$，无法判定。
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[view={120}{30}, width=6.8cm, height=5cm,
+				axis lines=center, ticks=none,
+				xlabel={$x$}, ylabel={$y$},
+				title={$z = x^2+y^2$（极小）}]
+				\addplot3[surf, domain=-1:1, samples=13, opacity=0.6,
+					faceted color=blue!50, draw=blue!50] {x^2+y^2};
+			\end{axis}
+		\end{tikzpicture}
+		\hspace{0.35cm}
+		\begin{tikzpicture}
+			\begin{axis}[view={120}{30}, width=6.8cm, height=5cm,
+				axis lines=center, ticks=none,
+				xlabel={$x$}, ylabel={$y$},
+				title={$z = x^2-y^2$（鞍点）}]
+				\addplot3[surf, domain=-1:1, samples=13, opacity=0.6,
+					faceted color=red!50, draw=red!50] {x^2-y^2};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{驻点的两种命运：左图 $z=x^2+y^2$ 在原点取极小值（开口向上的“碗”）；右图 $z=x^2-y^2$（马鞍面）的原点是鞍点——一个方向上是极小、另一个方向上是极大，不是极值点。}
+		\label{fig:saddle}
+	\end{figure}
+	
+	\begin{smallexample}
+		求 $f(x,y) = x^3 + y^3 - 3xy$ 的极值。
+		
+		\textbf{解：} 解方程组
+		\[
+			f_x = 3x^2 - 3y = 0, \qquad f_y = 3y^2 - 3x = 0,
+		\]
+		得驻点 $(0,0)$ 与 $(1,1)$。计算二阶偏导：$A = f_{xx} = 6x$，$B = f_{xy} = -3$，$C = f_{yy} = 6y$。
+		
+		在 $(0,0)$：$AC - B^2 = 0 - 9 < 0$，鞍点；
+		
+		在 $(1,1)$：$AC - B^2 = 36 - 9 > 0$ 且 $A = 6 > 0$，极小值 $f(1,1) = -1$。
+	\end{smallexample}
+	
+	\begin{remark}
+		有界闭区域上的连续函数必有最大值与最小值，求法与一元情形类似：比较所有驻点的函数值与边界上的最值（边界通常化为一元问题处理）。
+	\end{remark}
+	
+	\subsection*{6.6.7 条件极值与拉格朗日乘数法}
+	\label{sec:6.6.7}
+	\addcontentsline{toc}{subsection}{6.6.7 条件极值与拉格朗日乘数法}
+	
+	很多实际问题的变量之间还有约束。例如“在周长为定值的矩形中找面积最大者”，就是在约束 $2x+2y = C$ 下求 $S = xy$ 的最大值。这类问题叫\textbf{条件极值}，有一个优雅的通用方法。
+	
+	\begin{theorem}[拉格朗日乘数法]
+		在约束 $g(x,y) = 0$ 下求 $f(x,y)$ 的极值：构造拉格朗日函数
+		\[
+			L(x,y,\lambda) = f(x,y) - \lambda\, g(x,y),
+		\]
+		则条件极值点必满足
+		\[
+			\frac{\partial L}{\partial x} = 0, \qquad
+			\frac{\partial L}{\partial y} = 0, \qquad
+			g(x,y) = 0,
+		\]
+		即 $\nabla f = \lambda \nabla g$ 且 $g = 0$。（$\lambda$ 称为拉格朗日乘数。）
+	\end{theorem}
+	
+	几何直觉：约束曲线 $g=0$ 上的极值点处，目标函数的等值线必须与约束曲线相切——两条曲线相切意味着法向量平行，即 $\nabla f \parallel \nabla g$。
+	
+	\begin{smallexample}
+		求 $f(x,y) = xy$ 在约束 $x^2 + y^2 = 1$ 下的最大值与最小值。
+		
+		\textbf{解：} 令 $g = x^2+y^2-1$，由 $\nabla f = \lambda \nabla g$：
+		\[
+			\begin{cases}
+				y = 2\lambda x, \\
+				x = 2\lambda y, \\
+				x^2 + y^2 = 1.
+			\end{cases}
+		\]
+		两式相乘约去 $xy$（若 $xy=0$ 则 $f=0$，不是最值点），得 $1 = 4\lambda^2$，即 $\lambda = \pm\frac{1}{2}$，从而 $y = \pm x$。结合约束得四个点 $\left(\pm\frac{\sqrt{2}}{2}, \pm\frac{\sqrt{2}}{2}\right)$（符号同号或异号）。同号时 $f = \frac{1}{2}$（最大），异号时 $f = -\frac{1}{2}$（最小）——恰是 \secref{3.10}圆内接矩形的面积峰值问题。
+	\end{smallexample}
+	
+	\subsection*{6.6.8 最小二乘初步：多元微分的实战}
+	\label{sec:6.6.8}
+	\addcontentsline{toc}{subsection}{6.6.8 最小二乘初步：多元微分的实战}
+	
+	\secref{2.6}曾用“看图像、算比值”的方法识别经验函数。现在有了多元微分，可以回答一个更精确的问题：\textbf{给定一批数据点，如何求“最佳拟合直线”？}
+	
+	设数据为 $(x_1,y_1),\dots,(x_n,y_n)$，要拟合直线 $\hat{y} = ax + b$，使“误差平方和”
+	\[
+		S(a,b) = \sum_{i=1}^{n} (y_i - a x_i - b)^2
+	\]
+	最小。这是关于 $a, b$ 的二元函数——极值的必要条件 $\dfrac{\partial S}{\partial a} = \dfrac{\partial S}{\partial b} = 0$ 给出：
+	\[
+		\begin{cases}
+			\displaystyle\sum_{i=1}^{n} (y_i - a x_i - b) = 0, \\[8pt]
+			\displaystyle\sum_{i=1}^{n} x_i(y_i - a x_i - b) = 0.
+		\end{cases}
+	\]
+	这组方程称为\textbf{正规方程}，解出 $a,b$ 即得最小二乘直线。
+	
+	\begin{smallexample}
+		已知数据 $(1,2)$、$(2,3)$、$(3,5)$、$(4,6)$，求最小二乘直线。
+		
+		\textbf{解：} 计算 $\sum x_i = 10$，$\sum y_i = 16$，$\sum x_i y_i = 47$，$\sum x_i^2 = 30$，$n = 4$。正规方程化为
+		\[
+			\begin{cases}
+				16 = 10a + 4b, \\
+				47 = 30a + 10b.
+			\end{cases}
+		\]
+		由第一式 $b = 4 - 2.5a$，代入第二式得 $a = 1.4$，进而 $b = 0.5$。所以拟合直线为
+		\[
+			\hat{y} = 1.4x + 0.5.
+		\]
+	\end{smallexample}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=8.6cm, height=5.4cm,
+				xlabel={$x$}, ylabel={$y$},
+				xmin=0, xmax=5.2, ymin=0, ymax=7.5,
+				grid=major,
+				legend pos=south east, legend style={font=\small}]
+				\addplot[only marks, mark=*, blue, mark size=2.2pt]
+					coordinates {(1,2) (2,3) (3,5) (4,6)};
+				\addplot[red,thick,domain=0.5:4.5] {1.4*x + 0.5};
+				\legend{数据点, $\hat{y} = 1.4x + 0.5$}
+			\end{axis}
+		\end{tikzpicture}
+		\caption{最小二乘拟合：直线 $\hat{y} = 1.4x+0.5$ 使四个数据点的误差平方和最小——它是数据点“重心”附近的最优折中。}
+		\label{fig:least-squares}
+	\end{figure}
+	
+\subsection*{6.6.9 梯度下降：沿着最陡的方向下山}
+\label{sec:6.6.9}
+\addcontentsline{toc}{subsection}{6.6.9 梯度下降：沿着最陡的方向下山}
+
+梯度指最陡上坡（\secref{6.6}），牛顿法迭代求根（\secref{6.5.8}）。把两者合体，就得到现代计算中最重要的迭代——\textbf{梯度下降}：
+\[
+	x_{k+1}=x_k-\eta\,\nabla f(x_k),
+\]
+每一步都朝着“最速下降”方向挪一小步，$\eta>0$ 是步长（学习率）。
+
+\begin{smallexample}
+	用梯度下降求 $f(x)=x^2$ 的最小值（真解 $x=0$）。取 $x_0=1$、$\eta=0.3$：
+	\[
+	    x_1=1-0.3\times2=0.4,\quad
+	    x_2=0.4-0.3\times0.8=0.16,\quad
+	    x_3=0.064,\ \dots
+	\]
+	每步误差都乘上 $|1-2\eta|=0.4$——像几何级数一样收敛。而若 $\eta=1.1$，误差反而被放大：步长太大，会在谷底“来回蹦跳”。
+\end{smallexample}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.15]
+	    \draw[gray!40,->] (-1.4,0) -- (1.6,0) node[right,font=\small] {$x$};
+	    \draw[gray!40,->] (0,-0.2) -- (0,1.9) node[above,font=\small] {$f$};
+	    \draw[blue!70!black,thick,domain=-1.35:1.35,samples=60] plot (\x,{\x*\x});
+	    \draw[gray,dashed] (1,1) -- (0.4,0.16) -- (0.16,0.0256);
+	    \fill[red!70!black] (1,1) circle (0.05) node[right,font=\small] {$x_0$};
+	    \fill[red!70!black] (0.4,0.16) circle (0.045) node[right,font=\small] {$x_1$};
+	    \fill[red!70!black] (0.16,0.0256) circle (0.04) node[right,font=\small] {$x_2$};
+	    \fill[red!70!black] (0,0) circle (0.045) node[below right,font=\small] {$0$};
+	    \node[font=\small] at (0.85,1.35) {一步比一步更陡地下落};
+	\end{tikzpicture}
+	\caption{梯度下降的实况：从 $x_0$ 出发，每一步都沿“最陡下方”降落——学习率决定步幅：太小慢如蜗牛，太大原地打转。}
+	\label{fig:gradient-descent}
+\end{figure}
+
+\begin{remark}
+	收敛的快慢由“谷底的形状”决定。对二次型 $f(x)=\frac12 x^{\mathrm{T}}Ax$ 可以精确证明：步长满足 $0<\eta<2/\lambda_{\max}(A)$ 时迭代收敛，而速度被\textbf{条件数} $\kappa=\lambda_{\max}/\lambda_{\min}$ 控制——$\kappa$ 越大（等高线椭圆越扁），锯齿越剧烈。
+\end{remark}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!30] (0,0) ellipse (2.4 and 0.9);
+	    \draw[gray!40] (0,0) ellipse (1.7 and 0.62);
+	    \draw[gray!50] (0,0) ellipse (1.0 and 0.36);
+	    \fill[blue!70!black] (0,0) circle (0.05);
+	    \draw[red!70!black,thick] (2.2,0.55) -- (0.6,-0.5) -- (1.5,0.35) -- (-0.2,-0.3) -- (0.7,0.2) -- (0,0);
+	    \fill[red!70!black] (2.2,0.55) circle (0.05);
+	    \node[font=\small] at (0.3,1.25) {扁椭圆上的“锯齿”下降};
+	\end{tikzpicture}
+	\caption{条件数与收敛：等高线越扁（$\kappa$ 越大），梯度下降越像在狭谷里“左右横跳”。数据预处理中的变量归一化，正是在把椭圆“摆圆”。}
+	\label{fig:zigzag}
+\end{figure}
+
+\begin{remark}
+	实战中的三大改良：\textbf{随机梯度下降}（SGD）每次只用一小批数据估计梯度，便宜且自带噪声（噪声反而有助于逃离坏点）；\textbf{动量法}给下降装上“惯性”；\textbf{自适应步长}（AdaGrad、Adam）为每个变量单独调整学习率。骨架仍然只有一行：$x_{k+1}=x_k-\eta\,\nabla f(x_k)$。
+\end{remark}
+
+\begin{remark}
+	真实世界的 $f$ 可以有几十亿个变量（神经网络的损失函数），梯度靠“反向传播”高效算出——但骨架与本节的两行公式完全一致。牛顿法用曲率（二阶信息）换来了“快”，梯度下降用“只看斜率”换来了“便宜”——这就是它在机器学习里统治级地位的原因。
+\end{remark}
+
+	\begin{remark}
+		把平方误差最小化，是统计与机器学习中最常见的目标函数；“对参数求偏导、令梯度为零”也正是训练模型的核心步骤之一。至此，从 \secref{2.6}的经验拟合到 \secref{6.6}的最小二乘，从 3.9 的向量到 3.15 的曲率，本书埋设的多条线索在此汇合。多元微分的完整理论（含二次近似与多元泰勒公式）将在后续学习中继续展开——而它与线性代数的会师，正是 4.5--\secref{4.8}留待补上的内容。
+	\end{remark}
+	
+	% =================== 第七章 ===================

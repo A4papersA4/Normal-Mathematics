@@ -1,0 +1,752 @@
+	\chapter{代数与离散数学：结构的语言}
+	\label{chap:5}
+	
+	\begin{center}
+		\itshape\large
+		前四章一路都在“使用”结构：数有运算、几何有变换、向量空间建立在公理之上。本章把“结构”本身作为研究对象：逻辑是推理的语法，集合是数学的通用语言，而群、环、域把“运算”抽象成公理——你将看到，整数的加法、时钟的转动、正方形的对称、矩阵的乘法，可以是同一种东西的不同化身。最后，布尔代数把逻辑变成电路，为计算机时代铺下第一块数学地基。
+	\end{center}
+	
+	%==================== 5.1 ====================
+	\section{逻辑：推理的语法}
+	\label{sec:5.1}
+	
+	\begin{chapterelevator}
+		时钟上的“3 点再过 4 小时是 7 点”，与普通的 $3 + 4 = 7$，为什么会服从同一套运算规律？
+	\end{chapterelevator}
+	
+	\subsection*{5.1.1 命题与联结词}
+	\label{sec:5.1.1}
+	\addcontentsline{toc}{subsection}{5.1.1 命题与联结词}
+	
+	数学的第一步是把话说清楚；逻辑提供了“把话说清楚”的语法。
+	
+	\begin{definition}[命题]
+		能判断真假的陈述句称为\textbf{命题}；真记作 $T$（或 $1$），假记作 $F$（或 $0$）。
+	\end{definition}
+	
+	例如“$3 > 2$”“$\sqrt{2}$ 是无理数”是命题；“请关窗”“$x > 3$”不是命题（后者要看 $x$ 取什么值）。由简单命题可以组装出复合命题，工具是五个联结词：
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{clcl}
+			\hline
+			联结词 & 名称 & 读法 & 真值规则 \\
+			\hline
+			$\neg p$ & 否定 & “非 $p$” & $p$ 真则假，$p$ 假则真 \\
+			$p \wedge q$ & 合取 & “$p$ 且 $q$” & 两者都真才为真 \\
+			$p \vee q$ & 析取 & “$p$ 或 $q$” & 至少一个真即为真 \\
+			$p \to q$ & 蕴含 & “若 $p$ 则 $q$” & 只有 $p$ 真 $q$ 假时为假 \\
+			$p \leftrightarrow q$ & 等价 & “$p$ 当且仅当 $q$” & 同真同假时为真 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	五个联结词中，\textbf{蕴含}最需要适应。把 $p \to q$ 读成一句“承诺”：只要 $p$ 成立，我保证 $q$ 成立。只有“$p$ 成立而 $q$ 不成立”才算是违背承诺；当 $p$ 本来就不成立时，承诺无从被违背，命题为真。于是“若 $2+2=5$，则月球是奶酪做的”在逻辑上竟然是真命题——这不是逻辑的荒谬，而是“不违背承诺”的严格化。
+	
+	\begin{smallexample}
+		写出 $p \to q$ 的真值表，并验证它与 $\neg p \vee q$ 的真值完全相同。
+		
+		\textbf{解：}
+		\begin{center}
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{cc|cc}
+				$p$ & $q$ & $p \to q$ & $\neg p \vee q$ \\
+				\hline
+				T & T & T & T \\
+				T & F & F & F \\
+				F & T & T & T \\
+				F & F & T & T
+			\end{tabular}
+		\end{center}
+		两列完全相同——这说明 $p \to q$ 与 $\neg p \vee q$ 是同一个逻辑关系，记作
+		\[
+			p \to q \;\equiv\; \neg p \vee q.
+		\]
+	\end{smallexample}
+	
+	\subsection*{5.1.2 逻辑等价与推理规则}
+	\label{sec:5.1.2}
+	\addcontentsline{toc}{subsection}{5.1.2 逻辑等价与推理规则}
+	
+	\begin{definition}[逻辑等价]
+		若两个命题公式在一切可能的真值指派下真值都相同，则称它们\textbf{逻辑等价}，记作 $\equiv$。
+	\end{definition}
+	
+	最常用的等价式如下（它们将与本小节的结论一起，在 \secref{5.2}与集合运算逐条对应）：
+	
+	\begin{itemize}
+		\item \textbf{德摩根律}：$\neg(p \wedge q) \equiv \neg p \vee \neg q$，\qquad $\neg(p \vee q) \equiv \neg p \wedge \neg q$；
+		\item \textbf{双重否定}：$\neg(\neg p) \equiv p$；
+		\item \textbf{蕴含等值式}：$p \to q \equiv \neg p \vee q$；
+		\item \textbf{逆否等价}：$p \to q \equiv \neg q \to \neg p$；
+		\item \textbf{分配律}：$p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)$。
+	\end{itemize}
+	
+	这些等价式不是文字游戏，而是数学证明的合法性来源。\secref{3.11}用过的三种证明方法，在逻辑里各有其对应：
+	
+	\begin{itemize}
+		\item \textbf{直接证明}：要证 $p \to q$，从 $p$ 出发推出 $q$；
+		\item \textbf{逆否证明}：由逆否等价，改证 $\neg q \to \neg p$；
+		\item \textbf{反证法}：假设 $p$ 真且 $q$ 假，推出矛盾——因为 $p \to q$ 只在“$p$ 真 $q$ 假”时为假，推翻这个唯一情形即完成证明。
+	\end{itemize}
+	
+	\begin{theorem}[常用推理规则]
+		下列推理形式恒成立（横线以上为前提，以下为结论）：
+		\[
+			\frac{p, \quad p \to q}{q} \ (\text{假言推理}), \qquad
+			\frac{p \to q, \quad \neg q}{\neg p} \ (\text{拒取式}), \qquad
+		\]
+		\[
+			\frac{p \vee q, \quad \neg p}{q} \ (\text{析取三段论}).
+		\]
+	\end{theorem}
+	
+	数学证明的每一步“因为……所以……”，本质都是在应用这些规则。把推理写成“符号变形”，正是逻辑学对数理科学的第一个贡献。
+	
+	\subsection*{5.1.3 量词：从“每个”到“存在”}
+	\label{sec:5.1.3}
+	\addcontentsline{toc}{subsection}{5.1.3 量词：从“每个”到“存在”}
+	
+	数学命题离不开“所有”“存在”这两个词。
+	
+	\begin{definition}[全称量词与存在量词]
+		“对一切 $x$，$P(x)$ 成立”记作 $\forall x,\ P(x)$（\textbf{全称量词}）；
+		“存在 $x$，使 $P(x)$ 成立”记作 $\exists x,\ P(x)$（\textbf{存在量词}）。
+	\end{definition}
+	
+	例如 $\forall x \in \mathbb{R},\ x^2 \geq 0$ 是真命题；$\exists n \in \mathbb{N},\ n$ 是偶数也是真命题。数学中最常见的技术操作之一，是\textbf{否定含量词的命题}：
+	\[
+		\neg\bigl(\forall x,\ P(x)\bigr) \equiv \exists x,\ \neg P(x),
+		\qquad
+		\neg\bigl(\exists x,\ P(x)\bigr) \equiv \forall x,\ \neg P(x).
+	\]
+	记诵口诀：“不是对所有 $x$ 成立”就是“存在一个 $x$ 不成立”；反之亦然。
+	
+	\begin{smallexample}
+		写出命题“所有素数都是奇数”的否定，并判断真假。
+		
+		\textbf{解：} 否定是“存在素数是偶数”。$2$ 是偶数素数，所以否定命题为真，原命题为假。注意：否定“所有”的语气是“一个反例”——这就是“举反例”方法在逻辑中的地位。
+	\end{smallexample}
+	
+	量词的\textbf{顺序}至关重要，比较：
+	\[
+		\forall x\, \exists y,\ y = 2x
+		\qquad \text{与} \qquad
+		\exists y\, \forall x,\ y = 2x.
+	\]
+	前者意为“每个 $x$ 都配得上一个 $y$”（$y$ 可以随 $x$ 而变，在实数中为真）；后者意为“存在一个万能的 $y$ 对所有 $x$ 都成立”（显然为假）。微积分的 $\varepsilon$-$\delta$ 定义（\secref{6.1}）正是一串嵌套量词——顺序错位，意思全变。
+	
+	%==================== 5.2 ====================
+	\section{集合论：数学的通用语言}
+	\label{sec:5.2}
+	
+	如果逻辑是语法，集合就是词汇表：现代数学的一切对象——数、函数、空间、结构——都可以用集合来定义。
+	
+	\subsection*{5.2.1 集合与集合运算}
+	\label{sec:5.2.1}
+	\addcontentsline{toc}{subsection}{5.2.1 集合与集合运算}
+	
+	\begin{definition}[集合]
+		\textbf{集合}是一些确定对象的总体，其中的对象称为\textbf{元素}。“$a$ 是集合 $A$ 的元素”记作 $a \in A$。不含任何元素的集合称为\textbf{空集}，记作 $\varnothing$。
+	\end{definition}
+	
+	集合有两种常用表示：\textbf{列举法} $A = \{1,2,3\}$ 与\textbf{描述法} $A = \{x \mid x^2 = 1\}$。\chapref{1}的数集 $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}$ 是全书最重要的五个集合，它们层层包含：
+	\[
+		\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}.
+	\]
+	
+	\begin{definition}[集合的运算]
+		设 $A, B$ 为集合：
+		\[
+			A \cup B = \{x \mid x \in A \text{ 或 } x \in B\} \ \ (\text{并集}),
+		\]
+		\[
+			A \cap B = \{x \mid x \in A \text{ 且 } x \in B\} \ \ (\text{交集}),
+		\]
+		\[
+			A \setminus B = \{x \mid x \in A \text{ 且 } x \notin B\} \ \ (\text{差集}).
+		\]
+		在全集 $U$ 下，$\complement_U A = \{x \in U \mid x \notin A\}$ 称为 $A$ 的\textbf{补集}。
+	\end{definition}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85]
+			% A∪B
+			\begin{scope}
+				\begin{scope}
+					\clip (-0.5,0) circle (0.9);
+					\fill[blue!20] (-0.5,0) circle (0.9);
+				\end{scope}
+				\begin{scope}
+					\clip (0.5,0) circle (0.9);
+					\fill[blue!20] (0.5,0) circle (0.9);
+				\end{scope}
+				\draw (-0.5,0) circle (0.9);
+				\draw (0.5,0) circle (0.9);
+				\node at (-0.95,0) {$A$};
+				\node at (0.95,0) {$B$};
+				\node at (0,-1.4) {并集 $A \cup B$};
+			\end{scope}
+			% A∩B
+			\begin{scope}[xshift=3.4cm]
+				\begin{scope}
+					\clip (-0.5,0) circle (0.9);
+					\fill[red!25] (0.5,0) circle (0.9);
+				\end{scope}
+				\draw (-0.5,0) circle (0.9);
+				\draw (0.5,0) circle (0.9);
+				\node at (-0.95,0) {$A$};
+				\node at (0.95,0) {$B$};
+				\node at (0,-1.4) {交集 $A \cap B$};
+			\end{scope}
+			% A\B
+			\begin{scope}[xshift=6.8cm]
+				\begin{scope}
+					\clip (-0.5,0) circle (0.9);
+					\fill[green!25] (-0.5,0) circle (0.9);
+					\fill[white] (0.5,0) circle (0.9);
+				\end{scope}
+				\draw (-0.5,0) circle (0.9);
+				\draw (0.5,0) circle (0.9);
+				\node at (-0.95,0) {$A$};
+				\node at (0.95,0) {$B$};
+				\node at (0,-1.4) {差集 $A \setminus B$};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{集合运算的 Venn 图：并集（左）、交集（中）、差集（右）。}
+		\label{fig:venn}
+	\end{figure}
+	
+	集合运算的规律与 \secref{5.1}的逻辑等价式\textbf{一一对应}——并、交、补恰好是析取、合取、否定的“集合版”：
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{c|c}
+			逻辑 & 集合 \\
+			\hline
+			$\neg(p \wedge q) \equiv \neg p \vee \neg q$ & $\complement(A \cap B) = \complement A \cup \complement B$ \\
+			$\neg(p \vee q) \equiv \neg p \wedge \neg q$ & $\complement(A \cup B) = \complement A \cap \complement B$ \\
+			$p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)$ & $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$
+		\end{tabular}
+	\end{center}
+	
+	这不是巧合：把“$x \in A$”看作命题、把集合运算换成逻辑联结词，两套规律逐字翻译。这本“翻译字典”就是 \secref{5.4}布尔代数的雏形。
+	
+	\subsection*{5.2.2 关系与映射再认识}
+	\label{sec:5.2.2}
+	\addcontentsline{toc}{subsection}{5.2.2 关系与映射再认识}
+	
+	\begin{definition}[笛卡尔积与关系]
+		$A \times B = \{(a,b) \mid a \in A,\ b \in B\}$ 称为 $A$ 与 $B$ 的\textbf{笛卡尔积}；它的任何子集 $R \subseteq A \times B$ 称为从 $A$ 到 $B$ 的\textbf{二元关系}，$(a,b) \in R$ 常记作 $a\,R\,b$。
+	\end{definition}
+	
+	\begin{definition}[等价关系]
+		集合 $A$ 上的关系 $\sim$ 如果满足：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{自反性}：对一切 $a \in A$，$a \sim a$；
+			\item \textbf{对称性}：若 $a \sim b$，则 $b \sim a$；
+			\item \textbf{传递性}：若 $a \sim b$ 且 $b \sim c$，则 $a \sim c$，
+		\end{enumerate}
+		则称 $\sim$ 是 $A$ 上的\textbf{等价关系}。
+	\end{definition}
+	
+	最贴近生活的等价关系是“\textbf{模 $n$ 同余}”：整数 $a, b$ 被 $n$ 除的余数相同，记作 $a \equiv b \pmod n$。例如 $15 \equiv 3 \pmod{12}$——时钟上的 15 点就是 3 点。这正是本章章首问题的一半答案：\textbf{时钟算术就是模 12 同余下的运算}。等价关系把集合分割成互不相交的\textbf{等价类}（如模 12 下的 12 个“钟点”），而在等价类上定义运算，将引出 \secref{5.3}的代数结构。
+	
+	映射（函数）是一种特殊的关系：每个 $a \in A$ 恰好对应一个 $b \in B$。\secref{2.1}的单射、满射、双射在此获得集合论的语言；\secref{4.5}的线性映射则是“保持运算”的映射——把“保持”抽象出来，就是 \secref{5.3}的同态。
+	
+	\subsection*{5.2.3 基数：无穷也有大小}
+	\label{sec:5.2.3}
+	\addcontentsline{toc}{subsection}{5.2.3 基数：无穷也有大小}
+	
+	“集合的元素个数”称为基数。对有限集数一数即可；对无限集，需要换一个想法：\textbf{只要两个集合之间能建立一一对应，就认为它们“一样大”}——这正是“双射”的用武之地。
+	
+	\begin{definition}[可数集]
+		与自然数集 $\mathbb{N}$ 能建立一一对应的集合称为\textbf{可数集}（可列集）。
+	\end{definition}
+	
+	令人意外的是，许多“看起来更大”的集合都可数：
+	
+	\begin{itemize}
+		\item $\mathbb{Z}$ 可数：按 $0, 1, -1, 2, -2, \dots$ 排队即可一一数出；
+		\item $\mathbb{Q}$ 可数：把分数排成无穷方阵，沿对角线“蛇形”行走，就能不重不漏地数出全部有理数；
+		\item 两个可数集的并、笛卡尔积仍可数。
+	\end{itemize}
+	
+	那么，实数集 $\mathbb{R}$ 可数吗？1874 年，康托尔给出了改变数学史的答案：\textbf{不可数}。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.9]
+			\foreach \i in {0,...,3} {
+				\foreach \j in {0,...,3} {
+					\draw[gray!50] (\j,-1-\i) rectangle (\j+0.85,-0.15-\i);
+				}
+			}
+			\node[left,font=\small] at (-0.15,-0.55) {$s_1$};
+			\node[left,font=\small] at (-0.15,-1.55) {$s_2$};
+			\node[left,font=\small] at (-0.15,-2.55) {$s_3$};
+			\node[left,font=\small] at (-0.15,-3.55) {$s_4$};
+			\node at (0.42,-0.57) {$0$}; \node at (1.42,-0.57) {$1$}; \node at (2.42,-0.57) {$1$}; \node at (3.42,-0.57) {$0$};
+			\node at (0.42,-1.57) {$1$}; \node at (1.42,-1.57) {$0$}; \node at (2.42,-1.57) {$1$}; \node at (3.42,-1.57) {$1$};
+			\node at (0.42,-2.57) {$1$}; \node at (1.42,-2.57) {$1$}; \node at (2.42,-2.57) {$0$}; \node at (3.42,-2.57) {$1$};
+			\node at (0.42,-3.57) {$0$}; \node at (1.42,-3.57) {$1$}; \node at (2.42,-3.57) {$1$}; \node at (3.42,-3.57) {$1$};
+			\draw[red,very thick] (0.08,-0.23) -- (3.77,-3.92);
+			\node[font=\small] at (1.75,-4.55) {对角线数字逐个“取反”：$0,0,0,1 \to 1,1,1,0$};
+			\node[red,font=\small] at (1.75,-5.0) {构造出的新数 $0.1110\cdots$ 与列表中每一行都不同};
+		\end{tikzpicture}
+		\caption{康托尔的对角线论证：假设 $(0,1)$ 内的实数能排成一列 $s_1, s_2, s_3, \dots$，把第 $n$ 个数的第 $n$ 位小数“取反”，得到的新实数与列表中每一个都不同——矛盾。}
+		\label{fig:diagonal}
+	\end{figure}
+	
+	\begin{theorem}[康托尔]
+		$(0,1)$ 内的实数不可数，从而 $\mathbb{R}$ 也不可数；无理数集的基数严格大于有理数集。
+	\end{theorem}
+	
+	证明就是对角线论证：假设 $(0,1)$ 中的实数可以排成无穷列表（每个数写成无穷小数），构造一个新数，使其第 $n$ 位与列表第 $n$ 个数的第 $n$ 位不同（图~\ref{fig:diagonal}）。新数属于 $(0,1)$，却不在列表中的任何位置——矛盾。因此这样的列表不存在，$\mathbb{R}$ 不可数。
+	
+	\begin{remark}
+		对角线论证是数学史上最著名的思想实验之一，它说明\textbf{无穷并非只有一种}：$\mathbb{N}$ 的无穷与 $\mathbb{R}$ 的无穷有本质的大小之别（记作 $\aleph_0 < 2^{\aleph_0}$）。它还揭示：无理数“远多于”有理数——尽管两者都是无穷多。康托尔用这套思想为无穷建立了严格的算术，集合论从此成为全部分支数学的共同地基。
+	\end{remark}
+	
+	%==================== 5.3 ====================
+	\section{代数结构：运算的公理化}
+	\label{sec:5.3}
+	
+	\secref{4.4}把“向量”抽象成了公理；本节把“运算”抽象成公理。你将看到：整数的加法、时钟的转动、正方形的对称、矩阵的乘法，服从的是同一套规则。
+	
+	\subsection*{5.3.1 从公理到结构}
+	\label{sec:5.3.1}
+	\addcontentsline{toc}{subsection}{5.3.1 从公理到结构}
+	
+	回望 \secref{4.4.1}：向量空间不过是一个集合加上“听话的加法与数乘”。现在把“运算”本身提取出来。
+	
+	\begin{definition}[二元运算]
+		设 $S$ 是非空集合。映射 $S \times S \to S$（即对 $S$ 中任意两个元素 $a, b$，都对应 $S$ 中唯一确定的元素 $a * b$）称为 $S$ 上的\textbf{二元运算}——“对应结果仍在 $S$ 中”称为\textbf{封闭性}。
+	\end{definition}
+	
+	\begin{definition}[群]
+		设 $G$ 是非空集合，$*$ 是 $G$ 上的二元运算。若满足：
+		\begin{enumerate}[leftmargin=*,itemsep=2pt]
+			\item \textbf{结合律}：$(a * b) * c = a * (b * c)$ 对一切 $a,b,c \in G$ 成立；
+			\item \textbf{单位元}：存在 $e \in G$，使 $a * e = e * a = a$ 对一切 $a$ 成立；
+			\item \textbf{逆元}：对每个 $a \in G$，存在 $b \in G$ 使 $a * b = b * a = e$，
+		\end{enumerate}
+		则称 $(G, *)$ 为\textbf{群}。若再满足\textbf{交换律} $a * b = b * a$，则称为\textbf{交换群}（阿贝尔群）。
+	\end{definition}
+	
+	群是“一个集合 + 一种足够听话的运算”：可结合（括号可以随便加）、有单位元（相当于 1 或 0 的角色）、有逆元（可以做减法或除法）。数学史上一句著名的话：\textbf{群论就是研究“对称”的科学}——马上就能看到它的含义。
+	
+	\subsection*{5.3.2 群的例子：一场老友聚会}
+	\label{sec:5.3.2}
+	\addcontentsline{toc}{subsection}{5.3.2 群的例子：一场老友聚会}
+	
+	\begin{itemize}
+		\item $(\mathbb{Z}, +)$：整数加法群。单位元 $0$，$n$ 的逆元是 $-n$；它是交换群。$(\mathbb{Q}, +)$、$(\mathbb{R}, +)$ 同理。
+		\item $(\mathbb{Q}^*, \times)$：非零有理数乘法群。单位元 $1$，$q$ 的逆元是 $\frac{1}{q}$；交换群。对比：$(\mathbb{Z}, \times)$ \textbf{不是}群——$2$ 的逆元 $\frac{1}{2}$ 不在 $\mathbb{Z}$ 中（封闭性失败）。
+		\item \textbf{时钟群}：$\mathbb{Z}_{12} = \{0,1,\dots,11\}$ 配上“模 12 加法” $\oplus$，构成交换群——章首问题的答案之一：“3 点再过 4 小时是 7 点”就是 $3 \oplus 4 = 7$。一般地，$(\mathbb{Z}_n, \oplus)$ 都是交换群。
+		\item \textbf{正方形的对称群}：保持正方形不变的变换共有 $8$ 个——四个旋转（$0^\circ, 90^\circ, 180^\circ, 270^\circ$）与四个轴对称。它们对“变换的复合”构成一个群（复合满足群的三条公理）。这个群\textbf{不交换}：先转后翻 $\neq$ 先翻后转。\secref{3.1.6}的几何变换，原来是群的元素！
+		\item \textbf{矩阵群}：全体 $2$ 阶可逆实矩阵 $\mathrm{GL}_2(\mathbb{R})$ 对矩阵乘法构成群（\secref{4.2.7}的四条可逆性质恰好就是群的三条公理）；它也不交换（\secref{4.2.3}的反例）。
+	\end{itemize}
+	
+	五种完全不同的对象——整数、时钟、正方形、矩阵——服从同一种结构。这就是“抽象”的胜利：把一切无关细节剥离后，剩下的东西恰好一样。
+	
+	\subsection*{5.3.3 环、域与同态}
+	\label{sec:5.3.3}
+	\addcontentsline{toc}{subsection}{5.3.3 环、域与同态}
+	
+	一种运算说得清“加减”，两种运算才说得清“加减乘除”。
+	
+	\begin{definition}[环与域]
+		集合 $R$ 上有两种运算 $+$ 与 $\times$：若 $(R, +)$ 是交换群、$\times$ 满足结合律、且乘法对加法满足分配律（$a(b+c) = ab+ac$），则称 $(R, +, \times)$ 为\textbf{环}。若进一步“除零外全员可逆”（每个非零元素对 $\times$ 有逆元），则称为\textbf{域}。
+	\end{definition}
+	
+	例子：整数集 $\mathbb{Z}$ 是最经典的环（$2$ 没有整数倒数，所以不是域）；$\mathbb{Q}, \mathbb{R}, \mathbb{C}$ 都是域——这正是\chapref{1}数系扩张的“结构版说法”：不断扩张，是为了让更多的方程有解，直到补全所有逆元。模 $p$ 剩余类 $\mathbb{Z}_p$（$p$ 为素数）是有限域，它在密码学中大显身手。
+	
+	结构之间如何比较？靠“保持运算的映射”。
+	
+	\begin{definition}[同态与同构]
+		设 $(G, *)$ 与 $(H, \circ)$ 是两个群。映射 $\varphi: G \to H$ 若对一切 $a, b \in G$ 满足
+		\[
+			\varphi(a * b) = \varphi(a) \circ \varphi(b),
+		\]
+		则称 $\varphi$ 为\textbf{同态}；若同态还是双射，则称为\textbf{同构}。
+	\end{definition}
+	
+	第二章曾留下一句话：“群同态满足 $f(xy) = f(x)f(y)$”——它在这里正式兑现。同态的例子俯拾皆是：
+	
+	\begin{itemize}
+		\item 指数函数 $\exp: (\mathbb{R}, +) \to (\mathbb{R}^+, \times)$：$\exp(x+y) = \exp(x)\exp(y)$——\textbf{把加法变成乘法}；对数则是它的逆同态；
+		\item 行列式 $\det: (\mathrm{GL}_n(\mathbb{R}), \times) \to (\mathbb{R}^*, \times)$：$\det(AB) = \det A \cdot \det B$（\secref{4.3.7}的乘法定理）——一个“把矩阵群压缩成数”的同态；
+		\item 取余数映射 $\mathbb{Z} \to \mathbb{Z}_n$：把整数同态地映到时钟上。
+	\end{itemize}
+	
+	同构则更强：它意味着两个结构“完全一样，只是名字不同”。“在抽象的意义下研究对象的共同规律”正是现代数学的主旋律；克莱因的《埃尔朗根纲领》说得更彻底：\textbf{几何就是研究图形在变换群下不变的性质}——\chapref{3}的几何，在\chapref{5}获得了“结构”的定义。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.85,>=Stealth]
+			\draw[thick] (0,0) circle (1.6);
+			\foreach \k in {1,...,12} {
+				\node[font=\small] at ({90-30*\k}:1.95) {\k};
+				\draw ({90-30*\k+12}:1.6) -- ({90-30*\k-12}:1.6);
+			}
+			\fill (0,0) circle (0.05);
+			\draw[->,red,very thick] (0:1.15) arc (0:-120:1.15);
+			\fill[red] (0:1.15) circle (0.07);
+			\fill[red] (-120:1.15) circle (0.07);
+			\node[red,font=\small] at (1.15,0.35) {$3$};
+			\node[red,font=\small] at (-0.4,-1.5) {$+4$};
+			\node[font=\small] at (0,-2.6) {时钟算术：$3 \oplus 4 = 7$，即 $3+4 \equiv 7 \pmod{12}$};
+		\end{tikzpicture}
+		\caption{时钟上的加法：从“3 点”出发拨过 4 小时，到达“7 点”——模 12 的算术与普通加法服从同一套运算规律，因为我们把“整数”按余数分成了 12 个等价类。}
+		\label{fig:clock}
+	\end{figure}
+	
+	%==================== 5.4 ====================
+	\section{布尔代数：从逻辑到电路}
+	\label{sec:5.4}
+	
+	本章的前两节各自留下一张“运算规律表”：逻辑的表（5.1）与集合的表（5.2）。两张表竟然逐条对应——这不是巧合，而是一个共同的代数结构在“显形”。
+	
+	\subsection*{5.4.1 两种面孔，同一套代数}
+	\label{sec:5.4.1}
+	\addcontentsline{toc}{subsection}{5.4.1 两种面孔，同一套代数}
+	
+	1854 年，布尔（G. Boole）在《思维规律的研究》中提出：把“真/假”当成可以计算的数（$1/0$），逻辑推理就可以像代数一样“算”出来。以 $\{0,1\}$ 为运算对象，定义：
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{cc|cc|c}
+			$a$ & $b$ & $a \wedge b$ & $a \vee b$ & $\neg a$ \\
+			\hline
+			1 & 1 & 1 & 1 & 0 \\
+			1 & 0 & 0 & 1 & 0 \\
+			0 & 1 & 0 & 1 & 1 \\
+			0 & 0 & 0 & 0 & 1
+		\end{tabular}
+	\end{center}
+	
+	把 $1$ 与 $0$ 当作“真”与“假”，这张表就是 \secref{5.1}五个联结词中的三个。令人惊叹的是，这套“布尔运算”满足的规律（交换、结合、分配、德摩根、吸收律……）与集合运算、与命题逻辑的规律\textbf{完全相同}。于是三样东西合而为一：
+	\[
+		\text{命题逻辑} \;\longleftrightarrow\; \text{集合运算} \;\longleftrightarrow\; \{0,1\} \text{ 上的代数},
+	\]
+	这个共同的结构就叫\textbf{布尔代数}。逻辑不再只是“思维的艺术”，而成了一门可以按公式化简的代数——“因为 $x \wedge (x \vee y) = x$（吸收律），所以这句话可以删掉”，推理变成计算。
+	
+	\subsection*{5.4.2 从开关到计算机}
+	\label{sec:5.4.2}
+	\addcontentsline{toc}{subsection}{5.4.2 从开关到计算机}
+	
+	布尔代数等待了八十多年，才遇到它的“硬件”。1938 年，麻省理工学院的硕士生香农（C. Shannon）在论文中指出：\textbf{继电器开关电路与布尔代数一一对应}——开关的“通/断”就是 $1/0$，串联就是“与”（AND），并联就是“或”（OR），反相器就是“非”（NOT）。逻辑由此获得了物理实现。
+	
+	\begin{itemize}
+		\item \textbf{与门}（AND）：两个输入都为 $1$ 时输出 $1$；
+		\item \textbf{或门}（OR）：至少一个输入为 $1$ 时输出 $1$；
+		\item \textbf{非门}（NOT）：输入翻转。
+	\end{itemize}
+	
+	用它做一次真正的算术：一位二进制加法（半加器）。输入两个比特 $a, b$，输出“和”$S$ 与“进位”$C$：
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{cc|cc}
+			$a$ & $b$ & $S = a \oplus b$ & $C = a \wedge b$ \\
+			\hline
+			0 & 0 & 0 & 0 \\
+			0 & 1 & 1 & 0 \\
+			1 & 0 & 1 & 0 \\
+			1 & 1 & 0 & 1
+		\end{tabular}
+	\end{center}
+	最后一行念作“$1+1=10$”（二进制）——加法第一次由“逻辑”完成。
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.95]
+			% 输入
+			\draw[thick] (0,2.55) -- (1.8,2.55);
+			\node[left,font=\small] at (0,2.55) {$a$};
+			\draw[thick] (0,2.15) -- (1.8,2.15);
+			\node[left,font=\small] at (0,2.15) {$b$};
+			\fill (0.9,2.55) circle (0.045);
+			\fill (1.35,2.15) circle (0.045);
+			% 分支到与门
+			\draw[thick] (0.9,2.55) -- (0.9,0.75) -- (1.8,0.75);
+			\draw[thick] (1.35,2.15) -- (1.35,0.35) -- (1.8,0.35);
+			% 异或门
+			\draw[thick] (1.8,2.0) rectangle (3.4,2.8);
+			\node[font=\small] at (2.6,2.4) {异或};
+			\draw[thick] (3.4,2.4) -- (4.5,2.4) node[right,font=\small] {$S$（和）};
+			% 与门
+			\draw[thick] (1.8,0.15) rectangle (3.4,0.95);
+			\node[font=\small] at (2.6,0.55) {与};
+			\draw[thick] (3.4,0.55) -- (4.5,0.55) node[right,font=\small] {$C$（进位）};
+		\end{tikzpicture}
+		\caption{半加器电路：输入 $a,b$，异或门给出“和”$S$，与门给出“进位”$C$——逻辑门完成了二进制加法。把成百上千万个这样的门组合起来，就是中央处理器（CPU）的算术单元。}
+		\label{fig:halfadder}
+	\end{figure}
+	
+	%==================== 5.5 ====================
+	\section{图论初步：七桥问题与欧拉回路}
+	\label{sec:5.5}
+	
+	第 5 章的故事还有最后一块拼图。1736 年，欧拉用一场"过桥游戏"开创了一个数学分支——它研究的不是长度与角度，而是"谁和谁相连"，与"附：欧拉多面体公式"的拓扑思想遥相呼应。
+	
+	\subsection*{5.5.1 七桥问题：一个游戏开创的学科}
+	\label{sec:5.5.1}
+	\addcontentsline{toc}{subsection}{5.5.1 七桥问题：一个游戏开创的学科}
+	
+	普鲁士城市柯尼斯堡（今俄罗斯加里宁格勒）被河流分成四块陆地，河上架着七座桥（图 5.5 的抽象源）。市民们热衷的游戏是：能否走遍七座桥，每座桥恰好走一次，最后回到出发点？
+	
+	欧拉没有去"试走"，而是把问题\textbf{抽象}了：四块陆地看作四个点，每座桥看作连接两点的边——城市地图变成了一张"图"：
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.95,>=Stealth]
+			\coordinate (A) at (0,1.6);
+			\coordinate (B) at (3.2,2.4);
+			\coordinate (C) at (3.2,0.4);
+			\coordinate (D) at (1.5,-0.7);
+			\draw[thick] (A) to[bend left=38] (B);
+			\draw[thick] (A) to[bend right=38] (B);
+			\draw[thick] (A) to[bend left=38] (C);
+			\draw[thick] (A) to[bend right=38] (C);
+			\draw[thick] (A) -- (D);
+			\draw[thick] (B) -- (D);
+			\draw[thick] (C) -- (D);
+			\fill (A) circle (0.06); \fill (B) circle (0.06);
+			\fill (C) circle (0.06); \fill (D) circle (0.06);
+			\node[left,font=\small] at (A) {$A$（度 5）};
+			\node[above,font=\small] at (B) {$B$（度 3）};
+			\node[right,font=\small] at (C) {$C$（度 3）};
+			\node[below,font=\small] at (D) {$D$（度 3）};
+		\end{tikzpicture}
+		\caption{柯尼斯堡七桥的抽象图：四块陆地 $=$ 四个顶点，七座桥 $=$ 七条边（双线表示两座桥）。四个顶点的度都是奇数——"每桥恰走一次"的游戏无解。}
+		\label{fig:konigsberg}
+	\end{figure}
+	
+	\begin{definition}[顶点的度]
+		一个顶点连出的边的条数称为它的\textbf{度}。如图 5.5 中 $A$ 的度为 $5$。
+	\end{definition}
+	
+	欧拉发现，"每桥恰走一次并回到起点"（今天的\textbf{欧拉回路}）能否实现，只与各顶点的度数有关：
+	
+	\begin{theorem}[欧拉回路的判定]
+		连通图中存在经过每条边恰好一次的闭合路线，当且仅当\textbf{所有顶点的度都是偶数}。
+	\end{theorem}
+	
+	\begin{proof}[思路]
+		必要性：路线每"经过"一个顶点，必是一条边进、一条边出——度数被成对消耗，故遇到过的顶点度数必为偶数；起点和终点重合（回路），也不例外。
+		
+		充分性（构造思想）：从任一顶点出发，见到没走过的边就走；走不动时一定回到了起点（否则会停在奇度顶点，矛盾），得到一个回路。若还有边没走到，就沿回路找一条可以"岔出去"的顶点，把新回路"并"进旧回路——如此反复，直到走遍所有边。
+	\end{proof}
+	
+	七桥图中四个顶点的度是 $5, 3, 3, 3$——全是奇数，所以那场游戏\textbf{无解}。欧拉的论文不仅回答了一道趣题，更开创了一门学科：\textbf{图论}。
+	
+	\subsection*{5.5.2 图的语言与一笔画}
+	\label{sec:5.5.2}
+	\addcontentsline{toc}{subsection}{5.5.2 图的语言与一笔画}
+	
+	\begin{definition}[图]
+		\textbf{图}由\textbf{顶点}的集合 $V$ 与\textbf{边}的集合 $E$（每条边连接两个顶点）组成，记作 $G = (V, E)$。
+	\end{definition}
+	
+	图论里没有"长度"和"角度"，只有"连接"——这正是它的抽象力量所在。一个几乎不用计算就能得到的结论：
+	
+	\begin{theorem}[握手引理]
+		所有顶点的度数之和等于边数的两倍：
+		\[
+			\sum_{v \in V} \deg(v) = 2|E|.
+		\]
+		由此立得：\textbf{奇数度的顶点必有偶数个}。
+	\end{theorem}
+	
+	证明只有一句话：每条边给它的两个端点各贡献 $1$ 个度。握手引理的现实版本：宴会上与奇数个人握手的人，必有偶数位。
+	
+	把欧拉回路的"闭合"要求放松一点，就得到\textbf{一笔画问题}（欧拉路径：走遍每条边恰好一次，不必回到起点）：
+	
+	\begin{itemize}
+		\item \textbf{0 个奇度顶点}：可以一笔画成回路（回到起点）；
+		\item \textbf{2 个奇度顶点}：可以一笔画成，但必须从一个奇点出发、在另一个奇点结束；
+		\item \textbf{4 个或更多奇度顶点}：不能一笔画。
+	\end{itemize}
+	
+	\begin{smallexample}
+		"田"字形的图形能否一笔画成？
+		
+		\textbf{解：} "田"的四个角点各连出 $2$ 条边（偶），四条边的中点各连出 $3$ 条边（奇）——共有 $4$ 个奇度顶点，所以\textbf{不能}一笔画成。反过来，"日"字形只有两个奇度顶点，可以一笔画成。
+	\end{smallexample}
+	
+	\begin{remark}
+		一笔画不只是游戏：扫雪车规划路线、快递员不重复地走遍街道、电路板打孔路径优化——都是欧拉回路问题的现实版本（"中国邮递员问题"由此得名）。而 1736 年欧拉抽象出的"点与边"，成了现代网络科学的起点：互联网、社交网络、交通网，研究的全是"图"。
+	\end{remark}
+	
+%==================== 5.6 ====================
+\section{计数原理：排列、组合与二项式定理}
+\label{sec:5.6}
+
+“有多少种可能？”——这是离散世界最常被问起的问题。本节给出两件基本工具（加法与乘法原理），以及它们最漂亮的应用：排列、组合与二项式定理。
+
+\subsection*{5.6.1 两大原理}
+\label{sec:5.6.1}
+\addcontentsline{toc}{subsection}{5.6.1 两大原理}
+
+\begin{itemize}
+	\item \textbf{加法原理}（分类）：完成一件事有若干类互不重叠的方式，第 $i$ 类有 $n_i$ 种，则总数为 $n_1+n_2+\cdots$；
+	\item \textbf{乘法原理}（分步）：完成一件事需依次经过若干步，第 $i$ 步有 $n_i$ 种选择，则总数为 $n_1\times n_2\times\cdots$。
+\end{itemize}
+
+\begin{smallexample}
+	从甲地到乙地有 3 条路，从乙地到丙地有 2 条路；另有一条从甲地直达丙地的路。问：经乙地到丙地有多少条路线？总共有多少条？
+
+	\textbf{解：} 经乙地：$3\times2=6$ 条（分步相乘）；加上直达共 $6+1=7$ 条（分类相加）。
+\end{smallexample}
+
+\subsection*{5.6.2 排列与组合}
+\label{sec:5.6.2}
+\addcontentsline{toc}{subsection}{5.6.2 排列与组合}
+
+从 $n$ 个不同对象中\textbf{有序}地取出 $k$ 个，称为一个\textbf{排列}：
+\[
+	\mathrm{P}(n,k)=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.
+\]
+若只关心“选出了谁”、不关心顺序，则为\textbf{组合}——每个组合恰对应 $k!$ 种排列：
+\[
+	\binom{n}{k}=\mathrm{C}(n,k)=\frac{\mathrm{P}(n,k)}{k!}=\frac{n!}{k!\,(n-k)!}.
+\]
+组合数最重要的性质是对称性：$\binom{n}{k}=\binom{n}{n-k}$——“选要的”与“选不要的”一样多。它可以用组合意义直接解释，也可以用 \secref{1.7} 的归纳法证明。
+
+\begin{smallexample}
+	5 名同学中：(1) 选出 2 人担任不同职务（正、副组长）；(2) 选出 2 人组队参赛。各有多少种选法？
+
+	\textbf{解：}(1) 有顺序：$\mathrm{P}(5,2)=5\times4=20$ 种；(2) 无顺序：$\binom{5}{2}=\dfrac{20}{2}=10$ 种。
+\end{smallexample}
+
+\subsection*{5.6.3 二项式定理}
+\label{sec:5.6.3}
+\addcontentsline{toc}{subsection}{5.6.3 二项式定理}
+
+\begin{theorem}[二项式定理]
+	对一切 $n\ge1$，
+	\[
+	    (a+b)^n=\sum_{k=0}^{n}\binom{n}{k}\,a^{n-k}b^{k}.
+	\]
+\end{theorem}
+
+\begin{proof}
+	对 $n$ 用数学归纳法。$n=1$ 时显然。设对 $n$ 成立，则
+	\[
+	    (a+b)^{n+1}=(a+b)^n(a+b)
+	    =\Bigl[\sum_{k=0}^n\binom{n}{k}a^{n-k}b^k\Bigr](a+b).
+	\]
+	展开后，$a^{n+1-k}b^{k}$ 的系数为 $\binom{n}{k}+\binom{n}{k-1}=\binom{n+1}{k}$（帕斯卡恒等式；组合意义：从 $n+1$ 个里选 $k$ 个，就看“某一位”选不选——分两类计数）。这正是 $n+1$ 情形的公式，递推完成。
+\end{proof}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+	    \node at (0,0) {1};
+	    \node at (-0.5,-0.7) {1}; \node at (0.5,-0.7) {1};
+	    \node at (-1,-1.4) {1}; \node at (0,-1.4) {2}; \node at (1,-1.4) {1};
+	    \node at (-1.5,-2.1) {1}; \node at (-0.5,-2.1) {3}; \node at (0.5,-2.1) {3}; \node at (1.5,-2.1) {1};
+	    \node at (-2,-2.8) {1}; \node at (-1,-2.8) {4}; \node at (0,-2.8) {6}; \node at (1,-2.8) {4}; \node at (2,-2.8) {1};
+	\end{tikzpicture}
+	\caption{帕斯卡三角（中国古称杨辉三角）：每个数等于肩上两数之和——它正是二项式系数 $\binom{n}{k}$ 的排布，第 $n$ 行之和恰为 $2^n$。}
+	\label{fig:pascal}
+\end{figure}
+
+\begin{smallexample}
+	写出 $(1+x)^5$ 的展开式。
+
+	\textbf{解：} 系数依次为 $\binom{5}{0},\binom{5}{1},\dots,\binom{5}{5}=1,5,10,10,5,1$，于是
+	\[
+	    (1+x)^5=1+5x+10x^2+10x^3+5x^4+x^5 .
+	\]
+\end{smallexample}
+
+\begin{remark}
+	二项式定理马上就有用武之地：第 6 章用它在求导法则里展开 $(x+\Delta x)^n$（\secref{6.3}）；第 16 章的古典概型则把 $\binom{n}{k}$ 当作计数的骨架——掷 $n$ 枚硬币恰有 $k$ 枚正面的概率正是 $\binom{n}{k}/2^n$。\textbf{计数，是不确定性世界的度量衡。}
+\end{remark}
+
+%==================== 5.7 ====================
+\section{数论与密码：同余的魔法}
+\label{sec:5.7}
+
+\secref{5.2} 里，“模 $12$ 同余”只是等价关系的一个例子；本节让它正式上岗——这门“整数算术”从欧几里得一直用到你的银行卡。
+
+\subsection*{5.7.1 同余运算：时钟里的算术}
+\label{sec:5.7.1}
+\addcontentsline{toc}{subsection}{5.7.1 同余运算：时钟里的算术}
+
+$a\equiv b \pmod n$ 的全部意义，是“$a-b$ 被 $n$ 整除”。同余对加减乘都“保号”：
+\[
+	a\equiv b,\ c\equiv d \pmod n
+	\quad\Longrightarrow\quad
+	a\pm c\equiv b\pm d,\qquad ac\equiv bd \pmod n .
+\]
+于是可以\emph{只保留余数}地做整套算术——几千位数字的乘法，取模后瞬间“瘦身”。这正是密码学要在“时钟”里做生意的原因。
+
+\subsection*{5.7.2 欧拉定理与 RSA}
+\label{sec:5.7.2}
+\addcontentsline{toc}{subsection}{5.7.2 欧拉定理与 RSA}
+
+\begin{theorem}[欧拉定理]
+	若 $\gcd(a,n)=1$，则
+	\[
+	    a^{\varphi(n)}\equiv 1 \pmod n,
+	\]
+	其中 $\varphi(n)$ 是 $1,\dots,n-1$ 中与 $n$ 互素的个数（$n$ 为素数 $p$ 时 $\varphi(p)=p-1$——这就是费马小定理）。
+\end{theorem}
+
+（证明思路一句话：与 $n$ 互素的余数在“乘 $a$”下只是重新排列，整体乘积不变，约去即得。）RSA 的全部机关，就是它的逆用：
+
+\begin{smallexample}
+	\textbf{RSA 的骨架}：选两个大素数 $p,q$，公开 $n=pq$ 与公钥 $e$；私钥 $d$ 满足 $ed\equiv1\pmod{\varphi(n)}$。加密：$c\equiv m^{e}\pmod n$；解密：$m\equiv c^{d}\pmod n$——由欧拉定理，“绕一圈”恰好回到起点。安全性：全世界都知道 $n$，却几乎无法把它拆回 $p\times q$（大数分解之难）。
+\end{smallexample}
+
+\subsection*{5.7.3 欧拉定理的完整证明}
+\label{sec:5.7.3}
+\addcontentsline{toc}{subsection}{5.7.3 欧拉定理的完整证明}
+
+\begin{proof}
+	把与 $n$ 互素、介于 $1$ 与 $n-1$ 之间的全部余数记为
+	\[
+	    r_1,\ r_2,\ \dots,\ r_{\varphi(n)},
+	\]
+	共 $\varphi(n)$ 个。逐个乘以 $a$ 并取模，得到一串新余数 $a r_1,\dots,a r_{\varphi(n)}\pmod n$。两个关键观察：其一，每个 $a r_i$ 仍与 $n$ 互素；其二，它们\textbf{两两不同}——若 $a r_i\equiv a r_j$，由 $\gcd(a,n)=1$ 可约去 $a$，得 $r_i\equiv r_j$，而在 $1$ 到 $n-1$ 之间只能 $r_i=r_j$。于是新余数串只是原集合的\textbf{重排}。把两串数各自相乘：
+	\[
+	    (a r_1)(a r_2)\cdots(a r_{\varphi(n)})\equiv r_1 r_2\cdots r_{\varphi(n)}\pmod n .
+	\]
+	左边整理为 $a^{\varphi(n)}\cdot r_1r_2\cdots r_{\varphi(n)}$；两边约去与 $n$ 互素的公共因子，即得
+	\[
+	    a^{\varphi(n)}\equiv1\pmod n .
+	\]
+\end{proof}
+
+\subsection*{5.7.4 RSA 全流程演练}
+\label{sec:5.7.4}
+\addcontentsline{toc}{subsection}{5.7.4 RSA 全流程演练}
+
+用一个“玩具级”的例子把 RSA 从钥匙制作到收发消息完整走一遍（真实系统只是把素数换得极大）：
+
+\begin{smallexample}
+	取 $p=61$、$q=53$，则 $n=3233$，$\varphi(n)=60\times52=3120$。选公钥 $e=17$（与 $3120$ 互素）；用扩展欧几里得算法求出私钥 $d=2753$——验证：$17\times2753=46801=15\times3120+1$。
+
+	发信人要把消息 $m=65$ 秘密送出：
+	\[
+	    c\equiv65^{17}\equiv2790\pmod{3233}\qquad(\text{加密}),
+	\]
+	\[
+	    m\equiv2790^{2753}\equiv65\pmod{3233}\qquad(\text{解密}).
+	\]
+	幂运算用“快速幂”只需十几次平方——哪怕几百位的大数也能瞬间算完。而攻击者只知道 $n=3233$：把它拆回 $61\times53$ 尚可一试；当 $n$ 有 600 位时，大数分解至今不可能——RSA 的安全，就垒在这一寸“分解之难”上。
+\end{smallexample}
+
+\begin{remark}
+	在这一节，\secref{5.3} 的“环与域”从抽象概念变成了工程零件：$\mathbb{Z}_n$ 的乘法结构、单位群、逆元的计算，全都在加密与解密之间跑来跑去。而“素数有多少”“黎曼猜想”这些数论问题，至今仍是数学与计算机科学共同的边疆（\secref{14.6} 曾与此打过一个照面）。
+\end{remark}
+
+	\begin{remark}
+		本章从“推理的语法”出发，经由集合、图论、群环域与计数原理，最终抵达“计算机的电路”——贯穿始终的只有两个字：\textbf{结构}。逻辑是结构的语法，集合是结构的材料，群环域是结构的分类学，布尔代数是结构的工程化。香农的论文发表时，他只有 22 岁；十余年后，第一台电子计算机问世。当你在键盘上敲下一个字符、屏幕亮起像素时，亿万次开关的通断，执行的正是一百多年前布尔写下的代数。\textbf{\chapref{5}至此收官}；\chapref{6}的微积分将转向“连续”的世界，但它与结构思想的会师（如 \secref{6.6}的 Hesse 矩阵与二次型），你已经在 \secref{4.7}见识过了。
+	\end{remark}
+	
+	% =================== 第六章 ===================
+	\setcounter{chapter}{5}% 保证本章显示为\chapref{6}（\chapref{5}已补写，此行为保险）

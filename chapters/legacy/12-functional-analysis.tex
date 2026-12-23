@@ -1,0 +1,394 @@
+\chapter{泛函分析：无穷维世界的语法}
+\label{chap:12}
+
+\begin{center}
+	\itshape\large
+	第 11 章让“算子”登上了舞台，但那场演出还缺一份正式的“语法书”：什么样的函数空间，才能让收敛、投影、谱这些词都讲得通？泛函分析就是这门语法——它把第 4 章的线性代数与第 7 章的极限论合二为一，铺成了 20 世纪分析学的高速公路。
+\end{center}
+
+%==================== 12.1 ====================
+\section{从距离出发：度量空间}
+\label{sec:12.1}
+
+\begin{chapterelevator}
+	两个函数之间，怎样定义“距离”？一旦定义出来，极限、收敛、完备——整个分析世界都会跟着它走。
+\end{chapterelevator}
+
+\subsection*{12.1.1 距离的三条公理}
+\label{sec:12.1.1}
+\addcontentsline{toc}{subsection}{12.1.1 距离的三条公理}
+
+极限的语言里，“接近”是一切的主角。在 $\mathbb{R}$ 上，接近靠的是绝对值 $|x-y|$。把它的本质抽出来，就得到“距离”的公理化定义——方向明确：\textbf{“距离”只需要满足什么，就能支撑起整套极限理论？}
+
+\begin{definition}[度量空间]
+	设 $X$ 是一个集合。若函数 $d:X\times X\to\mathbb{R}$ 满足：
+	\begin{itemize}
+	    \item \textbf{非负与分离}：$d(x,y)\ge 0$，且 $d(x,y)=0 \iff x=y$；
+	    \item \textbf{对称}：$d(x,y)=d(y,x)$；
+	    \item \textbf{三角不等式}：$d(x,z)\le d(x,y)+d(y,z)$，
+	\end{itemize}
+	则称 $d$ 是 $X$ 上的\textbf{距离}（度量），$(X,d)$ 称为\textbf{度量空间}。
+\end{definition}
+
+度量空间的世界比想象的宽阔：
+
+\begin{itemize}
+	\item $\mathbb{R}^n$ 配上欧氏距离 $d(x,y)=\sqrt{\sum_i (x_i-y_i)^2}$（\secref{3.9}的向量模长）；
+	\item 连续函数空间 $C[a,b]$ 配上\textbf{最大距离} $d(f,g)=\max_{x\in[a,b]}|f(x)-g(x)|$；
+	\item 数列空间 $\ell^2$：平方和收敛的数列，配上距离 $d=\sqrt{\sum_n |x_n-y_n|^2}$；
+	\item 任意集合配上\textbf{离散距离}（异点距离为 $1$）——极限理论在这儿“退化”。
+\end{itemize}
+
+有了距离，“收敛”一词自动获得定义：$x_n\to x$ 意为 $d(x_n,x)\to 0$。开集、闭集、邻域统统照搬——第 7 章的每一句话，都以“距离”为唯一前提。
+
+\subsection*{12.1.2 完备性：柯西列的归宿}
+\label{sec:12.1.2}
+\addcontentsline{toc}{subsection}{12.1.2 完备性：柯西列的归宿}
+
+\secref{7.1}里“柯西列”的教训值得复习：数列自己“觉得”越来越近，未必真的有极限——$\sqrt{2}$ 的十进制截断在 $\mathbb{Q}$ 中是柯西列，却漏出了 $\mathbb{Q}$ 的边界（\secref{1.3}）。把这件事公理化：
+
+\begin{definition}[完备度量空间]
+	若 $(X,d)$ 中每个柯西列都收敛到 $X$ 中的点，称 $(X,d)$ \textbf{完备}。
+\end{definition}
+
+$\mathbb{R}$ 完备（实数的完备性，\secref{1.4}）；$\mathbb{Q}$ 不完备。有趣的是，函数空间的完备性与“距离的选择”绑定：
+
+\begin{center}
+	\begin{tabular}{lll}
+	    \toprule
+	    空间 & 距离 & 完备？ \\
+	    \midrule
+	    $\mathbb{R}^n$ & 欧氏距离 & 完备 \\
+	    $C[a,b]$ & 最大距离 & 完备（“一致收敛”） \\
+	    $\ell^2$ & 平方和距离 & 完备 \\
+	    \bottomrule
+	\end{tabular}
+\end{center}
+
+\begin{remark}
+	$C[a,b]$ 配最大距离完备——这条定理的分量，第 7 章其实已经露过面：它等价于“连续函数列一致收敛的极限仍连续”。若换一个距离（比如积分距离），同样的函数列却可能漏出连续函数的边界。\textbf{完备性不是空间的性质，而是“空间＋距离”一起的性质。}
+\end{remark}
+
+\secref{11.3} 的压缩映射原理，当时是在函数空间里证的；现在可以宣布它的完整领土：
+
+\begin{theorem}[压缩映射原理，广义版]
+	任何\textbf{完备度量空间}上的压缩映射都有唯一不动点，且从任意初值出发的迭代收敛到它。
+\end{theorem}
+
+（证明与 \secref{11.3.2} 逐字相同——那里用到的只有距离的三条公理与完备性。这正是公理化方法的红利：\textbf{一遍证明，处处适用}。）
+
+\begin{smallexample}
+	验证 $C[0,1]$ 上的最大距离满足三角不等式。
+
+	\textbf{解：} 对任意 $x\in[0,1]$，
+	\[
+	    |f(x)-h(x)| \le |f(x)-g(x)| + |g(x)-h(x)| \le d(f,g) + d(g,h),
+	\]
+	右边与 $x$ 无关，对左边取最大值，即得 $d(f,h)\le d(f,g)+d(g,h)$。
+\end{smallexample}
+
+%==================== 12.2 ====================
+\section{赋范空间与巴拿赫空间}
+\label{sec:12.2}
+
+\subsection*{12.2.1 给空间一把“尺子”}
+\label{sec:12.2.1}
+\addcontentsline{toc}{subsection}{12.2.1 给空间一把“尺子”}
+
+距离能衡量“两点多远”，却不能衡量“一个向量多长”。把“长度”公理化：
+
+\begin{definition}[赋范空间]
+	向量空间 $X$ 上的函数 $\|\cdot\|:X\to\mathbb{R}$ 若满足：非负与分离；齐次性 $\|\alpha f\|=|\alpha|\,\|f\|$；三角不等式 $\|f+g\|\le\|f\|+\|g\|$，称为\textbf{范数}。有了范数，$d(f,g)=\|f-g\|$ 自动是距离。
+\end{definition}
+
+（所以：\textbf{赋范空间 $\subset$ 度量空间}——把两点相减、再量长度。）常用范数直接迁移自第 3 章：欧氏范数 $\|x\|_2$、最大范数 $\|f\|_\infty=\max|f|$、积分范数 $\|f\|_1=\int|f|$。注意：同一个空间配不同范数，可能给出\textbf{不同}的收敛概念。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.98]
+	    \draw[rounded corners,fill=gray!8,draw=gray!60] (0,0) rectangle (7.7,4.5);
+	    \node[font=\small,anchor=west] at (0.25,4.22) {度量空间（距离）};
+	    \draw[rounded corners,fill=blue!8,draw=blue!50] (0.5,0.5) rectangle (7.2,3.8);
+	    \node[font=\small,anchor=west] at (0.75,3.5) {赋范空间（长度）};
+	    \draw[rounded corners,fill=green!10,draw=green!50!black] (1.0,1.0) rectangle (6.7,3.1);
+	    \node[font=\small,anchor=west] at (1.25,2.82) {巴拿赫空间（完备）};
+	    \draw[rounded corners,fill=red!10,draw=red!60!black] (1.6,1.5) rectangle (5.9,2.4);
+	    \node[font=\small] at (3.75,1.95) {希尔伯特空间（内积）};
+	\end{tikzpicture}
+	\caption{空间的家族谱：每加一条公理，就长出一种新结构。本书的主角——巴拿赫空间与希尔伯特空间——站在最里两层；第 4 章研究的，是它们在有限维的“标本”$\mathbb{R}^n$。}
+	\label{fig:space-family}
+\end{figure}
+
+\subsection*{12.2.2 巴拿赫空间}
+\label{sec:12.2.2}
+\addcontentsline{toc}{subsection}{12.2.2 巴拿赫空间}
+
+\begin{definition}[巴拿赫空间]
+	\textbf{完备}的赋范空间称为\textbf{巴拿赫空间}。
+\end{definition}
+
+（“完备”二字的分量，12.1.2 已经交代：它保证极限运算不会“漏出”空间。）三个标准的巴拿赫空间：$\mathbb{R}^n$；$C[a,b]$ 配最大范数；$\ell^2$ 配平方和范数。1932 年，巴拿赫把这些概念汇成《线性算子理论》一书——泛函分析从此有了自己的“出生证”，而全体巴拿赫空间自此都冠着他的名字。
+
+\begin{smallexample}
+	验证最大范数满足齐次性：$\|\alpha f\|_\infty = |\alpha|\,\|f\|_\infty$。
+
+	\textbf{解：} $\max_x |\alpha f(x)| = \max_x \bigl(|\alpha|\,|f(x)|\bigr) = |\alpha|\max_x|f(x)|$——常数可提出取最大值。
+\end{smallexample}
+
+%==================== 12.3 ====================
+\section{希尔伯特空间：内积回来了}
+\label{sec:12.3}
+
+\subsection*{12.3.1 内积与柯西-施瓦茨不等式}
+\label{sec:12.3.1}
+\addcontentsline{toc}{subsection}{12.3.1 内积与柯西-施瓦茨不等式}
+
+\secref{11.2.1} 已经在一个函数空间里用过内积；现在把它也公理化。
+
+\begin{definition}[内积空间、希尔伯特空间]
+	向量空间 $X$ 上的二元函数 $\langle\cdot,\cdot\rangle$ 若满足：对称性 $\langle f,g\rangle=\langle g,f\rangle$；对第一变元线性；正定性 $\langle f,f\rangle\ge 0$，且等号只在 $f=0$ 时成立——称为\textbf{内积}。内积诱导范数 $\|f\|=\sqrt{\langle f,f\rangle}$；若空间在此范数下完备，称为\textbf{希尔伯特空间}。
+\end{definition}
+
+\begin{theorem}[柯西-施瓦茨不等式]
+	对一切 $f,g$：$|\langle f,g\rangle|\le\|f\|\,\|g\|$。
+\end{theorem}
+
+\begin{proof}
+	不妨 $g\ne 0$。对任意实数 $t$，正定性给出
+	\[
+	    0\le\|f-tg\|^2=\|f\|^2-2t\langle f,g\rangle+t^2\|g\|^2 .
+	\]
+	右边是 $t$ 的二次式，取最低点 $t=\langle f,g\rangle/\|g\|^2$ 代入，得
+	\[
+	    \|f\|^2-\frac{\langle f,g\rangle^2}{\|g\|^2}\ \ge\ 0
+	    \quad\Longrightarrow\quad
+	    \langle f,g\rangle^2\le\|f\|^2\|g\|^2 ,
+	\]
+	开方即得。特别地，\secref{3.9} 的“点积不等式”只是它在 $\mathbb{R}^n$ 的特例。
+\end{proof}
+
+\subsection*{12.3.2 正交、投影与傅里叶坐标}
+\label{sec:12.3.2}
+\addcontentsline{toc}{subsection}{12.3.2 正交、投影与傅里叶坐标}
+
+内积一到位，第 3 章的几何词汇全体复活：\textbf{正交}（$\langle f,g\rangle=0$）、\textbf{勾股定理}（正交时 $\|f+g\|^2=\|f\|^2+\|g\|^2$）……还有一个新词：\textbf{投影}。
+
+\begin{theorem}[投影定理]
+	设 $M$ 是希尔伯特空间中的闭子空间。对任意 $f$，存在唯一的 $p\in M$ 使 $\|f-p\|$ 最小；且误差 $f-p$ 与 $M$ 中每个向量正交。
+\end{theorem}
+
+直觉就是三维几何里“点到平面作垂线”：垂足是最佳逼近点，垂线垂直于平面。而\textbf{傅里叶系数，正是投影的坐标}：$\langle f,\varphi\rangle$ 是 $f$ 在方向 $\varphi$ 上的“影子长度”。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (0,0) -- (3.4,0) node[right,font=\small] {子空间};
+	    \draw[->,thick,blue!70!black] (0,0) -- (1.5,2.0) node[above,font=\small] {$f$};
+	    \draw[->,thick,red!70!black] (0,0) -- (1.5,0) node[below,font=\small] {$p$（投影）};
+	    \draw[gray,dashed] (1.5,2.0) -- (1.5,0);
+	    \begin{scope}[xshift=4.7cm]
+	        \draw[gray!40,->] (-0.1,0) -- (2.9,0);
+	        \draw[gray!40,->] (0,-0.1) -- (0,2.4);
+	        \draw[blue!70!black,thick,domain=0:2.5,samples=40] plot (\x,{1.35+0.5*sin(90*\x)});
+	        \draw[red!70!black,thick,domain=0:2.5,samples=40] plot (\x,{0.4*sin(90*\x)});
+	        \node[blue!70!black,font=\small] at (2.35,2.15) {$f$};
+	        \node[red!70!black,font=\small] at (2.4,0.75) {$c_1\varphi_1$};
+	    \end{scope}
+	\end{tikzpicture}
+	\caption{投影的两个版本：左——向量 $f$ 在子空间上的垂足；右——函数 $f$ 在“$\varphi_1$ 方向”上的投影 $c_1\varphi_1$，其中 $c_1=\langle f,\varphi_1\rangle$。傅里叶级数，就是把这些投影一块块拼回去。}
+	\label{fig:projection}
+\end{figure}
+
+\subsection*{12.3.3 帕塞瓦尔：能量的守恒}
+\label{sec:12.3.3}
+\addcontentsline{toc}{subsection}{12.3.3 帕塞瓦尔：能量的守恒}
+
+一组两两正交、长度为 $1$ 的向量 $\{\varphi_n\}$ 称为\textbf{标准正交系}。投影定理沿着它展开，就得到两个逐层升级的恒等式：
+
+\begin{theorem}[贝塞尔不等式与帕塞瓦尔恒等式]
+	对标准正交系 $\{\varphi_n\}$ 与任意 $f$：
+	\[
+	    \sum_n \langle f,\varphi_n\rangle^2 \ \le\ \|f\|^2
+	    \qquad(\text{贝塞尔}),
+	\]
+	且等号成立（\textbf{帕塞瓦尔恒等式}）当且仅当 $\{\varphi_n\}$ 是\textbf{完备}的（没有漏掉任何一个方向）。
+\end{theorem}
+
+“完备系上的帕塞瓦尔恒等式”读作：\textbf{总能量 = 各分量能量之和}——这不正是无穷维的勾股定理吗？\secref{7.7} 的傅里叶级数不是别的，正是这条定理在三角函数系上的实况。
+
+\begin{smallexample}
+	在 $[0,1]$ 上取标准正交系 $\varphi_n(x)=\sqrt{2}\,\sin(n\pi x)$，试展开 $f(x)=x$；并用帕塞瓦尔恒等式再证一次 $\displaystyle\sum_{n\ge 1}\frac{1}{n^2}=\frac{\pi^2}{6}$。
+
+	\textbf{解：} 系数
+	\[
+	    c_n=\int_0^1 x\sqrt{2}\sin(n\pi x)\,\mathrm{d}x
+	    =\frac{\sqrt{2}\,(-1)^{n+1}}{n\pi},
+	\]
+	即 $f$ 在第 $n$ 个方向上的投影。另一方面 $\|f\|^2=\int_0^1 x^2\,\mathrm{d}x=\frac{1}{3}$，于是帕塞瓦尔恒等式给出
+	\[
+	    \frac{1}{3}=\sum_n c_n^2=\frac{2}{\pi^2}\sum_n\frac{1}{n^2}
+	    \quad\Longrightarrow\quad
+	    \sum_{n\ge 1}\frac{1}{n^2}=\frac{\pi^2}{6}.
+	\]
+	第 7 章的“巴塞尔问题”，在希尔伯特空间里成了一道平衡能量的算术练习。
+\end{smallexample}
+%==================== 12.4 ====================
+\section{线性算子：有界与连续}
+\label{sec:12.4}
+
+\begin{remark}
+	一个算子把整个空间“搬动”到什么程度？有的温柔（有界），有的狂野（无界）——这一分野，决定了它们能否进入谱理论的殿堂。
+\end{remark}
+
+\subsection*{12.4.1 有界即连续}
+\label{sec:12.4.1}
+\addcontentsline{toc}{subsection}{12.4.1 有界即连续}
+
+\secref{11.2.2} 的积分算子与 \secref{4.5} 的矩阵，都是线性算子。在无穷维里，有一个词专门衡量算子的“脾气”：
+
+\begin{definition}[有界线性算子]
+	线性算子 $T:X\to Y$ 若存在常数 $C$，使对一切 $f$ 有 $\|Tf\|\le C\|f\|$，称 $T$ \textbf{有界}。
+\end{definition}
+
+\begin{theorem}[有界 $\iff$ 连续]
+	线性算子 $T$ 有界，当且仅当它在整个空间上连续；这也当且仅当它在原点 $0$ 处连续。
+\end{theorem}
+
+\begin{proof}
+	设 $T$ 在 $0$ 处连续。取 $\varepsilon=1$，存在 $\delta>0$：$\|f\|<\delta$ 时 $\|Tf\|<1$。对任意 $f\ne 0$，令 $g=\dfrac{\delta f}{2\|f\|}$，则 $\|g\|<\delta$，故
+	\[
+	    \left\|T\Bigl(\frac{\delta f}{2\|f\|}\Bigr)\right\|<1
+	    \quad\Longrightarrow\quad
+	    \|Tf\|<\frac{2}{\delta}\|f\| ,
+	\]
+	即 $T$ 有界。反之，若 $\|Tf\|\le C\|f\|$，则 $f_n\to f$ 时 $\|Tf_n-Tf\|\le C\|f_n-f\|\to 0$，连续性得证。
+\end{proof}
+
+“有界”在这里不是“函数值有界”，而是\textbf{放大倍数有上界}——它把“连续”这道分析的门槛，翻译成了代数的语言。这一步翻译，是泛函分析的招牌手艺。
+
+\subsection*{12.4.2 算子范数和三个样本}
+\label{sec:12.4.2}
+\addcontentsline{toc}{subsection}{12.4.2 算子范数和三个样本}
+
+最小的放大倍数，就是\textbf{算子范数}：
+\[
+	\|T\|=\sup_{f\ne 0}\frac{\|Tf\|}{\|f\|}.
+\]
+三个样本，三种命运：
+
+\begin{itemize}
+	\item \textbf{积分算子}（\secref{11.2.2} 的老朋友）：$(Kf)(x)=\int_a^b K(x,t)f(t)\,\mathrm{d}t$，在最大范数下有 $\|K\|\le M(b-a)$——\textbf{有界}，温柔。
+	\item \textbf{微分算子}：$Df=f'$。取 $f_n(x)=\sin(n\pi x)$，则 $\|f_n\|_\infty=1$，而 $\|Df_n\|_\infty=n\pi\to\infty$——\textbf{无界}，狂野。（这正是微积分一再“求导变粗糙”的算子化身。）
+	\item \textbf{移位算子}：$(Sx)_n=x_{n+1}$（把数列向前挪一格）。$\|S\|=1$——有界，但不温柔：它有一个壮丽的谱（见 12.5）。
+\end{itemize}
+
+\begin{remark}
+	有界/无界不是技术细节，而是分水岭：积分方程之所以“好解”，正因为积分算子有界（\secref{11.3}的压缩条件）；而微分方程之所以难，正因为求导无界——每一步都要付出“损失光滑度”的代价。量子力学里，位置与动量算子的著名“不确定性”，也是这种无界性的近亲。
+\end{remark}
+
+\subsection*{12.4.3 对偶空间与 Riesz 表示}
+\label{sec:12.4.3}
+\addcontentsline{toc}{subsection}{12.4.3 对偶空间与 Riesz 表示}
+
+把“值”看作一维空间，向量到数的线性映射称为\textbf{线性泛函}；全体有界线性泛函构成\textbf{对偶空间} $X^*$。希尔伯特空间的对偶有一个近乎天真的结论：
+
+\begin{theorem}[Riesz 表示定理]
+	设 $H$ 是希尔伯特空间。对每个有界线性泛函 $\ell\in H^*$，存在唯一的 $g\in H$ 使
+	\[
+	    \ell(f)=\langle f,g\rangle\qquad(\text{对一切 } f\in H),
+	\]
+	且 $\|\ell\|=\|g\|$。
+\end{theorem}
+
+一句话：\textbf{希尔伯特空间的每个泛函都是“与某个向量作内积”}——空间与它的对偶长得一模一样。这样“自给自足”的空间，日后在量子力学的公理化里唱了主角。
+
+%==================== 12.5 ====================
+\section{紧算子与谱：第 11 章的正式版}
+\label{sec:12.5}
+
+\subsection*{12.5.1 紧算子：比有界更紧}
+\label{sec:12.5.1}
+\addcontentsline{toc}{subsection}{12.5.1 紧算子：比有界更紧}
+
+有界还不够。称 $T$ 为\textbf{紧算子}，若它把有界集“压”成相对紧集（任何有界序列的像都有收敛子列）。积分算子（核连续时）就是紧的——这解释了 \secref{11.5} 里那串优雅的现象：
+
+\begin{theorem}[紧自伴算子的谱]
+	自伴紧算子的谱由一串实特征值组成（至多可数），它们只能以 $0$ 为聚点；非零特征值的特征函数两两正交。
+\end{theorem}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[>=Stealth,scale=1.0]
+	    \draw[gray!40,->] (-0.5,0) -- (5.8,0) node[right,font=\small] {$\lambda$};
+	    \fill[blue!70!black] (4.6,0) circle (0.07);
+	    \fill[blue!70!black] (3.5,0) circle (0.065);
+	    \fill[blue!70!black] (3.0,0) circle (0.06);
+	    \fill[blue!70!black] (2.72,0) circle (0.055);
+	    \fill[blue!70!black] (2.55,0) circle (0.05);
+	    \fill[blue!70!black] (2.44,0) circle (0.045);
+	    \node[font=\small,below] at (4.6,-0.12) {$\nu_1$};
+	    \node[font=\small,below] at (3.5,-0.12) {$\nu_2$};
+	    \node[font=\small,below] at (2.72,-0.12) {$\nu_3$};
+	    \node[font=\small] at (5.25,0.28) {$\cdots$};
+	    \draw[red!70!black,thick,->] (3.0,0.9) -- (1.7,0.35) node[above,font=\small,pos=0.85] {奔向 $0$};
+	    \node[font=\small] at (0.0,0.3) {$0$};
+	\end{tikzpicture}
+	\caption{紧自伴算子的谱：特征值一列列排开、奔向 $0$——\secref{11.5.3} 弦算子的 $\nu_n=1/(n^2\pi^2)$ 正是这个图像的鲜活样本。}
+	\label{fig:compact-spectrum}
+\end{figure}
+
+\subsection*{12.5.2 谱定理：对称核的“毕业证书”}
+\label{sec:12.5.2}
+\addcontentsline{toc}{subsection}{12.5.2 谱定理：对称核的“毕业证书”}
+
+\begin{theorem}[谱定理，紧自伴情形]
+	设 $T$ 是希尔伯特空间上的自伴紧算子。则存在标准正交的特征函数系 $\{\varphi_n\}$ 与实特征值 $\nu_n$，使每个 $f$ 展开为
+	\[
+	    f=\sum_n \langle f,\varphi_n\rangle\,\varphi_n ,
+	\]
+	且 $Tf=\sum_n \nu_n\langle f,\varphi_n\rangle\varphi_n$——算子在其特征方向上“按 $\nu_n$ 伸缩”。
+\end{theorem}
+
+把 \secref{11.5} 的对称核 $(Kf)(x)=\int K(x,t)f(t)\,\mathrm{d}t$ 代入：核连续时 $K$ 自伴、紧，于是“特征值实、特征函数正交、展开定理”全部落地——\secref{11.5.2} 的“三份大礼”，到此获得统一来源。弗雷德霍姆二择一（\secref{11.5.1}）也随之有了注脚：\textbf{奇异性只会发生在特征方向}。
+
+\subsection*{12.5.3 一条定理项链}
+\label{sec:12.5.3}
+\addcontentsline{toc}{subsection}{12.5.3 一条定理项链}
+
+至此可以把第 11 章的结果串成一条完整的项链：积分算子有界（12.4.2）→ 好核时紧（12.5.1）→ 谱定理给出正交展开（12.5.2）→ 弦的傅里叶级数与积分方程的可解性（\secref{11.5}）都是它的推论。泛函分析的价值正在于此：\textbf{它不发明新事实，它给旧事实发统一的身份证。}
+
+%==================== 12.6 ====================
+\section{足迹与远方}
+\label{sec:12.6}
+
+\subsection*{12.6.1 三根支柱（述而不证）}
+\label{sec:12.6.1}
+\addcontentsline{toc}{subsection}{12.6.1 三根支柱（述而不证）}
+
+泛函分析的三座大山，本章只能远眺——它们的证明属于研究生课程，但名字与意义值得先记下：
+
+\begin{itemize}
+	\item \textbf{Hahn-Banach 延拓定理}：一个小空间上的有界泛函，可以“无痛”延拓到大空间，且范数不变——它保证了“对偶空间足够大”。
+	\item \textbf{一致有界原理（Banach-Steinhaus）}：一族算子在每个点上都有界，则在单位球上一致有界——收敛的“集体保险”。
+	\item \textbf{开映射与闭图像定理}：满射的有界算子“恰好”把开集映成开集——很多存在性证明的最后一块砖。
+\end{itemize}
+
+\begin{remark}
+	“述而不证”不是偷懒：三根支柱的证明都依赖“贝尔纲定理”（完备空间不能表示为可数个稀疏集的并）。如果你将来翻开任何一本泛函分析教材，会发现本章是它的第一、二章——你已经在门口了。
+\end{remark}
+
+\subsection*{12.6.2 三条去向}
+\label{sec:12.6.2}
+\addcontentsline{toc}{subsection}{12.6.2 三条去向}
+
+\begin{itemize}
+	\item \textbf{量子力学}：物理态 = 希尔伯特空间中的向量，可观测量 = 自伴算子，测量值 = 谱（12.5）；“波函数坍缩”是投影（12.3.2）。1932 年冯·诺依曼把这套对应写成公式——\secref{9.3} 振动的量子升级版。
+	\item \textbf{偏微分方程}：直接找光滑解太难，就在索伯列夫空间里找“弱解”，再用泛函分析搬回光滑性——这是现代 PDE 的标准工序。
+	\item \textbf{数据科学}：把数据点送进一个高维（甚至无穷维）特征空间，让非线性问题线性化——\textbf{核方法}（与 \secref{11.4} 的核同名同事）。
+\end{itemize}
+
+\begin{remark}
+	\chapref{12} 到此收束。本章把两条长线拧在了一起：\chapref{4} 的代数（空间、算子、谱）与 \chapref{7} 的极限（收敛、完备、级数）。度量空间、巴拿赫空间、希尔伯特空间、紧算子、谱定理——每一个词，都是对前面十一章里某个具体现象的一次“命名升级”。而下一站，我们把镜头转回三维现实：\textbf{梯度、散度、旋度}三兄弟与它们的三大定理，是矢量世界最实用的那一套语法。
+\end{remark}
+
+% =================== 第十三章 ===================
