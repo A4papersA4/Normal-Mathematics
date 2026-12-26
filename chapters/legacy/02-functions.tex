@@ -1,9 +1,9 @@
-	\chapter{函数：对应与变化}
+	\chapter{函数}
 	\label{chap:2}
 	
 	\begin{center}
 		\itshape\large
-		数系提供了舞台，函数则负责描述舞台上的运动。本章从“什么是函数”出发，构建函数的语言体系——表示、运算、性质，然后逐一认识基本初等函数族，最后用这些积木去理解更复杂的曲线和变换。全章的目标是让你能迅速画出任何一个初等函数的草图，并读懂它的数学含义。
+		本章介绍函数的定义、表示、运算和基本性质，再用常见初等函数研究曲线的图像与变换。
 	\end{center}
 	
 	%==================== 2.1 ====================
@@ -14,8 +14,7 @@
 		平面上五个点能唯一确定一个函数吗？
 	\end{chapterelevator}
 	
-	\subsection*{一、映射的直觉}
-	\addcontentsline{toc}{subsection}{一、映射的直觉}
+	\subsection{映射的直觉}
 	
 	日常生活中充满了“对应”：每个人的身高、每个时刻的温度、每个商品的价格。数学提炼出其中的共性——\textbf{一个输入只对应一个输出}。
 	
@@ -64,8 +63,7 @@
 		\end{enumerate}
 	\end{smallexample}
 	
-	\subsection*{二、映射的三种类型}
-	\addcontentsline{toc}{subsection}{二、映射的三种类型}
+	\subsection{映射的三种类型}
 	
 	\begin{definition}[单射、满射、双射]
 		设映射 $f:X\to Y$。
@@ -182,8 +180,7 @@
 		\label{fig:map-types}
 	\end{figure}
 	
-	\subsection*{三、判定是否为函数：垂直线检验}
-	\addcontentsline{toc}{subsection}{三、判定是否为函数：垂直线检验}
+	\subsection{判定是否为函数：垂直线检验}
 	
 	给定平面上的一条曲线，它是某个函数的图像当且仅当任何垂直线与曲线至多有一个交点。两个交点意味着同一个 $x$ 对应两个 $y$，违反了函数的唯一性。
 	
@@ -219,8 +216,7 @@
 	\section{函数的表示：解析式、图像、表格}
 	\label{sec:2.2}
 	
-	\subsection*{一、三种表示方式}
-	\addcontentsline{toc}{subsection}{一、三种表示方式}
+	\subsection{三种表示方式}
 	
 	函数有三种标准表示，各有优劣：
 	
@@ -232,8 +228,7 @@
 	
 	实际应用中三种方式经常互补：实验数据列成表格，描点画图，再找解析式拟合。
 	
-	\subsection*{二、分段函数}
-	\addcontentsline{toc}{subsection}{二、分段函数}
+	\subsection{分段函数}
 	
 	同一个函数在不同区间上可以有不同的解析式。这类函数的图像通常在分段点处发生转折、跳跃或断开。
 	
@@ -324,8 +319,7 @@
 	
 	
 	
-	\subsection*{三、隐式函数与参数方程}
-	\addcontentsline{toc}{subsection}{三、隐式函数与参数方程}
+	\subsection{隐式函数与参数方程}
 	
 	\begin{definition}[隐式函数]
 		形如 $F(x,y)=0$ 的方程可能隐式地定义一个函数 $y=f(x)$，即满足 $F(x,f(x))=0$ 的那个 $f$。并非所有隐式方程都能解出显式表达式。
@@ -416,8 +410,7 @@
 		$f(x)=x^2$ 和 $g(x)=\sqrt{x}$，$f(g(x))$ 等于 $x$ 吗？反过来呢？
 	\end{chapterelevator}
 	
-	\subsection*{一、四则运算}
-	\addcontentsline{toc}{subsection}{一、四则运算}
+	\subsection{四则运算}
 	
 	\begin{definition}[函数的四则运算]
 		设 $f$ 和 $g$ 的定义域分别为 $D_f$ 和 $D_g$。在交集 $D=D_f\cap D_g$ 上定义：
@@ -446,8 +439,7 @@
 		\textbf{解：} $D_f=[1,+\infty)$，$D_g=(-\infty,4]$。交集 $D_f\cap D_g=[1,4]$，这也是 $f+g$ 和 $f-g$ 的定义域。若考虑 $f/g$，还需剔除 $g(x)=0$ 的点（$x=4$），商的定义域为 $[1,4)$。
 	\end{smallexample}
 	
-	\subsection*{二、复合函数}
-	\addcontentsline{toc}{subsection}{二、复合函数}
+	\subsection{复合函数}
 	
 	\begin{definition}[复合函数]
 		设 $f:Y\to Z$，$g:X\to Y$。定义 $f$ 与 $g$ 的\textbf{复合} $(f\circ g)(x) \coloneqq f(g(x))$，定义域为
@@ -457,7 +449,7 @@
 		即：先确保 $x$ 在 $g$ 的定义域内，再确保 $g(x)$ 能落入 $f$ 的定义域。两个条件缺一不可。
 	\end{definition}
 	
-	复合函数像一条两节点的流水线：输入 $x$ 先进入 $g$，输出 $g(x)$ 再进入 $f$，最终给出 $f(g(x))$。复合顺序不可随意交换：一般来说 $f\circ g \neq g\circ f$，甚至可能一边有定义而另一边无定义。
+	计算复合函数时，先求 $g(x)$，再把它代入 $f$，得到 $f(g(x))$。复合顺序不可随意交换：一般来说 $f\circ g \neq g\circ f$，甚至可能一边有定义而另一边无定义。
 	
 	\begin{smallexample}
 		设 $f(x)=\sqrt{x}$（$D_f=[0,+\infty)$），$g(x)=x-2$（$D_g=\mathbb{R}$）。求 $f\circ g$ 和 $g\circ f$ 的定义域及表达式。
@@ -488,10 +480,9 @@
 		综合三层约束，最终 $D_{f\circ g\circ h}=(-1,1)$。
 	\end{smallexample}
 	
-	复合函数是理解链式求导法则的基础。若将复合函数视为“洋葱结构”，求导就是由外向内逐层剥开——后续学习导数时会给出系统方法。此处只需建立“复合 = 输入输出流水线”的直觉，并熟练掌握定义域的逐层约束算法。
+	复合函数是理解链式求导法则的基础。链式法则的具体形式见微分学。此处先确认各层函数的定义域，并按复合顺序计算。
 	
-	\subsection*{三、反函数}
-	\addcontentsline{toc}{subsection}{三、反函数}
+	\subsection{反函数}
 	
 	\begin{definition}[反函数]
 		设 $f:X\to Y$ 是双射。定义 $f$ 的\textbf{反函数} $f^{-1}:Y\to X$ 满足
@@ -559,8 +550,7 @@
 	\section{函数的性质：单调性、奇偶性、周期性、有界性}
 	\label{sec:2.4}
 	
-	\subsection*{一、单调性}
-	\addcontentsline{toc}{subsection}{一、单调性}
+	\subsection{单调性}
 	
 	\begin{definition}[单调性]
 		设 $f$ 定义在区间 $I$ 上。
@@ -605,8 +595,7 @@
 		\label{fig:monotonicity}
 	\end{figure}
 	
-	\subsection*{二、奇偶性}
-	\addcontentsline{toc}{subsection}{二、奇偶性}
+	\subsection{奇偶性}
 	
 	\begin{definition}[奇函数与偶函数]
 		设 $f$ 的定义域关于原点对称。
@@ -652,8 +641,7 @@
 	f(x) = \underbrace{\frac{f(x)-f(-x)}{2}}_{\text{奇部}} \;+\; \underbrace{\frac{f(x)+f(-x)}{2}}_{\text{偶部}}.
 	\]
 	
-	\subsection*{三、周期性}
-	\addcontentsline{toc}{subsection}{三、周期性}
+	\subsection{周期性}
 	
 	\begin{definition}[周期函数]
 		若存在 $T>0$ 使得 $f(x+T)=f(x)$ 对定义域内所有 $x$ 成立，则称 $f$ 为\textbf{周期函数}，$T$ 为 $f$ 的一个周期。所有正周期中的最小者（若存在）称为\textbf{最小正周期}。
@@ -682,8 +670,7 @@
 	\]
 	以任意有理数为周期，但不存在最小正周期（有理数可以任意小）。
 	
-	\subsection*{四、有界性}
-	\addcontentsline{toc}{subsection}{四、有界性}
+	\subsection{有界性}
 	
 	\begin{definition}[有界函数]
 		设 $f$ 定义在 $D$ 上。
@@ -758,8 +745,7 @@
 		故 $fg$ 有界，界为 $M_1 M_2$。
 	\end{smallexample}
 	
-	\subsection*{五、抽象函数：从具体表达式到函数方程}
-	\addcontentsline{toc}{subsection}{五、抽象函数：从具体表达式到函数方程}
+	\subsection{抽象函数：从具体表达式到函数方程}
 	
 	此前讨论的函数均有明确的解析式——$f(x)=x^2$、$g(x)=\sin x$ 等。但数学中大量重要函数并非通过解析式给出，而是通过\textbf{函数方程}或\textbf{性质约束}来定义。这类函数统称为\textbf{抽象函数}。
 	
@@ -806,7 +792,7 @@
 	
 	抽象函数的深层本质可以这样理解：\textbf{它把对函数的研究从“是什么”转为“满足什么规则”}。在前文讨论数系时，我们强调运算律（分配律、结合律）比具体的数更重要——抽象函数正是这一思想在函数层面的延续。一个函数由它服从的运算律所定义，而非由它的解析式所定义。
 	
-	这一视角在高年级课程中至关重要：群论中的群同态满足 $f(xy)=f(x)f(y)$，线性代数中的线性映射满足 $f(ax+by)=af(x)+bf(y)$，泛函分析中的算子均由性质约束定义。掌握抽象函数的思维方式，就拿到了进入高等数学通用语言的钥匙。
+	这一视角在高年级课程中至关重要：群论中的群同态满足 $f(xy)=f(x)f(y)$，线性代数中的线性映射满足 $f(ax+by)=af(x)+bf(y)$，泛函分析中的算子均由性质约束定义。掌握抽象函数的思维方式，有助于理解代数结构之间的映射。
 	
 	\begin{smallexample}
 		已知定义在 $\mathbb{R}$ 上的函数 $f$ 满足 $f(x+y)+f(x-y)=2f(x)f(y)$ 对所有 $x,y\in\mathbb{R}$ 成立。
@@ -822,9 +808,8 @@
 	\section{基本初等函数：函数的元素周期表}
 	\label{sec:2.5}
 	
-	\subsection*{2.5.1 初等函数的概念}
+	\subsection{初等函数的概念}
 	\label{sec:2.5.1}
-	\addcontentsline{toc}{subsection}{2.5.1 初等函数的概念}
 	
 	\begin{definition}[初等函数]
 		由以下五类\textbf{基本初等函数}经有限次四则运算和复合所得的函数，统称为\textbf{初等函数}：
@@ -838,9 +823,8 @@
 		初等函数在其定义域内是连续的，且几乎处处可导——这些性质将在后续章节中建立。
 	\end{definition}
 	
-	\subsection*{2.5.2 多项式函数：二次、三次、$n$ 次}
+	\subsection{多项式函数：二次、三次、\texorpdfstring{$n$}{n} 次}
 	\label{sec:2.5.2}
-	\addcontentsline{toc}{subsection}{2.5.2 多项式函数：二次、三次、$n$ 次}
 	
 	多项式函数是最简单也最重要的一类初等函数，由幂函数 $x^k$ 的线性组合构成。理解多项式函数，是分析一般函数图像与性质的基础。
 	
@@ -852,7 +836,7 @@
 		的函数称为\textbf{一元 $n$ 次多项式函数}，简称\textbf{$n$ 次多项式}。$n$ 称为多项式的\textbf{次数}，记作 $\deg P=n$。
 	\end{definition}
 	
-	\paragraph{二次函数：抛物线标准型}
+	\subsubsection{二次函数：抛物线标准型}
 	
 	$y=ax^2+bx+c$（$a\neq 0$）是最简单的非线性多项式。配方可得标准形式
 	\[
@@ -877,7 +861,7 @@
 	x_1+x_2 = -\frac{b}{a},\qquad x_1x_2 = \frac{c}{a}.
 	\]
 	
-	\paragraph{三次函数的韦达定理}
+	\subsubsection{三次函数的韦达定理}
 	
 	三次函数 $f(x)=ax^3+bx^2+cx+d$（$a\neq 0$）若有三个根 $x_1,x_2,x_3$（可重复），则根与系数满足以下关系，称为\textbf{三次方程的韦达定理}：
 	
@@ -920,7 +904,7 @@
 	
 	
 	
-	\paragraph{$n$ 次多项式的一般性质}
+	\subsubsection{\texorpdfstring{$n$}{n} 次多项式的一般性质}
 	
 	\begin{itemize}
 		\item \textbf{零点个数}：$n$ 次多项式在复数域中恰好有 $n$ 个根（代数基本定理，计重数）。在实数域中，实根个数不超过 $n$，且奇次多项式至少有一个实根。
@@ -945,7 +929,7 @@
 		图像有两个转向点，且由 $g(-2)<0,g(0)>0,g(2)>0$ 可判断有三个实零点。
 	\end{smallexample}
 	
-	\paragraph{推广：$n$ 次多项式的韦达定理}
+	\subsubsection{推广：\texorpdfstring{$n$}{n} 次多项式的韦达定理}
 	
 	对 $n$ 次多项式
 	\[
@@ -964,26 +948,21 @@
 	
 	规律：$k$ 个不同根的乘积之和，等于 $(-1)^k\cdot\frac{a_{n-k}}{a_n}$。符号交替出现，系数倒序取用。
 	
-	\subsection*{2.5.3 幂函数 $y=x^{\alpha}$}
+	\subsection{幂函数 \texorpdfstring{$y=x^{\alpha}$}{y 等于 x 的 α 次幂}}
 	\label{sec:2.5.3}
-	\addcontentsline{toc}{subsection}{2.5.3 幂函数 $y=x^{\alpha}$}
 	
 	\begin{definition}[幂函数]
-		以自变量为底、常数 $\alpha\in\mathbb{R}$ 为指数的函数 $y=x^{\alpha}$ 称为\textbf{幂函数}。其定义域由指数 $\alpha$ 的具体值决定：
+		对任意实指数 $\alpha$，先在 $x>0$ 上定义 $x^\alpha=\exp(\alpha\log x)$。本书采用以下实值延拓：
 		\begin{itemize}
-			\item $\alpha=n\in\mathbb{N}$：定义域 $\mathbb{R}$，例如 $y=x^2$、$y=x^3$；
-			\item $\alpha=-n$（$n\in\mathbb{N}^+$）：定义域 $\mathbb{R}\setminus\{0\}$，例如 $y=x^{-1}=\frac{1}{x}$；
-			\item $\alpha=\frac{1}{n}$（$n$ 为奇数）：定义域 $\mathbb{R}$，例如 $y=x^{1/3}=\sqrt[3]{x}$；
-			\item $\alpha=\frac{1}{n}$（$n$ 为偶数）：定义域 $[0,+\infty)$，例如 $y=x^{1/2}=\sqrt{x}$；
-			\item $\alpha$ 为正无理数：定义域 $(0,+\infty)$，例如 $y=x^{\sqrt{2}}$；
-			\item $\alpha$ 为负无理数：定义域 $(0,+\infty)$；
-			\item $\alpha$ 为一般有理数 $\frac{p}{q}$（既约分数）：若 $q$ 为奇数，定义域为 $\mathbb{R}$；若 $q$ 为偶数，定义域为 $[0,+\infty)$。
+			\item $\alpha=p/q\ne0$ 为既约分数、$q>0$ 时，按 $(\sqrt[q]{x})^p$ 取实值。$q$ 为奇数时允许负底数，$q$ 为偶数时只允许非负底数。两种情形都仅在 $p>0$ 时纳入 $x=0$。
+			\item $\alpha$ 为无理数时，正底数按指数与对数定义。若 $\alpha>0$，令 $0^\alpha=0$，得到定义域 $[0,\infty)$；若 $\alpha<0$，定义域为 $(0,\infty)$。
+			\item $\alpha=0$ 时，$x^0=1$ 对 $x\ne0$ 成立。作为函数可在零处连续补为 $1$；这只是零次幂函数的延拓约定。
 		\end{itemize}
 	\end{definition}
 	
-	定义域的变化源于指数运算的内在要求。例如，$x^{1/2}=\sqrt{x}$ 仅在 $x\ge 0$ 时有意义；而 $x^{1/3}=\sqrt[3]{x}$ 对任意实数 $x$ 均有定义，因为奇次根对负数有效。无理数指数的定义依赖极限过程，要求底数为正数以保证运算的连续性，因此定义域限制在 $(0,+\infty)$。
+	例如 $x^{-2/3}=1/(\sqrt[3]{x})^2$ 允许负底数，却在零处无定义；$x^{-1/2}$ 既排除负底数，也排除零。对负底数，不能任意用有理指数逼近无理指数以定义实幂：分母为奇数的既约分数已经可以从分子奇偶两类分别逼近任一实指数，而在底数为 $-1$ 时两类的幂值分别是 $-1$ 和 $1$。为看出这种逼近，可用趋于无穷的奇素数作分母，在目标实数乘以分母的附近分别选取奇、偶整数作分子，并避开分母的倍数。
 	
-	\paragraph{图像演变规律}
+	\subsubsection{图像演变规律}
 	
 	幂函数族 $y=x^{\alpha}$ 的图像在第一象限内呈现出清晰的演变规律，这些规律由指数 $\alpha$ 的大小与符号决定：
 	
@@ -1028,17 +1007,17 @@
 		\item \textbf{$\alpha<0$（绿色曲线 $y=x^{-1}$）}：图像为双曲线型，以 $x$ 轴和 $y$ 轴为渐近线。当 $x\to 0^+$ 时，$y\to +\infty$；当 $x\to +\infty$ 时，$y\to 0^+$。函数在两坐标轴的“夹逼”下迅速衰减。负整数次幂的图像还出现在第二或第三象限（视奇偶性而定），例如 $y=x^{-2}$ 为偶函数，图像关于 $y$ 轴对称。
 	\end{itemize}
 	
-	\paragraph{单调性与奇偶性}
+	\subsubsection{单调性与奇偶性}
 	
-	幂函数的单调性由指数 $\alpha$ 的符号完全确定：
+	在正半轴，$x^\alpha$ 的导数为 $\alpha x^{\alpha-1}$，所以单调性由 $\alpha$ 的符号确定：
 	\begin{itemize}
 		\item $\alpha>0$：函数在 $(0,+\infty)$ 上严格单调递增；
 		\item $\alpha<0$：函数在 $(0,+\infty)$ 上严格单调递减。
 	\end{itemize}
 	
-	奇偶性则取决于指数的既约分数形式：若分子为偶数，函数为偶函数；若分子分母均为奇数，函数为奇函数；否则既非奇也非偶。
+	若 $\alpha=0$，函数为常值。在负半轴以及跨过零的定义域上，应另用下面的对称关系判断单调性。讨论奇偶性前先检查定义域是否关于零对称。若 $\alpha=p/q$ 为既约有理数且 $q$ 为奇数，则奇次根满足 $\sqrt[q]{-x}=-\sqrt[q]{x}$，所以 $(-x)^{p/q}=(-1)^p x^{p/q}$。因此 $p$ 偶时函数为偶函数，$p$ 奇时为奇函数，负指数也遵循同一规则。偶分母或无理指数的实值定义域不对称，因而没有这种奇偶性。零次幂函数为偶函数。
 	
-	\paragraph{渐近行为}
+	\subsubsection{渐近行为}
 	
 	所有幂函数在 $x\to +\infty$ 或 $x\to 0^+$ 时的行为由指数符号主导。对于 $\alpha>0$，$x^{\alpha}\to 0$ 当 $x\to 0^+$；对于 $\alpha<0$，$x^{\alpha}\to +\infty$ 当 $x\to 0^+$。不同 $\alpha$ 的幂函数在无穷远处的增长速度对比，为后续极限计算中“抓大头”提供了直觉：当 $x\to +\infty$ 时，指数越大的幂函数增长越快。
 	
@@ -1048,9 +1027,8 @@
 	\end{smallexample}
 	
 	
-	\subsection*{2.5.4 指数函数与对数函数}
+	\subsection{指数函数与对数函数}
 	\label{sec:2.5.4}
-	\addcontentsline{toc}{subsection}{2.5.4 指数函数与对数函数}
 	
 	\begin{definition}[指数函数]
 		形如 $y=a^x$（$a>0,\;a\neq 1$）的函数称为\textbf{指数函数}。$a>1$ 时单调递增，$0<a<1$ 时单调递减，恒过 $(0,1)$，以 $x$ 轴为水平渐近线。$y=e^x$（$e\approx 2.71828$）是最重要的指数函数。
@@ -1094,11 +1072,10 @@
 		\label{fig:log-functions}
 	\end{figure}
 	
-	\subsection*{2.5.5 三角函数与反三角函数}
+	\subsection{三角函数与反三角函数}
 	\label{sec:2.5.5}
-	\addcontentsline{toc}{subsection}{2.5.5 三角函数与反三角函数}
 	
-	\paragraph{三角函数的单位圆定义}
+	\subsubsection{三角函数的单位圆定义}
 	
 	\begin{definition}[三角函数]
 		在单位圆 $x^2+y^2=1$ 上，角度 $\theta$（从正 $x$ 轴逆时针测量，单位：弧度）的终边与单位圆交于点 $(\cos\theta,\sin\theta)$。
@@ -1139,7 +1116,7 @@
 		\label{fig:unit-circle-trig}
 	\end{figure}
 	
-	\paragraph{基本性质}
+	\subsubsection{基本性质}
 	
 	$\sin\theta$ 和 $\cos\theta$ 以 $2\pi$ 为周期，值域 $[-1,1]$。$\tan\theta$ 以 $\pi$ 为周期，在 $\theta=\frac{\pi}{2}+k\pi$（$k\in\mathbb{Z}$）处分母为零，有垂直渐近线，值域为 $\mathbb{R}$。
 	
@@ -1222,7 +1199,7 @@
 		\end{itemize}
 	\end{smallexample}
 	
-	\paragraph{正切函数}
+	\subsubsection{正切函数}
 	
 	\begin{definition}[正切函数]
 		对任意 $x\in\mathbb{R}$ 且 $x\neq \frac{\pi}{2}+k\pi$（$k\in\mathbb{Z}$），定义
@@ -1238,7 +1215,7 @@
 	
 	\textbf{垂直渐近线：} $x=\frac{\pi}{2}+k\pi$（$k\in\mathbb{Z}$）。当 $x$ 从左侧趋于渐近线时 $\tan x\to +\infty$，从右侧趋于时 $\tan x\to -\infty$（或反之，视 $k$ 的奇偶而定）。
 	
-	\paragraph{单调性}
+	\subsubsection{单调性}
 	
 	\textbf{定理：} 正切函数在其定义域的每一个连续分支上严格单调递增。具体而言，对任意 $k\in\mathbb{Z}$，$\tan x$ 在区间
 	\[
@@ -1255,7 +1232,7 @@
 	\end{align*}
 	在区间 $(-\frac{\pi}{2},\frac{\pi}{2})$ 上，$\cos x_1>0,\;\cos x_2>0$，且 $0<x_2-x_1<\pi$ 时 $\sin(x_2-x_1)>0$。故分子分母皆正，差为正，函数递增。由周期性，对任意 $k\in\mathbb{Z}$，结论在 $\bigl( -\frac{\pi}{2}+k\pi,\; \frac{\pi}{2}+k\pi \bigr)$ 上同样成立。
 	
-	\paragraph{图像}
+	\subsubsection{图像}
 	
 	\begin{figure}[H]
 		\centering
@@ -1283,7 +1260,7 @@
 		\label{fig:tan-graph}
 	\end{figure}
 	
-	\paragraph{基本恒等式}
+	\subsubsection{基本恒等式}
 	
 	\begin{theorem}[毕达哥拉斯恒等式]
 		$\sin^2\theta + \cos^2\theta = 1$，对任意 $\theta\in\mathbb{R}$ 成立。
@@ -1293,7 +1270,7 @@
 	1+\tan^2\theta = \sec^2\theta,\qquad 1+\cot^2\theta = \csc^2\theta.
 	\]
 	
-	\paragraph{特殊角的三角函数值}
+	\subsubsection{特殊角的三角函数值}
 	
 	\renewcommand{\arraystretch}{1.3}
 	\begin{longtable}{c|c|c|c|c}
@@ -1358,7 +1335,7 @@
 		$2\pi$（$360^\circ$） & $0$ & $1$ & $0$ & 不存在
 	\end{longtable}
 	
-	\paragraph{反三角函数}
+	\subsubsection{反三角函数}
 	
 	正弦函数在 $\mathbb{R}$ 上不是单射，限制在 $[-\frac{\pi}{2},\frac{\pi}{2}]$ 上后成为严格递增的双射，值域 $[-1,1]$。由此定义反函数。
 	
@@ -1393,7 +1370,7 @@
 		\label{fig:inverse-trig-graph}
 	\end{figure}
 	
-	\paragraph{和角公式与差角公式}
+	\subsubsection{和角公式与差角公式}
 	
 	\begin{theorem}[和角公式]
 		\begin{align*}
@@ -1405,7 +1382,7 @@
 	
 	和角公式是所有三角恒等式的母公式：令 $\alpha=\beta$ 即得\textbf{倍角公式}，反解又得\textbf{降幂公式}。完整的公式清单与推导见后文「倍角公式、半角公式与 $n$ 倍角公式」一段。
 	
-	\paragraph{和差化积与积化和差}
+	\subsubsection{和差化积与积化和差}
 	
 	\begin{theorem}[和差化积]
 		\begin{align*}
@@ -1427,7 +1404,7 @@
 	
 	和差化积公式将三角函数的加减转化为乘积，是“裂项”式化简思想在三角领域的对应技术；积化和差则反向操作，将乘积化为和差，是积分计算中的核心工具。
 	
-	\paragraph{倍角公式、半角公式与$n$倍角公式}
+	\subsubsection{倍角公式、半角公式与\texorpdfstring{$n$}{n}倍角公式}
 	
 	\textbf{二倍角公式}由和角公式取 $\alpha=\beta=\theta$ 直接得到：
 	\[
@@ -1460,7 +1437,7 @@
 	\boxed{\cos 3\theta = 4\cos^3\theta - 3\cos\theta}.
 	\]
 	
-	\paragraph{$n$ 倍角公式（一般形式）}
+	\subsubsection{\texorpdfstring{$n$}{n} 倍角公式（一般形式）}
 	
 	对任意正整数 $n$，$\sin n\theta$ 与 $\cos n\theta$ 可用 $\sin\theta$ 和 $\cos\theta$ 的多项式表出。其系统推导依赖于棣莫弗公式 $(\cos\theta+\mathrm{i}\sin\theta)^n = \cos n\theta + \mathrm{i}\sin n\theta$ 和二项式展开，此处先给出最终结果。
 	
@@ -1503,7 +1480,7 @@
 		\]
 	\end{smallexample}
 	
-	\paragraph{伸缩与平移：正弦型函数}
+	\subsubsection{伸缩与平移：正弦型函数}
 	
 	一般形式的正弦型函数
 	\[
@@ -1538,7 +1515,7 @@
 		\label{fig:sine-general}
 	\end{figure}
 	
-	\paragraph{反三角函数的基本恒等式}
+	\subsubsection{反三角函数的基本恒等式}
 	
 	\begin{align*}
 		&\arcsin(-x) = -\arcsin x, \\
@@ -1548,17 +1525,24 @@
 		&\arctan x + \arctan\frac{1}{x} = \frac{\pi}{2}\operatorname{sgn}(x) \quad (x\neq 0).
 	\end{align*}
 	
-	\paragraph{反三角函数的和角公式}
+	\subsubsection{反三角函数的和角公式}
 	
 	\begin{theorem}[反正切和差公式]
-		当 $xy \neq 1$ 时，
+		设 $\varepsilon\in\{1,-1\}$，$u=x+\varepsilon y$，$v=1-\varepsilon xy$。对任意实数 $x,y$，
 		\[
-		\arctan x \pm \arctan y = \arctan\left(\frac{x \pm y}{1 \mp xy}\right) + k\pi,
+		\arctan x+\varepsilon\arctan y=
+		\begin{cases}
+		\arctan(u/v), & v>0,\\
+		\operatorname{sgn}(u)\pi/2, & v=0,\\
+		\arctan(u/v)+\operatorname{sgn}(u)\pi, & v<0.
+		\end{cases}
 		\]
-		其中整数 $k$ 根据 $\arctan x \pm \arctan y$ 的值落在 $(-\frac{\pi}{2},\frac{\pi}{2})$ 的哪个平移区间确定。当 $x$ 和 $y$ 同号且 $xy<1$ 时，$k=0$ 无需加修正项；当 $xy>1$ 且 $x>0$ 时，$k=1$（取 $+\pi$）；当 $xy>1$ 且 $x<0$ 时，$k=-1$（取 $-\pi$）。
 	\end{theorem}
+	\begin{proof}
+	令 $s=\arctan x+\varepsilon\arctan y$。由和角公式，$\sin s$ 与 $\cos s$ 分别为 $u$ 和 $v$ 乘同一个正因子 $1/\sqrt{(1+x^2)(1+y^2)}$。因为 $-\pi<s<\pi$，三种情形分别对应主值区间、其端点和其外侧。尤其相减时的分母为 $1+xy$，在 $xy=-1$ 时为零。
+	\end{proof}
 	
-	\begin{theorem}[反正弦和差公式]
+	\begin{theorem}[反正弦和角公式]
 		当 $|x|,|y|\le 1$ 时，设 $A = x\sqrt{1-y^2} + y\sqrt{1-x^2}$，则
 		\[
 		\arcsin x + \arcsin y =
@@ -1568,26 +1552,27 @@
 			-\pi - \arcsin A, & \text{若 } x<0,\;y<0,\;x^2+y^2>1.
 		\end{cases}
 		\]
+		差角可把 $y$ 换成 $-y$，利用 $\arcsin(-y)=-\arcsin y$。
 	\end{theorem}
 	
 	\begin{theorem}[反余弦和差公式]
-		当 $|x|,|y|\le 1$ 时，记
+		当 $|x|,|y|\le 1$ 时，记 $R=\sqrt{1-x^2}\sqrt{1-y^2}$，则
 		\[
-		B = xy \mp \sqrt{1-x^2}\sqrt{1-y^2},\qquad s=\arccos x \pm \arccos y,
-		\]
-		则
-		\[
-		\arccos x \pm \arccos y =
+		\arccos x+\arccos y=
 		\begin{cases}
-			\arccos B, & s\le \pi,\\[4pt]
-			2\pi - \arccos B, & s > \pi.
+		\arccos(xy-R),& x+y\ge0,\\
+		2\pi-\arccos(xy-R),&x+y<0,
 		\end{cases}
 		\]
-		常用简化形式（当 $x,y\ge 0$ 时）：
 		\[
-		\arccos x + \arccos y = \arccos\!\left(xy - \sqrt{1-x^2}\sqrt{1-y^2}\right).
+		\arccos x-\arccos y=\operatorname{sgn}(y-x)\arccos(xy+R).
 		\]
 	\end{theorem}
+	\begin{proof}
+	记 $a=\arccos x$、$b=\arccos y$。和角的余弦为 $xy-R$。因 $\arccos$ 递减，$a+b\le\pi$ 等价于 $a\le\arccos(-y)$，也就是 $x+y\ge0$。差角的余弦为 $xy+R$，而差角在 $[-\pi,\pi]$ 内，故反余弦恢复的是 $|a-b|$；差角符号由 $y-x$ 决定。
+	\end{proof}
+
+	例如 $\arctan 1-\arctan(-1)=\pi/2$，这时差角公式的分母为零；$\arccos 1-\arccos(-1)=-\pi$，若只对差角的余弦取反余弦，会得到相反的符号。反三角函数的实主值区间及相关恒等式可查阅 \href{https://dlmf.nist.gov/4.23}{NIST 数学函数手册}。
 	
 	\begin{theorem}[反正弦与反余弦的混合公式]
 		当 $|x|,|y|\le 1$ 时，设 $C = xy + \sqrt{1-x^2}\sqrt{1-y^2}$，则
@@ -1598,7 +1583,7 @@
 			\pi - \arcsin C, & \text{若 } x>y.
 		\end{cases}
 		\]
-		分界条件的来历：$\arcsin x + \arccos y \le \frac{\pi}{2} \iff \arcsin x \le \arcsin y \iff x \le y$。
+		所求和角在 $[-\pi/2,3\pi/2]$ 内，其正弦为 $C$。由 $\arccos y=\pi/2-\arcsin y$，和角不超过 $\pi/2$ 等价于 $x\le y$，这时在反正弦的主值区间；其余情形需用 $\pi-\arcsin C$。
 	\end{theorem}
 	
 	以上反正弦和反余弦的和角公式结构比反正切复杂，根源在于它们的值域不是整个 $\mathbb{R}$ 而是受限区间，需要分情况讨论以保证结果落在主值范围内。实际解题中，往往先通过诱导公式化为正切再处理，更为简洁。
@@ -1626,7 +1611,7 @@
 		\end{align*}
 	\end{smallexample}
 	
-	\paragraph{反三角与反三角的复合}
+	\subsubsection{反三角与反三角的复合}
 	
 	\begin{align*}
 		&\arcsin x = \arccos\sqrt{1-x^2} \quad (0\le x\le 1), \\
@@ -1635,7 +1620,7 @@
 		&\arctan x = \arcsin\frac{x}{\sqrt{1+x^2}} = \arccos\frac{1}{\sqrt{1+x^2}} \quad (x\ge 0).
 	\end{align*}
 	
-	\paragraph{三角与反三角的复合化简}
+	\subsubsection{三角与反三角的复合化简}
 	
 	以下等式在使各函数有定义的 $x$ 的范围内成立。
 	
@@ -1651,7 +1636,7 @@
 		&\tan(\arccos x) = \frac{\sqrt{1-x^2}}{x} \quad (0<|x|\le 1).
 	\end{align*}
 	
-	\paragraph{常用特殊值}
+	\subsubsection{常用特殊值}
 	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.5}
@@ -1684,7 +1669,7 @@
 	
 	\begin{smallexample}
 		化简 $\sin(2\arctan x)$。
-		\textbf{解：} 令 $\alpha = \arctan x$，则 $\tan\alpha = x$，且 $\alpha\in(-\frac{\pi}{2},\frac{\pi}{2})$。由万能公式 $\sin 2\alpha = \frac{2\tan\alpha}{1+\tan^2\alpha}$，代入得
+		\textbf{解：} 令 $\alpha = \arctan x$，则 $\tan\alpha = x$，且 $\alpha\in(-\frac{\pi}{2},\frac{\pi}{2})$。由二倍角恒等式 $\sin 2\alpha = \frac{2\tan\alpha}{1+\tan^2\alpha}$，代入得
 		\[
 		\sin(2\arctan x) = \frac{2x}{1+x^2}.
 		\]
@@ -1700,7 +1685,7 @@
 	\end{smallexample}
 	
 	
-	\paragraph{双曲函数}
+	\subsubsection{双曲函数}
 	
 	与三角函数通过欧拉公式 $e^{\mathrm{i}x}=\cos x+\mathrm{i}\sin x$ 紧密相连的另一族函数是双曲函数。它们的定义完全基于实数指数函数，不涉及单位圆，但在恒等式结构上与三角函数高度平行。
 	
@@ -1715,7 +1700,7 @@
 	
 	由定义立即可得奇偶性：$\sinh x$ 是奇函数（$\sinh(-x)=-\sinh x$），$\cosh x$ 是偶函数（$\cosh(-x)=\cosh x$），$\tanh x$ 是奇函数。$\cosh x$ 在 $x=0$ 处取得最小值 $1$，这是由均值不等式 $e^x+e^{-x}\ge 2$ 直接推出的。
 	
-	\paragraph{基本恒等式}
+	\subsubsection{基本恒等式}
 	
 	双曲函数与三角函数共享大量相似的恒等式，根本原因在于欧拉公式给出的对应关系：
 	\[
@@ -1751,7 +1736,7 @@
 		\end{align*}
 	\end{theorem}
 	
-	\paragraph{图像与性质}
+	\subsubsection{图像与性质}
 	
 	\begin{figure}[H]
 		\centering
@@ -1783,7 +1768,7 @@
 		\item $\tanh x$：奇函数，定义域 $\mathbb{R}$，值域 $(-1,1)$。严格单调递增。当 $x\to +\infty$ 时 $\tanh x\to 1^-$；当 $x\to -\infty$ 时 $\tanh x\to -1^+$。以 $y=\pm 1$ 为水平渐近线。
 	\end{itemize}
 	
-	\paragraph{反双曲函数}
+	\subsubsection{反双曲函数}
 	
 	双曲函数在其定义域上是双射（$\sinh$ 和 $\tanh$ 在整个 $\mathbb{R}$ 上；$\cosh$ 需限制在 $[0,+\infty)$ 上），因此存在反函数。反双曲函数可由自然对数解析表出：
 	
@@ -1837,8 +1822,7 @@
 	\section{经验函数与常见曲线方程}
 	\label{sec:2.6}
 	
-	\subsection*{一、经验函数的概念}
-	\addcontentsline{toc}{subsection}{一、经验函数的概念}
+	\subsection{经验函数的概念}
 	
 	实际问题中，变量之间的关系往往不是由公理或定理直接推导出来的，而是通过观测或实验得到一组离散数据点，再从数据中归纳出能描述其关系的函数。这类从经验数据中拟合得到的函数称为\textbf{经验函数}或\textbf{经验模型}。
 	
@@ -1867,8 +1851,7 @@
 		\item \textbf{周期模型}：以三角函数为基础，用于拟合具有重复规律的波动数据。
 	\end{itemize}
 	
-	\subsection*{二、线性模型}
-	\addcontentsline{toc}{subsection}{二、线性模型}
+	\subsection{线性模型}
 	
 	线性模型是最简单也最常用的一类经验函数。其代数形式为一次多项式，图像为直线，描述两个变量之间稳定的增减关系。
 	
@@ -1890,7 +1873,7 @@
 		当 $k>0$ 时，$y$ 随 $x$ 的增大而增大（上升直线）；当 $k<0$ 时，$y$ 随 $x$ 的增大而减小（下降直线）；当 $k=0$ 时，$y$ 恒为常数 $b$（水平直线），此时 $y$ 不随 $x$ 变化。
 	\end{definition}
 	
-	\paragraph{线性模型的识别：差分法}
+	\subsubsection{线性模型的识别：差分法}
 	
 	给定一组等距自变量的观测数据 $(x_i,y_i)$，其中 $x_{i+1}-x_i = \Delta x$ 为常数。计算\textbf{一阶差分}：
 	\[
@@ -1901,7 +1884,7 @@
 	
 	差分法的原理直接来自线性函数的定义：若 $y=kx+b$，则 $y_{i+1}-y_i = k(x_{i+1}-x_i) = k\Delta x$，一阶差分恒为常数。因此，一阶差分的恒定性是数据符合线性模型的\textbf{标志性特征}。
 	
-	\paragraph{从两点确定线性模型}
+	\subsubsection{从两点确定线性模型}
 	
 	给定两个已知数据点 $(x_1,y_1)$ 和 $(x_2,y_2)$（$x_1\neq x_2$），可直接求出唯一的线性函数通过这两点：
 	\[
@@ -1949,8 +1932,8 @@
 		一阶差分在 $1.9$ 至 $2.2$ 之间波动，近似为常数，可认为线性趋势成立。取平均值 $\overline{\Delta y}=2.0$，$\Delta x=1$，斜率 $k\approx 2.0$。取首点 $(1,3.1)$ 代入 $y=kx+b$ 得 $b=3.1-2.0\times 1=1.1$。经验公式：$y=2.0x+1.1$。
 	\end{smallexample}
 	
-	\subsection*{三、二次模型}
-	\addcontentsline{toc}{subsection}{三、二次模型}
+	\subsection{二次模型}
+	\label{sec:functions-quadratic-model}
 	
 	二次模型是描述具有单一极值（最大值或最小值）现象的最简单非线性模型。其代数形式为二次多项式，图像为抛物线。
 	
@@ -1975,7 +1958,7 @@
 		\end{itemize}
 	\end{definition}
 	
-	\paragraph{二次模型的识别：二阶差分法}
+	\subsubsection{二次模型的识别：二阶差分法}
 	
 	给定一组等距自变量的观测数据 $(x_i, y_i)$，其中 $x_{i+1} - x_i = \Delta x$ 为常数。除了计算一阶差分 $\Delta y_i = y_{i+1} - y_i$ 外，进一步计算\textbf{二阶差分}：
 	\[
@@ -2004,7 +1987,7 @@
 		\label{fig:quadratic-model}
 	\end{figure}
 	
-	\paragraph{从三点确定二次模型}
+	\subsubsection{从三点确定二次模型}
 	
 	给定三个不共线的数据点，可唯一确定一个二次函数通过它们。将三个点分别代入 $y = ax^2 + bx + c$，得到关于 $a,b,c$ 的三元一次方程组，解之即得参数。这一过程称为\textbf{二次插值}。
 	
@@ -2027,10 +2010,10 @@
 	
 	二次模型广泛应用于描述具有单一极值点的优化问题，如利润最大化、成本最小化、抛射体运动轨迹等。其关键在于识别数据中是否蕴含“先增后减”或“先减后增”的抛物线型趋势。
 	
-	\subsection*{四、三次模型与 $n$ 次多项式模型}
-	\addcontentsline{toc}{subsection}{四、三次模型与 $n$ 次多项式模型}
+	\subsection{三次模型与 \texorpdfstring{$n$}{n} 次多项式模型}
+	\label{sec:functions-cubic-polynomial-model}
 	
-	\paragraph{三次模型}
+	\subsubsection{三次模型}
 	
 	当数据的二阶差分不再恒定，而是三阶差分呈现常数特征时，需引入三次模型。三次模型比二次模型多一个自由度，能够描述具有两个拐点（或一个拐点与一个转向点）的更复杂趋势。
 	
@@ -2050,7 +2033,7 @@
 		\end{itemize}
 	\end{definition}
 	
-	\paragraph{三次模型的识别：三阶差分法}
+	\subsubsection{三次模型的识别：三阶差分法}
 	
 	对于等距自变量数据，计算一阶、二阶、三阶差分：
 	\[
@@ -2099,7 +2082,7 @@
 		三阶差分近似为常数（$4.0$ 和 $5.0$），而二阶差分仍在变化，故三次模型最为合适。
 	\end{smallexample}
 	
-	\paragraph{$n$ 次多项式模型（一般情形）}
+	\subsubsection{\texorpdfstring{$n$}{n} 次多项式模型（一般情形）}
 	
 	将前述低次模型的逻辑推广至任意次数，得到 $n$ 次多项式模型的一般理论。
 	
@@ -2120,7 +2103,7 @@
 		\end{itemize}
 	\end{definition}
 	
-	\paragraph{$n$ 次多项式模型的识别：$n$ 阶差分法}
+	\subsubsection{\texorpdfstring{$n$}{n} 次多项式模型的识别：\texorpdfstring{$n$}{n} 阶差分法}
 	
 	差分法的核心结论可以推广到任意次数：对于等距自变量数据，计算各阶差分，若\textbf{第 $n$ 阶差分近似为常数}，而第 $n-1$ 阶差分仍在变化，则数据适合用 $n$ 次多项式模型拟合。其数学原理是：$n$ 次多项式的 $n$ 阶差分恰为恒定值 $a_n \cdot n! \cdot (\Delta x)^n$，与 $i$ 无关。
 	
@@ -2138,10 +2121,9 @@
 		\end{tabular}
 	\end{center}
 	
-	\subsection*{五、指数与对数模型}
-	\addcontentsline{toc}{subsection}{五、指数与对数模型}
+	\subsection{指数与对数模型}
 	
-	\paragraph{指数模型}
+	\subsubsection{指数模型}
 	
 	指数模型描述的是变化速率与当前量成正比的过程——即每经过一个固定的时间间隔，量值便乘以一个恒定的因子。这类模型在自然界和经济社会中极为常见。
 	
@@ -2173,7 +2155,7 @@
 	\end{itemize}
 	倍增期与半衰期均为常数，与初始值和当前时间无关——这是指数过程的标志性特征。
 	
-	\paragraph{指数模型的识别：比值法}
+	\subsubsection{指数模型的识别：比值法}
 	
 	对于等距自变量数据 $(x_i, y_i)$（$x_{i+1} - x_i = \Delta x$ 为常数），计算相邻 $y$ 值的\textbf{比值}：
 	\[
@@ -2221,7 +2203,7 @@
 		比值近似为常数 $1.65$，指数模型合适。$\Delta t = 1$，底数 $a \approx 1.65$，增长速率 $k \approx \ln 1.65 \approx 0.50$。初值 $C = 200$。经验公式：$N(t) = 200 \cdot (1.65)^t \approx 200 e^{0.50t}$。
 	\end{smallexample}
 	
-	\paragraph{对数模型}
+	\subsubsection{对数模型}
 	
 	许多自然现象和人类感知的强度并非与物理刺激本身成正比，而是与其对数成正比。对数模型描述的是\textbf{增长先快后慢、最终趋于平缓}的过程。
 	
@@ -2250,7 +2232,7 @@
 	\end{itemize}
 	这些应用的共同特征是：量值跨越多个数量级，使用对数可将巨大的乘性差异转化为便于比较的加性差异。
 	
-	\paragraph{对数模型的识别}
+	\subsubsection{对数模型的识别}
 	
 	对数模型的识别通常借助\textbf{半对数图}：以 $\ln x$（或 $\lg x$）为横轴，$y$ 为纵轴绘制散点图。若数据点大致落在一条直线上，则适合用对数模型拟合。此时该直线的斜率即为参数 $a$，截距即为参数 $b$。
 	
@@ -2276,8 +2258,7 @@
 		\label{fig:logarithmic-model}
 	\end{figure}
 	
-	\subsection*{六、幂律模型}
-	\addcontentsline{toc}{subsection}{六、幂律模型}
+	\subsection{幂律模型}
 	
 	幂律模型描述的是两个变量之间呈幂次比例关系的现象。与指数模型中自变量出现在指数位置不同，幂律模型的自变量是底数，指数为常数。这类模型在物理学、生物学、经济学等学科中广泛存在。
 	
@@ -2305,7 +2286,7 @@
 		\end{itemize}
 	\end{definition}
 	
-	\paragraph{幂律模型的识别：双对数图}
+	\subsubsection{幂律模型的识别：双对数图}
 	
 	对幂律函数 $y = kx^a$ 两边同时取对数：
 	\[
@@ -2347,7 +2328,7 @@
 		\label{fig:power-law}
 	\end{figure}
 	
-	\paragraph{幂律模型与指数模型的对比}
+	\subsubsection{幂律模型与指数模型的对比}
 	
 	幂律模型与指数模型是两类最易混淆的非线性模型，但它们的行为有本质区别。
 	
@@ -2365,7 +2346,7 @@
 		\end{tabular}
 	\end{center}
 	
-	\paragraph{经典实例}
+	\subsubsection{经典实例}
 	
 	幂律模型在科学中比比皆是：
 	\begin{itemize}
@@ -2396,8 +2377,7 @@
 		由前两点求斜率：$a \approx \frac{-0.48 - (-1.43)}{-0.33 - (-0.94)} = \frac{0.95}{0.61} \approx 1.56$。由后两点验证斜率：$\frac{0.63 - 0}{0.42 - 0} = 1.50$。斜率稳定在 $1.5$ 附近，开普勒第三定律 $T \propto R^{1.5}$ 得证。
 	\end{smallexample}
 	
-	\subsection*{七、周期模型}
-	\addcontentsline{toc}{subsection}{七、周期模型}
+	\subsection{周期模型}
 	
 	周期模型描述按固定周期重复变化的规律——昼夜与季节更替、潮汐涨落、交流电、声波与光波，都具有显著的周期性。这类现象无法用单调的多项式或指数模型刻画，而需要以正弦型函数为基础建模。
 	
@@ -2418,7 +2398,7 @@
 		\end{itemize}
 	\end{definition}
 	
-	\paragraph{周期模型的识别：同相点间距法}
+	\subsubsection{周期模型的识别：同相点间距法}
 	
 	对于等距采样的数据，周期模型的判别不靠差分恒定，而靠\textbf{重复性}本身：
 	\begin{enumerate}[leftmargin=*,itemsep=2pt]
@@ -2465,12 +2445,11 @@
 	
 	周期模型与 \secref{2.5.5}的“正弦型函数”直接呼应：拟合出模型后，求零点、最大值点和最小值点的通解公式已经备好，可直接用于预测与求解。
 	
-	\subsection*{八、从数据到模型：差分法、最小二乘与导数验证}
-	\addcontentsline{toc}{subsection}{八、从数据到模型：差分法、最小二乘与导数验证}
+	\subsection{从数据到模型：差分法、最小二乘与导数验证}
 	
 	前文分别介绍了各类经验模型及其识别方法，本节将三件工具整合为一套完整的工作流。给定一组观测数据 $(x_i,y_i)$，要建立一个可用的经验模型，标准流程是：先用差分法或比值法判断模型类型，再用统计方法估计参数，最后用导数工具验证模型的合理性。
 	
-	\paragraph{第一步：用差分法识别模型类型}
+	\subsubsection{用差分法识别模型类型}
 	
 	对\textbf{等距自变量}数据（$x_{i+1}-x_i=\Delta x$ 恒定），依次计算各阶差分：
 	\[
@@ -2478,7 +2457,7 @@
 	\Delta^2 y_i = \Delta y_{i+1}-\Delta y_i,\quad
 	\Delta^3 y_i = \Delta^2 y_{i+1}-\Delta^2 y_i,\;\ldots
 	\]
-	若第 $k$ 阶差分近似为常数，则数据适合用 $k$ 次多项式模型。原理已在「三、二次模型」与「四、三次模型与 $n$ 次多项式模型」两节详述，此处给出统一判别表：
+	若第 $k$ 阶差分近似为常数，则数据适合用 $k$ 次多项式模型。原理已在第~\ref{sec:functions-quadratic-model}~节与第~\ref{sec:functions-cubic-polynomial-model}~节详述，此处给出统一判别表：
 	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.4}
@@ -2496,7 +2475,7 @@
 	
 	若自变量\textbf{非等距}，差分法不适用，可先绘制散点图并根据几何形态（直线、抛物线、指数曲线等）猜测模型类型，或通过比值、对数变换等手段检验（如相邻比值近似恒定指向指数模型、双对数图中近似直线指向幂律模型），再用后续统计方法验证。
 	
-	\paragraph{第二步：用最小二乘法估计参数}
+	\subsubsection{用最小二乘法估计参数}
 	
 	确定模型类型后，需要从数据中估计模型的未知参数，使函数与数据点“尽可能接近”。最常用的准则是\textbf{最小二乘法}。
 	
@@ -2544,7 +2523,7 @@
 		经验公式：$y = 2.0x + 0.05$。
 	\end{smallexample}
 	
-	\paragraph{第三步：用导数验证模型的合理性}
+	\subsubsection{用导数验证模型的合理性}
 	
 	参数估计完成后，可利用导数验证模型的行为是否符合实际背景。具体而言，对于已拟合的模型 $y=f(x)$：
 	
@@ -2564,7 +2543,7 @@
 		\textbf{解：} 求导：$N'(t) = 100e^{0.5t}$。相对增长率 $\frac{N'(t)}{N(t)} = 0.5$ 为常数，表明任意时刻的增长速率与当前数量成正比，恰为指数模型的特征。若数据中比值 $N_{i+1}/N_i$ 近似为常数，则模型通过验证。
 	\end{smallexample}
 	
-	\paragraph{三步工作流总结}
+	\subsubsection{三步工作流总结}
 	
 	\begin{enumerate}[leftmargin=*,itemsep=2pt]
 		\item \textbf{选型（差分法）}：从差分表或比值中读出模型类型；
@@ -2574,12 +2553,11 @@
 	
 	差分法是识别模型类型的工具，最小二乘法是确定模型参数的工具，导数既是分析模型性质的工具，也是验证模型是否贴合实际的工具。三者配合，构成从离散数据到连续模型的一条完整认知链路。这一方法论在后续的微积分学习中会得到更严格的数学支撑——极值判定的充分条件、多元函数的偏导数、以及回归分析的一般理论。
 	
-	\subsection*{九、标度尺与数据变换：从曲线到直线}
-	\addcontentsline{toc}{subsection}{九、标度尺与数据变换：从曲线到直线}
+	\subsection{标度尺与数据变换：从曲线到直线}
 	
 	在处理实际数据时，经常遇到变量跨越多个数量级的情况——例如从 $0.001$ 到 $1000$。若直接在普通坐标系中绘图，小数值会挤在原点附近无法分辨，大数值则占据绝大部分画面。改变坐标轴的刻度方式，将等距刻度改为对数刻度，是解决这一问题的标准手段。
 	
-	\paragraph{对数标度与双对数图}
+	\subsubsection{对数标度与双对数图}
 	
 	普通坐标系中，坐标轴上等距的刻度代表数值的等量增加（如 $0,1,2,3,\ldots$）。若将刻度改为代表数值的等倍数增加（如 $0.01,0.1,1,10,100,\ldots$），则得到\textbf{对数标度}。对数标度上，两刻度间的距离与两数比值的对数成正比。
 	
@@ -2609,7 +2587,7 @@
 	
 	双对数图在物理和工程中极其常用。例如，若测得弹簧振子的周期 $T$ 与质量 $m$ 的若干组数据，在双对数图中画点，若点呈直线分布且斜率约为 $0.5$，则可推断 $T \propto \sqrt{m}$，即 $a = 0.5$。
 	
-	\paragraph{半对数图}
+	\subsubsection{半对数图}
 	
 	仅在 $y$ 轴使用对数标度而 $x$ 轴保持线性标度的坐标系称为\textbf{半对数坐标系}。其核心功能是将指数关系“拉直”。
 	
@@ -2638,7 +2616,7 @@
 	
 	在实际数据分析中，若怀疑数据符合指数增长或衰减，绘制半对数图是最直接的验证手段。对于衰减过程，斜率为负；对于增长过程，斜率为正。
 	
-	\paragraph{线性标度、半对数、双对数的对比}
+	\subsubsection{线性标度、半对数、双对数的对比}
 	
 	三种标度尺各有其适用的数据类型，选择正确的标度能使隐藏的规律立即显现。
 	
@@ -2653,7 +2631,7 @@
 		\end{tabular}
 	\end{center}
 	
-	\paragraph{手工标度尺的制作法}
+	\subsubsection{手工标度尺的制作法}
 	
 	若无对数坐标纸或绘图软件，可在普通坐标纸上直接计算数值的对数，然后以对数值为坐标绘图。例如，对于数据点 $(x,y)$，在普通坐标纸上绘制 $(\ln x, \ln y)$，即等价于在双对数坐标系中绘制 $(x,y)$。这一手工方法的实质是“用对数值代替原值”，将乘性标度转化为加性标度。
 	
@@ -2670,8 +2648,7 @@
 	\end{smallexample}
 	
 	
-	\subsection*{十、经典曲线方程}
-	\addcontentsline{toc}{subsection}{十、经典曲线方程}
+	\subsection{经典曲线方程}
 	
 	\begin{itemize}
 		\item \textbf{悬链线}：$y=a\cosh(x/a)=\frac{a}{2}(e^{x/a}+e^{-x/a})$（均匀绳索自然下垂的形状）

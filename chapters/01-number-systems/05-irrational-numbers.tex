@@ -1,0 +1,82 @@
+% 第 1.5 节修订样稿。来源：原第 1.3 节的无理性定理、开方不封闭说明及推广例。
+% 目标第 1.6 节处理实数完备性。本节依赖分数约分，最后一段证明使用唯一素因数分解。
+\section{无理数与实数}
+\label{sec:number-systems:irrational-numbers}
+
+\subsection{正方形的对角线能用分数表示吗}
+
+图~\ref{fig:number-systems:unit-square-diagonal} 中，正方形的边长为 $1$，对角线的长度记作 $d$。对角线是直角三角形的斜边，两条标有 $1$ 的边是直角边。由勾股定理，$d^2=1^2+1^2=2$。因为 $d>0$，所以 $d=\sqrt{2}$。这里先把 $\sqrt{2}$ 看作一个已知存在的长度。随后讨论实数的完备性时，还可以解释为什么数轴上存在平方等于 $2$ 的正数。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=2.4]
+    \draw (0,0) rectangle (1,1);
+    \draw (0.88,0) -- (0.88,0.12) -- (1,0.12);
+    \draw[thick] (0,0) -- node[above left, pos=0.53] {$d$} (1,1);
+    \node[below] at (0.5,0) {$1$};
+    \node[right] at (1,0.5) {$1$};
+  \end{tikzpicture}
+  \caption{单位正方形的对角线。直角标记指出勾股定理所用的两条直角边。}
+  \label{fig:number-systems:unit-square-diagonal}
+\end{figure}
+
+用分数逼近这段长度并不难。例如，$1.414^2=1.999396$，而 $1.415^2=2.002225$。由于平方在非负数上严格递增，
+\[
+  \frac{1414}{1000}<\sqrt{2}<\frac{1415}{1000}.
+\]
+这个计算把对角线长度限定在一个很窄的区间里。是否存在某一对整数 $p,q$，其中 $q\ne0$，使得 $p/q$ \emph{恰好}等于这段长度？
+
+\begin{definition}[无理数]
+若实数 $x$ 无法写成 $p/q$ 的形式，其中 $p,q$ 是整数且 $q\ne 0$，就称 $x$ 为\textbf{无理数}。无理数的集合记作 $\mathbb R\setminus\mathbb Q$。
+\end{definition}
+
+\subsection{从分数转向整数的奇偶性}
+
+逐个试分数无法排除所有可能。更有用的做法是用一个条件同时约束它们。只要一个数能用分数表示，就能约成最简分数。再把 $p/q=\sqrt{2}$ 两边平方并乘以 $q^2$，就可以从分数等式得到整数等式 $p^2=2q^2$。右边的因子 $2$ 提示我们检查奇偶性，看看它会不会迫使最简分数还能约分。
+
+\begin{theorem}[$\sqrt{2}$ 的无理性]
+\label{thm:number-systems:sqrt-two-irrational}
+$\sqrt{2}$ 是无理数。
+\end{theorem}
+
+\begin{proof}
+假设 $\sqrt{2}$ 是有理数。由于它为正，可以将它写成 $p/q$，其中 $p,q$ 是没有大于 $1$ 的公因数的正整数。平方并乘以 $q^2$，得
+\[
+  p^2=2q^2.
+\]
+所以 $p^2$ 为偶数。如果 $p$ 是奇数，可以写成 $p=2k+1$，其中 $k$ 是整数。此时 $p^2=2(2k^2+2k)+1$ 也是奇数。因此，整数的平方为偶数时，它本身必为偶数。
+
+令 $p=2m$，代入得到 $4m^2=2q^2$，即 $q^2=2m^2$。由同样的奇偶性判断，$q$ 也是偶数。这样 $p,q$ 都能被 $2$ 整除，与分数已约到最简相矛盾。因此 $\sqrt{2}$ 无法表示成有理数。
+\end{proof}
+
+如果有理数 $x$ 满足 $x^2=2$，那么 $|x|$ 也是有理数，而且等于 $\sqrt{2}$。定理~\ref{thm:number-systems:sqrt-two-irrational} 排除了这种可能。这给出一个明确的限制：正有理数的平方根可以落在有理数集之外。
+
+\subsection{哪些整数的平方根仍然是整数}
+
+奇偶性抓住了因子 $2$。处理 $\sqrt{3}$ 或 $\sqrt{12}$ 时，可以数一数某个素数在乘积中出现了几次。比如 $12=2^2\cdot3$，其中 $2$ 出现两次，$3$ 出现一次。平方会把每个素因子的次数加倍。
+
+\begin{proposition}[非负整数的平方根]
+\label{prop:number-systems:integer-square-roots}
+设 $n$ 是非负整数。$\sqrt{n}$ 是有理数，当且仅当 $n$ 是完全平方数，即某个非负整数的平方。
+\end{proposition}
+
+\begin{proof}
+若 $n=m^2$ 且 $m$ 是非负整数，则 $\sqrt{n}=m$ 是有理数。这包括 $n=0$ 和 $n=1$。
+
+反过来，若 $n$ 不是完全平方数，则 $n\ge 2$。由正整数的唯一素因数分解，至少有一个素数在 $n$ 的分解中出现奇数次。否则，把每个偶数指数减半再把各因子相乘，就能得到一个平方等于 $n$ 的整数。
+
+选定这样一个素数。若 $\sqrt{n}=p/q$，其中 $p,q$ 是正整数，就有 $p^2=nq^2$。这个素数在左边出现偶数次，在右边出现的次数是 $n$ 中的奇数次数加上 $q^2$ 中的偶数次数，总和为奇数。唯一素因数分解保证相等的正整数在同一个素数上的次数相同，故等式不可能成立。
+\end{proof}
+
+在 $3$ 的素因数分解中，$3$ 的指数为 $1$，所以 $\sqrt{3}$ 是无理数。对 $12$，虽然 $2$ 的指数为偶数，$3$ 的指数仍是奇数，因此 $\sqrt{12}$ 也是无理数。作为对照，$36=2^2\cdot3^2$ 的各个指数都是偶数，$\sqrt{36}=2\cdot3=6$。判定时要看的是\emph{各个素因子的指数}，仅看 $n$ 本身是奇数还是偶数还不够。
+
+\subsection{数学史资料：泥板上的近似值}
+
+耶鲁巴比伦收藏的古巴比伦泥板 YBC~7289 画有正方形和对角线，并记录了一个可读作 $\sqrt{2}$ 近似值的六十进制数。
+\footnote{参见 Cuneiform Digital Library Initiative 的\href{https://cdli.earth/artifacts/255048}{馆藏条目 P255048}，以及 David Fowler 与 Eleanor Robson，\textit{Square Root Approximations in Old Babylonian Mathematics: YBC 7289 in Context}，\textit{Historia Mathematica} 25 (1998)，366--378 页，特别是\href{https://www.ux1.eiu.edu/~cidelman/Classes/4900/Presentations/Babylonian\%20Approximations.pdf\#page=2}{第 367 页}。}
+用现代分数写出这个数，就是
+\[
+  1+\frac{24}{60}+\frac{51}{60^2}+\frac{10}{60^3}
+  =\frac{30547}{21600}\approx 1.41421296.
+\]
+泥板给出了古人处理对角线长度的实物证据。有限的六十进制展开可以写成分数，所以泥板上的数是一个很精确的\emph{有理近似值}。对角线与边长之比恰好等于 $\sqrt{2}$，而它不能写成分数，这一点由前面的证明给出。

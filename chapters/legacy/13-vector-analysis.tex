@@ -1,9 +1,9 @@
-\chapter{向量分析与向量场：场的微积分}
+\chapter{向量分析与向量场}
 \label{chap:13}
 
 \begin{center}
 	\itshape\large
-	第 6 章学会了“对函数求导”，第 8 章学会了“沿区间积分”。本章把两者一起升级到空间中的\textbf{场}：每一点都带着一个数（或一个箭头）的世界。梯度、散度、旋度三兄弟，与格林、高斯、斯托克斯三大定理——它们其实只说着一句话：\textbf{区域内部的导数，等于边界上的积分}。
+	本章研究空间中的标量场和向量场，并介绍梯度、散度、旋度及曲线、曲面积分。格林公式、高斯公式和斯托克斯公式将相应的导数积分与边界积分联系起来。
 \end{center}
 
 %==================== 13.1 ====================
@@ -14,9 +14,8 @@
 	房间里每点的温度是一个数，每点的风速是一个箭头——怎样“微分”和“积分”这样的世界？
 \end{chapterelevator}
 
-\subsection*{13.1.1 标量场与向量场}
+\subsection{标量场与向量场}
 \label{sec:13.1.1}
-\addcontentsline{toc}{subsection}{13.1.1 标量场与向量场}
 
 \begin{definition}[场]
 	若空间的每一点都对应一个实数，称这个对应为一个\textbf{标量场}；若每一点都对应一个向量，称它为\textbf{向量场}。
@@ -59,9 +58,8 @@
 \section{曲线积分：沿路累积}
 \label{sec:13.2}
 
-\subsection*{13.2.1 第一类曲线积分：对弧长积分}
+\subsection{第一类曲线积分：对弧长积分}
 \label{sec:13.2.1}
-\addcontentsline{toc}{subsection}{13.2.1 第一类曲线积分：对弧长积分}
 
 设 $C$ 是平面上一条光滑曲线。把 $C$ 切成许多小段，每段长 $\Delta s$，在段上取一点算 $f$ 的值再乘 $\Delta s$，求和取极限：
 \[
@@ -73,9 +71,8 @@
 \]
 根号里正是第 8 章弧长公式的老朋友（\secref{8.2} 那套“微元法”的直接移植）。一条质量不均匀的细丝的总质量，就是密度 $\rho$ 的第一类曲线积分。
 
-\subsection*{13.2.2 第二类曲线积分：功与环量}
+\subsection{第二类曲线积分：功与环量}
 \label{sec:13.2.2}
-\addcontentsline{toc}{subsection}{13.2.2 第二类曲线积分：功与环量}
 
 现在让曲线置身于一个向量场 $\mathbf{F}=(P,Q)$ 中。把“位移”换成向量，把“乘积”换成\textbf{点积}（\secref{3.9}），就得到
 \[
@@ -118,18 +115,16 @@
 \section{曲面积分：通量的语言}
 \label{sec:13.3}
 
-\subsection*{13.3.1 曲面与它的方向}
+\subsection{曲面与它的方向}
 \label{sec:13.3.1}
-\addcontentsline{toc}{subsection}{13.3.1 曲面与它的方向}
 
 曲线有方向，曲面有\textbf{侧}。给曲面每点选一个单位法向量 $\mathbf{n}$，就完成了\textbf{定向}；若能连续地选出一致的侧（内外或上下），称曲面\textbf{可定向}。法向量怎么来？参数化 $(u,v)\mapsto \mathbf{r}(u,v)$ 后，两条切向量 $\mathbf{r}_u,\mathbf{r}_v$ 的\textbf{叉积}（\secref{3.9}）天然给出法向：
 \[
 	\mathbf{n} \parallel \mathbf{r}_u\times\mathbf{r}_v .
 \]
 
-\subsection*{13.3.2 通量：穿过曲面的流量}
+\subsection{通量：穿过曲面的流量}
 \label{sec:13.3.2}
-\addcontentsline{toc}{subsection}{13.3.2 通量：穿过曲面的流量}
 
 把曲面切成小片，每片近似为小平面，通量贡献 = “场在该片的法向分量 × 面积”。求和取极限：
 \[
@@ -154,9 +149,8 @@
 	梯度量“爬升”，散度量“涌出”，旋度量“打转”——把 $\nabla$ 这一个符号用好，场的三件事一次说清。
 \end{remark}
 
-\subsection*{13.4.1 梯度回顾与 $\nabla$ 算子}
+\subsection{梯度回顾与 \texorpdfstring{$\nabla$}{∇} 算子}
 \label{sec:13.4.1}
-\addcontentsline{toc}{subsection}{13.4.1 梯度回顾与 $\nabla$ 算子}
 
 \secref{6.6} 已经介绍过梯度：标量场 $f$ 的梯度 $\nabla f$ 指向“最陡上坡”，其长度等于最大方向导数。把偏导打包成一个向量算子：
 \[
@@ -169,9 +163,8 @@
 	\nabla\times\mathbf{F}\quad(\text{叉积}).
 \]
 
-\subsection*{13.4.2 散度：源与汇的强度}
+\subsection{散度：源与汇的强度}
 \label{sec:13.4.2}
-\addcontentsline{toc}{subsection}{13.4.2 散度：源与汇的强度}
 
 \begin{definition}[散度]
 	对向量场 $\mathbf{F}=(P,Q,R)$，称标量场
@@ -208,9 +201,8 @@
 	\label{fig:flux-box}
 \end{figure}
 
-\subsection*{13.4.3 旋度：旋转的度量}
+\subsection{旋度：旋转的度量}
 \label{sec:13.4.3}
-\addcontentsline{toc}{subsection}{13.4.3 旋度：旋转的度量}
 
 \begin{definition}[旋度]
 	对向量场 $\mathbf{F}=(P,Q,R)$，称向量场
@@ -311,12 +303,11 @@
 \end{smallexample}
 
 %==================== 13.6 ====================
-\section{应用与远方：麦克斯韦的两行诗}
+\section{向量分析的应用与麦克斯韦方程}
 \label{sec:13.6}
 
-\subsection*{13.6.1 无旋场与势函数}
+\subsection{无旋场与势函数}
 \label{sec:13.6.1}
-\addcontentsline{toc}{subsection}{13.6.1 无旋场与势函数}
 
 13.4.3 的恒等式“梯场无旋”有一个漂亮的逆命题：在“没有洞”的区域上，\textbf{无旋的场必是某个标量场的梯度}：
 \[
@@ -330,9 +321,8 @@
 	有洞的区域会“造反”：在挖去原点的平面上，旋转场 $\mathbf{F}=(-y,x,0)/(x^2+y^2)$ 处处无旋，却绕原点一圈环量非零——它藏着“洞”的信息。这类反常正是第 14 章复变函数（围道积分）与更远的拓扑学的种子。
 \end{remark}
 
-\subsection*{13.6.2 麦克斯韦方程组：四个方程，两行写完}
+\subsection{麦克斯韦方程组：四个方程，两行写完}
 \label{sec:13.6.2}
-\addcontentsline{toc}{subsection}{13.6.2 麦克斯韦方程组：四个方程，两行写完}
 
 电场 $\mathbf{E}$ 与磁场 $\mathbf{B}$ 的全部经典规律，用散度与旋度写出来只有两行：
 \[
@@ -346,7 +336,7 @@
 第一行说“电有源、磁无源”；第二行说“变化的磁场生电、电流与变化的电场生磁”。1865 年，麦克斯韦从这两行里推出了电磁波，并算出它跑得和光一样快——于是人类知道：\textbf{光也是一种电磁波}。第 15 章的积分变换，将来为这些方程“换个频道的坐标”。
 
 \begin{remark}
-	\chapref{13} 到此收束。本章给三维世界配齐了全套微积分工具：从曲线积分、曲面积分，到散度、旋度，再到把内部与边界缝合起来的三大定理。它们的共同灵魂，在 \secref{8.2} 只有一行：$\int f'=f\big|_{\text{边界}}$。而下一个问题很有趣：如果场不是定义在三维空间，而是定义在\textbf{复平面}上，“可导”会变得多么挑剔、又多么强大？——第 14 章见。
+	本章的积分公式可与\secref{8.2}的一维微积分基本定理对照。下一章转入复平面，讨论复可导性及其对复积分的影响。
 \end{remark}
 
 % =================== 第十四章 ===================

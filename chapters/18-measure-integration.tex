@@ -1,0 +1,191 @@
+\chapter{测度与勒贝格积分}
+\label{chap:measure-integration}
+
+黎曼积分从划分自变量的定义域入手。本章先给点集赋予大小，再根据函数取值的大小分层。这样不仅能处理更多函数，也能给出判断极限与积分何时可以交换的条件。这些结论随后用于概率期望、函数空间和偏微分方程的弱形式。
+
+\section{可测集与测度}
+\label{sec:measure:spaces}
+
+\begin{definition}
+设 $X$ 为集合。$\sigma$ \textbf{代数} $\mathcal A$ 是 $X$ 的一族子集，包含 $X$，对取补和可数并封闭，因而也对可数交封闭。定义在 $\mathcal A$ 上的非负函数 $\mu:\mathcal A\to[0,\infty]$ 若满足 $\mu(\varnothing)=0$，且对两两不交的 $A_j\in\mathcal A$ 有
+\[
+  \mu\Bigl(\bigcup_{j=1}^\infty A_j\Bigr)=\sum_{j=1}^\infty\mu(A_j),
+\]
+则称 $\mu$ 为一个测度。$(X,\mathcal A,\mu)$ 称为测度空间。
+\end{definition}
+
+可数可加性要求各集合不交。对任意可测集 $A,B$，若 $A\subseteq B$，用 $B=A\cup(B\setminus A)$ 得 $\mu(A)\leq\mu(B)$。对一般的可数并，把第 $j$ 项改成 $A_j\setminus\bigcup_{i<j}A_i$，就能得到不交并，从而得到可数次可加性，即并集的测度至多是各项测度之和。
+
+\begin{proposition}[测度对单调集合列的连续性]
+若 $A_n$ 递增，则 $\mu(\bigcup_n A_n)=\lim_n\mu(A_n)$。若 $A_n$ 递减且 $\mu(A_1)<\infty$，则 $\mu(\bigcap_n A_n)=\lim_n\mu(A_n)$。
+\end{proposition}
+\begin{proof}
+递增情形把并集写成 $A_1,A_2\setminus A_1,A_3\setminus A_2,\ldots$ 的不交并。前 $n$ 项测度之和为 $\mu(A_n)$。递减情形对 $A_1\setminus A_n$ 应用第一式，再在有限量 $\mu(A_1)$ 中取补。
+\end{proof}
+
+递减情形的有限性不可省略。在 $\mathbb R$ 上以通常长度为测度，取 $A_n=[n,\infty)$，则每个 $A_n$ 的测度都为无穷，但它们的交为空。
+
+\section{外测度与勒贝格可测性}
+\label{sec:measure:outer}
+
+在 $\mathbb R$ 上，给定集合 $E$，可以用可数多个开区间 $I_j$ 覆盖它，再看这些区间的总长度能有多小。定义
+\[
+  m^*(E)=\inf\left\{\sum_{j=1}^{\infty}|I_j|:E\subseteq\bigcup_{j=1}^{\infty}I_j\right\}.
+\]
+这称为勒贝格外测度，其中下确界在所有这样的覆盖上取。若 $m^*(E_j)$ 都有限且其和有限，可对每个 $E_j$ 选总长度小于 $m^*(E_j)+\varepsilon 2^{-j}$ 的覆盖；合并所有覆盖，再令 $\varepsilon$ 趋于零，就证明了可数次可加性。右侧和为无穷时不等式自动成立。
+
+外测度定义在任意子集上。要得到可数可加的测度，要选出满足下述条件的集合。
+
+\begin{theorem}[卡拉泰奥多里可测性判据]
+称 $E$ 勒贝格可测，若对每个 $S\subseteq\mathbb R$ 都有
+\[
+  m^*(S)=m^*(S\cap E)+m^*(S\setminus E).
+\]
+这类集合构成一个 $\sigma$ 代数，并包含由开集生成的博雷尔 $\sigma$ 代数。$m^*$ 限制到可测集后给出勒贝格测度 $m$，其在任一有界区间上的值等于区间长度。
+\end{theorem}
+
+这个等式要求用 $E$ 划分任意测试集时不损失可加性。由外测度的次可加性，左边已经不大于右边，所以实际要检查的是反向不等式。区间的长度、博雷尔集的可测性及可数封闭性证明可参见 Axler 的 \href{https://measure.axler.net/index.html}{\textit{Measure, Integration \& Real Analysis}} 第 2 章。
+
+\begin{smallexample}
+\textbf{稠密集也可以具有零长度。} 将 $[0,1]$ 内的有理数列为 $q_1,q_2,\ldots$。对任意 $\varepsilon>0$，在 $q_j$ 周围取长度 $\varepsilon 2^{-j}$ 的开区间。总长度为 $\varepsilon$，故这些有理数的测度为 $0$。然而它们在 $[0,1]$ 中稠密。相应地，区间内无理数的测度为 $1$。
+\end{smallexample}
+
+若一个性质除在某个可测零测集上外处处成立，就称该性质\textbf{几乎处处成立}。在勒贝格测度下，改动有限个或可数个点不影响积分值。要推及任意零测集的子集，需注意测度的完备性。勒贝格测度是完备的，博雷尔测度的限制则不必完备。
+
+\section{可测函数与积分的构造}
+\label{sec:measure:integral}
+
+实值函数 $f$ 称为可测，若对每个实数 $a$，集合 $\{x:f(x)>a\}$ 可测。由于区间可由相应半直线作可数运算得到，这等价于每个实数开集的原像可测。特别地，连续函数在博雷尔 $\sigma$ 代数下可测。可测函数的逐点极限依然可测，只要极限存在。例如对实值极限，可用
+\[
+ \{f>a\}
+ =\bigcup_{\substack{r\in\mathbb Q\\r>a}}\ \bigcup_{N=1}^{\infty}\
+   \bigcap_{n\geq N}\{f_n>r\}
+\]
+直接验证。
+
+\begin{definition}[勒贝格积分]
+非负简单函数只取有限个非负值。把它写为 $s=\sum_j a_j\mathbf1_{E_j}$，其中各 $E_j$ 可测且不交，定义 $\int s\,\mathrm d\mu=\sum_j a_j\mu(E_j)$，约定 $0\cdot\infty=0$。对任意非负可测函数 $f$ 定义
+\[
+  \int f\,\mathrm d\mu
+  =\sup\left\{\int s\,\mathrm d\mu: s\text{ 是简单函数},\ 0\le s\le f\right\}.
+\]
+对实值函数，若 $\int |f|\,\mathrm d\mu<\infty$，定义 $\int f=\int f^+-\int f^-$，其中 $f^+=\max(f,0)$，$f^-=\max(-f,0)$。
+\end{definition}
+
+简单函数的积分不依赖选用的分解方式。把两份分解的各集合两两求交，可将它们细化为同一个划分。非负可测函数可用由下逼近的简单函数表示，例如先把 $f$ 截在高度 $n$，再将结果向下取整到 $2^{-n}$ 的整数倍。得到的近似随 $n$ 增大而单调上升。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=7cm,y=3cm,>=Stealth]
+  \fill[blue!15] (0.25,0) rectangle (0.5,0.25);
+  \fill[blue!22] (0.5,0) rectangle (0.75,0.5);
+  \fill[blue!30] (0.75,0) rectangle (1,0.75);
+  \draw[->] (0,0)--(1.13,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,1.12) node[above] {$y$};
+  \draw[thick] (0,0)--(1,1) node[right] {$f(x)=x$};
+  \draw[blue!65!black,thick] (0,0)--(0.25,0)--(0.25,0.25)--(0.5,0.25)
+    --(0.5,0.5)--(0.75,0.5)--(0.75,0.75)--(1,0.75);
+  \foreach \pos/\ticklabel in {0.25/{1/4},0.5/{1/2},0.75/{3/4},1/1}
+    \draw (\pos,0.018)--(\pos,-0.018) node[below,font=\small] {$\ticklabel$};
+\end{tikzpicture}
+\caption{在 $[0,1)$ 上把 $f(x)=x$ 向下取到 $1/4$ 的整数倍，得到简单函数。竖线表示台阶跳变，单个端点的取值不影响积分。}
+\label{fig:measure:simple-function}
+\end{figure}
+
+\begin{smallexample}
+取 $f=\mathbf1_{\mathbb Q\cap[0,1]}$。区间内每个正长度小区间上都能取到 $0$ 和 $1$，所以它的任意黎曼下和为 $0$，任意黎曼上和为 $1$。另一方面，它本身就是简单函数，勒贝格积分等于有理数集合的测度，即 $0$。对于闭有界区间上的连续函数，两种积分相等，可以用上下阶梯函数夹逼证明。
+\end{smallexample}
+
+\section{何时可以交换极限与积分}
+\label{sec:measure:convergence}
+
+\begin{theorem}[单调收敛定理]
+若 $0\leq f_1\leq f_2\leq\cdots$，且 $f_n$ 都可测，逐点极限为 $f$，则 $\int f=\lim_n\int f_n$，允许两边为无穷。
+\end{theorem}
+\begin{proof}
+由单调性，右边的极限不超过 $\int f$。取任意满足 $0\le s\le f$ 的简单函数以及 $0<c<1$。令 $E_n=\{f_n\ge cs\}$。这些集合递增，其并为全空间：若 $s(x)>0$，因为 $f(x)\ge s(x)>cs(x)$，充分大的 $n$ 满足条件；若 $s(x)=0$，条件始终成立。于是 $\int f_n\ge c\int s\mathbf1_{E_n}$。对 $s$ 每个取值对应的集合应用测度的递增连续性，得到 $\lim_n\int s\mathbf1_{E_n}=\int s$。令 $c\uparrow1$，再对所有 $s$ 取上确界，得反向不等式。
+\end{proof}
+
+\begin{corollary}[非负函数积分的可加性]
+若 $f,g$ 为非负可测函数，则 $\int(f+g)=\int f+\int g$。若 $f_j$ 为非负可测函数，则 $\int\sum_j f_j=\sum_j\int f_j$。
+\end{corollary}
+\begin{proof}
+分别取由下递增的简单函数列逼近 $f,g$。简单函数的积分可加，因为可在共同的有限划分上逐项相加。函数列相加后仍递增，取极限即得第一式。第二式对有限部分和使用第一式，再用单调收敛定理。
+\end{proof}
+
+\begin{theorem}[Fatou 引理与控制收敛定理]
+对非负可测函数列 $f_n$，有
+\[
+ \int \liminf_{n\to\infty} f_n\le \liminf_{n\to\infty}\int f_n .
+\]
+若实值可测函数 $f_n$ 几乎处处收敛到 $f$，且有可积函数 $g\ge0$ 满足所有 $|f_n|\le g$ 几乎处处，则 $f$ 可积，且 $\int |f_n-f|\to0$，因而 $\int f_n\to\int f$。
+\end{theorem}
+\begin{proof}
+对 $h_n=\inf_{k\ge n}f_k$ 应用单调收敛定理。因为 $\int h_n\le\inf_{k\ge n}\int f_k$，取极限得 Fatou 引理。控制收敛情形下，可同时去掉各条件的可数个例外零测集。此时 $|f|\le g$，并且 $0\le2g-|f_n-f|\le2g$。对这一非负函数列应用 Fatou 引理，有 $\int2g\le\int2g-\limsup_n\int|f_n-f|$。由于 $\int2g$ 有限，得到所需结论。
+\end{proof}
+
+\begin{smallexample}
+\textbf{逐点收敛不足以交换积分。} 在 $(0,1)$ 上取 $f_n(x)=n\mathbf1_{(0,1/n)}(x)$。对每个 $x>0$，充分大的 $n$ 都有 $f_n(x)=0$，但每项的积分等于 $1$。这列函数不可能有共同的可积控制函数，否则控制收敛定理将给出矛盾。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{在积分号下求导。} 设 $F(a)=\int_0^\infty e^{-ax}\,\mathrm dx$，其中 $a>0$。当 $|h|<a/2$ 时，关于参数的中值定理给出
+\[
+ \left|\frac{e^{-(a+h)x}-e^{-ax}}{h}\right|\leq x e^{-ax/2}.
+\]
+右边在 $(0,\infty)$ 上可积。差商逐点趋于 $-xe^{-ax}$，由控制收敛定理可将差商的极限移入积分。因为直接积分给出 $F(a)=1/a$，所以 $\int_0^\infty x e^{-ax}\,\mathrm dx=1/a^2$。这一过程说明，所需控制函数要同时约束一段参数区间内的差商。
+\end{smallexample}
+
+\section{乘积测度、期望与函数空间}
+\label{sec:measure:product}
+
+若两个测度空间都可以用可数个有限测度集覆盖，称它们是 $\sigma$ 有限的。在这种条件下，乘积测度由矩形上的值 $(\mu\times\nu)(A\times B)=\mu(A)\nu(B)$ 唯一确定。前章的积拓扑和这里的乘积 $\sigma$ 代数都由矩形出发，但前者对任意并封闭，后者使用可数运算。
+
+\begin{theorem}[Tonelli 与 Fubini 定理]
+在两个 $\sigma$ 有限测度空间的乘积上，非负可测函数的两个累次积分都等于乘积积分，允许取无穷值。这是 Tonelli 定理。若实值可测函数 $f$ 满足 $\int |f|\,\mathrm d(\mu\times\nu)<\infty$，则对几乎处处的外层变量，内层积分绝对可积，且两个累次积分均等于 $\int f\,\mathrm d(\mu\times\nu)$。这是 Fubini 定理。
+\end{theorem}
+
+\begin{smallexample}
+\textbf{两个累次积分都存在，结果仍可能不同。} 在 $(0,1)^2$ 取
+$f(x,y)=(x^2-y^2)/(x^2+y^2)^2$。固定 $x>0$，$f$ 是 $y/(x^2+y^2)$ 对 $y$ 的导数。先对 $y$ 积分得 $1/(1+x^2)$，再对 $x$ 积分得 $\pi/4$。交换变量使 $f$ 变号，反向累次积分为 $-\pi/4$。因而 $f$ 不绝对可积，否则 Fubini 定理保证两者相等。
+\end{smallexample}
+
+若 $\mu(X)=1$，测度空间就是概率空间。随机变量是可测函数，期望是其积分。设 $X$ 在 $(0,\infty)$ 上的密度为 $p(x)=a e^{-ax}$，其中 $a>0$。由上一节的参数积分例，$\mathbb E X=\int_0^\infty xp(x)\,\mathrm dx=1/a$。
+
+对 $1\le p<\infty$，$L^p(X,\mu)$ 由满足 $\int |f|^p\,\mathrm d\mu<\infty$ 的可测函数组成，并把几乎处处相等的函数视为同一个元素。范数为 $\|f\|_p=(\int |f|^p)^{1/p}$。正是这一步识别使得 $\|f\|_p=0$ 蕴含 $f$ 是该空间的零元素。$L^2$ 中的内积为 $\langle f,g\rangle=\int f\overline g$，是\secref{12.3.1}所讨论的一个具体模型。
+
+\begin{smallexample}
+对 $f_\alpha(x)=x^{-\alpha}$，$0<x<1$、$\alpha>0$，有
+\[
+ \int_0^1 |f_\alpha(x)|^p\,\mathrm dx=
+ \begin{cases}1/(1-\alpha p),&\alpha p<1,\\
+ \infty,&\alpha p\ge 1.\end{cases}
+\]
+结论由在 $[\varepsilon,1]$ 上积分后令 $\varepsilon\downarrow0$ 得出，过渡到整个区间可用单调收敛定理。当 $\alpha=1/2$ 时，$f_\alpha$ 属于 $L^1$ 而不属于 $L^2$。关于 $L^p$ 的完备性及 Hölder、Minkowski 不等式，可继续查阅 Axler 第 7 章。
+\end{smallexample}
+
+\subsection{历史与参考资料}
+勒贝格在 1901 年发表关于定积分推广的论文，并在 1902 年的博士论文 \textit{Intégrale, longueur, aire} 中发展测度和积分理论。相关史料可查阅 \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lebesgue/}{MacTutor 的勒贝格传记}。本章所用的测度、积分及乘积定理可参见 \href{https://measure.axler.net/index.html}{Axler，第 2、3、5 章}。这里的例题与证明均按本书的符号和教学次序编写。
+
+\section{小例与解答}
+\begin{smallexample}
+\textbf{问：} 可数实数集是否可能因为稠密而具有正的勒贝格测度？
+
+\textbf{答：} 每个单点都可用任意短的区间覆盖，故单点测度为零。可数集是至多可数个单点的不交并，可数可加性给出其测度仍为零。例如 $\mathbb Q$ 在 $\mathbb R$ 中稠密，勒贝格测度却为零。
+\end{smallexample}
+\begin{smallexample}
+\textbf{问：} 为什么 $f_n=\mathbf1_{[n,n+1]}$ 在实数轴上逐点趋于零，积分却不趋于零？
+
+\textbf{答：} 固定 $x$ 后，只要 $n>x$ 就有 $f_n(x)=0$。但每个区间 $[n,n+1]$ 的长度始终为 $1$，所以 $\int f_n=1$。若存在共同的可积函数控制 $|f_n|$，控制收敛定理便会推出 $\int f_n\to0$，与各项积分为 $1$ 矛盾。
+\end{smallexample}
+\begin{smallexample}
+\textbf{问：} $f(x)=x^{-1/3}$ 在 $(0,1)$ 上属于哪些 $L^p$？其 $L^2$ 范数是多少？
+
+\textbf{答：} 对 $1\le p<\infty$，需要检验 $\int_0^1 x^{-p/3}\,\mathrm dx$。先从 $\varepsilon>0$ 积到 $1$，再令 $\varepsilon\downarrow0$。当 $p<3$ 时积分为 $1/(1-p/3)$，当 $p=3$ 时呈对数发散，当 $p>3$ 时呈幂次发散。因此所求范围为 $1\le p<3$，代入 $p=2$ 得 $\|f\|_2=\sqrt3$。
+\end{smallexample}
+\begin{smallexample}
+\textbf{问：} 在单位正方形上积分 $\mathbf1_{\{x<y\}}$，两种积分次序各给出什么结果？
+
+\textbf{答：} 被积函数非负且可测，因而可用 Tonelli 定理。固定 $y$ 先积 $x$，得到 $\int_0^1 y\,\mathrm dy=1/2$。固定 $x$ 先积 $y$，得到 $\int_0^1(1-x)\,\mathrm dx=1/2$。内层积分分别计算三角区域的水平截长和竖直截长。
+\end{smallexample}
+

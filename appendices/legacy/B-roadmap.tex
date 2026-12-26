@@ -1,15 +1,12 @@
-	\chapter*{附录 B：全书路线图}
-	\addcontentsline{toc}{chapter}{附录 B：全书路线图}
-	\markboth{附录 B：全书路线图}{}
-	\setcounter{figure}{0}
-	\renewcommand{\thefigure}{B.\arabic{figure}}
+	\chapter{附录：全书路线图}
+	\label{chap:appendix-roadmap}
 	
 	\begin{center}
 		\itshape\large
-	    这是一张“怎样读这本书”的地图：十六章的前置依赖、三条推荐路线，以及一张贯穿全书的“伏笔—回收”对照表。读前看一眼地图，比闷头赶路走得更顺。
+	    本附录列出各章的前置知识、三条建议阅读路线和跨章知识对照表。
 	\end{center}
 	
-	\subsection*{B.1 知识地图：十六章的依赖结构}
+	\section{基础章节的依赖结构}
 	
 	\begin{figure}[H]
 	    \centering
@@ -50,29 +47,29 @@
 	        \draw[->] (c8) -- (c10);
 	        \draw[->] (c8) -- (c11);
 	    \end{tikzpicture}
-	    \caption{全书知识地图：四行分别为基础线、代数与分析线、方程与泛函线、场论与应用线，横向箭头为阅读顺序。向下的长箭头是主要依赖：②→⑥ 函数上微积分轨道；③→⑧ 几何弧长与曲率的归宿；④→⑥ 线性代数是微积分的语言；⑦→⑨ 欧拉公式进振动；⑧→⑩ 积分进变分；⑧→\cnum{⑪} 积分进积分方程——随后一路升级为 \cnum{⑫} 泛函分析。附章（正十七边形）挂于第 ③ 章尾；附录 A/B 可在读完后作甜点。}
+	    \caption{全书知识地图：四行分别为基础线、代数与分析线、方程与泛函线、场论与应用线，横向箭头为阅读顺序。向下的长箭头是主要依赖：②→⑥ 函数上微积分轨道；③→⑧ 几何弧长与曲率的归宿；④→⑥ 线性代数是微积分的语言；⑦→⑨ 欧拉公式进振动；⑧→⑩ 积分进变分；⑧→\cnum{⑪} 积分进积分方程——随后一路升级为 \cnum{⑫} 泛函分析。正十七边形作图见第~\ref{sec:geometry-heptadecagon}~节；第~\ref{chap:appendix-constructions}、\ref{chap:appendix-roadmap}~章 可在读完后作甜点。}
 	    \label{fig:roadmap}
 	\end{figure}
 	
-	\subsection*{B.2 三条推荐路线}
+	\section{三条推荐路线}
 	
 	\begin{itemize}
 	    \item \textbf{路线一 · 完整通读}：按 \chapref{1} 到 \chapref{16} 的顺序推进。每章末尾都有“下一章预告”，衔接已经铺好。
 	    \item \textbf{路线二 · 微积分主线快读}：\chapref{1} $\to$ \chapref{2} $\to$ \chapref{6} $\to$ \chapref{7} $\to$ \chapref{8} $\to$ \chapref{9} $\to$ \chapref{10}。几何与代数的三章（\chapref{3}、\chapref{4}、\chapref{5}）可先快翻 \secref{3.9}、\secref{3.10}（向量与解析几何，主线会用到），其余留待二刷；二刷补完 \chapref{4}，就能接上 \chapref{11} 与 \chapref{12}——那里是代数与分析的合流处。
-		\item \textbf{路线三 · 几何与应用专线}：\chapref{2} $\to$ \chapref{3}（含附章与 \secref{3.15}）$\to$ \chapref{4} $\to$ \chapref{10}。适合偏爱图形与物理的读者——\secref{3.15} 的曲率、\chapref{10} 的变分法，会把几何一路推到现代应用。
+		\item \textbf{路线三 · 几何与应用专线}：\chapref{2} $\to$ \chapref{3}（含第~\ref{sec:geometry-heptadecagon}~节与 \secref{3.15}）$\to$ \chapref{4} $\to$ \chapref{10}。适合偏爱图形与物理的读者——\secref{3.15} 的曲率、\chapref{10} 的变分法，会把几何一路推到现代应用。
 	\end{itemize}
 	
 	三个小约定（全书的通用读法）：每章的“章电梯”问题是入口；\textbf{小例必做，“注记”可先跳过}；遇到“（见 x 节）”的蓝色引用，尽管跳转——它们都是可点击的。
 	
-	\subsection*{B.3 伏笔—回收对照表}
+	\section{跨章知识对照表}
 	
-	本书埋了一张贯穿性的“线索网”。下表是主要伏笔与它们的回收处，也兼作“回读索引”：
+	下表列出主要知识点首次介绍的位置及其后续应用。
 	
 	{\renewcommand{\arraystretch}{1.5}%
 	\begin{longtable}{p{4.4cm}|p{2.9cm}|p{7.0cm}}
-	    伏笔 & 回收 & 内容 \\ \hline
+	    引入位置 & 后续章节 & 知识联系 \\ \hline
 	    \endfirsthead
-	    伏笔 & 回收 & 内容 \\ \hline
+	    引入位置 & 后续章节 & 知识联系 \\ \hline
 	    \endhead
 	    1 章：数系扩张 & 5.3.3 & “补全逆元”的结构版：域 \\
 	    1.5：复数 & 14 & 复平面上的微积分：柯西、洛朗与留数 \\
@@ -86,18 +83,25 @@
 	    4.2.3：乘法为何“行乘列” & 4.5.4 & 复合变换 $=$ 矩阵乘法 \\
 	    4.6：实对称矩阵 & 4.9、11.5 & 奇异值分解；对称核：特征值实、特征函数正交（无穷维版） \\
 	    5.2/5.3：同余与 $\mathbb{Z}_p$ & 5.7 & 欧拉定理与 RSA：模运算走进密码学 \\
-	    附章：正十七边形 & 5.3 & “可构造数”背后的群与域 \\
+	    正十七边形作图（第~\ref{sec:geometry-heptadecagon}~节） & 5.3 & “可构造数”背后的群与域 \\
 	    6.4：局部线性化 & 8.2、9.2、10.2 & 微分记号、方程与变分中的线性化 \\
 	    6.5.8：牛顿迭代 & 6.6.9、9.6 & 梯度下降与 ODE 数值解法：同一个“迭代”哲学 \\
 	    7.6：欧拉公式 $e^{i\theta}$ & 9.3/9.4、10.4、14.6 & 振动、受迫振动与量子路径积分；复平面的五军会师 \\
 	    7.7：傅里叶级数 & 11.5 & $\sin(n\pi x)$ 是弦积分算子的特征函数 \\
 	    8.7：数值积分 & 11.4 & 求积公式把积分方程离散成矩阵方程 \\
 	    9.1/9.2：微分方程的解 & 11.1、15.3 & 初值问题 $\Leftrightarrow$ 伏尔泰拉积分方程；拉普拉斯变换解法 \\
-	    15：积分变换 & 16 & 特征函数：中心极限定理的钥匙 \\
+	    15：积分变换 & 16 & 特征函数在中心极限定理证明中的应用 \\
 	\end{longtable}}
 	
 	\begin{remark}
-		这张表本身就是一次“全书速复习”：每条线索的起点与终点各读一遍，就串起了整本书。愿你在“伏笔回收”的游戏里，看见数学不是散落的公式，而是一张彼此呼应的网络——这正是本书想带你看见的风景。
+		此表按主题列出各章间的联系。读者可据此查阅某个方法的前置知识及后续应用。
 	\end{remark}
+
+	\section{从基础章节进入新专题}
+	\begin{itemize}
+	    \item 从\secref{12.1}的度量空间到第~\ref{chap:general-topology}~章，继续研究开集、紧致性以及由粘接得到的空间。
+	    \item 从\chapref{8}的积分与\chapref{16}的期望进入第~\ref{chap:measure-integration}~章，学习可测性、勒贝格积分以及交换极限或积分次序的条件。
+	    \item 从\chapref{9}的常微分方程、\secref{7.7}的傅里叶级数与\secref{12.4.3}的里斯表示定理进入第~\ref{chap:partial-differential-equations}~章，分别学习经典解、弱解和离散近似。
+	\end{itemize}
 	
 	

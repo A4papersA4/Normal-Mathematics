@@ -1,0 +1,129 @@
+\chapter{最优化}
+\label{chap:optimization}
+
+最小二乘法选择误差最小的拟合，稳态扩散可以通过最小化能量来刻画。两者都在给定集合中寻找目标函数的最小值。有限维最优化中，通常先判断最优解是否存在，再寻找刻画最优性的条件，最后设计计算方法。下面着重讨论凸模型，其中局部信息能够提供全局保证。
+
+\section{凸性与一阶最优性}
+\label{sec:optimization-convexity}
+
+若 $C\subseteq\mathbb R^d$ 中任意两点间的线段仍在 $C$ 中，称 $C$ 凸。若在凸集 $C$ 上的函数 $f$ 满足
+\[
+ f((1-t)x+ty)\le (1-t)f(x)+t f(y)
+ \qquad(x,y\in C,\ 0\le t\le1),
+\]
+则称 $f$ 凸。对不同的 $x,y$ 且 $0<t<1$ 时总为严格不等式，则称 $f$ 严格凸。凸函数在凸集上的局部最小点也是全局最小点。事实上，若某个可行点 $y$ 的目标值比局部最小点 $x$ 更小，则连接二者的线段上有任意靠近 $x$ 的可行点，并且由凸性可知它们的目标值也更小。严格凸性进一步保证最小点至多一个，否则两个最小点的中点给出更小的值。存在性需要另行判断，例如连续函数在非空紧集上能取到最小值。
+
+\begin{proposition}[凸问题的一阶判据]
+设 $C$ 为凸集，$f$ 在含 $C$ 的开集上可微，且在 $C$ 上凸。则 $x_*\in C$ 为全局最小点，当且仅当对每个 $y\in C$，
+\[
+ \nabla f(x_*)^\top(y-x_*)\ge0.
+\]
+\end{proposition}
+\begin{proof}
+若 $x_*$ 最优，沿线段 $x_*+t(y-x_*)$ 考虑右导数，便得所需不等式。反之，由凸性
+\[
+ \frac{f(x_*+t(y-x_*))-f(x_*)}{t}\le f(y)-f(x_*),
+ \qquad 0<t\le1 .
+\]
+取 $t\downarrow0$ 得 $f(y)\ge f(x_*)+\nabla f(x_*)^\top(y-x_*)\ge f(x_*)$。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} $f(x)=(x-2)^2$ 在 $[0,1]$ 上的最小点为什么可以满足 $f'(x)\ne0$？
+
+\textbf{答：} 在 $x_*=1$ 处，$f'(1)=-2$，而所有可行点 $y$ 都有 $y-1\le0$，故 $f'(1)(y-1)\ge0$。一阶判据表明 $1$ 已是全局最小点。梯度为零是无约束最优点或可行域内点的条件，在边界只需检查可行方向。
+\end{smallexample}
+
+\section{拉格朗日对偶与最优性证书}
+\label{sec:optimization-duality}
+
+考虑最小化 $f(x)$，约束为 $g_i(x)\le0$（$1\le i\le m$）和 $Ax=b$。对 $\lambda_i\ge0$、任意向量 $\nu$，定义拉格朗日函数
+\[
+ \mathcal L(x,\lambda,\nu)=f(x)+\sum_{i=1}^m\lambda_i g_i(x)+\nu^\top(Ax-b).
+\]
+对任意可行 $x$，有 $\inf_z\mathcal L(z,\lambda,\nu)\le\mathcal L(x,\lambda,\nu)\le f(x)$，其中下确界在函数的共同定义域中取。这称为弱对偶。任一组符合符号条件的乘子都给出最优值的下界，而一个可行点的目标值给出上界。若上下界相等，就能验证最优性，即使还没有直接搜索全部可行点。
+
+\begin{proposition}[凸问题的 KKT 充分条件]
+设 $f,g_i$ 在 $\mathbb R^d$ 上可微且凸。若 $x_*$ 可行、$\lambda_i\ge0$，且
+\[
+ \nabla_x\mathcal L(x_*,\lambda,\nu)=0,\qquad
+ \lambda_i g_i(x_*)=0\quad(1\le i\le m),
+\]
+则 $x_*$ 是全局最小点。
+\end{proposition}
+\begin{proof}
+拉格朗日函数关于 $x$ 凸，梯度为零保证它在 $x_*$ 取得全局最小值。互补松弛条件 $\lambda_i g_i(x_*)=0$ 和 $Ax_*=b$ 给出 $\mathcal L(x_*,\lambda,\nu)=f(x_*)$。因此弱对偶的下界等于这个可行目标值。
+\end{proof}
+
+在上述全空间模型中，若存在一点满足等式约束且所有不等式都严格成立，并且最优值有限，则 Slater 条件给出强对偶与对偶最优乘子的存在。此时对于已取得的原问题最优点，KKT 条件也必要。证明及更一般的定义域条件见 \href{https://web.stanford.edu/~boyd/cvxbook/}{Boyd 与 Vandenberghe 的《凸优化》第 5 章}。严格可行性在这里用来保证乘子的存在，证明充分性时只需验证写出的条件。
+
+\begin{smallexample}
+\textbf{问：} 如何证明 $x^2+y^2$ 在 $x+y\ge2$ 时的最小值为 $2$？
+
+\textbf{答：} 写成约束 $g(x,y)=2-x-y\le0$。取乘子 $\lambda=2$，则
+\[
+ \mathcal L(x,y,2)=(x-1)^2+(y-1)^2+2.
+\]
+其下确界是 $2$。可行点 $(1,1)$ 的目标值也为 $2$，两者相等，证实全局最优。在这个点约束恰好取等号，且目标函数的梯度 $(2,2)$ 被约束梯度的两倍抵消。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 凸问题没有严格可行点时，最小点一定有 KKT 乘子吗？
+
+\textbf{答：} 考虑最小化 $x$，约束 $x^2\le0$。可行集只有 $\{0\}$，因此 $0$ 最优。在 $0$ 处，目标的导数是 $1$，约束函数的导数是 $0$，任何乘子都无法使拉格朗日函数对 $x$ 的导数等于零。这个例子说明乘子存在需要适当的约束条件。
+\end{smallexample}
+
+\section{梯度下降的步长与误差界}
+\label{sec:optimization-gradient}
+
+设 $f$ 在 $\mathbb R^d$ 上连续可微，并且梯度满足
+$\|\nabla f(y)-\nabla f(x)\|_2\le L\|y-x\|_2$，其中 $L>0$。沿从 $x$ 到 $x+h$ 的线段积分，利用柯西不等式，
+\[
+ \begin{aligned}
+ f(x+h)-f(x)-\nabla f(x)^\top h
+ &=\int_0^1(\nabla f(x+th)-\nabla f(x))^\top h\,\mathrm dt\\
+ &\le \tfrac L2\|h\|_2^2 .
+ \end{aligned}
+\]
+用 $h=-\eta\nabla f(x)$ 代入，得到
+\[
+ f(x-\eta\nabla f(x))\le f(x)-\eta(1-L\eta/2)\|\nabla f(x)\|_2^2 .
+\]
+因此只要 $0<\eta<2/L$，非驻点处的目标值就会严格下降。这个下降结论单独成立，无需假设凸性。若要从目标值下降推出接近全局最优值，还要加入相应结构。
+
+\begin{proposition}[凸光滑目标的收敛界]
+若 $f$ 还凸且存在最小点 $x_*$，从任意 $x_0$ 出发，以步长 $1/L$ 做梯度下降，则对 $k\ge1$，
+\[
+ f(x_k)-f(x_*)\le\frac{L\|x_0-x_*\|_2^2}{2k}.
+\]
+\end{proposition}
+\begin{proof}
+记 $g_i=\nabla f(x_i)$。用下降不等式和凸性的一阶不等式，得到
+\[
+ \begin{aligned}
+ f(x_{i+1})-f(x_*)&\le g_i^\top(x_i-x_*)-\tfrac1{2L}\|g_i\|_2^2\\
+ &=\tfrac L2\big(\|x_i-x_*\|_2^2-\|x_{i+1}-x_*\|_2^2\big).
+ \end{aligned}
+\]
+第二行来自展开 $x_{i+1}=x_i-g_i/L$ 的距离平方。对 $i=0,\ldots,k-1$ 求和，中间的距离项相消。左侧每项都至少为 $f(x_k)-f(x_*)$，因为目标值不增，除以 $k$ 即得。
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.76\textwidth,height=5cm,xlabel={迭代次数 $k$},
+ ylabel={相对误差 $|x_k|/|x_0|$},xmin=0,xmax=250,ymin=0,ymax=1.04]
+\addplot[thick,domain=0:250,samples=125] {exp(x*ln(0.99))};
+\addplot[only marks,mark=*,mark size=1.5pt,samples at={0,50,100,150,200,250}]
+ {exp(x*ln(0.99))};
+\end{axis}
+\end{tikzpicture}
+\caption{当 $x_0\ne0$ 时，例中的慢方向相对误差为 $0.99^k$。标记表示每隔 $50$ 步的解析值，曲线连接整数步之间的趋势。}
+\label{fig:optimization-slow-mode}
+\end{figure}
+
+\begin{smallexample}
+\textbf{问：} 对 $f(x,y)=(x^2+100y^2)/2$，取步长 $1/100$ 后，为什么 $y$ 一步归零而 $x$ 仍下降缓慢？
+
+\textbf{答：} 梯度是 $(x,100y)$，一步更新给出 $(0.99x,0)$，因此 $x_k=0.99^kx_0$，如图~\ref{fig:optimization-slow-mode} 所示。同一个步长必须适应曲率较大的 $y$ 方向，却只能小幅修正曲率较小的 $x$ 方向。若令 $v=10y$ 后改在 $(x,v)$ 中优化，目标变为 $(x^2+v^2)/2$，此时取步长 $1$ 即到达原点。改变尺度如何影响迭代，可由第~\ref{chap:numerical-analysis}~章的条件数观点继续理解。
+\end{smallexample}

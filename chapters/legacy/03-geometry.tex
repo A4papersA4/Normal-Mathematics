@@ -1,4 +1,4 @@
-	\chapter{几何：从平面到空间}
+	\chapter{几何}
 	\label{chap:3}
 	
 	\begin{center}
@@ -14,9 +14,8 @@
 		为什么正十七边形可以用尺规作出，而正七边形却不行？
 	\end{chapterelevator}
 	
-	\subsection*{3.1.1 点、线、角的基本概念}
+	\subsection{点、线、角的基本概念}
 	\label{sec:3.1.1}
-	\addcontentsline{toc}{subsection}{3.1.1 点、线、角的基本概念}
 	
 	\begin{definition}[点、直线、射线、线段]
 		\begin{itemize}
@@ -111,9 +110,8 @@
 		\label{fig:angle-lines}
 	\end{figure}
 	
-	\subsection*{3.1.2 平行线与截线}
+	\subsection{平行线与截线}
 	\label{sec:3.1.2}
-	\addcontentsline{toc}{subsection}{3.1.2 平行线与截线}
 	
 	\begin{definition}[平行线]
 		在同一平面内不相交的两条直线称为\textbf{平行线}，记作 $l_1 \parallel l_2$。若两条直线相交成直角，则称它们\textbf{垂直}，记作 $l_1 \perp l_2$。
@@ -142,9 +140,8 @@
 	
 	
 	
-	\subsection*{3.1.3 三角形的基本概念}
+	\subsection{三角形的基本概念}
 	\label{sec:3.1.3}
-	\addcontentsline{toc}{subsection}{3.1.3 三角形的基本概念}
 	
 	\begin{definition}[三角形]
 		由三条线段首尾顺次相接组成的封闭图形称为\textbf{三角形}，记作 $\triangle ABC$。三角形有三个顶点、三条边和三个内角。
@@ -221,9 +218,8 @@
 		等号仅在三点共线时成立。
 	\end{theorem}
 	
-	\subsection*{3.1.4 全等三角形}
+	\subsection{全等三角形}
 	\label{sec:3.1.4}
-	\addcontentsline{toc}{subsection}{3.1.4 全等三角形}
 	
 	\begin{definition}[全等三角形]
 		能够完全重合的两个三角形称为\textbf{全等三角形}，记作 $\triangle ABC\cong\triangle A'B'C'$。重合时互相重合的顶点称为对应顶点，对应顶点所对的边称为对应边，对应的角称为对应角。全等三角形的对应边相等、对应角相等。
@@ -275,9 +271,8 @@
 		全等三角形的本质是\textbf{保距变换}下的不变性：平移、旋转、轴对称都不会改变图形的形状与大小。用“变换”的眼光看，全等就是“同一个图形换了个位置”。
 	\end{remark}
 	
-	\subsection*{3.1.5 相似三角形}
+	\subsection{相似三角形}
 	\label{sec:3.1.5}
-	\addcontentsline{toc}{subsection}{3.1.5 相似三角形}
 	
 	\begin{definition}[相似三角形]
 		对应角相等、对应边成比例的两个三角形称为\textbf{相似三角形}，记作 $\triangle ABC\sim\triangle A'B'C'$。对应边的比值称为它们的\textbf{相似比}。
@@ -357,7 +352,7 @@
 		\label{fig:projection-theorem}
 	\end{figure}
 	
-	\paragraph{黄金分割}
+	\subsubsection{黄金分割}
 	
 	把一条线段 $AB$ 分成两段 $AP$ 与 $PB$（$AP>PB$），若
 	\[
@@ -393,9 +388,8 @@
 		即 $a^2+b^2=c^2$。
 	\end{smallexample}
 	
-	\subsection*{3.1.6 几何变换初步}
+	\subsection{几何变换初步}
 	\label{sec:3.1.6}
-	\addcontentsline{toc}{subsection}{3.1.6 几何变换初步}
 	
 	前两小节中，“全等”是“能完全重合”，“相似”是“形状相同”。如果让图形“动起来”，这两种关系都可以用\textbf{变换}的语言重新表述——这正是现代几何研究图形的基本方式。
 	
@@ -403,7 +397,7 @@
 		把一个平面图形按某种规则对应到另一个图形的操作称为\textbf{平面变换}。若变换保持任意两点间的距离不变，则称为\textbf{保距变换}（如平移、轴对称、旋转）；若变换把图形按固定比例放大或缩小且保持角度不变，则称为\textbf{相似变换}。
 	\end{definition}
 	
-	\paragraph{平移}
+	\subsubsection{平移}
 	
 	\begin{definition}[平移]
 		把图形上的每一点都沿同一方向移动相同的距离，这样的变换称为\textbf{平移}。平移由移动的方向和距离唯一确定。
@@ -411,7 +405,7 @@
 	
 	平移是保距变换：平移前后图形的形状、大小完全不变，对应线段平行且相等。全等图形中“对应边平行且相等”的情形，往往就是平移给出的。
 	
-	\paragraph{轴对称}
+	\subsubsection{轴对称}
 	
 	\begin{definition}[轴对称]
 		设 $l$ 是一条定直线。若点 $P$ 与 $P'$ 的连线被 $l$ 垂直平分，则称 $P'$ 是 $P$ 关于 $l$ 的\textbf{对称点}，$l$ 称为\textbf{对称轴}。把每一点换成它关于 $l$ 的对称点，这样的变换称为\textbf{轴对称}（反射）。
@@ -449,7 +443,7 @@
 		等号成立当且仅当 $A',P,B$ 三点共线。故连接 $A'B$，它与 $l$ 的交点即为所求的 $P$。这个解法常被称为“将军饮马”问题。
 	\end{smallexample}
 	
-	\paragraph{旋转}
+	\subsubsection{旋转}
 	
 	\begin{definition}[旋转]
 		在平面内，把图形绕定点 $O$ 转动角 $\theta$，这样的变换称为\textbf{旋转}。$O$ 称为\textbf{旋转中心}，$\theta$ 称为\textbf{旋转角}。当 $\theta=180^\circ$ 时，旋转也称为\textbf{中心对称}。
@@ -488,7 +482,7 @@
 		\textbf{证明：}由旋转的性质，$AD=AE$，且 $\angle DAE$ 等于旋转角 $60^\circ$。有一个角为 $60^\circ$ 的等腰三角形是等边三角形，故 $\triangle ADE$ 是等边三角形。
 	\end{smallexample}
 	
-	\paragraph{位似}
+	\subsubsection{位似}
 	
 	\begin{definition}[位似]
 		设 $O$ 是定点，$k$ 是非零实数。若对图形上任一点 $P$，都有一条射线 $OP$（或它的反向延长线）上的点 $P'$ 与之对应，且 $OP'=|k|\cdot OP$，则称这个变换为以 $O$ 为\textbf{位似中心}、比例系数为 $k$ 的\textbf{位似}（$k>0$ 取同向，$k<0$ 取反向）。
@@ -506,9 +500,8 @@
 		三种保距变换（平移、轴对称、旋转）与位似一起，构成初等几何的基本变换工具。它们与 \secref{3.10.1}的坐标变换是同一件事的两种语言：这里“几何地看”，那里“代数地算”。更深层的“变换群”观点——用变换下的不变性给几何分类——将在后续学习中展开。
 	\end{remark}
 	
-	\subsection*{3.1.7 三角形的“心”}
+	\subsection{三角形的“心”}
 	\label{sec:3.1.7}
-	\addcontentsline{toc}{subsection}{3.1.7 三角形的“心”}
 	
 	三角形中有四个具有特殊几何意义的点，合称为“四心”。它们在尺规作图、几何证明和计算中频繁出现，各自关联着三角形的一条核心性质。
 	
@@ -601,9 +594,8 @@
 	\label{sec:3.2}
 	
 	
-	\subsection*{3.2.1 三角形的面积}
+	\subsection{三角形的面积}
 	\label{sec:3.2.1}
-	\addcontentsline{toc}{subsection}{3.2.1 三角形的面积}
 	
 	\begin{theorem}[三角形面积公式]
 		三角形面积 $S$ 可用多种方式计算，每种方式对应不同的已知条件：
@@ -713,9 +705,8 @@
 		\]
 	\end{smallexample}
 	
-	\subsection*{3.2.2 正弦定理与余弦定理}
+	\subsection{正弦定理与余弦定理}
 	\label{sec:3.2.2}
-	\addcontentsline{toc}{subsection}{3.2.2 正弦定理与余弦定理}
 	
 	\begin{theorem}[正弦定理]
 		在 $\triangle ABC$ 中，设外接圆半径为 $R$，则
@@ -745,11 +736,10 @@
 		故 $C = \arccos\frac{2}{7}$。
 	\end{smallexample}
 	
-	\subsection*{3.2.3 特殊三角形}
+	\subsection{特殊三角形}
 	\label{sec:3.2.3}
-	\addcontentsline{toc}{subsection}{3.2.3 特殊三角形}
 	
-	\paragraph{等腰三角形}
+	\subsubsection{等腰三角形}
 	
 	\begin{definition}[等腰三角形]
 		有两条边相等的三角形称为\textbf{等腰三角形}。相等的两条边称为\textbf{腰}，第三条边称为\textbf{底边}，两腰所夹的角称为\textbf{顶角}，底边上的两个角称为\textbf{底角}。
@@ -780,7 +770,7 @@
 		\label{fig:isosceles-triangle}
 	\end{figure}
 	
-	\paragraph{等边三角形（正三角形）}
+	\subsubsection{等边三角形（正三角形）}
 	
 	\begin{definition}[等边三角形]
 		三条边均相等的三角形称为\textbf{等边三角形}，又称\textbf{正三角形}。等边三角形是等腰三角形的特例，三个内角均等于 $60^\circ$。
@@ -807,7 +797,7 @@
 		\label{fig:equilateral-triangle}
 	\end{figure}
 	
-	\paragraph{直角三角形}
+	\subsubsection{直角三角形}
 	
 	\begin{definition}[直角三角形]
 		有一个内角为 $90^\circ$ 的三角形称为\textbf{直角三角形}。夹直角的两条边称为\textbf{直角边}，直角所对的边称为\textbf{斜边}。
@@ -866,9 +856,8 @@
 	\section{四边形与多边形}
 	\label{sec:3.3}
 	
-	\subsection*{3.3.1 四边形的分类与性质}
+	\subsection{四边形的分类与性质}
 	\label{sec:3.3.1}
-	\addcontentsline{toc}{subsection}{3.3.1 四边形的分类与性质}
 	
 	\begin{definition}[平行四边形]
 		两组对边分别平行的四边形称为\textbf{平行四边形}。记作 $\square ABCD$。
@@ -942,9 +931,8 @@
 		\label{fig:quadrilateral-types}
 	\end{figure}
 	
-	\subsection*{3.3.2 多边形的内角和与外角和}
+	\subsection{多边形的内角和与外角和}
 	\label{sec:3.3.2}
-	\addcontentsline{toc}{subsection}{3.3.2 多边形的内角和与外角和}
 	
 	\begin{theorem}[多边形内角和]
 		$n$ 边形的内角和为
@@ -970,13 +958,12 @@
 		中心角为 $\frac{360^\circ}{n}$。
 	\end{definition}
 	
-	\subsection*{3.3.3 正多边形的周长与面积}
+	\subsection{正多边形的周长与面积}
 	\label{sec:3.3.3}
-	\addcontentsline{toc}{subsection}{3.3.3 正多边形的周长与面积}
 	
 	设正 $n$ 边形的边长为 $a$，外接圆半径为 $R$，内切圆半径为 $r$（边心距）。正多边形的中心 $O$ 到每个顶点的距离为 $R$，到每条边的距离为 $r$。中心角为 $\frac{2\pi}{n}$。
 	
-	\paragraph{一般公式}
+	\subsubsection{一般公式}
 	
 	\begin{itemize}
 		\item \textbf{周长}：
@@ -995,7 +982,7 @@
 	
 	当 $n$ 很大时，正 $n$ 边形的周长和面积趋近于其外接圆的周长和面积——这是中国古代割圆术求圆周率的理论基础。
 	
-	\paragraph{正多边形与内外接圆的关系}
+	\subsubsection{正多边形与内外接圆的关系}
 	
 	每一个正 $n$ 边形都同时具有一个\textbf{外接圆}和一个\textbf{内切圆}，且两圆\textbf{同心}，圆心 $O$ 称为正多边形的\textbf{中心}。外接圆过所有顶点（半径为 $R$），内切圆与所有边相切（半径为 $r$，即边心距）。
 	
@@ -1033,7 +1020,7 @@
 		\label{fig:regular-polygon-circles}
 	\end{figure}
 	
-	\paragraph{边长与内外接圆半径的互相转化}
+	\subsubsection{边长与内外接圆半径的互相转化}
 	
 	正多边形的边长 $a$、外接圆半径 $R$ 和内切圆半径 $r$ 三者中，已知任意一个，均可通过核心三角形的关系求出另外两个。
 	
@@ -1066,7 +1053,7 @@
 		\end{align*}
 	\end{smallexample}
 	
-	\paragraph{常见正多边形的面积与半径公式}
+	\subsubsection{常见正多边形的面积与半径公式}
 	
 	下表列出了以边长 $a$ 表示的常见正多边形的面积公式。所有正 $n$ 边形的周长均为 $C = na$。
 	
@@ -1107,7 +1094,7 @@
 	
 	\textbf{如何使用以上公式}：已知正多边形的边数 $n$ 和边长 $a$，直接查表即得面积和半径。若已知外接圆半径 $R$ 或边心距 $r$ 而不知边长 $a$，可先用转化公式 $a = 2R\sin\frac{\pi}{n} = 2r\tan\frac{\pi}{n}$ 求出 $a$，再代入表中公式。
 	
-	\paragraph{高边数正多边形的面积近似}
+	\subsubsection{高边数正多边形的面积近似}
 	
 	当边数 $n$ 很大时，由 $S = \frac{1}{2} n R^2 \sin\frac{2\pi}{n}$ 及 $\sin x \approx x - \frac{x^3}{6}$（$x$ 很小）可得近似公式：
 	
@@ -1131,7 +1118,7 @@
 		\end{tabular}
 	\end{center}
 	
-	\paragraph{从正多边形到圆}
+	\subsubsection{从正多边形到圆}
 	
 	当边数 $n$ 无限增大时，$\frac{\pi}{n} \to 0$。利用等价无穷小 $\sin\frac{\pi}{n} \sim \frac{\pi}{n}$，$\tan\frac{\pi}{n} \sim \frac{\pi}{n}$：
 	
@@ -1147,9 +1134,8 @@
 	\section{圆}
 	\label{sec:3.4}
 	
-	\subsection*{3.4.1 圆的基本概念}
+	\subsection{圆的基本概念}
 	\label{sec:3.4.1}
-	\addcontentsline{toc}{subsection}{3.4.1 圆的基本概念}
 	
 	\begin{definition}[圆]
 		平面上到定点距离等于定长的点的集合称为\textbf{圆}。定点称为\textbf{圆心}（记作 $O$），定长称为\textbf{半径}（记作 $r$）。直径 $d = 2r$。
@@ -1217,9 +1203,8 @@
 		\label{fig:thales-theorem}
 	\end{figure}
 	
-	\subsection*{3.4.2 圆的度量公式}
+	\subsection{圆的度量公式}
 	\label{sec:3.4.2}
-	\addcontentsline{toc}{subsection}{3.4.2 圆的度量公式}
 	
 	\begin{theorem}[圆的周长与面积]
 		\begin{align*}
@@ -1244,9 +1229,8 @@
 		其中 $\theta$ 为圆心角（弧度）。
 	\end{theorem}
 	
-	\subsection*{3.4.3 切线与弦}
+	\subsection{切线与弦}
 	\label{sec:3.4.3}
-	\addcontentsline{toc}{subsection}{3.4.3 切线与弦}
 	
 	\begin{definition}[圆的切线]
 		与圆恰有一个公共点的直线称为圆的\textbf{切线}。该公共点称为\textbf{切点}。切线垂直于过切点的半径。
@@ -1314,7 +1298,7 @@
 	
 	\textbf{关联知识：} 若交点 $P$ 在圆内，则得相交弦定理（$PA \cdot PB = PC \cdot PD$）；若一条割线退化为切线，则得切割线定理（$PT^2 = PA \cdot PB$）。三者统一于圆幂定理，是几何中极具美感的统一性结论。
 	
-	\paragraph{证明思路（相似三角形法）}
+	\subsubsection{证明思路（相似三角形法）}
 	
 	我们通过构造相似三角形来证明，这是几何证明中最常用的基本手段之一。
 	
@@ -1482,13 +1466,12 @@
 	
 	托勒密定理在三角学中还有一个重要推论——\textbf{两角和的正弦公式}可由该定理在单位圆的圆内接四边形中导出，展示了圆的性质与三角恒等式之间的深层联系。
 	
-	\subsection*{3.4.4 圆中常用二级结论}
+	\subsection{圆中常用二级结论}
 	\label{sec:3.4.4}
-	\addcontentsline{toc}{subsection}{3.4.4 圆中常用二级结论}
 	
 	以下结论均可在已学定理的基础上推导，在解题中可作为已知结论直接使用。
 	
-	\paragraph{一、弦与直径}
+	\subsubsection{弦与直径}
 	
 	\begin{theorem}[直径与弦的垂直关系]
 		在圆中，若一条直径垂直于一条非直径的弦，则该直径必平分这条弦，且平分这条弦所对的两段弧（优弧和劣弧）。
@@ -1542,7 +1525,7 @@
 		\textbf{解：} 由相交弦定理（三弦定理的特例），$PA \cdot PB = PC \cdot PD$。代入得 $3 \times 4 = 2 \times PD$，解得 $PD = 6$。
 	\end{smallexample}
 	
-	\paragraph{二、圆周角与圆内接四边形}
+	\subsubsection{圆周角与圆内接四边形}
 	
 	\begin{theorem}[同弧圆周角相等]
 		同一段弧（或同一条弦）所对的圆周角都相等。更精确地说：
@@ -1576,7 +1559,7 @@
 		\textbf{解：} 由托勒密定理，$AC \cdot BD = AB \cdot CD + AD \cdot BC = 3 \times 5 + 6 \times 4 = 15 + 24 = 39$。注意此题并未给出对角线各自的长度，但它们的乘积已可直接求出。
 	\end{smallexample}
 	
-	\paragraph{三、点的幂与根轴}
+	\subsubsection{点的幂与根轴}
 	
 	\begin{definition}[圆幂]
 		设点 $P$ 到圆心 $O$ 的距离为 $d$，圆的半径为 $R$。点 $P$ 关于该圆的\textbf{幂}定义为
@@ -1609,7 +1592,7 @@
 		三圆的三条根轴必交于同一点（或两两平行），此点称为三圆的\textbf{根心}。这一结论称为\textbf{根心定理}。与之相关，三圆两两的外位似中心共线，这条线称为\textbf{蒙日线}——两者都是解决多圆问题的有力工具。
 	\end{definition}
 	
-	\paragraph{四、圆与三角形的重要定理}
+	\subsubsection{圆与三角形的重要定理}
 	
 	\begin{theorem}[九点圆（欧拉圆）]
 		任意三角形中，以下九个点共圆：
@@ -1704,7 +1687,7 @@
 		\label{fig:euler-line}
 	\end{figure}
 	
-	\paragraph{五、阿波罗尼奥斯圆}
+	\subsubsection{阿波罗尼奥斯圆}
 	
 	\begin{theorem}[阿波罗尼奥斯圆]
 		平面内到两个定点 $A,B$ 的距离之比为常数 $k$（$k>0$，$k\neq 1$）的点的轨迹是一个圆，称为\textbf{阿波罗尼奥斯圆}。
@@ -1724,7 +1707,7 @@
 		\textbf{解：} $k = 2$，$AB = 6$。由阿波罗尼奥斯圆公式，半径 $R = \frac{k \cdot AB}{|k^2-1|} = \frac{2 \times 6}{|4-1|} = 4$。圆心在直线 $AB$ 上，且距 $A$ 为 $\frac{k^2 \cdot AB}{k^2-1} = \frac{4\times 6}{3} = 8$，即圆心为 $(8,0)$（位于 $B$ 的外侧）。直接验证：由 $\sqrt{x^2+y^2} = 2\sqrt{(x-6)^2+y^2}$ 化简得 $(x-8)^2+y^2=16$，故轨迹方程为 $(x-8)^2+y^2=16$（半径为 $4$ 的圆）。
 	\end{smallexample}
 	
-	\paragraph{六、内角平分线定理（与圆结合）}
+	\subsubsection{内角平分线定理（与圆结合）}
 	
 	\begin{theorem}[内角平分线定理]
 		在 $\triangle ABC$ 中，$\angle A$ 的内角平分线交对边 $BC$ 于点 $D$，则点 $D$ 将对边分为两段，两段长度之比等于两邻边之比：
@@ -1740,7 +1723,7 @@
 		\textbf{解：} 由内角平分线定理，$\frac{BD}{DC} = \frac{AB}{AC} = \frac{8}{6} = \frac{4}{3}$。又 $BD + DC = BC = 7$。解得 $BD = 4$，$DC = 3$。
 	\end{smallexample}
 	
-	\paragraph{七、三角形的内切圆与旁切圆}
+	\subsubsection{三角形的内切圆与旁切圆}
 	
 	\secref{3.1.7}已经知道：三条内角平分线交于内心 $I$，它到三边的距离相等，因而是三角形\textbf{内切圆}的圆心。设三角形面积为 $S$、半周长为 $p$、内切圆半径为 $r$，则 \secref{3.2.1}中的“内切圆半径公式”给出
 	\[
@@ -1811,113 +1794,12 @@
 		连同三个旁心在内，三角形共有五个特殊的“心”（重心、外心、内心、垂心与旁心），旁心常被称为三角形的“第五心”。
 	\end{remark}
 	
-	\chapter*{附章：正十七边形的尺规作图——高斯的遗产}
-	\addcontentsline{toc}{chapter}{附章：正十七边形的尺规作图}
-	\markboth{附章：正十七边形的尺规作图}{}
-	
-	\begin{center}
-		\itshape\large
-		1796年，年仅19岁的高斯证明了：正十七边形可以用尺规作出。这是两千年来尺规作图问题的首个重大突破。本章将从最基础的原理出发，一步步拆解高斯的天才思路，证明正十七边形可构造的代数本质。
-	\end{center}
-	
-	\section*{一、尺规能做什么？——从几何到代数}
-	
-	在开始之前，我们需要先理解尺规作图的“能力边界”。古希腊人用无刻度的直尺和圆规，可以完成哪些操作？
-	
-	\begin{enumerate}
-		\item \textbf{画线}：过两点作一条直线。
-		\item \textbf{画圆}：以一点为圆心，过另一点作圆。
-		\item \textbf{求交点}：两条直线、直线与圆、两个圆的交点。
-	\end{enumerate}
-	
-	笛卡尔创立解析几何后，人们才恍然大悟：这些操作在代数上只对应五种运算：
-	\begin{itemize}
-		\item 求两条直线的交点 $\rightarrow$ \textbf{加减乘除}
-		\item 求直线与圆的交点 $\rightarrow$ \textbf{开平方}
-		\item 求两个圆的交点 $\rightarrow$ \textbf{开平方}
-	\end{itemize}
-	
-	因此，一个几何图形能否用尺规作出，完全取决于它需要的线段长度，能否从整数出发，通过有限次“$+,-,\times,\div,\sqrt{\phantom{1}}$”运算得到。如果一个数只能用更高次的根式（如立方根）表示，那它就超出了尺规的能力范围。
-	
-	\section*{二、问题的转化——从多边形到三角函数}
-	
-	正十七边形的作图，关键是要在单位圆上找到第一个顶点。想象一个单位圆，其17个等分点均匀分布在圆周上。如果能把圆心的周角 $360^\circ$ 平均分成17份，问题就解决了。
-	
-	在数学上，这等价于计算 $\cos(2\pi/17)$ 的值。只要这个值可以用有理数和平方根的嵌套表示出来，我们就赢了。高斯正是发现了这样的表示方法。
-	
-	\section*{三、高斯的“周期法”——化整为零，逐个击破}
-	
-	高斯的突破在于，他不直接面对17个根，而是先把它们巧妙分组，使每组内的根之和满足一个简单的二次方程。解出组之后，再对组内元素进一步分组求解，不断重复，直到得到单个根。
-	
-	为了理解这个分组的妙处，我们首先需要理解方程 $x^{17} = 1$ 的根的性质。这17个根中，除了 $x=1$ 之外，其余16个是复数，它们在复平面上均匀分布，并且满足：
-	\[
-	1 + \zeta + \zeta^2 + \cdots + \zeta^{16} = 0,
-	\]
-	其中 $\zeta = e^{2\pi i / 17}$。
-	
-	这16个根就是我们要处理的对象。高斯的做法是：
-	
-	\begin{enumerate}
-		\item \textbf{第一步：16分8。} 他把16个根交错分成两组，每组8个。定义
-		\[
-		x_1 = \zeta + \zeta^2 + \zeta^4 + \zeta^8 + \zeta^{16} + \zeta^{15} + \zeta^{13} + \zeta^9,
-		\]
-		\[
-		x_2 = \zeta^3 + \zeta^5 + \zeta^6 + \zeta^7 + \zeta^{10} + \zeta^{11} + \zeta^{12} + \zeta^{14}.
-		\]
-		关键性质：所有16个根的和为 $-1$，所以 $x_1 + x_2 = -1$。
-		更神奇的是，经过计算，$x_1 \cdot x_2 = -4$。
-		根据韦达定理，$x_1$ 和 $x_2$ 是二次方程 $x^2 + x - 4 = 0$ 的两个根，立即可解出：
-		\[
-		x_1 = \frac{-1 + \sqrt{17}}{2}, \quad x_2 = \frac{-1 - \sqrt{17}}{2}.
-		\]
-		
-		\item \textbf{第二步：8分4。} 把 $x_1$ 的8个根再分成两组，每组4个：
-		\[
-		y_1 = \zeta + \zeta^4 + \zeta^{16} + \zeta^{13}, \quad
-		y_2 = \zeta^2 + \zeta^8 + \zeta^{15} + \zeta^9.
-		\]
-		同样，$y_1 + y_2 = x_1$，并且经过计算 $y_1 \cdot y_2 = -1$。
-		于是 $y_1, y_2$ 是 $y^2 - x_1 y - 1 = 0$ 的两个根，由 $x_1$ 的值立即可解出 $y_1, y_2$。
-		
-		\item \textbf{第三步：4分2。} 把 $y_1$ 的4个根再分成两组，每组2个：
-		\[
-		z_1 = \zeta + \zeta^{16} = 2\cos\frac{2\pi}{17}, \quad
-		z_2 = \zeta^4 + \zeta^{13}.
-		\]
-		$z_1 + z_2 = y_1$，计算可得 $z_1 \cdot z_2$ 也是已知值。再次解二次方程，最终求出 $z_1 = 2\cos(2\pi/17)$。
-	\end{enumerate}
-	
-	\section*{四、高斯的最终结果}
-	
-	经过层层求解，高斯最终得到：
-	\[
-	\begin{aligned}
-		\cos\frac{2\pi}{17} = \frac{1}{16}\Bigg( -1 &+ \sqrt{17} + \sqrt{34 - 2\sqrt{17}} \\
-		&+ 2\sqrt{ 17 + 3\sqrt{17} - \sqrt{34-2\sqrt{17}} - 2\sqrt{34+2\sqrt{17}} } \Bigg).
-	\end{aligned}
-	\]
-	
-	这个式子只包含整数和一系列平方根的嵌套。根据第一节的结论，这意味着 $\cos(2\pi/17)$ 是可构造的，从而正十七边形可以由尺规作出。
-	
-	\section*{五、历史意义}
-	
-	高斯的这项发现远远超出了一个几何图形的作法本身。他实际上发展了一套通用的方法，用来判断任何一个正多边形能否尺规作图。他最终证明：\textbf{正 $n$ 边形可尺规作图的充要条件是，$n$ 必须是形如 $2^k \cdot p_1 p_2 \cdots p_s$ 的数，其中 $p_i$ 是不同的费马素数。} 17正是费马素数，所以可作。
-	
-	这一成果完美展示了代数工具在几何问题中的强大威力，彻底终结了困扰数学家两千多年的尺规作图问题。高斯在日记中记录下这一刻，并正是受此鼓舞，决心将一生奉献给数学。
-	
-	\begin{center}
-		\rule{0.6\textwidth}{0.4pt}
-	\end{center}
-	
-\chaptermark{几何：从平面到空间}
 	%==================== 3.5 ====================
 	\section{立体几何：从平面到空间}
 	\label{sec:3.5}
 	
-	\subsection*{3.5.1 空间几何的基本要素}
+	\subsection{空间几何的基本要素}
 	\label{sec:3.5.1}
-	\addcontentsline{toc}{subsection}{3.5.1 空间几何的基本要素}
 	
 	\begin{definition}[空间中的基本对象]
 		\begin{itemize}
@@ -1975,9 +1857,8 @@
 		\label{fig:dihedral-angle}
 	\end{figure}
 	
-	\subsection*{3.5.2 空间中的平行关系}
+	\subsection{空间中的平行关系}
 	\label{sec:3.5.2}
-	\addcontentsline{toc}{subsection}{3.5.2 空间中的平行关系}
 	
 	\begin{theorem}[直线与平面平行的判定]
 		若平面外的一条直线与平面内的一条直线平行，则该直线与该平面平行。
@@ -1997,9 +1878,8 @@
 	
 	这组定理构成“平行关系”的完整闭环：每条“判定”回答“如何证明平行”，对应的“性质”回答“平行能推出什么”。使用时要特别注意条件的完整性——“平面外”“相交直线”“过该直线的平面”等条件都不可遗漏。
 	
-	\subsection*{3.5.3 空间中的垂直关系}
+	\subsection{空间中的垂直关系}
 	\label{sec:3.5.3}
-	\addcontentsline{toc}{subsection}{3.5.3 空间中的垂直关系}
 	
 	\begin{theorem}[直线与平面垂直的判定]
 		若一条直线与一个平面内的两条相交直线都垂直，则该直线与该平面垂直。
@@ -2033,9 +1913,8 @@
 		\end{itemize}
 	\end{smallexample}
 	
-	\subsection*{3.5.4 空间中的角}
+	\subsection{空间中的角}
 	\label{sec:3.5.4}
-	\addcontentsline{toc}{subsection}{3.5.4 空间中的角}
 	
 	\begin{definition}[异面直线所成的角]
 		设 $a,b$ 是两条异面直线。在空间中任取一点 $O$，过 $O$ 分别作 $a'\parallel a$，$b'\parallel b$，则 $a'$ 与 $b'$ 所成的锐角（或直角）称为异面直线 $a$ 与 $b$ 所成的角，取值范围是 $\left(0,\frac{\pi}{2}\right]$。当所成角为 $\frac{\pi}{2}$ 时，称这两条异面直线互相垂直。
@@ -2107,9 +1986,8 @@
 		故二面角 $A_1$-$BD$-$A$ 的大小为 $\arctan\sqrt{2}\approx 54.7^\circ$。
 	\end{smallexample}
 	
-	\subsection*{3.5.5 空间中的距离}
+	\subsection{空间中的距离}
 	\label{sec:3.5.5}
-	\addcontentsline{toc}{subsection}{3.5.5 空间中的距离}
 	
 	空间距离问题都可以归结为"两点间最短连线"的问题，常见的有以下四类。
 	
@@ -2144,9 +2022,8 @@
 		（2）因为 $AA_1\perp$ 平面 $ABCD$，所以 $AA_1\perp AB$；又 $AB\perp BC$，故 $AB$ 是异面直线 $AA_1$ 与 $BC$ 的公垂线，所求距离为 $AB=1$。
 	\end{smallexample}
 	
-	\subsection*{3.5.6 三垂线定理}
+	\subsection{三垂线定理}
 	\label{sec:3.5.6}
-	\addcontentsline{toc}{subsection}{3.5.6 三垂线定理}
 	
 	\begin{theorem}[三垂线定理]
 		设 $PA$ 是平面 $\alpha$ 的斜线（$P\notin\alpha$），$O$ 是 $P$ 在 $\alpha$ 内的射影，$l$ 是 $\alpha$ 内的一条直线。若 $A\in l$ 且 $OA\perp l$，则 $PA\perp l$。
@@ -2187,9 +2064,8 @@
 	
 	三垂线定理把“空间中斜线的垂直”与“平面内射影的垂直”互相转化：要证斜线 $PA\perp l$，只需证射影 $OA\perp l$；反之亦然。它是证明线线垂直的常用工具。
 	
-	\subsection*{3.5.7 三视图与直观图}
+	\subsection{三视图与直观图}
 	\label{sec:3.5.7}
-	\addcontentsline{toc}{subsection}{3.5.7 三视图与直观图}
 	
 	\begin{definition}[三视图]
 		把几何体分别向三个互相垂直的平面作正投影（投影光线平行且垂直于投影面）：
@@ -2221,7 +2097,7 @@
 		\label{fig:three-views}
 	\end{figure}
 	
-	\paragraph{斜二测画法}
+	\subsubsection{斜二测画法}
 	
 	把空间图形画在平面上，常用\textbf{斜二测画法}，规则为：
 	\begin{enumerate}[leftmargin=*,itemsep=2pt]
@@ -2232,11 +2108,10 @@
 	
 	本书前面柱、锥、台、球的示意图（如 \secref{3.6}的长方体图）采用的都是斜二测（或与之接近的斜投影）画法。
 	
-	\subsection*{3.5.8 截面、展开图与最短路径}
+	\subsection{截面、展开图与最短路径}
 	\label{sec:3.5.8}
-	\addcontentsline{toc}{subsection}{3.5.8 截面、展开图与最短路径}
 	
-	\paragraph{截面}
+	\subsubsection{截面}
 	
 	用平面去截几何体，交线围成的平面图形称为\textbf{截面}。作截面的基本方法是“延长求交”：把同一平面内的两条直线延长求交点，从而逐步确定截面与各个面的交线。两个常用结论：
 	\begin{itemize}
@@ -2244,7 +2119,7 @@
 		\item 正方体的截面可以是三角形、四边形、五边形或六边形，但\textbf{不可能是七边形}——因为正方体只有 6 个面。
 	\end{itemize}
 	
-	\paragraph{展开图与最短路径}
+	\subsubsection{展开图与最短路径}
 	
 	把几何体的表面沿某些棱剪开并铺平，所得的平面图形称为\textbf{展开图}。求“沿表面从一点到另一点的最短路径”的基本方法是：\textbf{把曲面（或若干平面）展开到同一平面内，化归为平面上两点间的线段}。
 	
@@ -2258,9 +2133,8 @@
 		故最短路程为 $\sqrt{5}$。（若允许穿过空间内部，体对角线长为 $\sqrt{3}$，但那不是“沿表面”的路径。）
 	\end{smallexample}
 	
-	\subsection*{3.5.9 内切球与外接球}
+	\subsection{内切球与外接球}
 	\label{sec:3.5.9}
-	\addcontentsline{toc}{subsection}{3.5.9 内切球与外接球}
 	
 	多面体的\textbf{外接球}是经过其所有顶点的球，\textbf{内切球}是与它的所有面都相切的球。常见几何体的结论如下。
 	
@@ -2292,9 +2166,8 @@
 		\]
 	\end{smallexample}
 	
-	\subsection*{3.5.10 多面体的欧拉公式}
+	\subsection{多面体的欧拉公式}
 	\label{sec:3.5.10}
-	\addcontentsline{toc}{subsection}{3.5.10 多面体的欧拉公式}
 	
 	对于简单多面体（表面连续变形可变为球面的凸多面体），其顶点数 $V$、棱数 $E$ 和面数 $F$ 之间满足以下著名关系：
 	
@@ -2331,9 +2204,8 @@
 	\section{柱体}
 	\label{sec:3.6}
 	
-	\subsection*{3.6.1 棱柱}
+	\subsection{棱柱}
 	\label{sec:3.6.1}
-	\addcontentsline{toc}{subsection}{3.6.1 棱柱}
 	
 	\begin{definition}[棱柱]
 		有两个面互相平行且全等（称为\textbf{底面}），其余各面都是平行四边形（称为\textbf{侧面}）的多面体称为\textbf{棱柱}。侧棱垂直于底面的棱柱称为\textbf{直棱柱}，否则为\textbf{斜棱柱}。底面为正多边形的直棱柱称为\textbf{正棱柱}。
@@ -2401,9 +2273,8 @@
 		\label{fig:cube-diagonal}
 	\end{figure}
 	
-	\subsection*{3.6.2 圆柱}
+	\subsection{圆柱}
 	\label{sec:3.6.2}
-	\addcontentsline{toc}{subsection}{3.6.2 圆柱}
 	
 	\begin{definition}[圆柱]
 		以矩形的一条边为轴旋转一周所得的几何体称为\textbf{圆柱}。也可视为底面边数无限增多的正棱柱的极限情形（此时棱柱的底面趋于圆）。
@@ -2438,9 +2309,8 @@
 	\section{锥体}
 	\label{sec:3.7}
 	
-	\subsection*{3.7.1 棱锥}
+	\subsection{棱锥}
 	\label{sec:3.7.1}
-	\addcontentsline{toc}{subsection}{3.7.1 棱锥}
 	
 	\begin{definition}[棱锥]
 		有一个面是多边形（称为\textbf{底面}），其余各面是有一个公共顶点的三角形（称为\textbf{侧面}）的多面体称为\textbf{棱锥}。底面为正多边形且顶点在底面中心的垂线上的棱锥称为\textbf{正棱锥}。
@@ -2499,9 +2369,8 @@
 		\textbf{解：} 底面为正方形，边长为 $a$。底面中心到底边中点的距离为 $a/2$。由勾股定理，斜高 $l = \sqrt{h^2 + (a/2)^2}$。侧面积 $S_{\text{侧}} = \frac{1}{2} \times 4a \times l = 2al$。体积 $V = \frac{1}{3} a^2 h$。
 	\end{smallexample}
 	
-	\subsection*{3.7.2 圆锥}
+	\subsection{圆锥}
 	\label{sec:3.7.2}
-	\addcontentsline{toc}{subsection}{3.7.2 圆锥}
 	
 	\begin{definition}[圆锥]
 		以直角三角形的一条直角边为轴旋转一周所得的几何体称为\textbf{圆锥}。轴为高 $h$，另一条直角边旋转成底面圆（半径为 $r$），斜边旋转成侧面。
@@ -2554,9 +2423,8 @@
 		\textbf{解：} 高 $h = \sqrt{l^2 - r^2} = \sqrt{169 - 25} = \sqrt{144} = 12$。侧面积 $S_{\text{侧}} = \pi \times 5 \times 13 = 65\pi$。体积 $V = \frac{1}{3}\pi \times 5^2 \times 12 = 100\pi$。
 	\end{smallexample}
 	
-	\subsection*{3.7.3 棱台与圆台}
+	\subsection{棱台与圆台}
 	\label{sec:3.7.3}
-	\addcontentsline{toc}{subsection}{3.7.3 棱台与圆台}
 	
 	\begin{definition}[棱台]
 		用平行于底面的平面去截棱锥，截面与底面之间的部分称为\textbf{棱台}。原棱锥的底面称为下底面，截面称为上底面，两底面互相平行且相似。
@@ -2610,9 +2478,8 @@
 	\section{球体}
 	\label{sec:3.8}
 	
-	\subsection*{3.8.1 球面与球体}
+	\subsection{球面与球体}
 	\label{sec:3.8.1}
-	\addcontentsline{toc}{subsection}{3.8.1 球面与球体}
 	
 	\begin{definition}[球面与球体]
 		\textbf{球面：} 空间中到定点 $O$ 距离等于定长 $R$ 的点的集合称为\textbf{球面}。$O$ 称为\textbf{球心}，$R$ 称为\textbf{半径}。球面的方程为
@@ -2624,9 +2491,8 @@
 	
 	球面是二维曲面（尽管嵌在三维空间中），球体则是三维立体。在平面几何中，单位圆上的点满足 $x^2 + y^2 = 1$；在立体几何中，单位球面上的点满足 $x^2 + y^2 + z^2 = 1$——这一推广是维度递进的自然结果。
 	
-	\subsection*{3.8.2 球的表面积与体积}
+	\subsection{球的表面积与体积}
 	\label{sec:3.8.2}
-	\addcontentsline{toc}{subsection}{3.8.2 球的表面积与体积}
 	
 	\begin{theorem}[球的表面积与体积]
 		设球的半径为 $R$：
@@ -2648,9 +2514,8 @@
 	\]
 	表面积公式可由体积对半径求导得到：$S = \frac{dV}{dR} = 4\pi R^2$——球体积的瞬时变化率等于其表面积。这一关系在后续的积分学中会有系统展开。
 	
-	\subsection*{3.8.3 球冠与球缺}
+	\subsection{球冠与球缺}
 	\label{sec:3.8.3}
-	\addcontentsline{toc}{subsection}{3.8.3 球冠与球缺}
 	
 	用一平面去截球体，截面将球体分为两部分，每一部分称为一个\textbf{球缺}。球缺的球面部分称为\textbf{球冠}。
 	
@@ -2722,9 +2587,8 @@
 		\end{align*}
 	\end{smallexample}
 	
-	\subsection*{3.8.4 球面距离与大圆}
+	\subsection{球面距离与大圆}
 	\label{sec:3.8.4}
-	\addcontentsline{toc}{subsection}{3.8.4 球面距离与大圆}
 	
 	在球面上，连接两点的最短路径不是直线（直线穿过球内部，不在球面上），而是过这两点的\textbf{大圆}上的一段劣弧。
 	
@@ -2760,9 +2624,8 @@
 		向量是把“方向”装进代数运算的第一个载体：有了它，几何图形可以被计算，物理规律可以被简洁地书写。本节从自由向量的直观出发，建立线性运算与坐标表示，再引入数量积、向量积与混合积，最终让距离、夹角、面积、体积都变成可以计算的对象。
 	\end{center}
 	
-	\subsection*{3.9.1 向量的概念}
+	\subsection{向量的概念}
 	\label{sec:3.9.1}
-	\addcontentsline{toc}{subsection}{3.9.1 向量的概念}
 	
 	\begin{definition}[向量]
 		既有大小又有方向的量称为\textbf{向量}（也称矢量）。向量可以用一条带箭头的线段 $\overrightarrow{AB}$ 表示：线段的长短表示向量的大小，箭头指向表示向量的方向。向量的大小称为它的\textbf{模}，记作 $|\overrightarrow{AB}|$（或 $|\vec{a}|$）。
@@ -2789,9 +2652,8 @@
 		平行于同一个平面的向量称为\textbf{共面向量}。任意两个向量总是共面的；三个向量不一定共面。
 	\end{definition}
 	
-	\subsection*{3.9.2 向量的线性运算}
+	\subsection{向量的线性运算}
 	\label{sec:3.9.2}
-	\addcontentsline{toc}{subsection}{3.9.2 向量的线性运算}
 	
 	向量的加法保留“方向”的信息，它的法则来自位移的合成：先走 $\vec{a}$ 再走 $\vec{b}$，总效果就是从起点到终点的位移。
 	
@@ -2881,9 +2743,8 @@
 	
 	向量方法的价值正在于此：把一个“作图加比例”的几何证明，压缩成几步纯粹的代数变形。
 	
-	\subsection*{3.9.3 向量的坐标表示}
+	\subsection{向量的坐标表示}
 	\label{sec:3.9.3}
-	\addcontentsline{toc}{subsection}{3.9.3 向量的坐标表示}
 	
 	取两个不共线的向量作为\textbf{基}。为方便计算，通常取相互垂直的两个单位向量 $\vec{i},\vec{j}$（分别沿 $x$ 轴、$y$ 轴正方向）。此时任一平面向量 $\vec{a}$ 都可以唯一地写成
 	\[
@@ -2951,9 +2812,8 @@
 		所以 $\overrightarrow{AB}\parallel\overrightarrow{AC}$。又两向量有公共点 $A$，故 $A,B,C$ 三点共线。
 	\end{smallexample}
 	
-	\subsection*{3.9.4 数量积（点积）}
+	\subsection{数量积（点积）}
 	\label{sec:3.9.4}
-	\addcontentsline{toc}{subsection}{3.9.4 数量积（点积）}
 	
 	加法、减法与数乘都不涉及“角度”；数量积第一次把两个向量的\emph{夹角}纳入运算，而它的结果是一个实数。
 	
@@ -3071,9 +2931,8 @@
 		故两条对角线互相垂直。
 	\end{smallexample}
 	
-	\subsection*{3.9.5 向量积（叉积）}
+	\subsection{向量积（叉积）}
 	\label{sec:3.9.5}
-	\addcontentsline{toc}{subsection}{3.9.5 向量积（叉积）}
 	
 	数量积把两个向量“压”成一个数；而“两个向量张成的平行四边形的面积”是一个天然的几何量，它需要另一种乘积——结果仍是向量。
 	
@@ -3180,9 +3039,8 @@
 		当 $\vec{a},\vec{b}$ 为单位向量时，拉格朗日恒等式退化为 $\sin^2\theta+\cos^2\theta=1$——三角学中最基本的恒等式，在这里只是向量代数的一个特例。
 	\end{remark}
 	
-	\subsection*{3.9.6 混合积与体积}
+	\subsection{混合积与体积}
 	\label{sec:3.9.6}
-	\addcontentsline{toc}{subsection}{3.9.6 混合积与体积}
 	
 	\begin{definition}[混合积]
 		对三个向量 $\vec{a},\vec{b},\vec{c}$，先作向量积、再作数量积，得到的实数 $(\vec{a}\times\vec{b})\cdot\vec{c}$ 称为这三个向量的\textbf{混合积}（三重积）。
@@ -3277,9 +3135,8 @@
 		故三向量不共面，四点不共面。
 	\end{smallexample}
 	
-	\subsection*{3.9.7 向量方法的应用}
+	\subsection{向量方法的应用}
 	\label{sec:3.9.7}
-	\addcontentsline{toc}{subsection}{3.9.7 向量方法的应用}
 	
 	向量不仅让计算变得统一，还能把几何命题直接转化为代数恒等式。下面用位置向量重新证明 \secref{3.1.7}的核心结论。
 	
@@ -3308,9 +3165,8 @@
 		向量的思想萌芽于力的平行四边形法则；19 世纪，哈密顿发明的“四元数”第一次系统处理了带方向的量，此后吉布斯与亥维赛德把其中“向量”的部分提炼成今天的向量分析。如今，向量语言已经是物理、工程与几何的共同基础。
 	\end{remark}
 	
-	\subsection*{3.9.8 从几何向量到 $n$ 维向量}
+	\subsection{从几何向量到 \texorpdfstring{$n$}{n} 维向量}
 	\label{sec:3.9.8}
-	\addcontentsline{toc}{subsection}{3.9.8 从几何向量到 $n$ 维向量}
 	
 	到目前为止，向量都“看得见”——它们生活在平面或空间里。但许多实际问题的维度远不止三两维：一次实验记录 $n$ 个指标，一段音频采样 $n$ 个时刻，一份数据表有 $n$ 列。把这些数据整体看成一个对象，就得到了 $n$ 维向量。
 	
@@ -3408,9 +3264,8 @@
 		解析几何的核心只有一个想法：把点翻译成坐标，把曲线翻译成方程。翻译一旦完成，“找交点”变成“解方程组”，“看形状”变成“算系数”。本节先用坐标法武装直线与圆，再逐个攻下椭圆、双曲线、抛物线，最后用极坐标把它们统一成同一个家族。
 	\end{center}
 	
-	\subsection*{3.10.1 坐标法：从图形到方程}
+	\subsection{坐标法：从图形到方程}
 	\label{sec:3.10.1}
-	\addcontentsline{toc}{subsection}{3.10.1 坐标法：从图形到方程}
 	
 	在 \secref{3.9}中，我们让向量“长出了坐标”；现在反过来，让整个平面“长出坐标”。在平面上取定两条互相垂直的数轴（$x$ 轴与 $y$ 轴），交点 $O$ 称为\textbf{原点}，这样就建立了一个\textbf{直角坐标系}。平面上的点与有序实数对 $(x,y)$ 建立了一一对应。
 	
@@ -3430,7 +3285,7 @@
 		两边平方化简得 $x=0$，即 $y$ 轴。这恰是线段 $AB$ 的垂直平分线，与几何直观一致。
 	\end{smallexample}
 	
-	\paragraph{坐标平移}
+	\subsubsection{坐标平移}
 	
 	若把坐标原点平移到 $O'(h,k)$（坐标轴方向不变），则点 $P$ 的旧坐标 $(x,y)$ 与新坐标 $(x',y')$ 之间满足
 	\[
@@ -3438,7 +3293,7 @@
 	\]
 	平移不改变图形的大小与形状，但能简化方程。例如 $x^2+y^2-2x+4y=0$ 配方为 $(x-1)^2+(y+2)^2=5$，本质上就是把原点平移到圆心 $(1,-2)$，在新坐标系中方程化为最简形式 $x'^2+y'^2=5$。
 	
-	\paragraph{坐标旋转}
+	\subsubsection{坐标旋转}
 	
 	若把两条坐标轴绕着原点\textbf{逆时针旋转}角 $\theta$，则同一点的旧坐标与新坐标之间满足
 	\[
@@ -3478,9 +3333,8 @@
 		解析几何的诞生通常归于笛卡儿（1637 年《几何学》）与费马的工作：他们第一次让“几何”与“代数”可以互相翻译。此后三百多年，几乎所有的几何问题都能化为方程问题，而方程问题又可以交由代数与微积分处理。
 	\end{remark}
 	
-	\subsection*{3.10.2 直线方程}
+	\subsection{直线方程}
 	\label{sec:3.10.2}
-	\addcontentsline{toc}{subsection}{3.10.2 直线方程}
 	
 	\begin{definition}[倾斜角与斜率]
 		$x$ 轴正方向与直线向上方向所成的角 $\alpha$ 称为直线的\textbf{倾斜角}（$0\le\alpha<\pi$）。当 $\alpha\neq\frac{\pi}{2}$ 时，称 $k=\tan\alpha$ 为直线的\textbf{斜率}。竖直线没有斜率。
@@ -3559,9 +3413,8 @@
 		联立解得 $x'=-2$，$y'=-1$，故 $P'(-2,-1)$。
 	\end{smallexample}
 	
-	\subsection*{3.10.3 圆的方程}
+	\subsection{圆的方程}
 	\label{sec:3.10.3}
-	\addcontentsline{toc}{subsection}{3.10.3 圆的方程}
 	
 	\secref{3.4}从综合几何的角度研究了圆；现在用坐标法重新刻画它。
 	
@@ -3642,11 +3495,10 @@
 		\]
 	\end{smallexample}
 	
-	\subsection*{3.10.4 直线系与圆系}
+	\subsection{直线系与圆系}
 	\label{sec:3.10.4}
-	\addcontentsline{toc}{subsection}{3.10.4 直线系与圆系}
 	
-	\paragraph{直线系：过定点的直线族}
+	\subsubsection{直线系：过定点的直线族}
 	
 	\begin{definition}[直线系]
 		具有某种共同性质的一族直线称为\textbf{直线系}。常见的有两类：
@@ -3674,7 +3526,7 @@
 		解得 $\lambda=-\frac{4}{5}$，代入得所求直线为 $x-3y+7=0$。
 	\end{smallexample}
 	
-	\paragraph{圆系：过两圆交点的圆族}
+	\subsubsection{圆系：过两圆交点的圆族}
 	
 	\begin{definition}[圆系]
 		过两圆 $C_1:x^2+y^2+D_1x+E_1y+F_1=0$ 与 $C_2:x^2+y^2+D_2x+E_2y+F_2=0$ 交点的圆系方程为
@@ -3694,7 +3546,7 @@
 		即公共弦所在直线为 $2x-y=0$。
 	\end{smallexample}
 	
-	\paragraph{点差法：与弦中点有关的问题}
+	\subsubsection{点差法：与弦中点有关的问题}
 	
 	若直线与曲线交于 $P_1(x_1,y_1),P_2(x_2,y_2)$ 两点，把两点坐标分别代入曲线方程再相减，就能得到弦的斜率与中点坐标之间的关系——这种方法称为\textbf{点差法}。
 	
@@ -3713,9 +3565,8 @@
 		\]
 	\end{smallexample}
 	
-	\subsection*{3.10.5 椭圆}
+	\subsection{椭圆}
 	\label{sec:3.10.5}
-	\addcontentsline{toc}{subsection}{3.10.5 椭圆}
 	
 	\begin{definition}[椭圆]
 		平面内到两个定点 $F_1,F_2$ 的距离之和等于常数（大于 $|F_1F_2|$）的点的轨迹称为\textbf{椭圆}。两个定点称为\textbf{焦点}，两焦点间的距离称为\textbf{焦距}。
@@ -3795,9 +3646,8 @@
 		椭圆的光学性质：从一个焦点发出的光线，经椭圆反射后必经过另一个焦点。“耳语廊”与体外碎石机都基于这一性质。
 	\end{remark}
 	
-	\subsection*{3.10.6 双曲线}
+	\subsection{双曲线}
 	\label{sec:3.10.6}
-	\addcontentsline{toc}{subsection}{3.10.6 双曲线}
 	
 	\begin{definition}[双曲线]
 		平面内到两个定点 $F_1,F_2$ 的距离之差的绝对值等于常数（小于 $|F_1F_2|$）的点的轨迹称为\textbf{双曲线}。
@@ -3862,9 +3712,8 @@
 		\secref{3.10.1}中 $xy=1$ 经旋转化为 $x'^2-y'^2=2$，即 $\frac{x'^2}{2}-\frac{y'^2}{2}=1$——这是一条等轴双曲线（$a=b=\sqrt{2}$），离心率 $e=\sqrt{2}$，两条渐近线互相垂直。
 	\end{remark}
 	
-	\subsection*{3.10.7 抛物线}
+	\subsection{抛物线}
 	\label{sec:3.10.7}
-	\addcontentsline{toc}{subsection}{3.10.7 抛物线}
 	
 	\begin{definition}[抛物线]
 		平面内到定点 $F$ 与到定直线 $l$（$F$ 不在 $l$ 上）距离相等的点的轨迹称为\textbf{抛物线}。$F$ 称为\textbf{焦点}，$l$ 称为\textbf{准线}。
@@ -3915,11 +3764,10 @@
 		抛物线的光学性质：平行于对称轴的光线经反射后全部汇聚于焦点；反之，焦点处发出的光线经反射后成为平行光束。卫星天线、汽车前照灯、探照灯都是这一性质的工程应用。
 	\end{remark}
 	
-	\subsection*{3.10.8 参数方程与极坐标}
+	\subsection{参数方程与极坐标}
 	\label{sec:3.10.8}
-	\addcontentsline{toc}{subsection}{3.10.8 参数方程与极坐标}
 	
-	\paragraph{参数方程（回顾与补充）}
+	\subsubsection{参数方程（回顾与补充）}
 	
 	在 \secref{2.2}我们已经见过参数方程。坐标法下最常用的两条参数曲线是
 	\[
@@ -3951,7 +3799,7 @@
 		验证：$\frac{(2\cos\theta)^2}{4}+\frac{(3\sin\theta)^2}{9}=\cos^2\theta+\sin^2\theta=1$，恰满足椭圆方程。
 	\end{smallexample}
 	
-	\paragraph{极坐标}
+	\subsubsection{极坐标}
 	
 	在平面上取定点 $O$（\textbf{极点}）与一条射线 $Ox$（\textbf{极轴}）。平面上任一点 $P$ 的位置可用一对数 $(\rho,\theta)$ 表示：$\rho$ 是 $|OP|$（\textbf{极径}），$\theta$ 是从极轴到 $OP$ 的角（\textbf{极角}）。这样的坐标系称为\textbf{极坐标系}。
 	
@@ -3996,35 +3844,39 @@
 		一些曲线在极坐标下反而更简单：以极点为圆心、半径为 $R$ 的圆为 $\rho=R$；过极点且圆心在极轴上的圆（半径 $a$）为 $\rho=2a\cos\theta$；过极点的直线为 $\theta=\alpha$。
 	\end{remark}
 	
-	\subsection*{3.10.9 圆锥曲线的统一视角（选讲）}
+	\subsection{圆锥曲线的统一视角（选讲）}
 	\label{sec:3.10.9}
-	\addcontentsline{toc}{subsection}{3.10.9 圆锥曲线的统一视角（选讲）}
 	
 	椭圆、双曲线、抛物线都可以由“平面截圆锥面”得到，因此统称为\textbf{圆锥曲线}。它们还能用同一个“焦点—准线”定义统一起来。
 	
 	\begin{theorem}[圆锥曲线的统一定义]
 		到定点 $F$（焦点）的距离与到定直线 $l$（准线，$F\notin l$）的距离之比为常数 $e$ 的点的轨迹：
 		\[
-		e<1\ \text{为椭圆},\qquad
+		0<e<1\ \text{为椭圆},\qquad
 		e=1\ \text{为抛物线},\qquad
 		e>1\ \text{为双曲线}.
 		\]
 		这里的 $e$ 正是各自的离心率。
 	\end{theorem}
 	
-	以焦点为极点、对称轴为极轴，圆锥曲线还可写成统一的极坐标方程
+	取焦点为原点、准线为 $x=-p$，其中 $p>0$，并取 $x$ 轴正向为极轴。设离心率 $e>0$，则极坐标方程为
 	\[
-	\rho=\frac{ep}{1-e\cos\theta},
+	\rho=\frac{ep}{1-e\cos\theta},\qquad 1-e\cos\theta\ne 0.
 	\]
-	其中 $p$ 为焦点到相应准线的距离。$e=1$ 时即抛物线，$0<e<1$ 时即椭圆；$e>1$ 时对应双曲线（此时需约定 $\rho$ 可取负值，或只取其中一支）。当 $e$ 从 $0$ 连续增大并越过 $1$ 时，曲线从圆（$e=0$）经椭圆、抛物线变为双曲线——三种曲线只是同一个公式的不同参数。
+	这里 $p$ 是焦点到准线的距离。焦点距离为 $|\rho|$，准线距离为 $|\rho\cos\theta+p|$，所以焦点—准线条件是
+	\[
+		|\rho|=e|\rho\cos\theta+p|.
+	\]
+	取 $\rho=e(\rho\cos\theta+p)$ 即得上式。另一符号分支可通过等价的极坐标表示 $(\rho,\theta)\mapsto(-\rho,\theta+\pi)$ 改写成同一形式。因此画完整的双曲线时允许 $\rho$ 取负值。相关极坐标公式可参见 OpenStax 的 \textit{Algebra and Trigonometry 2e}，\href{https://openstax.org/books/algebra-and-trigonometry-2e/pages/12-5-conic-sections-in-polar-coordinates}{第 12.5 节}。
+
+	圆的离心率为 $0$。若固定 $p$ 并令 $e$ 趋近于 $0$，则 $\rho$ 趋近于 $0$。要得到半径为 $R>0$ 的圆，可令 $ep=R$ 保持不变。此时 $\rho=R/(1-e\cos\theta)$ 随 $e$ 趋近于 $0$ 而趋近于 $R$，相应准线 $x=-R/e$ 则远离原点。
 	
 	\begin{remark}
 		三种圆锥曲线的光学性质（椭圆的“双焦点反射”、抛物线的“聚焦”、双曲线的“虚焦点反射”）在光学、天文、通信与建筑中无处不在。而解析几何开创的“几何代数化”方法，将在后续的线性代数与微积分中继续发展——曲线与曲面将被更抽象的工具重新审视。
 	\end{remark}
 	
-	\subsection*{3.10.10 二次曲线的判别与分类（选讲）}
+	\subsection{二次曲线的判别与分类（选讲）}
 	\label{sec:3.10.10}
-	\addcontentsline{toc}{subsection}{3.10.10 二次曲线的判别与分类（选讲）}
 	
 	圆、椭圆、双曲线、抛物线都是二次曲线，它们统一于一般二次方程
 	\[
@@ -4055,7 +3907,7 @@
 		\[
 		B^2-4AC=1>0,
 		\]
-		属双曲型。取旋转角 $\theta=45^\circ$（\secref{3.10.1}），得 $x'^2-y'^2=2$——一条等轴双曲线，与判别式给出的类型完全一致。这正是 \secref{3.10.1}留下的伏笔的完整解答。
+		属双曲型。取旋转角 $\theta=45^\circ$（\secref{3.10.1}），得 $x'^2-y'^2=2$，即一条等轴双曲线。
 	\end{smallexample}
 	
 	\begin{remark}
@@ -4071,9 +3923,8 @@
 		几何题目的困难往往不在计算，而在“从哪里开始”。本节把常用的证明方法整理成一套可以照做的流程：用分析法寻找思路，用综合法书写证明，遇到“不可能”用反证法，遇到“唯一性”用同一法，并附上辅助线的常见套路。
 	\end{center}
 	
-	\subsection*{3.11.1 综合法与分析法}
+	\subsection{综合法与分析法}
 	\label{sec:3.11.1}
-	\addcontentsline{toc}{subsection}{3.11.1 综合法与分析法}
 	
 	\begin{definition}[综合法]
 		从已知条件出发，逐步推向结论的证明方法称为\textbf{综合法}，书写形式是“因为……所以……”，由因导果。
@@ -4097,9 +3948,8 @@
 		由 AAS 得 $\triangle ABE\cong\triangle ACF$，故 $BE=CF$。
 	\end{smallexample}
 	
-	\subsection*{3.11.2 反证法与同一法}
+	\subsection{反证法与同一法}
 	\label{sec:3.11.2}
-	\addcontentsline{toc}{subsection}{3.11.2 反证法与同一法}
 	
 	\begin{definition}[反证法]
 		先假设结论不成立（即否定结论），然后从假设出发推出矛盾（与已知条件、公理或已证定理冲突），从而断定假设错误、原结论成立——这种证明方法称为\textbf{反证法}。
@@ -4125,9 +3975,8 @@
 		故 $E'$ 是 $AC$ 的中点。而线段中点是唯一的，所以 $E'$ 与 $E$ 重合，从而 $DE\parallel BC$。
 	\end{smallexample}
 	
-	\subsection*{3.11.3 辅助线的常见策略}
+	\subsection{辅助线的常见策略}
 	\label{sec:3.11.3}
-	\addcontentsline{toc}{subsection}{3.11.3 辅助线的常见策略}
 	
 	恰当的辅助线能把“看不见的关系”变成“看得见的关系”。常用的有：
 	\begin{itemize}
@@ -4160,9 +4009,8 @@
 		同一个几何命题，可以用完全不同的语言来证明。本节把四种主要工具各演示一遍——它们不是孤立的技巧，而是同一种思想（用不变量刻画图形）的四种方言。
 	\end{center}
 	
-	\subsection*{3.12.1 四种工具一览}
+	\subsection{四种工具一览}
 	\label{sec:3.12.1}
-	\addcontentsline{toc}{subsection}{3.12.1 四种工具一览}
 	
 	\begin{itemize}
 		\item \textbf{变换法}：寻找使图形“不动”的对称、旋转、平移或位似，用变换的不变性直接得出结论（\secref{3.1.6}）；
@@ -4171,11 +4019,10 @@
 		\item \textbf{三角法}：用正弦、余弦定理与三角恒等式处理边角关系（\secref{3.2.2}）。
 	\end{itemize}
 	
-	\subsection*{3.12.2 四个经典演示}
+	\subsection{四个经典演示}
 	\label{sec:3.12.2}
-	\addcontentsline{toc}{subsection}{3.12.2 四个经典演示}
 	
-	\paragraph{变换法：平行四边形对角线互相平分}
+	\subsubsection{变换法：平行四边形对角线互相平分}
 	
 	设 $M$ 是对角线 $AC$ 的中点。以 $M$ 为中心作 $180^\circ$ 旋转，它把 $A$ 映到 $C$。
 	
@@ -4204,7 +4051,7 @@
 		\label{fig:parallelogram-diagonals}
 	\end{figure}
 	
-	\paragraph{向量法：平行四边形恒等式}
+	\subsubsection{向量法：平行四边形恒等式}
 	
 	\begin{theorem}[平行四边形恒等式]
 		任何平行四边形都满足：两条对角线的平方和等于四条边的平方和，即
@@ -4221,7 +4068,7 @@
 	\]
 		这正是 $2(|AB|^2+|AD|^2)$。
 	
-	\paragraph{坐标法：菱形对角线垂直}
+	\subsubsection{坐标法：菱形对角线垂直}
 	
 	设菱形 $ABCD$ 中 $AB=AD=a$。以 $A$ 为原点、$AB$ 所在直线为 $x$ 轴建系，设
 	\[
@@ -4237,7 +4084,7 @@
 	\]
 	故 $AC\perp BD$——菱形的两条对角线互相垂直。
 	
-	\paragraph{三角法：角平分线定理的正弦定理证明}
+	\subsubsection{三角法：角平分线定理的正弦定理证明}
 	
 	在 $\triangle ABC$ 中，$\angle A$ 的平分线交 $BC$ 于 $D$。分别在 $\triangle ABD$ 与 $\triangle ACD$ 中使用正弦定理：
 	\[
@@ -4263,9 +4110,8 @@
 		\secref{3.5}处理空间角与距离时，靠的是“作—证—算”的辅助线功夫。本节换一套语言：把空间图形放进坐标系，用向量把角与距离一次性翻译成公式——从此不必再“猜”辅助线藏在哪里。
 	\end{center}
 	
-	\subsection*{3.13.1 建立空间直角坐标系}
+	\subsection{建立空间直角坐标系}
 	\label{sec:3.13.1}
-	\addcontentsline{toc}{subsection}{3.13.1 建立空间直角坐标系}
 	
 	当图形中存在三条两两垂直且共点的直线时（如正方体从同一顶点出发的三条棱），就可以以交点为原点、三条直线为坐标轴，建立\textbf{空间直角坐标系}，把每个点写成坐标 $(x,y,z)$，把线段写成向量（\secref{3.9.3}）。此后：
 	\begin{itemize}
@@ -4306,9 +4152,8 @@
 		\label{fig:space-coordinates}
 	\end{figure}
 	
-	\subsection*{3.13.2 空间角与距离的向量公式}
+	\subsection{空间角与距离的向量公式}
 	\label{sec:3.13.2}
-	\addcontentsline{toc}{subsection}{3.13.2 空间角与距离的向量公式}
 	
 	\begin{theorem}[空间角与距离的向量公式]
 		设两条直线的方向向量分别为 $\vec{u},\vec{v}$，平面 $\alpha$ 的法向量为 $\vec{n}$，则
@@ -4322,9 +4167,8 @@
 	
 	求平面法向量的方法：设 $\vec{n}=(x,y,z)$，令它同时垂直于平面内两个不共线的向量，得到两个方程，任取一组非零解即可（解的缩放不影响结果）。
 	
-	\subsection*{3.13.3 综合例题}
+	\subsection{综合例题}
 	\label{sec:3.13.3}
-	\addcontentsline{toc}{subsection}{3.13.3 综合例题}
 	
 	\begin{smallexample}
 		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，以 $A$ 为原点，以 $\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AA_1}$ 为 $x,y,z$ 轴方向建系。求：
@@ -4370,9 +4214,8 @@
 		平面几何有三件“精密工具”：梅涅劳斯定理判定三点共线，塞瓦定理判定三线共点，斯特瓦尔特定理计算分割线段的长度。本节把它们集中介绍，并各配一个典型应用。
 	\end{center}
 	
-	\subsection*{3.14.1 梅涅劳斯定理（共线判定）}
+	\subsection{梅涅劳斯定理（共线判定）}
 	\label{sec:3.14.1}
-	\addcontentsline{toc}{subsection}{3.14.1 梅涅劳斯定理（共线判定）}
 	
 	\begin{theorem}[梅涅劳斯定理]
 		设直线 $l$ 与 $\triangle ABC$ 的三边 $BC,CA,AB$（或其延长线）分别交于点 $D,E,F$，则
@@ -4414,9 +4257,8 @@
 		即 $1\times\frac{1}{2}\times\frac{AF}{FB}=1$，故 $AF:FB=2:1$。
 	\end{smallexample}
 	
-	\subsection*{3.14.2 塞瓦定理（共点判定）}
+	\subsection{塞瓦定理（共点判定）}
 	\label{sec:3.14.2}
-	\addcontentsline{toc}{subsection}{3.14.2 塞瓦定理（共点判定）}
 	
 	\begin{theorem}[塞瓦定理]
 		设 $D,E,F$ 分别是 $\triangle ABC$ 三边 $BC,CA,AB$ 上的点，则直线 $AD,BE,CF$ 交于一点的充要条件是
@@ -4437,9 +4279,8 @@
 		三式相乘，右边 $=\frac{AB}{AC}\cdot\frac{BC}{BA}\cdot\frac{CA}{CB}=1$，故 $AD,BE,CF$ 交于一点——这正是 \secref{3.1.7}所述的内心 $I$。
 	\end{smallexample}
 	
-	\subsection*{3.14.3 斯特瓦尔特定理（长度计算）}
+	\subsection{斯特瓦尔特定理（长度计算）}
 	\label{sec:3.14.3}
-	\addcontentsline{toc}{subsection}{3.14.3 斯特瓦尔特定理（长度计算）}
 	
 	\begin{theorem}[斯特瓦尔特定理]
 		设 $D$ 是 $\triangle ABC$ 的边 $BC$ 上一点，$BD=m$，$DC=n$，$AD=d$，且 $BC=a$，$CA=b$，$AB=c$，则
@@ -4475,9 +4316,8 @@
 		几何的最后一个问题是：如何用微积分“测量弯曲”？本节是微分几何的入口——它将把 \secref{3.9}的向量工具与\chapref{6}的微积分工具合流，去刻画曲线与曲面在每一点处弯曲的程度。
 	\end{center}
 	
-	\subsection*{3.15.1 从“直线与圆”到“曲率”}
+	\subsection{从“直线与圆”到“曲率”}
 	\label{sec:3.15.1}
-	\addcontentsline{toc}{subsection}{3.15.1 从“直线与圆”到“曲率”}
 	
 	直线是“不弯曲”的曲线，圆是“均匀弯曲”的曲线。怎样度量一般曲线的弯曲程度？答案藏在圆的半径里：圆越大，弯曲越平缓；圆越小，弯曲越剧烈。于是用“局部最贴合的圆”的半径的倒数来定义\textbf{曲率}。
 	
@@ -4489,9 +4329,8 @@
 		直线的曲率处处为 $0$；半径 $R$ 的圆曲率处处为 $\frac{1}{R}$。
 	\end{definition}
 	
-	\subsection*{3.15.2 曲线的参数化与弧长}
+	\subsection{曲线的参数化与弧长}
 	\label{sec:3.15.2}
-	\addcontentsline{toc}{subsection}{3.15.2 曲线的参数化与弧长}
 	
 	先把“曲线”变成可以计算的函数。\secref{3.10}的参数方程在这里升级为向量值函数：
 	\[
@@ -4538,9 +4377,8 @@
 		\label{fig:helix}
 	\end{figure}
 	
-	\subsection*{3.15.3 曲率：从直观到公式}
+	\subsection{曲率：从直观到公式}
 	\label{sec:3.15.3}
-	\addcontentsline{toc}{subsection}{3.15.3 曲率：从直观到公式}
 	
 	3.15.1 用“最贴合圆”直观地定义了曲率。现在用导数把它精确化：曲率是\textbf{切向量方向随弧长的变化率}。
 	
@@ -4585,9 +4423,8 @@
 		——是常数！螺线各处的弯曲程度完全相同。
 	\end{smallexample}
 	
-	\subsection*{3.15.4 挠率与 Frenet 标架}
+	\subsection{挠率与 Frenet 标架}
 	\label{sec:3.15.4}
-	\addcontentsline{toc}{subsection}{3.15.4 挠率与 Frenet 标架}
 	
 	曲率描述曲线“弯”的程度；但空间曲线还会“扭”——不断离开当前的平面。为了同时度量弯曲与扭转，我们在曲线上建立一套“随行”的坐标系。
 	
@@ -4650,9 +4487,8 @@
 		——同样是常数。
 	\end{smallexample}
 	
-	\subsection*{3.15.5 等曲率、等挠率：圆柱螺线的身份}
+	\subsection{等曲率、等挠率：圆柱螺线的身份}
 	\label{sec:3.15.5}
-	\addcontentsline{toc}{subsection}{3.15.5 等曲率、等挠率：圆柱螺线的身份}
 	
 	把两个结果并列：
 	\[
@@ -4667,9 +4503,8 @@
 	
 	反过来，微分几何中还有一个漂亮的反向定理（Lancret 定理的特例）：\textbf{曲率与挠率都是常数的空间曲线，只能是圆柱螺线}。也就是说，“均匀弯曲 + 均匀扭转”的唯一实现就是螺线——DNA 的双螺旋、弹簧、盘山公路、螺旋楼梯，都是它换了尺寸与位置的样子。
 	
-	\subsection*{3.15.6 曲面初览：高斯曲率}
+	\subsection{曲面初览：高斯曲率}
 	\label{sec:3.15.6}
-	\addcontentsline{toc}{subsection}{3.15.6 曲面初览：高斯曲率}
 	
 	从曲线到曲面，方法再次升级：曲面用两个参数描述
 	\[
@@ -4733,9 +4568,8 @@
 
 两千年来，《几何原本》的前四条公设都让人心服口服，唯独第五条“平行公设”像个客人——它其实是一条关于“无限远处”的断言。历代数学家试图把它从其余公设推出来，全部失败；十九世纪，高斯、罗巴切夫斯基与波尔约几乎同时意识到：\textbf{否定它，反而得到一门同样自洽的几何}。
 
-\subsection*{3.16.1 平行公设两千年}
+\subsection{平行公设两千年}
 \label{sec:3.16.1}
-\addcontentsline{toc}{subsection}{3.16.1 平行公设两千年}
 
 \begin{itemize}
 	\item \textbf{欧氏版本}：过直线外一点，\emph{恰有}一条平行线；
@@ -4745,11 +4579,10 @@
 
 三句话都可以“自洽”——差别只在空间本身的“弯曲方式”。公理不再是“天经地义的真理”，而是定义一种几何的“约定”。
 
-\subsection*{3.16.2 双曲世界与庞加莱圆盘}
+\subsection{双曲世界与庞加莱圆盘}
 \label{sec:3.16.2}
-\addcontentsline{toc}{subsection}{3.16.2 双曲世界与庞加莱圆盘}
 
-如何“看见”无穷多条平行线？把双曲平面装进一个圆盘（\textbf{庞加莱圆盘模型}）：圆内的点代表双曲点，“直线”是垂直于边界的圆弧；边界上任意一点都在“无穷远”，所以弧线看上去逼近边界、却永远到不了——这正是无穷多条“平行线”的舞台（图 3.56）。
+庞加莱圆盘模型用圆盘内部的点表示双曲平面上的点。双曲直线由直径或与边界正交的圆弧表示，圆盘边界不属于双曲平面（图 3.56）。
 
 \begin{figure}[H]
 	\centering
@@ -4768,9 +4601,8 @@
 	\label{fig:poincare}
 \end{figure}
 
-\subsection*{3.16.3 双曲世界的三条“惊人定律”}
+\subsection{双曲世界的三条“惊人定律”}
 \label{sec:3.16.3}
-\addcontentsline{toc}{subsection}{3.16.3 双曲世界的三条“惊人定律”}
 
 一旦放弃第五公设，双曲几何会立刻长出一批“反常识”的定理——每一条都精确、可证，只是与欧氏直觉冲突：
 
@@ -4786,9 +4618,8 @@
 	\textbf{解：} 设两个三角形三角对应相等、边长成比例 $k$。角相等意味着角亏相等，由“面积被角亏锁死”知两者面积相等；而按比例放缩会把面积乘 $k^2$，于是 $k^2=1$，即 $k=1$——只能全等。尺度被几何本身“钉死”，放缩不再是自由操作。
 \end{smallexample}
 
-\subsection*{3.16.4 从罗巴切夫斯基到爱因斯坦}
+\subsection{从罗巴切夫斯基到爱因斯坦}
 \label{sec:3.16.4}
-\addcontentsline{toc}{subsection}{3.16.4 从罗巴切夫斯基到爱因斯坦}
 
 让“空间可以弯曲”从数学奇观变成物理现实，中间站着一位巨人——黎曼。他把几何从“定义在空间里的图形”升级为“空间自身的度量”：每条曲线都有长度、每个小区域都有曲率（\secref{3.15} 的高斯曲率被推广到高维）。在他的描述里，欧氏、双曲、椭圆三种几何只是同一个框架在不同曲率下的三张面孔。
 
@@ -4798,16 +4629,14 @@
 	非欧几何的意义远超几何本身：它宣告“公理不是真理，而是约定”（庞加莱语），开启了现代数学的结构主义（\chapref{5}）；而“空间可以弯曲”这一念头，六十年后被广义相对论采纳——引力，就是时空的曲率。\secref{3.15} 的高斯曲率由此获得宇宙尺度的意义：我们脚下的空间，未必是平的。
 \end{remark}
 
-	\section*{附：欧拉多面体公式——从一次惊奇的发现到拓扑学的诞生}
-	\addcontentsline{toc}{section}{附：欧拉多面体公式——从一次惊奇的发现到拓扑学的诞生}
+	\section{欧拉多面体公式——从一次惊奇的发现到拓扑学的诞生}
 	
 	\begin{center}
 		\itshape\large
 		为什么任何一个简单多面体的顶点数 $V$、棱数 $E$ 和面数 $F$，永远满足 $V - E + F = 2$？这个公式看似简单，背后却隐藏着几何学最深刻的革命——它不关心长度和角度，只关心“连接结构”。本附录将追溯这个公式的发现历程，并给出一个“动动手就能懂”的证明。
 	\end{center}
 	
-	\subsection*{一、意外的规律：欧拉的发现}
-	\addcontentsline{toc}{subsection}{一、意外的规律：欧拉的发现}
+	\subsection{意外的规律：欧拉的发现}
 	
 	1740年代，欧拉正忙于为普鲁士国王腓特烈大帝编写科学教材。他手中有一大堆多面体的数据：正方体（8个顶点，12条棱，6个面）、四面体（4，6，4）、八面体（6，12，8）……。一天，他偶然把这几组数字排在一起，发现了一个奇怪的规律：把顶点数和面数相加，再减去棱数，结果居然总是2！
 	
@@ -4821,8 +4650,7 @@
 	
 	\textbf{一点小花絮}：笛卡尔早在1630年左右就在一本未公开的笔记里写过一个等价的命题，但那份手稿尘封了200多年，直到19世纪才被发现并出版。所以，尽管灵感可能先出现在笛卡尔的笔下，但数学界仍公认欧拉是第一个将其系统阐述并公之于众的人。
 	
-	\subsection*{二、定理陈述与验证}
-	\addcontentsline{toc}{subsection}{二、定理陈述与验证}
+	\subsection{定理陈述与验证}
 	
 	\begin{definition}[简单多面体]
 		如果一个多面体的表面可以经过连续变形（不允许撕裂或粘合）变成一个球面，则称该多面体为\textbf{简单多面体}。凸多面体均属于简单多面体。
@@ -4853,16 +4681,15 @@
 	
 	无一例外，全部满足 $V - E + F = 2$。这个公式与多面体的具体大小、棱长、角度毫无关系，只与它的“组合结构”有关——这正是拓扑学思想的萌芽。
 	
-	\subsection*{三、为什么总是2？——柯西的“拆网”证明}
-	\addcontentsline{toc}{subsection}{三、为什么总是2？——柯西的“拆网”证明}
+	\subsection{欧拉公式的平面图证明}
 	
-	欧拉自己的证明比较繁琐，而且还存在一个当时未被发现的漏洞。真正简洁、严谨且直观的证明，来自法国数学家柯西（1813年）。他的方法就像一个聪明的“拆积木”游戏：把多面体压扁成一张网，然后一根一根拆掉它的棱，同时观察那个组合数会不会改变。
+	欧拉自己的证明比较繁琐，而且还存在一个当时未被发现的漏洞。真正简洁、严谨且直观的证明，来自法国数学家柯西（1813年）。证明把去掉一面的多面体表示为平面图，再逐步删除适当的边并追踪顶点数、边数与区域数的变化。
 	
-	\subsubsection*{第一步：挖掉一个面，压成一张网}
+	\subsubsection{挖掉一个面，压成一张网}
 	
 	想象多面体的表面是用橡皮做的。挖掉一个面（比如正方体的上底面），然后把剩下的部分沿着缺口的边缘拉伸、铺平在桌面上。你就得到了一张由顶点和棱组成的平面网络（就像把一个拆开的纸盒摊平）。原来的每一个面（除了被挖掉的那个）都变成了网格中的一个多边形区域。
 	
-	现在，多面体有 $V$ 个顶点、$E$ 条棱、$F$ 个面。挖掉一个面并压扁后：
+	现在，多面体有 $V$ 个顶点、$E$ 条棱、$F$ 个面。去掉一个面并表示为平面图后：
 	\begin{itemize}
 		\item 顶点数和棱数都没变，还是 $V$ 和 $E$。
 		\item 面的个数变成了 $F-1$（因为少了一个面）。
@@ -4873,7 +4700,7 @@
 	\]
 	其中 $R$ 是网络中的区域数（即 $F-1$）。
 	
-	\subsubsection*{第二步：拆网游戏——两项神奇的操作}
+	\subsubsection{平面图的两种简化操作}
 	
 	现在，我们手里只剩下一张由顶点和棱连成的平面网。我们要开始拆它，但在拆的过程中，要保证 $V - E + R$ 这个数\textbf{打死都不变}。
 	
@@ -4885,23 +4712,22 @@
 	网络里如果有某个顶点只连着一根棱（像一个悬挂的树枝），就把它连同那根棱一起删掉。结果：一个顶点消失（$V$ 减少1），一根棱消失（$E$ 减少1），区域数 $R$ 没动。
 	所以 $V - E + R$ 的值：$(V-1) - (E-1) + R = V - E + R$。还是没变！
 	
-	\subsubsection*{第三步：坚持不懈，直到只剩一个三角形}
+	\subsubsection{坚持不懈，直到只剩一个三角形}
 	
-	重复“操作A”和“操作B”。每次操作都会让网络变得更简单，但那个神秘的值 $V - E + R$ 一直倔强地保持不变。最后，所有多余的棱和顶点都被拆光了，我们只会剩下一个三角形。
+	重复操作 A 和 B 时，$V-E+R$ 保持不变。当平面图化简为一个三角形时，可直接计算该值。
 	
-	一个三角形：$V=3$，$E=3$，$R=1$（三角形内部是一个区域，外部是另一个，但我们这里约定 $R$ 只计网络内部的有限区域，外部不计。压扁时外部区域就是被挖掉的那个面，不在计数之内）。所以 $V - E + R = 3 - 3 + 1 = 1$。
+	一个三角形：$V=3$，$E=3$，$R=1$（三角形内部是一个区域，外部是另一个，但我们这里约定 $R$ 只计网络内部的有限区域，外部不计。平面图的外部区域对应所去掉的面，不在计数之内）。所以 $V - E + R = 3 - 3 + 1 = 1$。
 	
 	既然每次操作值都不变，最后剩个三角形时值是1，那么最初那张平面网络的 $V - E + R$ 也必然等于1！我们就这样证明了：
 	\[
 	V - E + R = 1.
 	\]
-	把 $R = F - 1$ 代回去，就得到了欧拉的神奇公式：
+	代入 $R=F-1$，得到欧拉公式：
 	\[
 	\boxed{V - E + F = 2}.
 	\]
 	
-	\subsection*{四、历史价值：第一个拓扑不变量}
-	\addcontentsline{toc}{subsection}{四、历史价值：第一个拓扑不变量}
+	\subsection{历史价值：第一个拓扑不变量}
 	
 	欧拉多面体公式是数学史上一个里程碑式的发现，其意义远超立体几何本身。
 	
@@ -4925,8 +4751,7 @@
 	
 	欧拉公式的问世，使数学家意识到：图形除了可以度量，还可以被“计数”。这种从“量”到“数”的视角转换，深刻影响了19世纪以后数学的发展方向。黎曼几何、代数拓扑、乃至当代的数据拓扑分析，都可以追溯到欧拉这个看似简单的公式。
 	
-	\subsection*{五、小结：一个公式，一场革命}
-	\addcontentsline{toc}{subsection}{五、小结：一个公式，一场革命}
+	\subsection{小结：一个公式，一场革命}
 	
 	多面体是古希腊人就已经熟悉的几何形体。两千年来，人们研究它们的棱长、面角和体积，却从未有人问过这样一个问题：顶点、棱和面的个数之间，是否存在某种关系？
 	
@@ -4948,3 +4773,101 @@
 	
 	
 	% =================== 第四章 ===================
+
+	\section{正十七边形的尺规作图——高斯的遗产}
+	\label{sec:geometry-heptadecagon}
+
+	\begin{center}
+		\itshape\large
+		1796年，年仅19岁的高斯证明了：正十七边形可以用尺规作出。这是两千年来尺规作图问题的首个重大突破。本章将从最基础的原理出发，一步步拆解高斯的天才思路，证明正十七边形可构造的代数本质。
+	\end{center}
+
+	\subsection{尺规能做什么？——从几何到代数}
+
+	在开始之前，我们需要先理解尺规作图的“能力边界”。古希腊人用无刻度的直尺和圆规，可以完成哪些操作？
+
+	\begin{enumerate}
+		\item \textbf{画线}：过两点作一条直线。
+		\item \textbf{画圆}：以一点为圆心，过另一点作圆。
+		\item \textbf{求交点}：两条直线、直线与圆、两个圆的交点。
+	\end{enumerate}
+
+	笛卡尔创立解析几何后，人们才恍然大悟：这些操作在代数上只对应五种运算：
+	\begin{itemize}
+		\item 求两条直线的交点 $\rightarrow$ \textbf{加减乘除}
+		\item 求直线与圆的交点 $\rightarrow$ \textbf{开平方}
+		\item 求两个圆的交点 $\rightarrow$ \textbf{开平方}
+	\end{itemize}
+
+	因此，一个几何图形能否用尺规作出，完全取决于它需要的线段长度，能否从整数出发，通过有限次“$+,-,\times,\div,\sqrt{\phantom{1}}$”运算得到。如果一个数只能用更高次的根式（如立方根）表示，那它就超出了尺规的能力范围。
+
+	\subsection{问题的转化——从多边形到三角函数}
+
+	正十七边形的作图，关键是要在单位圆上找到第一个顶点。想象一个单位圆，其17个等分点均匀分布在圆周上。如果能把圆心的周角 $360^\circ$ 平均分成17份，问题就解决了。
+
+	在数学上，这等价于计算 $\cos(2\pi/17)$ 的值。只要这个值可以用有理数和平方根的嵌套表示出来，我们就赢了。高斯正是发现了这样的表示方法。
+
+	\subsection{高斯的“周期法”——化整为零，逐个击破}
+
+	高斯的突破在于，他不直接面对17个根，而是先把它们巧妙分组，使每组内的根之和满足一个简单的二次方程。解出组之后，再对组内元素进一步分组求解，不断重复，直到得到单个根。
+
+	为了理解这个分组的妙处，我们首先需要理解方程 $x^{17} = 1$ 的根的性质。这17个根中，除了 $x=1$ 之外，其余16个是复数，它们在复平面上均匀分布，并且满足：
+	\[
+	1 + \zeta + \zeta^2 + \cdots + \zeta^{16} = 0,
+	\]
+	其中 $\zeta = e^{2\pi i / 17}$。
+
+	这16个根就是我们要处理的对象。高斯的做法是：
+
+	\begin{enumerate}
+		\item \textbf{第一步：16分8。} 他把16个根交错分成两组，每组8个。定义
+		\[
+		x_1 = \zeta + \zeta^2 + \zeta^4 + \zeta^8 + \zeta^{16} + \zeta^{15} + \zeta^{13} + \zeta^9,
+		\]
+		\[
+		x_2 = \zeta^3 + \zeta^5 + \zeta^6 + \zeta^7 + \zeta^{10} + \zeta^{11} + \zeta^{12} + \zeta^{14}.
+		\]
+		关键性质：所有16个根的和为 $-1$，所以 $x_1 + x_2 = -1$。
+		直接计算得$x_1 \cdot x_2 = -4$。
+		根据韦达定理，$x_1$ 和 $x_2$ 是二次方程 $x^2 + x - 4 = 0$ 的两个根，立即可解出：
+		\[
+		x_1 = \frac{-1 + \sqrt{17}}{2}, \quad x_2 = \frac{-1 - \sqrt{17}}{2}.
+		\]
+
+		\item \textbf{第二步：8分4。} 把 $x_1$ 的8个根再分成两组，每组4个：
+		\[
+		y_1 = \zeta + \zeta^4 + \zeta^{16} + \zeta^{13}, \quad
+		y_2 = \zeta^2 + \zeta^8 + \zeta^{15} + \zeta^9.
+		\]
+		同样，$y_1 + y_2 = x_1$，并且经过计算 $y_1 \cdot y_2 = -1$。
+		于是 $y_1, y_2$ 是 $y^2 - x_1 y - 1 = 0$ 的两个根，由 $x_1$ 的值立即可解出 $y_1, y_2$。
+
+		\item \textbf{第三步：4分2。} 把 $y_1$ 的4个根再分成两组，每组2个：
+		\[
+		z_1 = \zeta + \zeta^{16} = 2\cos\frac{2\pi}{17}, \quad
+		z_2 = \zeta^4 + \zeta^{13}.
+		\]
+		$z_1 + z_2 = y_1$，计算可得 $z_1 \cdot z_2$ 也是已知值。再次解二次方程，最终求出 $z_1 = 2\cos(2\pi/17)$。
+	\end{enumerate}
+
+	\subsection{高斯的最终结果}
+
+	经过层层求解，高斯最终得到：
+	\[
+	\begin{aligned}
+		\cos\frac{2\pi}{17} = \frac{1}{16}\Bigg( -1 &+ \sqrt{17} + \sqrt{34 - 2\sqrt{17}} \\
+		&+ 2\sqrt{ 17 + 3\sqrt{17} - \sqrt{34-2\sqrt{17}} - 2\sqrt{34+2\sqrt{17}} } \Bigg).
+	\end{aligned}
+	\]
+
+	这个式子只包含整数和一系列平方根的嵌套。根据第一节的结论，这意味着 $\cos(2\pi/17)$ 是可构造的，从而正十七边形可以由尺规作出。
+
+	\subsection{历史意义}
+
+	高斯的这项发现远远超出了一个几何图形的作法本身。他实际上发展了一套通用的方法，用来判断任何一个正多边形能否尺规作图。他最终证明：\textbf{正 $n$ 边形可尺规作图的充要条件是，$n$ 必须是形如 $2^k \cdot p_1 p_2 \cdots p_s$ 的数，其中 $p_i$ 是不同的费马素数。} 17正是费马素数，所以可作。
+
+	这一成果完美展示了代数工具在几何问题中的强大威力，彻底终结了困扰数学家两千多年的尺规作图问题。高斯在日记中记录下这一刻，并正是受此鼓舞，决心将一生奉献给数学。
+
+	\begin{center}
+		\rule{0.6\textwidth}{0.4pt}
+	\end{center}

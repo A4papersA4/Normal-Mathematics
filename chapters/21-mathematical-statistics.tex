@@ -1,0 +1,133 @@
+\chapter{数理统计}
+\label{chap:mathematical-statistics}
+
+同一构件重复测量得到的读数可能不同。若要估计构件的长度，首先要说明读数的波动来自哪里。例如，仪器误差可能以零为中心，也可能含有每次测量都存在的校准偏移。在后一种模型下，重复读数可以估计长度与偏移之和。仅凭这些读数，两个量无法分别识别。数理统计从这样的抽样模型出发，构造估计、区间与检验，并在模型下计算它们的误差。本章沿用第~\ref{chap:16}~章的概率与期望概念。估计和检验的简明入口见\secref{16.7}。
+
+\section{统计模型、似然与估计风险}
+\label{sec:statistics-likelihood}
+
+以 $\{P_\theta:\theta\in\Theta\}$ 表示样本 $X=(X_1,\ldots,X_n)$ 的一族可能分布，其中 $\Theta$ 是参数空间。若 $P_\theta=P_{\theta'}$ 必推出 $\theta=\theta'$，称参数在此模型中可识别。统计量是只由样本决定的量。用于估计参数或参数函数的统计量称为估计量，代入观测 $x$ 后得到估计值。
+
+固定观测 $x$，把联合质量函数或联合密度视作参数的函数，得到似然 $L_x(\theta)=f_\theta(x)$。独立同分布时，$L_x(\theta)=\prod_{i=1}^n f_\theta(x_i)$。使它在 $\Theta$ 上达到最大值的参数称为极大似然估计值。似然的比值表示两组指定参数对同一份数据赋予的质量或密度之比。这里没有给参数本身指定概率分布。极值可能在参数空间边界，也可能因为参数空间不包含边界而不存在。
+
+\begin{smallexample}[指数寿命的速率估计]
+设独立观测到 $n$ 个器件的完整寿命，各寿命密度为 $\lambda e^{-\lambda x}$（$x>0$），其中 $\lambda>0$。记 $s=\sum_i x_i$，则对数似然为 $\ell(\lambda)=n\log\lambda-\lambda s$。其导数 $n/\lambda-s$ 在 $n/s$ 左侧为正、右侧为负，故 $\widehat\lambda=n/\sum_iX_i$。若仪器在某刻停止记录，对当时仍未失效的器件只能观测到寿命超过该刻。它对独立观测似然的贡献是生存概率，不能把截止时间代入失效时间的密度。
+
+令 $S=\sum_iX_i$。由密度卷积归纳可得 $S$ 的密度为 $\lambda^n s^{n-1}e^{-\lambda s}/(n-1)!$（$s>0$）。归纳步中两个指数因子合成 $e^{-\lambda s}$，只需积分 $\int_0^s u^{n-1}\,du=s^n/n$。当 $n\ge2$ 时，积分给出
+\[
+  \mathbb E_\lambda\frac1S
+  =\frac{\lambda^n}{(n-1)!}\frac{(n-2)!}{\lambda^{n-1}}
+  =\frac{\lambda}{n-1},
+  \qquad \mathbb E_\lambda\widehat\lambda=\frac{n\lambda}{n-1}.
+\]
+故 $(n-1)/S$ 无偏。$n=1$ 时倒数的期望发散。若目标改为平均寿命 $1/\lambda$，其极大似然估计 $\overline X$ 本身就无偏。
+\end{smallexample}
+
+在平方损失下，若估计量 $T$ 二阶可积，估计实参数 $\theta$ 的风险为
+\[
+  \mathbb E_\theta[(T-\theta)^2]
+  =\operatorname{Var}_\theta(T)+(\mathbb E_\theta T-\theta)^2 .
+\]
+将 $T-\theta$ 写成 $(T-\mathbb E_\theta T)+(\mathbb E_\theta T-\theta)$ 并展开平方，交叉项的期望为零。以独立的 $N(\theta,1)$ 样本为例，$\overline X$ 的风险为 $1/n$，而 $T=\overline X/2$ 的风险为 $1/(4n)+\theta^2/4$。后者在 $|\theta|<\sqrt{3/n}$ 时风险更小，超过这个范围则更大。选择估计量需要明确比较的是哪些参数和哪种损失。
+
+\section{充分统计量与数据压缩}
+\label{sec:statistics-sufficiency}
+
+一次试验的顺序可能有意义，也可能只携带与参数无关的随机性。若给定统计量 $T(X)$ 后，样本的条件分布可以由同一条与 $\theta$ 无关的规则给出，则称 $T$ 对 $\theta$ 充分。
+
+\begin{proposition}[离散模型的因子分解判据]
+设样本空间可数，联合质量函数可写为 $f_\theta(x)=g_\theta(T(x))h(x)$，其中 $h$ 非负且与参数无关，$g_\theta$ 非负，则 $T$ 充分。
+\end{proposition}
+\begin{proof}
+对于 $P_\theta(T=t)>0$，在 $T(x)=t$ 的样本点上，
+\[
+ P_\theta(X=x\mid T=t)
+ =\frac{g_\theta(t)h(x)}{g_\theta(t)\sum_{y:T(y)=t}h(y)}
+ =\frac{h(x)}{\sum_{y:T(y)=t}h(y)} .
+\]
+该条件分布与参数无关。条件事件概率为零时，可任意指定一条共同规则。
+\end{proof}
+
+例如，独立同分布的伯努利序列在给定成功次数 $T$ 后，所有含 $T$ 次成功的排列等可能，故成功次数充分。如果各次成功概率可随时间改变，序列 $(1,0)$ 与 $(0,1)$ 的概率分别为 $p_1(1-p_2)$ 和 $(1-p_1)p_2$，概率比通常随参数改变。是否可以压缩数据取决于模型。一般因子分解定理还适用于具有共同支配测度的密度模型，见宾夕法尼亚州立大学 \href{https://online.stat.psu.edu/stat415/Lesson03}{STAT 415 的充分性讲义}。
+
+\section{置信区间与精确检验}
+\label{sec:statistics-inference}
+
+设 $0<\alpha<1$。对所有参数 $\theta$，若随机区间 $C(X)$ 满足 $P_\theta(\theta\in C(X))\ge1-\alpha$，称它具有至少 $1-\alpha$ 的置信水平。构造区间的一种方法是找到一个既含参数又含数据、且分布与未知参数无关的量，再将该量的概率不等式反解为参数范围。
+
+\begin{smallexample}[已知方差的正态均值]
+设 $X_i$ 独立且服从 $N(\mu,\sigma^2)$，其中 $\sigma>0$ 已知。标准化后 $Z=(\overline X-\mu)/(\sigma/\sqrt n)$ 恰服从标准正态。记 $z_q$ 为标准正态的 $q$ 分位点，则 $P(-z_{1-\alpha/2}\le Z\le z_{1-\alpha/2})=1-\alpha$。反解得
+\[
+ C(X)=\left[\overline X-z_{1-\alpha/2}\frac{\sigma}{\sqrt n},\
+              \overline X+z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\right].
+\]
+例如 $n=25$、$\sigma=2$，观测均值为 $10.4$ 时，$95\%$ 置信区间约为 $[9.616,11.184]$。覆盖概率约束的是抽样前的随机区间。未知方差的正态样本在 $n\ge2$ 时，可用样本标准差和自由度 $n-1$ 的 Student $t$ 分位点构造精确区间。相应公式和使用条件见 \href{https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm}{NIST 统计手册的均值置信区间条目}。
+\end{smallexample}
+
+检验用拒绝域 $R$ 规定何时拒绝原假设。若原假设是一族参数 $\Theta_0$，水平为 $\alpha$ 指 $\sup_{\theta\in\Theta_0}P_\theta(X\in R)\le\alpha$。功效函数是 $\theta\mapsto P_\theta(X\in R)$，可用来比较检验识别不同备择参数的能力。
+
+\begin{smallexample}[二项模型的上尾检验]
+检验次品率是否超过 $1/2$，模型取 $n=10$ 次独立伯努利试验，原假设 $p\le1/2$，备择 $p>1/2$。令 $K$ 为次品数。取独立均匀变量 $U_i$ 于 $(0,1)$，用 $K(p)=\sum_i\mathbf{1}_{\{U_i\le p\}}$ 表示各 $p$ 下的计数。由于 $K(p)$ 随 $p$ 不减，任何上尾拒绝域在原假设下的最大拒绝概率均在 $p=1/2$ 取得。
+
+若观测 $K=9$，上尾 $p$ 值为 $11/1024$。$K\ge8$ 的概率为 $56/1024>0.05$，故水平 $0.05$ 下最大的非随机上尾拒绝域为 $K\ge9$。当真实次品率为 $0.8$，该规则的功效为 $10(0.8)^9(0.2)+(0.8)^{10}\approx0.376$。这说明即使偏离原假设的程度不小，十次试验也常不足以拒绝原假设。
+\end{smallexample}
+
+\section{线性回归作为正交投影}
+\label{sec:statistics-regression}
+
+设 $y$ 是 $n$ 维观测向量，$A$ 是固定的 $n\times d$ 设计矩阵，列表示解释变量或常数项。最小二乘法选择 $\widehat b$ 使 $\|y-Ab\|_2^2$ 最小。令 $r=y-A\widehat b$。对任意方向 $h$，沿 $\widehat b+th$ 的残差平方和关于 $t$ 的导数在 $t=0$ 为 $-2h^\top A^\top r$，故 $A^\top r=0$。反过来，若该等式成立，
+\[
+  \|y-A(\widehat b+h)\|_2^2=\|r\|_2^2+\|Ah\|_2^2 .
+\]
+于是残差与列空间垂直正是最小二乘条件。列线性无关时系数唯一，
+\[
+ \widehat b=(A^\top A)^{-1}A^\top y .
+\]
+列相关时，投影 $A\widehat b$ 仍唯一，但系数可以沿 $\ker A$ 改变。上式适合推导，数值求解通常采用正交分解以避免形成 $A^\top A$。
+
+若真实模型是 $Y=Ab+\varepsilon$，且 $\mathbb E\varepsilon=0$，把 $Y$ 代入上式即得 $\mathbb E\widehat b=b$。若另有 $\operatorname{Cov}(\varepsilon)=\sigma^2 I$，由线性变换的协方差公式得 $\operatorname{Cov}(\widehat b)=\sigma^2(A^\top A)^{-1}$。这些结论分别使用不同的条件。误差方差随观测改变时，仍可按最小二乘拟合，但上面的协方差式一般失效。应用示例可参阅 \href{https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm}{NIST 统计手册的最小二乘条目}。
+
+\begin{smallexample}[直线的拟合与残差]
+对 $(0,1),(1,3),(2,4)$ 拟合 $a+bx$。由 $\overline x=1$、$\overline y=8/3$ 和正交条件，得
+\[
+ b=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2}
+   =\frac32,\qquad a=\frac76 .
+\]
+残差为 $(-1/6,1/3,-1/6)$，其和及其与自变量的内积均为零。图~\ref{fig:statistics-residuals} 显示的是竖直残差，适用于以 $x$ 为给定量、将误差赋予响应值的模型。
+\end{smallexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.69\textwidth,height=5.2cm,xmin=-.25,xmax=2.25,ymin=.5,ymax=4.6,
+  xlabel={$x$},ylabel={$y$},xtick={0,1,2},ytick={1,2,3,4}]
+\addplot[thick,domain=0:2,samples=2] {7/6+3*x/2};
+\addplot[only marks,mark=*] coordinates {(0,1) (1,3) (2,4)};
+\draw[dashed,very thick] (axis cs:0,1) -- (axis cs:0,{7/6});
+\draw[dashed,very thick] (axis cs:1,3) -- (axis cs:1,{8/3});
+\draw[dashed,very thick] (axis cs:2,4) -- (axis cs:2,{25/6});
+\end{axis}
+\end{tikzpicture}
+\caption{最小二乘直线及三个观测点的竖直残差。虚线连接各观测与同一横坐标处的拟合值。}
+\label{fig:statistics-residuals}
+\end{figure}
+
+\section{小例与解答}
+
+\begin{smallexample}
+\textbf{问：} $n$ 次独立伯努利试验中有 $K$ 次成功。成功概率 $p\in[0,1]$ 的极大似然估计是什么？
+
+\textbf{答：} 若 $0<K<n$，对数似然在 $(0,1)$ 上的导数为 $(K-np)/(p(1-p))$，在 $K/n$ 左边为正，右边为负。两端的似然为零，故最大值在 $K/n$ 处取得。全成功时似然 $p^n$ 在 $p=1$ 处最大，全失败时似然 $(1-p)^n$ 在 $p=0$ 处最大。因此三种情况下估计值均为 $K/n$。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} $X_1,\ldots,X_n$ 独立且均匀分布于 $[0,\theta]$，其中 $\theta>0$。样本最大值 $M$ 的分布是什么？如何由它估计 $\theta$？
+
+\textbf{答：} 最大值不超过 $m$，等价于每个观测都不超过 $m$。由独立性，$0\le m\le\theta$ 时 $P(M\le m)=(m/\theta)^n$，区间左侧为 $0$，右侧为 $1$。求导得到区间内部的密度 $nm^{n-1}/\theta^n$，所以 $\mathbb E M=\int_0^\theta nm^n/\theta^n\,\mathrm dm=n\theta/(n+1)$。乘以 $(n+1)/n$ 即得无偏估计量。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 为什么含常数项的最小二乘直线总经过 $(\bar x,\bar y)$？若所有 $x_i$ 相等，还能求出斜率吗？
+
+\textbf{答：} 残差与常数列正交，故 $\sum_i(y_i-\widehat a-\widehat b x_i)=0$。除以 $n$ 得 $\bar y=\widehat a+\widehat b\bar x$。若所有 $x_i=\bar x$，每个拟合值都是同一个数 $\widehat a+\widehat b\bar x$。最小二乘要求它等于 $\bar y$，而任取斜率 $\widehat b$，都可用 $\widehat a=\bar y-\widehat b\bar x$ 得到相同拟合，因此斜率无法唯一确定。
+\end{smallexample}

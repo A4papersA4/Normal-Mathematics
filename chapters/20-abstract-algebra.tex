@@ -1,0 +1,203 @@
+\chapter{抽象代数}
+\label{chap:abstract-algebra}
+
+\secref{5.3}介绍了群、环与域。本章研究三种贯穿这些结构的操作：寻找保持运算的映射，将适当的元素视为等价，以及通过作用研究对称。在线性代数中，核说明哪些向量被映为零；这里同样的思想解释了为什么商结构能够表示一个映射真正保留下来的信息。
+
+\section{陪集与有限群的计数}
+\label{sec:algebra:cosets}
+
+设 $G$ 是群，$H$ 是子群。对 $g\in G$，集合 $gH=\{gh:h\in H\}$ 称为 $H$ 的左陪集。两个元素 $a,b$ 属于同一左陪集，当且仅当 $a^{-1}b\in H$。事实上，$b\in aH$ 意味着 $b=ah$；反过来，若 $a^{-1}b$ 在 $H$ 中，则 $bH=aH$。因此左陪集构成 $G$ 的划分，且左乘 $g$ 给出 $H$ 与 $gH$ 间的双射。
+
+\begin{theorem}[拉格朗日定理]
+若 $G$ 有限，则 $|G|=[G:H]|H|$，其中 $[G:H]$ 是左陪集数。
+\end{theorem}
+\begin{proof}
+每个陪集恰有 $|H|$ 个元素，且各陪集互不相交并覆盖 $G$，故可直接计数。
+\end{proof}
+
+元素 $g$ 的阶是它生成的循环子群的大小。因此有限群中元素的阶整除群的阶。这个条件可以排除某些元素阶，但不保证每个约数都出现为元素的阶。例如，正三角形的对称群有六个元素，其旋转的阶为 $1$ 或 $3$，反射的阶为 $2$，没有元素的阶为 $6$。
+
+\section{正规子群、商群与同构}
+\label{sec:algebra:quotients}
+
+我们希望仅用陪集就能计算 $(aH)(bH)=abH$。若换成代表元 $ah,bk$，则 $(ah)(bk)=ab(b^{-1}hb)k$。所以只要每个 $b^{-1}hb$ 仍在 $H$ 中，乘积就与选择无关。这引出正规子群的条件。
+
+\begin{definition}
+若对每个 $g\in G$ 都有 $gHg^{-1}=H$，称 $H$ 为正规子群，记作 $H\trianglelefteq G$。此时左陪集关于上述乘法构成商群 $G/H$。单位元是 $H$，$aH$ 的逆元是 $a^{-1}H$，结合律由 $G$ 的结合律继承。
+\end{definition}
+
+群同态 $\varphi:G\to K$ 满足 $\varphi(ab)=\varphi(a)\varphi(b)$。它的核 $\ker\varphi$ 由被送到单位元的元素组成。核是正规子群，因为对 $h\in\ker\varphi$，有 $\varphi(ghg^{-1})=\varphi(g)e\varphi(g)^{-1}=e$。反之，每个正规子群都是相应商映射 $g\mapsto gH$ 的核。
+
+\begin{theorem}[第一同构定理]
+对于群同态 $\varphi:G\to K$，映射 $g\ker\varphi\mapsto\varphi(g)$ 给出 $G/\ker\varphi$ 与 $\operatorname{im}\varphi$ 的同构。
+\end{theorem}
+\begin{proof}
+$\varphi(a)=\varphi(b)$ 当且仅当 $\varphi(a^{-1}b)=e$，即 $a,b$ 属于同一核的陪集。这同时保证映射良定义和单射。映射满到像，且由同态性质保持乘法。
+\end{proof}
+
+图~\ref{fig:algebra-quotient-map} 展示了该分解。它表明先识别具有同一像的元素，再找出商群与像之间的对应，能够恢复原来的映射。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+ \node (G) at (0,1.5) {$G$};
+ \node (I) at (5.2,1.5) {$\operatorname{im}\varphi$};
+ \node (Q) at (0,0) {$G/\ker\varphi$};
+ \draw[->] (G) -- node[above] {$\varphi$（限制陪域）} (I);
+ \draw[->] (G) -- node[left] {取陪集} (Q);
+ \draw[->] (Q) -- node[below right] {同构} (I);
+\end{tikzpicture}
+\caption{群同态的商分解。沿两条路径，$g$ 都被送到 $\varphi(g)$。}
+\label{fig:algebra-quotient-map}
+\end{figure}
+
+\begin{smallexample}
+对平面正三角形的六个对称，规定旋转取值 $1$、反射取值 $-1$。这就是它们作为正交矩阵的行列式，故为到乘法群 $\{1,-1\}$ 的同态。核是三个旋转。商群只保留一个对称是否反转定向的信息，两个反射的乘积落回旋转陪集。
+\end{smallexample}
+
+\section{群作用与轨道}
+\label{sec:algebra:group-actions}
+
+群 $G$ 在集合 $X$ 上的作用是满足 $e\cdot x=x$ 和 $(gh)\cdot x=g\cdot(h\cdot x)$ 的规则。固定 $x$，它可到达的点构成轨道 $Gx$，保持 $x$ 不动的元素构成稳定子 $G_x$。轨道给出作用下的等价类，稳定子记录一个对象保留了多少对称。
+
+\begin{theorem}[轨道与稳定子]
+映射 $gG_x\mapsto g\cdot x$ 是左陪集集合到轨道的双射。若 $G$ 有限，则 $|Gx||G_x|=|G|$。
+\end{theorem}
+\begin{proof}
+$g\cdot x=h\cdot x$ 当且仅当 $h^{-1}g$ 固定 $x$，即 $gG_x=hG_x$。因此映射良定义且为双射，再用拉格朗日定理计数。
+\end{proof}
+
+计数等价的对象时，可以对作用元素的固定点数取平均。设 $X,G$ 有限，令 $\operatorname{Fix}(g)=\{x:g\cdot x=x\}$，则轨道数等于
+\[
+ \frac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|.
+\]
+这是因为两种次序计数所有满足 $g\cdot x=x$ 的有序对，分别得到 $\sum_g|\operatorname{Fix}(g)|$ 和 $\sum_x|G_x|$。每个轨道中所有稳定子的大小相同，且该轨道对后一个和贡献 $|G|$。
+
+\begin{smallexample}
+用两种颜色给正方形四个顶点着色，只把旋转后相同的着色视为同一种。恒等旋转固定 $16$ 种。转动 $90^\circ$ 或 $270^\circ$ 时，四个顶点必须同色，各固定 $2$ 种。转动 $180^\circ$ 时，两对相对顶点分别同色，固定 $4$ 种。因此共有 $(16+2+4+2)/4=6$ 个轨道。若再允许反射，就要换用更大的作用群，不能沿用原来的平均。
+\end{smallexample}
+
+\section{理想与商环}
+\label{sec:algebra:ideals}
+
+以下各环均交换且有单位元。若加法子群 $I\subseteq R$ 满足 $ri\in I$（任意 $r\in R,i\in I$），则称为理想。把 $a-b\in I$ 的元素视为等价，可得商环 $R/I$。加法首先由加法子群性质保证；乘法与代表元无关，因为若 $a-a',b-b'\in I$，则
+\[
+ ab-a'b'=(a-a')b+a'(b-b')\in I.
+\]
+这种吸收性质解释了为什么任意子环不能直接用于取商。
+
+\begin{proposition}[环同态的商表示]
+保持加法、乘法及单位元的环同态 $\phi:R\to S$ 满足 $R/\ker\phi\cong\operatorname{im}\phi$。
+\end{proposition}
+\begin{proof}
+若 $a\in\ker\phi$，则 $\phi(ra)=\phi(r)\phi(a)=0$，故核为理想。由 $\phi(a)=\phi(b)$ 当且仅当 $a-b\in\ker\phi$，对应 $a+\ker\phi\mapsto\phi(a)$ 是双射，并保持两种运算及单位元。
+\end{proof}
+
+真理想 $I$ 称为素理想，若 $ab\in I$ 必有 $a\in I$ 或 $b\in I$。这恰好说明 $R/I$ 无零因子。若 $I$ 不包含在更大的真理想中，则称为极大理想。此时对任意 $a\notin I$，由 $I+(a)=R$ 得 $1=i+ra$，所以 $a+I$ 可逆。反之，若商环是域，任一严格包含 $I$ 的理想在商环中含非零元，从而含单位元，只能是全环。因此 $R/I$ 为域当且仅当 $I$ 极大。
+
+\section{多项式商与域扩张}
+\label{sec:algebra:extensions}
+
+设 $F$ 是域，$p\in F[x]$ 为次数 $d\ge1$ 的首一多项式。多项式带余除法给出 $F[x]/(p)$ 中每个类的唯一代表元，次数小于 $d$。于是 $1,\bar x,\ldots,\bar x^{d-1}$ 构成一组 $F$ 上的基，并且 $p(\bar x)=0$。
+
+\begin{proposition}
+$F[x]/(p)$ 为域当且仅当 $p$ 在 $F[x]$ 中不可约。
+\end{proposition}
+\begin{proof}
+若 $p$ 不可约，非零剩余类的代表元 $r$ 与 $p$ 互素。多项式欧几里得算法给出 $up+vr=1$：各步余式是前两项的线性组合，故最后一个非零余式可写成 $p,r$ 的线性组合，再将其规范为 $1$。在商环中 $\bar v\bar r=1$。若 $p=ab$ 且 $a,b$ 的次数均在 $0$ 与 $d$ 之间，则两者的类都非零而乘积为零，商环不能是域。
+\end{proof}
+
+\begin{smallexample}
+$x^2-2$ 在 $\mathbb Q[x]$ 中不可约：二次多项式若可约便有有理根，而本书已证明 $\sqrt2$ 无理。故 $\mathbb Q[x]/(x^2-2)$ 是域。代入 $\bar x\mapsto\sqrt2$ 将它识别为 $\{a+b\sqrt2:a,b\in\mathbb Q\}$。例如 $(1+\sqrt2)^{-1}=\sqrt2-1$。这个结果依赖系数域：在 $\mathbb R[x]$ 中同一个多项式分解为两个一次因子，对应的商环有零因子。
+\end{smallexample}
+
+若 $F\subseteq E\subseteq L$ 均为域，且两级扩张有限，记 $[E:F]$ 为 $E$ 作为 $F$ 向量空间的维数。取 $E$ 在 $F$ 上的基 $e_i$ 和 $L$ 在 $E$ 上的基 $u_j$，先按 $u_j$ 展开，再展开每个系数，可知 $e_iu_j$ 张成 $L$。若其线性组合为零，按 $j$ 分组后先用 $u_j$ 的线性无关性，再用 $e_i$ 的线性无关性，所有系数都为零。因此 $[L:F]=[L:E][E:F]$。在尺规作图中，每次引入平方根所带来的维数约束正由这一公式传递。
+
+\subsection{最小多项式与生成的域}
+\label{sec:algebra:minimal-polynomial}
+
+设 $L$ 是 $F$ 的扩张，$\alpha\in L$。若存在非零多项式 $q\in F[x]$ 使 $q(\alpha)=0$，称 $\alpha$ 在 $F$ 上代数。在所有这样的多项式中取次数最低的，并将首项系数化为 $1$，得到最小多项式 $m_\alpha$。对任意满足 $q(\alpha)=0$ 的 $q$ 作带余除法，
+\[
+ q=m_\alpha s+r,\qquad r=0\ \text{或}\ \deg r<\deg m_\alpha .
+\]
+代入 $\alpha$ 得 $r(\alpha)=0$，最低次数的选择迫使 $r=0$。因此任意这样的 $q$ 都被 $m_\alpha$ 整除，特别地最小多项式唯一。若 $m_\alpha$ 分解为两个正次数因子，由 $L$ 无零因子可知其中一个因子在 $\alpha$ 处消失，与最小性矛盾。
+
+求值映射 $F[x]\to L$ 将 $q$ 送到 $q(\alpha)$，其核正是 $(m_\alpha)$，由商表示得像同构于 $F[x]/(m_\alpha)$。这个商是域，因此像已经是包含 $F$ 与 $\alpha$ 的最小子域 $F(\alpha)$，且 $[F(\alpha):F]=\deg m_\alpha$。这把一个数满足的最低次数方程与加入该数后所需的基向量数联系起来。
+
+\begin{smallexample}[三次方程与二次扩张]
+实数 $\alpha=\sqrt[3]{2}$ 满足 $x^3-2=0$。三次多项式若在有理数域上可约，则必有有理根。若 $p/q$ 是既约的有理根，取 $q>0$，则 $p^3=2q^3$。由素因数分解的唯一性（定理~\ref{thm:integer-factorization-unique}），比较素数 $2$ 的指数，左侧是 $3$ 的倍数，右侧比某个 $3$ 的倍数大 $1$，矛盾。因此该三次多项式不可约，$[\mathbb Q(\alpha):\mathbb Q]=3$。若 $\alpha$ 属于某个由有限次二次扩张得到的域 $L$，塔式公式会迫使 $3$ 整除 $[L:\mathbb Q]$，但后者为 $2$ 的幂。因而这类扩张无法产生 $\sqrt[3]{2}$。有关尺规操作为何对应这类扩张，可参阅附录的可作数讨论。
+\end{smallexample}
+
+\section{小例与解答}
+
+\begin{smallexample}
+\textbf{问：} 指数为 $2$ 的子群 $H$ 为什么一定正规？
+
+\textbf{答：} 若 $g\in H$，则 $gH=Hg=H$。若 $g\notin H$，由于左陪集和右陪集各有两个，$gH$ 和 $Hg$ 都等于 $G\setminus H$。因此对每个 $g$ 都有 $gH=Hg$，也就是 $gHg^{-1}=H$。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} $\mathbb R[x]/(x^2+1)$ 是域吗？它怎样与复数域对应？
+
+\textbf{答：} $x^2+1$ 没有实根，作为二次多项式在 $\mathbb R[x]$ 中不可约，所以该商是域。把多项式在 $\mathrm i$ 处求值，得同态 $q\mapsto q(\mathrm i)$。每个剩余类可唯一写成 $a+b\bar x$，求值后恰好得到 $a+b\mathrm i$。这给出商域与 $\mathbb C$ 的同构。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 用三种颜色给正方形顶点着色，只按旋转识别，共有多少种？
+
+\textbf{答：} 恒等旋转固定 $3^4=81$ 种着色。两个四分之一周旋转各要求四个顶点同色，各固定 $3$ 种。半周旋转要求两对相对顶点各自同色，固定 $3^2=9$ 种。对四个固定点数取平均，得 $(81+3+9+3)/4=24$。
+\end{smallexample}
+进一步的排列群、群作用、理想与扩域可按 \href{https://www.math.columbia.edu/~khovanov/modAlgSpring2017/syllabus/}{哥伦比亚大学现代代数课程的阅读安排} 查阅 Judson 的教材。
+
+\section{坐标代数与有理点}
+\label{sec:algebra-rational-points}
+
+考虑一组系数在域 $F$ 中的多项式方程 $f_1=\cdots=f_r=0$。在扩张域 $K/F$ 中解方程时，要求未知数 $a_i$ 取值于 $K$。不同的 $K$ 会给出不同的解集。为了同时处理这些解集，令 $I=(f_1,\ldots,f_r)$ 为由方程生成的理想，并构造商代数
+\[
+ A=F[X_1,\ldots,X_n]/I .
+\]
+取商意味着在代数中把每条方程视为等于零。由于理想还包含这些方程的多项式倍数及其和，求值运算自然保留所有这样的代数后果。
+
+\begin{proposition}[方程的解与求值同态]
+域扩张 $K/F$ 中的解 $(a_1,\ldots,a_n)$ 与从 $A$ 到 $K$ 的保单位元、保持 $F$ 中各标量的代数同态一一对应。
+\end{proposition}
+\begin{proof}
+在 $(a_1,\ldots,a_n)$ 求值给出多项式环到 $K$ 的同态。若该点满足方程，$I$ 中每个多项式的值都为零，故求值可以在商代数中定义。反过来，设 $\psi:A\to K$ 为这样的同态，取 $a_i=\psi(\overline X_i)$。方程在 $A$ 中为零，取像后就有 $f_j(a_1,\ldots,a_n)=0$。由于剩余类 $\overline X_i$ 与标量生成 $A$，这两个构造互逆。
+\end{proof}
+
+若把 $I=(X^2)$ 换成 $(X)$，在任何域中的解都仍只有零：域中 $a^2=0$ 蕴含 $a=0$。两个商代数却不同，前者的 $\overline X$ 非零而平方为零，后者同构于 $F$。因此仅看域值点会遗漏方程的重数信息。仿射概形保留这样的环结构；可进一步参阅 \href{https://stacks.math.columbia.edu/tag/01HX}{Stacks Project 关于仿射概形的章节}。在初次研究有理点时，上述求值命题已足以解释为何多项式方程可以随系数域一起考察。
+
+\subsection{利用已知点参数化单位圆}
+
+以 $P=(-1,0)$ 为起点作有理斜率 $t$ 的直线 $y=t(x+1)$。代入单位圆方程，得到
+\[
+ (x+1)\bigl((1+t^2)x+t^2-1\bigr)=0,
+ \qquad (x,y)=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right)
+\]
+为另一个交点。对 $t\in\mathbb Q$，分母恒正。反过来，若圆上一点有理且不同于 $P$，其横坐标不为 $-1$，由 $t=y/(x+1)$ 恢复唯一有理参数。因此参数式覆盖除 $P$ 以外的全部有理点。补上射影直线的无穷远参数就可对应 $P$。例如 $t=m/n$ 给出边长比例 $n^2-m^2:2mn:n^2+m^2$，从而将圆的有理点问题与勾股数组联系起来。
+
+这种办法之所以可行，是因为直线与二次曲线相交时，已知一个根就可以因式分解，剩下一次方程仍可在原域内求解。几何上的真实交点与域内的解需要分别核实。可继续阅读 \href{https://math-cs.gordon.edu/ntic/ntic2021-7/section-rational-conics.html}{有理二次曲线的参数化}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.65,>=Stealth]
+ \draw[->,gray] (-1.35,0)--(1.42,0) node[right] {$x$};
+ \draw[->,gray] (0,-1.15)--(0,1.18) node[above] {$y$};
+ \draw[thick] (0,0) circle (1);
+ \draw[thick] (-1.26,-.13)--(1.28,1.14);
+ \fill (-1,0) circle (1.3pt) node[below left] {$P$};
+ \fill (.6,.8) circle (1.3pt) node[above left] {$Q$};
+\end{tikzpicture}
+\caption{斜率 $1/2$ 的直线经过已知有理点 $P=(-1,0)$，其另一交点为 $Q=(3/5,4/5)$。}
+\label{fig:algebra-rational-circle}
+\end{figure}
+
+\subsection{利用同余排除有理解}
+
+\begin{smallexample}
+\textbf{问：} 圆 $x^2+y^2=3$ 在实平面上有无穷多个点，为什么没有有理点？
+
+\textbf{答：} 若 $x=a/c,\ y=b/c$，可取整数 $a,b,c$ 的最大公因数为 $1$ 且 $c\ne0$，于是 $a^2+b^2=3c^2$。模 $3$ 的平方只能是 $0$ 或 $1$，和为零迫使 $3\mid a$ 且 $3\mid b$。代回后左边被 $9$ 整除，所以 $3\mid c$，与最大公因数为 $1$ 矛盾。这里关键是对清分母后的原始整数三元组取模：在仿射方程中直接把有理数对 $3$ 取模，遇到被 $3$ 整除的分母就没有定义。
+\end{smallexample}
+
+参数化解决的是怎样由一个已知有理点产生其余点；同余约束检验的是初始有理点能否存在。这两个步骤在次数较高的曲线上也值得分开。对三次曲线，一条直线的两个交点可用来确定第三个交点，重根时则使用切线。由此进入椭圆曲线的几何群运算，还需要光滑性、射影模型与基点等条件。

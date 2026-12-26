@@ -5,18 +5,22 @@ import hashlib, json, re, sys
 from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[1]
-META=json.loads((ROOT/'audit/source-map.json').read_text())
+META=json.loads((ROOT/'audit/source-map.json').read_text(encoding='utf-8'))
 source=(ROOT/META['source']).read_bytes()
 digest=lambda b: hashlib.sha256(b).hexdigest()
 def expand(data):
     return re.sub(rb'(?m)^\\input\{([^}\r\n]+)\}\r?\n',lambda m:(ROOT/m[1].decode()).read_bytes(),data)
-rebuilt=expand((ROOT/'main.tex').read_bytes())
 assert digest(source)==META['source_sha256'], 'Original snapshot changed'
-assert rebuilt==source, 'Split has diverged from original baseline'
+source_lines=source.splitlines(keepends=True)
 for p in META['parts']:
     data=(ROOT/p['path']).read_bytes()
-    assert digest(data)==p['sha256'], p['path']
-    assert data==b''.join(source.splitlines(keepends=True)[p['start_line']-1:p['end_line']]),p['path']
+    assert digest(data)==p['sha256'], f"Baseline part has changed: {p['path']}"
+    assert data==b''.join(source_lines[p['start_line']-1:p['end_line']]),p['path']
+entry=(ROOT/'数学-GPT再编.tex').read_bytes()
+# The active entry has its own editor hint, in addition to the one in the preamble.
+entry=re.sub(rb'^% !TeX program = xelatex\r?\n', b'', entry, count=1)
+rebuilt=expand(entry)
+assert rebuilt==source, 'Split has diverged from original baseline'
 s=rebuilt.decode()
 labels=re.findall(r'\\label\{([^}]+)\}',s)
 duplicates=[k for k,n in Counter(labels).items() if n>1]

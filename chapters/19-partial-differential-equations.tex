@@ -1,0 +1,308 @@
+\chapter{偏微分方程}
+\label{chap:partial-differential-equations}
+
+常微分方程常用来描述一个量随时间的变化。本章的未知量也随空间位置变化。除了方程本身，还要陈述区域、初值和边界条件。我们从输运、扩散、波动与平衡这几类问题出发，再用同一个泊松边值问题连接解析解、弱解和数值离散。
+
+\section{从守恒律到方程}
+\label{sec:pde:model}
+
+设 $u(x,t)$ 是细管中某种物质的线密度，$J(x,t)$ 是沿正方向的通量。若没有内部源项，那么区间 $[a,b]$ 中总量的变化等于左端的流入减去右端的流出：
+\[
+  \frac{\mathrm d}{\mathrm dt}\int_a^b u(x,t)\,\mathrm dx=J(a,t)-J(b,t).
+\]
+当 $u,J$ 足够光滑时，将右端写成 $-\int_a^b J_x\,\mathrm dx$，并利用区间任意性，得到 $u_t+J_x=0$。纯输运取 $J=cu$，其中 $c$ 为常数。扩散取 $J=-\kappa u_x$，其中 $\kappa>0$，表示通量朝密度下降的方向。代入后分别得到 $u_t+cu_x=0$ 和 $u_t=\kappa u_{xx}$。
+
+\begin{definition}[初值、边界条件与适定性]
+初值给定初始时刻的状态。边界条件给定空间边界上的值或通量等数据。例如，规定 $u$ 的值称为狄利克雷条件，规定法向导数称为诺伊曼条件。一个问题在给定的解空间和数据空间中称为适定，若解存在、唯一，并且连续依赖数据。
+\end{definition}
+
+适定性属于带条件的问题。例如，$u_t=\kappa u_{xx}$ 在有限区间有多个可能的边界条件。规定两端绝热意味着 $u_x=0$，于是总量守恒。规定两端温度固定时，热量可以通过端点流出。相同的微分方程可以描述不同的实验装置。
+
+对含两个自变量的二阶线性方程，若最高阶部分写作 $Au_{xx}+2Bu_{xy}+Cu_{yy}$，并且二阶系数不全为零，则可在该点按 $B^2-AC$ 的符号分类。负、零、正分别对应椭圆型、抛物型和双曲型。这是主部的局部分类。它帮助选择分析方法，但还需检验实际给定的初边值条件。
+
+\section{输运方程与特征线}
+\label{sec:pde:transport}
+
+\begin{theorem}[全直线上的常速输运]
+设 $g\in C^1(\mathbb R)$，$c\in\mathbb R$。初值问题 $u_t+cu_x=0$、$u(x,0)=g(x)$ 在 $\mathbb R\times[0,\infty)$ 上的 $C^1$ 解唯一，并由
+\[
+  u(x,t)=g(x-ct)
+\]
+给出。
+\end{theorem}
+\begin{proof}
+沿直线 $x=x_0+ct$ 求导，有 $\mathrm d[u(x_0+ct,t)]/\mathrm dt=u_t+cu_x=0$，故该直线上的值恒为 $g(x_0)$。每个 $(x,t)$ 处只有一条这样的直线经过，其起点为 $x_0=x-ct$。这给出了唯一候选。再代入验证方程及初值，即得存在性。
+\end{proof}
+
+若 $c>0$ 且区域是 $0<x<L$，则一部分特征线向后延伸时先碰到左边界，而非初始时刻。此时必须在 $x=0$ 补充流入数据。任意指定 $x=L$ 处的额外值，通常会和从内部输运过去的值冲突。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,0)--(6.3,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,3.3) node[above] {$t$};
+  \draw[densely dashed] (5.6,0)--(5.6,3.1);
+  \foreach \a in {0.5,1.45,2.4}
+    \draw[blue!70!black,thick,->] (\a,0)--++(2.65,2.65);
+  \draw[red!65!black,thick,->] (0,1.0)--(1.95,2.95);
+  \node[below] at (5.6,0) {$L$};
+  \node[above right] at (0,1) {\small 流入数据};
+  \node[below] at (2.4,0) {\small 初值};
+\end{tikzpicture}
+\caption{常速向右输运的特征线。蓝线向后到达初始时刻，红线向后先到达流入边界。图中各轴的尺度取为使特征线平行且斜率相同。}
+\label{fig:pde:characteristics}
+\end{figure}
+
+\begin{smallexample}
+设 $c=2$，$u(x,0)=x^2$，且在 $x=0$ 给定 $u(0,t)=4t^2$。若 $x\ge 2t$，沿特征线读取初值，得到 $(x-2t)^2$。若 $x<2t$，特征线到达 $x=0$ 的时刻为 $t-x/2$，得到 $4(t-x/2)^2$，恰好也是 $(x-2t)^2$。两路数据在 $x=2t$ 处相容。若改为边界值恒为 $1$，则从两侧靠近该线得到的极限分别是 $0$ 与 $1$，无法得到贯穿该线的连续解。
+\end{smallexample}
+
+\section{热方程的模态与能量}
+\label{sec:pde:heat}
+
+在 $0<x<L$ 上考虑 $u_t=\kappa u_{xx}$、$u(0,t)=u(L,t)=0$。设 $u=X(x)T(t)$，取 $-X''=\lambda X$ 和 $T'=-\kappa\lambda T$。两个零端点允许的非零模态是 $X_n(x)=\sin(n\pi x/L)$，其空间特征值为 $\lambda_n=(n\pi/L)^2$，对应时间因子 $e^{-\kappa\lambda_nt}$。若初值是有限正弦和 $\sum_{n=1}^N b_n X_n$，直接叠加可得
+\[
+  u(x,t)=\sum_{n=1}^N b_n e^{-\kappa\lambda_nt}X_n(x).
+\]
+固定时间的高频模态衰减较快。这是扩散能抑制局部剧烈振荡的一个定量解释。
+
+对于一般 $g\in L^2(0,L)$，取 $b_n=\frac{2}{L}\int_0^L g(x)\sin(n\pi x/L)\,\mathrm dx$。正弦系在 $L^2(0,L)$ 中完备，可由将 $g$ 作奇延拓后应用傅里叶级数的 $L^2$ 完备性得到。对任意 $t_0>0$，指数因子使级数及其各个固定阶的导数在 $t\ge t_0$ 时一致收敛，因为 $b_n$ 有界且 $\sum n^k e^{-C n^2}$ 对每个固定 $k$ 收敛。在 $t\downarrow 0$ 时，解以 $L^2$ 范数趋于 $g$：由正交性，误差平方为
+\[
+  \frac L2\sum_{n\ge1}|b_n|^2 \bigl|e^{-\kappa\lambda_nt}-1\bigr|^2 .
+\]
+可先用 $\sum |b_n|^2<\infty$ 控制尾项，再对有限个首项取极限。这里的初值在 $L^2$ 意义下达到。
+
+\begin{proposition}[零边界热方程的能量估计]
+对足够光滑的解，
+\[
+  \frac{\mathrm d}{\mathrm dt}\frac12\int_0^L |u|^2\,\mathrm dx
+  =-\kappa\int_0^L |u_x|^2\,\mathrm dx .
+\]
+因此在这类解中，两个解的差的 $L^2$ 范数不随时间增大，特别地，同一初值最多有一个解。
+\end{proposition}
+\begin{proof}
+对实值解，对积分求导并用方程代入，得到 $\kappa\int_0^L uu_{xx}\,\mathrm dx$。分部积分的端点项因 $u(0,t)=u(L,t)=0$ 而消失。对两个解的差应用该等式，得到结论。复值解可分别对实部和虚部应用同一等式。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[view={55}{28},width=0.75\linewidth,height=6.4cm,
+  xlabel={$x$},ylabel={$t$},zlabel={$u(x,t)$},domain=0:1,y domain=0:0.25,
+  samples=27,samples y=18,grid=major,colormap/viridis]
+  \addplot3[surf,shader=interp] {exp(-pi^2*y)*sin(deg(pi*x))};
+\end{axis}
+\end{tikzpicture}
+\caption{在 $L=\kappa=1$ 时，初值 $g(x)=\sin(\pi x)$ 的热方程解为 $u(x,t)=e^{-\pi^2 t}\sin(\pi x)$。曲面上固定 $t$ 的截线呈同一正弦形状，振幅随时间下降。}
+\label{fig:pde:heat-surface}
+\end{figure}
+
+\begin{smallexample}
+\textbf{从末态反推初态。} 固定 $T>0$，取初值 $g_n=\sqrt{2/L}\sin(n\pi x/L)$。它的 $L^2$ 范数为 $1$，对应末态的范数为 $e^{-\kappa\lambda_nT}$，趋于 $0$。因此即便末态都来自某个精确解，从这些末态反推初值的映射在零处也不连续。这是反向热问题不适定的一种表现。
+\end{smallexample}
+
+傅里叶在 1822 年出版的 \textit{Théorie analytique de la chaleur} 中把三角级数用于热传导分析。相关原著版本和出版信息可参见 \href{https://www.cambridge.org/core/books/analytical-theory-of-heat/F6D4802336FABD1116DDA4AA3FE6EFAA}{剑桥大学出版社的英译本介绍}。
+
+\section{波动方程与传播速度}
+\label{sec:pde:wave}
+
+设 $c>0$，在全直线上考虑 $u_{tt}=c^2u_{xx}$，初位移为 $f$，初速度为 $g$。与热方程不同，这是关于时间的二阶方程，因此需要两份初始数据。若 $f\in C^2(\mathbb R)$、$g\in C^1(\mathbb R)$，达朗贝尔公式给出
+\[
+  u(x,t)=\frac{f(x-ct)+f(x+ct)}2+
+         \frac1{2c}\int_{x-ct}^{x+ct} g(s)\,\mathrm ds .
+\]
+推导时令 $\xi=x-ct$、$\eta=x+ct$，方程化为 $u_{\xi\eta}=0$，故 $u=F(\xi)+G(\eta)$。在 $t=0$ 代入可得 $F+G=f$、$c(-F'+G')=g$。解出 $F'$ 和 $G'$ 并积分，两个积分常数之和由初位移确定，所得正是上式。这也说明了所述正则性下的唯一性。
+
+式中只出现来自 $[x-ct,x+ct]$ 的数据，所以局部扰动以有限速度传播。若 $g=0$，初位移分出两个幅度各为一半、沿相反方向平移的波。对有限区间的零边界问题，还可以用第~\ref{sec:pde:heat} 节同一组空间特征函数。时间方程变为 $T''+c^2\lambda_n T=0$，故相同的空间模态在波动方程中振荡，在热方程中衰减。
+
+\begin{proposition}[固定端点的波能量]
+若 $u$ 是足够光滑的实值解且端点恒为零，则
+\[
+   E(t)=\frac12\int_0^L(u_t^2+c^2u_x^2)\,\mathrm dx
+\]
+与时间无关。
+\end{proposition}
+\begin{proof}
+对时间求导并代入方程，得到 $c^2\int_0^L(u_tu_{xx}+u_xu_{xt})\,\mathrm dx=c^2[u_tu_x]_0^L$。由于端点处的 $u$ 对时间恒为零，端点处 $u_t=0$，因此能量不变。
+\end{proof}
+
+\section{泊松方程：经典解、弱解与近似}
+\label{sec:pde:poisson}
+
+在扩散问题中，若有源项 $s$ 且达到平衡，则 $-\kappa\Delta u=s$。把常数 $\kappa$ 吸收入右侧后，就得到泊松方程 $-\Delta u=f$。当 $f=0$ 时称为拉普拉斯方程，其解称为调和函数。应用中，$u$ 可以是稳态温度或静电势，右侧描述热源或电荷密度所产生的作用。
+
+\begin{proposition}[调和函数的最大值原理]
+设 $\Omega\subset\mathbb R^d$ 为非空有界开集，且 $u\in C^2(\Omega)\cap C(\overline\Omega)$ 满足 $\Delta u=0$。则 $u$ 在 $\overline\Omega$ 上的最大值和最小值都可以在边界取到。因而，狄利克雷数据给定时，泊松方程的这类经典解至多一个。
+\end{proposition}
+\begin{proof}
+令 $u_\varepsilon(x)=u(x)+\varepsilon |x|^2$，其中 $\varepsilon>0$。若它在内部取最大值，二阶导数判别给出 $\Delta u_\varepsilon\le0$，但实际 $\Delta u_\varepsilon=2d\varepsilon>0$。故最大值在边界。由此 $u(x)\le \max_{\partial\Omega}u+\varepsilon\sup_{\overline\Omega}|y|^2$，令 $\varepsilon\downarrow0$ 即得上界。对 $-u$ 作同样论证得下界。两个泊松方程解的差调和且边界值为零，所以差恒为零。
+\end{proof}
+
+在一维区间 $(0,1)$ 上，取 $-u''=1$，$u(0)=u(1)=0$。直接积分得 $u(x)=x(1-x)/2$。为了使方程对只具有平方可积一阶导数的函数也有意义，可以将二阶导数转给测试函数。乘以端点为零的 $v$ 并分部积分，得到
+\begin{equation}
+  \int_0^1 u'v'\,\mathrm dx=\int_0^1 fv\,\mathrm dx .
+  \label{eq:pde:weak-poisson}
+\end{equation}
+这个式子只用到一阶导数。若 $u$ 两次连续可微且 $f$ 连续，则它对所有紧支撑光滑 $v$ 成立会推出 $-u''=f$：否则连续函数 $-u''-f$ 在某个小区间上具有严格同号，可选只支撑于该区间的非零、非负光滑测试函数使积分不为零。
+
+\begin{definition}[一维的零边界弱解]
+令 $V$ 为 $[0,1]$ 上绝对连续、两端为零且导数属于 $L^2(0,1)$ 的函数空间。绝对连续在这里保证 $v(x)=v(0)+\int_0^x v'(s)\,\mathrm ds$。当 $f\in L^2(0,1)$ 时，若 $u\in V$ 对所有 $v\in V$ 满足式~\eqref{eq:pde:weak-poisson}，则称 $u$ 为该问题的弱解。此空间也记为 $H_0^1(0,1)$。
+\end{definition}
+
+\begin{theorem}[一维弱问题的存在唯一性]
+每个实值 $f\in L^2(0,1)$ 都唯一确定上述弱解，且 $\|u'\|_2\le\|f\|_2$。
+\end{theorem}
+\begin{proof}
+在 $V$ 上取内积 $(u,v)_V=\int u'v'$。导数映射把 $V$ 等距映到 $L^2(0,1)$ 中积分为零的闭子空间。其逆把 $w$ 送到 $x\mapsto\int_0^x w(s)\,\mathrm ds$，所以 $V$ 完备。由柯西--施瓦茨不等式，$|v(x)|\leq\sqrt{x}\|v'\|_2$，特别地 $\|v\|_2\le\|v'\|_2$。因此 $v\mapsto\int fv$ 是 $V$ 上的连续线性泛函，范数不超过 $\|f\|_2$。应用\secref{12.4.3}的里斯表示定理得到唯一的 $u$ 及范数估计。
+\end{proof}
+
+方程还可以看成极小化能量 $J(v)=\frac12\int |v'|^2-\int fv$。若 $u$ 是弱解，展开平方并代入式~\eqref{eq:pde:weak-poisson}，就得到
+\[
+  J(v)-J(u)=\tfrac12\|(v-u)'\|_2^2 .
+\]
+这联系了泛函分析和变分法，也给出离散求解的依据。
+
+\begin{smallexample}
+\textbf{一个内部节点的有限元计算。} 设 $\phi$ 是在 $0,1/2,1$ 的值分别为 $0,1,0$ 的连续分段线性函数，并在两段上分别作线性插值。在 $V_h=\operatorname{span}\{\phi\}$ 中寻找 $u_h=a\phi$，只对 $v\in V_h$ 施加式~\eqref{eq:pde:weak-poisson}。当 $f=1$ 时，取 $v=\phi$，得到
+\[
+  4a=a\int_0^1|\phi'|^2\,\mathrm dx=\int_0^1\phi\,\mathrm dx=\tfrac12 ,
+  \qquad a=\tfrac18.
+\]
+该近似在 $x=1/2$ 处与精确解相等，在 $x=1/4$ 处分别为 $1/16$ 和 $3/32$。一般的有限维子空间 $V_h\subseteq V$ 中，精确解与近似解之差和 $V_h$ 正交，所用内积是 $(\cdot,\cdot)_V$。因此 $u_h$ 是 $u$ 关于能量范数的最佳逼近。
+\end{smallexample}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.69\linewidth,height=5.5cm,xlabel={$x$},ylabel={$u$},
+ xmin=0,xmax=1,ymin=0,ymax=0.15,xtick={0,0.5,1},grid=major,legend pos=south east]
+ \addplot[blue!70!black,thick,domain=0:1,samples=45] {x*(1-x)/2};
+ \addlegendentry{精确解}
+ \addplot[red!65!black,thick,dashed] coordinates {(0,0) (0.5,0.125) (1,0)};
+ \addlegendentry{有限元近似}
+\end{axis}
+\end{tikzpicture}
+\caption{一维泊松问题 $-u''=1$ 的精确解与一个内部节点的连续分段线性近似。}
+\label{fig:pde:poisson-fem}
+\end{figure}
+
+\section{热方程的显式差分与稳定性}
+\label{sec:pde:finite-difference}
+
+取网格 $x_j=jh$、$t_n=n\tau$，用 $U_j^n$ 近似网格点处的热方程解。时间用向前差分，空间二阶导数用中心差分，得到更新式
+\[
+  U_j^{n+1}=rU_{j-1}^n+(1-2r)U_j^n+rU_{j+1}^n,\qquad
+  r=\frac{\kappa\tau}{h^2}.
+\]
+若 $0<r\le1/2$，新值是旧值的凸组合。因此在零边界条件下，更新不会增大离散最大范数。该稳定性估计与网格点放置的位置无关，但依赖时间步长不超过 $h^2/(2\kappa)$。
+
+\begin{proposition}[光滑解的误差估计]
+固定时间上限 $T$。若精确解在闭区域上有连续有界的 $u_{tt}$ 和 $u_{xxxx}$，初始与边界网格值取精确值，并且 $0<r\le1/2$，则当 $n\tau\le T$ 时，
+\[
+  \max_j |U_j^n-u(x_j,t_n)|\le C T(\tau+h^2),
+\]
+其中 $C$ 与网格细化无关。
+\end{proposition}
+\begin{proof}
+对精确解按时间作一阶泰勒展开，按空间两侧作四阶误差估计。用 $u_t=\kappa u_{xx}$ 后，精确解代入一步更新的残差绝对值不超过 $C\tau(\tau+h^2)$。误差同样按上式的三个权重更新，另加一步残差。由凸组合的估计，最大误差每步至多增加 $C\tau(\tau+h^2)$。从零初始误差累加 $n$ 步，即得结论。
+\end{proof}
+
+时间步长过大时，可以直接观察不稳定的原因。在无限均匀网格上取扰动 $U_j^n=A_n(-1)^j$，更新后 $A_{n+1}=(1-4r)A_n$。当 $r>1/2$ 时，$|1-4r|>1$，误差振幅会逐步放大。这个计算针对所给格式和网格，说明单凭局部差分一致性不能推出数值收敛。
+
+\begin{smallexample}
+\textbf{网格细化的误差比较。} 用图~\ref{fig:pde:heat-surface} 的初值，取 $L=\kappa=1$、$h=1/N$ 和 $\tau=h^2/4$。网格初值为 $\sin(\pi j/N)$。将相邻两个正弦值相加可知，更新一步将该模态乘以 $1-4r\sin^2(\pi/(2N))$。因此无需重复计算每个网格点，也能求得任意时刻的离散解。取 $T=1/40$，在下面三种网格上，$T/\tau$ 都是整数：
+\[
+\begin{array}{c|r|c}
+N & T/\tau & \max_j|U_j^{T/\tau}-u(x_j,T)|\\ \hline
+10 & 10 & 7.977\times10^{-4}\\
+20 & 40 & 1.985\times10^{-4}\\
+40 & 160 & 4.957\times10^{-5}
+\end{array}
+\]
+每次将 $h$ 减半时，$\tau$ 同时变为原来的四分之一，误差也约为原来的四分之一。这与本节的 $O(\tau+h^2)$ 估计一致。表中的比例只描述这个光滑初值与所选网格下的结果。
+\end{smallexample}
+
+\subsection{延伸阅读}
+输运、热、波动与泊松方程的经典理论可查阅 \href{https://ocw.mit.edu/courses/18-152-introduction-to-partial-differential-equations-fall-2011/pages/calendar/}{MIT 18.152 的课程讲义}。弱形式、Galerkin 方法与差分计算之间的联系可参见 \href{https://github.com/mitmath/18303}{MIT 18.303 的讲义索引}。第~\ref{sec:pde-sobolev}~节将弱解推广到高维；解的光滑程度还取决于系数、区域和边界数据。
+
+\section{小例与解答}
+
+\begin{smallexample}
+\textbf{问：} 全直线上的输运方程 $u_t+cu_x=q(x,t)$ 有初值 $u(x,0)=g(x)$。如何沿特征线求解？
+
+\textbf{答：} 对光滑数据，固定终点 $(x,t)$，取 $X(s)=x-c(t-s)$。链式法则给出 $\frac{\mathrm d}{\mathrm ds}u(X(s),s)=q(X(s),s)$。从 $0$ 积到 $t$ 并代入 $X(0)=x-ct$，得到
+\[
+ u(x,t)=g(x-ct)+\int_0^t q(x-c(t-s),s)\,\mathrm ds .
+\]
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 区间 $(0,1)$ 上两端固定为零的热方程，若初值为 $\sin(\pi x)+2\sin(3\pi x)$，两个模态何时具有相同振幅？
+
+\textbf{答：} 对 $u_t=\kappa u_{xx}$（$\kappa>0$），用正弦模态分别演化，得到
+\[
+ u(x,t)=e^{-\kappa\pi^2t}\sin(\pi x)+2e^{-9\kappa\pi^2t}\sin(3\pi x).
+\]
+高频项与低频项的振幅比为 $2e^{-8\kappa\pi^2t}$。它从 $2$ 单调下降，令其等于 $1$，得 $t=\log 2/(8\kappa\pi^2)$。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} $-u''=1$ 能否在 $(0,1)$ 上同时满足 $u'(0)=u'(1)=0$？
+
+\textbf{答：} 对方程积分得到 $u'(0)-u'(1)=1$。两个边界条件却要求左侧为零，所以不存在满足条件的经典解。在扩散模型中，区间内有正源持续输入，而边界通量为零，输入无法由边界输出抵消。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 对波速 $c>0$ 的全直线波动方程，初位移为零，初速度 $g$ 支撑于 $[-1,1]$。在时刻 $t\ge0$，哪些位置必有 $u(x,t)=0$？
+
+\textbf{答：} 达朗贝尔公式给出 $u(x,t)=\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,\mathrm ds$。若 $x>1+ct$，积分下限大于 $1$；若 $x<-1-ct$，积分上限小于 $-1$。两种情况下积分区间都与初速度的支撑不相交，故 $|x|>1+ct$ 时解为零。
+\end{smallexample}
+
+\section{弱导数、边界迹与高维椭圆问题}
+\label{sec:pde-sobolev}
+
+\subsection{弱导数与完备性}
+
+在开集 $\Omega\subseteq\mathbb R^d$ 上，将支撑紧含于 $\Omega$ 的光滑函数空间记为 $C_c^\infty(\Omega)$。若 $u,g_i$ 局部可积且对每个 $\varphi\in C_c^\infty(\Omega)$ 都有
+\[
+ \int_\Omega u\,\partial_i\varphi=-\int_\Omega g_i\varphi ,
+\]
+称 $g_i$ 为 $u$ 的第 $i$ 个弱导数。对光滑 $u$，分部积分说明它等于经典偏导。紧支撑使测试等式完全由内部行为决定。弱导数几乎处处唯一：局部可积函数若对所有测试函数积分为零，可用支撑逐渐缩小的光滑平均核作局部卷积；卷积恒为零，而这些平均在局部积分范数中回到原函数，故原函数几乎处处为零。
+
+\begin{smallexample}
+\textbf{问：} 折线 $u(x)=|x|$ 和有跳跃的阶跃函数，是否都有平方可积的弱导数？
+
+\textbf{答：} 在 $(-1,1)$ 内分两段积分。$|x|$ 的两段在零点连续，分部积分的内部边界项抵消，故弱导数为 $\operatorname{sgn}x$。对 $u=\mathbf 1_{(0,1)}$，同样计算却给出 $-\int u\varphi'=\varphi(0)$。若该值可写成 $\int g\varphi$ 且 $g\in L^2$，选择在零点为一、支撑长度趋于零、有界于一的光滑函数 $\varphi_\varepsilon$，则由柯西不等式 $\int g\varphi_\varepsilon\to0$，与 $\varphi_\varepsilon(0)=1$ 矛盾。
+\end{smallexample}
+
+令 $H^1(\Omega)$ 为 $u$ 和全部一阶弱导数都在 $L^2(\Omega)$ 的空间，取平方范数为 $\|u\|_2^2+\sum_i\|\partial_i u\|_2^2$。它是希尔伯特空间：若 $u_n$ 为柯西列，则本身及各弱导数分别在 $L^2$ 中收敛为 $u,g_i$。在测试等式中取极限即可认出 $g_i=\partial_i u$，所以极限仍属该空间。
+
+\subsection{零边界条件与边界迹}
+
+按上面的范数取 $C_c^\infty(\Omega)$ 的闭包，记为 $H_0^1(\Omega)$。这个定义把零边界条件转化为逼近条件，对 $L^2$ 等价类有意义。说明边界值怎样由内部范数控制，可以先看立方体 $Q=(0,1)^d$。设 $u$ 在闭立方体附近光滑，$x'$ 表示前 $d-1$ 个坐标。沿最后一个坐标应用微积分基本定理，再对终点 $t\in(0,1)$ 积分，得
+\[
+ u(x',0)=\int_0^1 u(x',t)\,\mathrm dt
+           -\int_0^1(1-t)\partial_d u(x',t)\,\mathrm dt .
+\]
+对两项分别用柯西不等式，平方后在 $x'$ 上积分，得到
+\[
+ \|u(\cdot,0)\|_{L^2((0,1)^{d-1})}^2
+ \le 2\|u\|_{L^2(Q)}^2+2\|\partial_d u\|_{L^2(Q)}^2 .
+\]
+因而在 $H^1$ 范数下，光滑函数的收敛列在该面上也有唯一的 $L^2$ 极限。这个极限由内部函数决定，称为边界\textbf{迹}。在立方体上，延拓与平滑可证明闭立方体附近的光滑函数在 $H^1(Q)$ 中稠密；一般有界利普希茨区域的迹定理及其证明可参阅 \href{https://math.aalto.fi/~jkkinnun/files/sobolev_spaces.pdf}{Kinnunen 的索伯列夫空间讲义}。对紧支撑光滑函数，迹为零，故其闭包 $H_0^1$ 中的函数也具有零迹。
+
+\subsection{散度型方程与有限元误差}
+
+设 $\Omega$ 有界，矩阵场 $A(x)$ 可测，几乎处处满足 $\|A(x)\|\le M$ 与 $\xi^{\mathsf T}A(x)\xi\ge \alpha|\xi|^2$，其中 $\alpha>0$。对实值 $f\in L^2(\Omega)$，考虑零边界问题 $-\operatorname{div}(A\nabla u)=f$。其弱形式是求 $u\in H_0^1(\Omega)$，使
+\[
+ a(u,v):=\int_\Omega (A\nabla u)\cdot\nabla v=\int_\Omega f v
+ \qquad(v\in H_0^1(\Omega)).
+\]
+若 $\Omega$ 包在一边长为 $D$ 的立方体内，把紧支撑测试函数延为零。在平行于第一坐标轴的线段上，函数等于从立方体左面出发对其偏导的积分。由柯西不等式后对立方体积分，得 $\|v\|_2\le D\|\partial_1v\|_2$，再由闭包将估计传给 $H_0^1$。所以梯度范数与 $H^1$ 范数在此空间等价，仍然完备。双线性型在梯度范数下有界且强制，右侧的泛函范数不超过 $D\|f\|_2$。由第~\ref{sec:functional-lax-milgram}~节的拉克斯--米尔格拉姆定理，弱解唯一，且 $\|\nabla u\|_2\le D\|f\|_2/\alpha$。
+
+设 $V_h$ 是 $H_0^1$ 的有限维子空间，只对 $v_h\in V_h$ 要求相同等式，得到离散解 $u_h\in V_h$。从两式相减，有 $a(u-u_h,v_h)=0$。令 $e=u-u_h$，对任意 $w_h\in V_h$，
+\[
+ \alpha\|\nabla e\|_2^2
+ \le a(e,e)=a(e,u-w_h)\le M\|\nabla e\|_2\|\nabla(u-w_h)\|_2 .
+\]
+若 $e\ne0$，约去一项梯度范数；若 $e=0$，结论直接成立。因此误差至多为梯度范数下最佳逼近误差的 $M/\alpha$ 倍。这条估计说明有限元分析的分工：弱问题给出稳定性，离散空间对解的逼近能力给出收敛速度。

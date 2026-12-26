@@ -1,4 +1,4 @@
-\chapter{函数论：复变函数的风景}
+\chapter{复变函数论}
 \label{chap:14}
 
 \begin{center}
@@ -14,11 +14,10 @@
 	实数轴上的“求导”搬进复平面后，为什么一下子变得苛刻无比？苛刻的代价，换来了什么？
 \end{chapterelevator}
 
-\subsection*{14.1.1 复平面速览}
+\subsection{复平面速览}
 \label{sec:14.1.1}
-\addcontentsline{toc}{subsection}{14.1.1 复平面速览}
 
-\secref{1.5} 的复数可以写成 $z=x+iy$，与平面上的点 $(x,y)$ 一一对应；极坐标写法 $z=re^{i\theta}$ 里，藏着第 7 章的主角——欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$（\secref{7.6}）。于是“乘以一个复数 $re^{i\theta}$”的几何意义呼之欲出：\textbf{长度拉伸 $r$ 倍，再旋转 $\theta$ 角}。
+\secref{1.5}把复数 $z=x+iy$ 与平面上的点 $(x,y)$ 对应起来。由欧拉公式（\secref{7.6}），非零复数可写成 $re^{i\theta}$。乘以这个复数将长度放大为原来的 $r$ 倍，并使方向旋转 $\theta$。
 
 复变函数 $w=f(z)$ 则把一张复平面（$z$ 平面）映到另一张（$w$ 平面）：$f(z)=z^2$、$f(z)=1/z$、$f(z)=e^{z}$，每一个都把方格网“卷”成新的形状。
 
@@ -47,9 +46,8 @@
 	\label{fig:complex-map}
 \end{figure}
 
-\subsection*{14.1.2 可导与柯西-黎曼方程}
+\subsection{可导与柯西-黎曼方程}
 \label{sec:14.1.2}
-\addcontentsline{toc}{subsection}{14.1.2 可导与柯西-黎曼方程}
 
 导数公式照抄实数版：
 \[
@@ -79,9 +77,8 @@
 \section{复平面中的积分}
 \label{sec:14.2}
 
-\subsection*{14.2.1 复积分：沿曲线走一趟}
+\subsection{复积分：沿曲线走一趟}
 \label{sec:14.2.1}
-\addcontentsline{toc}{subsection}{14.2.1 复积分：沿曲线走一趟}
 
 复积分是 \secref{13.2} 曲线积分的复数版：把曲线 $C$ 切小，用“函数值 × 小位移 $dz$”求和：
 \[
@@ -104,12 +101,11 @@
 	    =\int_0^{2\pi}\frac{ie^{it}}{e^{it}}\,\mathrm{d}t
 	    =\int_0^{2\pi} i\,\mathrm{d}t=2\pi i .
 	\]
-	路径是闭的，“起点等于终点”，积分却不为零——因为在 $z=0$ 处有一个\emph{洞}（奇点）。这个 $2\pi i$ 是整章故事的种子。
+	这条闭曲线的积分不为零。被积函数 $1/z$ 在曲线围住的 $z=0$ 处有奇点，因而不满足柯西积分定理的解析性条件。
 \end{smallexample}
 
-\subsection*{14.2.2 柯西积分定理与积分公式}
+\subsection{柯西积分定理与积分公式}
 \label{sec:14.2.2}
-\addcontentsline{toc}{subsection}{14.2.2 柯西积分定理与积分公式}
 
 \begin{theorem}[柯西积分定理]
 	若 $f$ 在简单闭曲线 $C$ 及其内部处处解析，则
@@ -138,7 +134,7 @@
 	    \fill[blue!70!black] (1.4,1.1) circle (0.07) node[below right,font=\small] {$a$};
 	    \node[red!70!black,font=\small] at (2.5,2.25) {$C$};
 	\end{tikzpicture}
-	\caption{柯西积分公式的舞台：解析区里挖一个点 $a$，函数在 $a$ 的值由绕 $a$ 一圈的积分给出。“洞”的位置决定一切。}
+	\caption{柯西积分公式的积分路径。若 $f$ 在闭曲线及其内部解析，则可由边界积分求得内点 $a$ 处的 $f(a)$。}
 	\label{fig:cauchy-contour}
 \end{figure}
 
@@ -156,9 +152,8 @@
 \section{解析函数的级数展开}
 \label{sec:14.3}
 
-\subsection*{14.3.1 泰勒级数与洛朗级数}
+\subsection{泰勒级数与洛朗级数}
 \label{sec:14.3.1}
-\addcontentsline{toc}{subsection}{14.3.1 泰勒级数与洛朗级数}
 
 \secref{7.5} 的泰勒公式在复平面获得了最漂亮的形态：\textbf{解析 $\iff$ 可展为幂级数}。
 
@@ -172,7 +167,7 @@
 	\]
 \end{theorem}
 
-泰勒级数只在“没有洞”的圆盘里干活；一旦环里套着一个奇点，负幂项就登场了——它们记录奇点的全部信息。
+在圆盘内解析的函数可以在中心展开为泰勒级数。在环域内解析的函数可作洛朗展开，其中允许出现负幂项，中心的孤立奇点可由这些项分类。
 
 \begin{figure}[H]
 	\centering
@@ -206,31 +201,29 @@
 	    f(z)=\frac{1}{z}\bigl(1+z+z^2+\cdots\bigr)
 	    =\frac{1}{z}+1+z+z^2+\cdots .
 	\]
-	负幂部分只有一项 $1/z$，它就是 $z=0$ 这个“洞”的身份证。
+	负幂部分只有一项 $1/z$，因此 $z=0$ 是一阶极点，留数为 $1$。
 \end{smallexample}
 
-\subsection*{14.3.2 奇点的三种类型}
+\subsection{奇点的三种类型}
 \label{sec:14.3.2}
-\addcontentsline{toc}{subsection}{14.3.2 奇点的三种类型}
 
 看洛朗级数里负幂部分的长短，奇点分为三类：
 
 \begin{itemize}
 	\item \textbf{可去奇点}：没有负幂项。例：$\dfrac{\sin z}{z}=1-\dfrac{z^2}{3!}+\cdots$——补上 $z=0$ 处的值为 $1$，就光滑了；
 	\item \textbf{极点}：负幂项有限。例：$\dfrac{1}{z^2}$、上例的 $\dfrac{1}{z(1-z)}$——“洞”里放了一根无限高的柱子；
-	\item \textbf{本质奇点}：负幂项无限。例：$e^{1/z}=1+\dfrac{1}{z}+\dfrac{1}{2!z^2}+\cdots$——在它的附近，函数会把每个值取无穷多次（皮卡定理），行为彻底失控。
+	\item \textbf{本质奇点}：负幂项无限。例：$e^{1/z}=1+\dfrac{1}{z}+\dfrac{1}{2!z^2}+\cdots$——在它的附近，函数除 $0$ 以外的每个复值都取无穷多次。
 \end{itemize}
 %==================== 14.4 ====================
-\section{留数定理：洞的称重法}
+\section{留数定理}
 \label{sec:14.4}
 
 \begin{remark}
-	绕一圈的积分，只关心洞里的一个数——“留数”。学会了称洞，就等于拿到了计算一大类实积分的万能钥匙。
+	留数定理将闭曲线上的积分写成内部各孤立奇点留数之和的 $2\pi i$ 倍。选择合适的积分路径后，这一方法也可用于计算某些实积分。
 \end{remark}
 
-\subsection*{14.4.1 留数与留数定理}
+\subsection{留数与留数定理}
 \label{sec:14.4.1}
-\addcontentsline{toc}{subsection}{14.4.1 留数与留数定理}
 
 洛朗级数里 $1/z$ 那项的系数格外重要，给它一个专名：
 
@@ -256,9 +249,8 @@
 	\operatorname*{Res}_{z=i}\frac{1}{1+z^2}=\frac{1}{z+i}\Big|_{z=i}=\frac{1}{2i}.
 \]
 
-\subsection*{14.4.2 用留数计算实积分}
+\subsection{用留数计算实积分}
 \label{sec:14.4.2}
-\addcontentsline{toc}{subsection}{14.4.2 用留数计算实积分}
 
 留数定理最壮观的用途，是反过来“算实数轴上的积分”：把实轴补齐成上半平面的闭围道，让大半圆弧上的贡献趋于零，于是
 \[
@@ -301,9 +293,8 @@
 \section{共形映射}
 \label{sec:14.5}
 
-\subsection*{14.5.1 保角性与分式线性变换}
+\subsection{保角性与分式线性变换}
 \label{sec:14.5.1}
-\addcontentsline{toc}{subsection}{14.5.1 保角性与分式线性变换}
 
 解析函数在导数非零处有一个美丽的几何性质：\textbf{保角}——两条曲线相交的夹角，在映射前后原样不变（只不过整体旋转了一个由 $f'(z_0)$ 决定的角）。所以解析映射局部看都是“旋转 + 伸缩”，无一例外。
 
@@ -313,15 +304,13 @@
 \]
 它把“圆或直线”映成“圆或直线”（把直线看作半径无穷的圆，统称广义圆）——与第 3 章的圆族知识直接对接（\secref{3.10}）。
 
-\subsection*{14.5.2 应用：势函数的搬运工}
+\subsection{应用：势函数的搬运工}
 \label{sec:14.5.2}
-\addcontentsline{toc}{subsection}{14.5.2 应用：势函数的搬运工}
 
 保角映射的真正威力在应用里：如果某个物理场在“简单形状”（比如圆盘）里容易求，而实际问题的区域很复杂，就用一个共形映射把简单区域“揉”成复杂区域——拉普拉斯方程的解会跟着搬运过去（\secref{13.6.1} 的势函数在此大显身手）。飞机机翼周围的绕流计算（儒可夫斯基变换），流体力学与静电场的一大批解析解，都是这么“搬运”出来的。
 
-\subsection*{14.5.3 三个有用的共形映射}
+\subsection{三个有用的共形映射}
 \label{sec:14.5.3}
-\addcontentsline{toc}{subsection}{14.5.3 三个有用的共形映射}
 
 共形映射的实用价值藏在具体例子里。三个最常上场的“搬运工”：
 
@@ -342,12 +331,11 @@
 \end{remark}
 
 %==================== 14.6 ====================
-\section{最美的公式与远方}
+\section{欧拉公式与黎曼 zeta 函数}
 \label{sec:14.6}
 
-\subsection*{14.6.1 五军会师：$e^{i\pi}+1=0$}
+\subsection{五军会师：\texorpdfstring{$e^{i\pi}+1=0$}{exp(iπ) + 1 = 0}}
 \label{sec:14.6.1}
-\addcontentsline{toc}{subsection}{14.6.1 五军会师：$e^{i\pi}+1=0$}
 
 在 $e^{i\theta}=\cos\theta+i\sin\theta$ 里取 $\theta=\pi$，得到
 \[
@@ -355,22 +343,20 @@
 \]
 这一行里有五个常数，各自代表数学的一座山头：$0$ 与 $1$（代数的起点）、$i$（虚数单位）、$\pi$（圆与周期）、$e$（增长与变化）。一次加法，五军会师——而它们全部站在复平面的同一张地图上。从第 1 章的“解不出方程就扩域”，到第 7 章的欧拉公式，再到本章的解析函数——这条线索到此会师完毕。
 
-\subsection*{14.6.2 $\zeta$ 函数与素数}
+\subsection{\texorpdfstring{$\zeta$}{ζ} 函数与素数}
 \label{sec:14.6.2}
-\addcontentsline{toc}{subsection}{14.6.2 $\zeta$ 函数与素数}
 
-解析函数还能“翻过边界”继续生长，这叫\textbf{解析延拓}——用它可以认识一位巨星：
+在 $\operatorname{Re}s>1$，黎曼 $\zeta$ 函数由绝对收敛级数定义：
 \[
 	\zeta(s)=\sum_{n\ge1}\frac{1}{n^{s}}
-	\qquad(\text{解析延拓到整个平面}).
+	\qquad(\operatorname{Re}s>1).
 \]
-欧拉发现它有一个乘积公式，把每个素数都牵了进来；而 $\zeta(2)=\dfrac{\pi^2}{6}$——正是我们在 \secref{12.3.3} 用帕塞瓦尔恒等式算过的那个级数。关于 $\zeta$ 的零点分布，黎曼提出了一条至今未决的猜想，被公认为数学里最著名的悬赏。复变函数是通向解析数论、流体力学与量子场论共同的十字路口。
+此级数在半平面的紧子集上一致收敛，因此定义全纯函数。其特殊值 $\zeta(2)=\pi^2/6$ 可用第~\ref{sec:12.3.3}~节的帕塞瓦尔恒等式计算。研究级数收敛域之外的值，需要找到与之重合的新表示式。
 
-\subsection*{14.6.3 欧拉乘积：素数写进级数}
+\subsection{欧拉乘积}
 \label{sec:14.6.3}
-\addcontentsline{toc}{subsection}{14.6.3 欧拉乘积：素数写进级数}
 
-把 $\zeta(s)=\sum_n n^{-s}$ 换一种写法，会出现一个奇迹。对每个素数 $p$，几何级数给出
+把 $\zeta(s)=\sum_n n^{-s}$ 改写为素数上的乘积。对每个素数 $p$，几何级数给出
 \[
 	\frac{1}{1-p^{-s}}=1+\frac{1}{p^{s}}+\frac{1}{p^{2s}}+\cdots ;
 \]
@@ -379,20 +365,77 @@
 	\sum_{n\ge1}\frac{1}{n^{s}}
 	=\prod_{p\ \text{素数}}\frac{1}{1-p^{-s}} .
 \]
-左边是“全体整数”的分析，右边是“全体素数”的算术——等式一立，数论与分析的疆界被打通。它也是“素数有无穷多个”的分析式证明的出发点：若素数只有有限个，右边在 $s=1$ 处是有限数，而左边是发散的调和级数——矛盾。
+严谨地说，先对不超过 $P$ 的素数作有限乘积，几何级数展开只包含素因子均不超过 $P$ 的正整数。由绝对收敛，遗漏项的绝对值之和不超过 $\sum_{n>P} n^{-\operatorname{Re}s}$，故余项趋零。若只有有限多个素数，则右侧在实数 $s\downarrow1$ 时有有限极限；左侧却趋于无穷，因为任意有限段都趋于对应的调和级数部分和。这条论证只在等式成立的半平面内取极限。
 
-\subsection*{14.6.4 黎曼的临界线}
+\subsection{亚纯延拓与黎曼猜想}
 \label{sec:14.6.4}
-\addcontentsline{toc}{subsection}{14.6.4 黎曼的临界线}
 
-$\zeta(s)$ 最初只在 $\mathrm{Re}\,s>1$ 收敛，但它能被\textbf{解析延拓}到整个复平面——这是解析函数的“最大自然生长”。黎曼考察它的零点：一部分是平凡的（负偶数），其余全部躲在\textbf{临界带} $0<\mathrm{Re}\,s<1$ 内。他提出：它们的实部\emph{全都是} $\tfrac12$——这条竖线 $\mathrm{Re}\,s=\tfrac12$ 被称为\textbf{临界线}。这就是悬赏至今的\textbf{黎曼猜想}：一条关于零点的假设，牵动着素数分布的精细规律（素数定理已被证明，但更强的误差估计依旧卡在它身上）。
+\begin{theorem}[黎曼函数的亚纯延拓]
+$\zeta$ 可亚纯延拓到全复平面，唯一的极点为 $s=1$，是留数为 $1$ 的简单极点。
+\end{theorem}
+\begin{proof}
+以 $x^{-s}=\exp(-s\log x)$ 表示正实底数的复幂。对 $\operatorname{Re}s>1$ 有 $n^{-s}=s\int_n^\infty x^{-s-1}\,\mathrm dx$。把级数换到积分内是合法的，因为绝对积分之和有限。给定 $x$，恰有 $\lfloor x\rfloor$ 个正整数满足 $n\le x$。用 $\{x\}=x-\lfloor x\rfloor$ 表示小数部分，得到
+\[
+ \zeta(s)=s\int_1^\infty \lfloor x\rfloor x^{-s-1}\,\mathrm dx
+ =\frac{1}{s-1}+\frac12-s\int_1^\infty Q_1(x)x^{-s-1}\,\mathrm dx ,
+ \qquad Q_1(x)=\{x\}-\frac12 .
+\]
+末项的积分在 $\operatorname{Re}s>0$ 全纯：在任一紧子集上，被积函数有统一可积的幂次上界，对 $s$ 求导时增加的 $\log x$ 因子仍可积。
+
+继续向左延拓的要点是 $Q_1$ 有界、周期为 $1$，且一周期上的积分为零。递归地取 $Q_{j+1}$ 为 $Q_j$ 的周期原函数，并减去一周期平均值。由于 $\int_1^2Q_j=0$，从 $1$ 积分得到的原函数确实周期，减均值后仍有 $Q_{j+1}'=Q_j$ 几乎处处。每个 $Q_{j+1}$ 都有界。在 $\operatorname{Re}s>0$，分部积分给出
+\[
+ \int_1^\infty Q_j(x)x^{-s-j}\,\mathrm dx
+ =-Q_{j+1}(1)+(s+j)\int_1^\infty Q_{j+1}(x)x^{-s-j-1}\,\mathrm dx .
+\]
+代回一次，积分的全纯半平面向左扩大一单位，新增边界项只贡献多项式。重复任意次，在各重合半平面上得到相容表示式。除 $1/(s-1)$ 外，其他各项在 $s=1$ 附近全纯，因此该点的留数为 $1$，且没有其他极点。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 为什么 $\zeta(0)=-1/2$，而级数 $1+1+\cdots$ 显然发散？
+
+\textbf{答：} 将上式作一次分部积分后，积分已在 $\operatorname{Re}s>-1$ 全纯。它及相应的边界项都乘以 $s$，故令 $s=0$ 得 $\zeta(0)=-1+1/2=-1/2$。这是延拓后函数的值，原来的级数只在 $\operatorname{Re}s>1$ 用来给出该函数。
+\end{smallexample}
+
+负偶整数 $-2,-4,\ldots$ 是平凡零点。已知其余零点位于 $0<\operatorname{Re}s<1$ 的临界带。黎曼猜想断言这些非平凡零点的实部均为 $1/2$，目前仍是开放问题。零点分类的证明还使用函数方程与边界无零点结果，不能只从上述延拓推出。可参阅 \href{https://dlmf.nist.gov/25.2}{NIST 的延拓公式}、\href{https://dlmf.nist.gov/25.10}{零点分布}及 \href{https://www.claymath.org/millennium/riemann-hypothesis/}{Clay 数学研究所的正式问题说明}。
 
 \begin{remark}
-	从 $\zeta(2)=\pi^2/6$ 的一枚小小见面礼，到临界线上无穷多零点的宏大猜想——级数、积分、复分析、泛函语言，四件工具在这里第一次同时上岗。复变函数的风景，到这里望见了它最远的山脊。
+	本节从 $\zeta(2)$ 的取值过渡到黎曼 zeta 函数零点的研究。两者展示了无穷级数与复分析的联系。
 \end{remark}
 
 \begin{remark}
-	\chapref{14} 到此收束。本章收齐了复分析的整套工具箱：柯西-黎曼方程、柯西定理与积分公式、洛朗展开、留数定理、共形映射——每一样都在把“复平面的几何”翻译成“积分的算术”。而下一站，我们回到一个老朋友身边：把“变换”这个词做大、做系统——傅里叶、拉普拉斯轮番登场，用它们给微分方程“换一套坐标”。第 15 章见。
+	本章介绍柯西积分定理与积分公式、洛朗展开、留数定理和共形映射。下一章讨论傅里叶变换和拉普拉斯变换及其在微分方程中的应用。
 \end{remark}
 
 % =================== 第十五章 ===================
+
+\section{辐角原理与零点计数}
+\label{sec:complex-zero-count}
+
+在实变量中，端点异号可以证明区间中有根。对复函数，可以沿一个闭曲线观察函数值绕原点的圈数。只要函数值不经过零，即使不知道根的位置，也有可能从这条边界曲线读出内部零点和极点的净数目。
+
+\begin{theorem}[辐角原理]
+设 $\Gamma$ 是逆时针方向的分段光滑简单闭曲线，$f$ 在 $\Gamma$ 及其内部的一个开邻域中亚纯，并且在 $\Gamma$ 上无零点、无极点。记内部的零点数和极点数按重数分别为 $Z,P$，则
+\[
+ Z-P=\frac{1}{2\pi i}\oint_\Gamma\frac{f'(z)}{f(z)}\,\mathrm dz .
+\]
+\end{theorem}
+\begin{proof}
+在每个内部零点或极点 $a$ 附近，将 $f$ 写成 $(z-a)^m g(z)$，其中 $g$ 解析且 $g(a)\ne0$。整数 $m$ 为零点阶数或极点阶数的负数。对数导数为 $m/(z-a)+g'(z)/g(z)$，所以此处的留数为 $m$。其他内部点没有留数。应用留数定理便得等式。
+\end{proof}
+
+沿参数曲线 $\gamma(t)$，非零的函数值可逐段写为 $r(t)e^{i\theta(t)}$，并接续辐角使 $\theta$ 连续。对数导数的积分是 $\log r$ 的净变化加上 $i\theta$ 的净变化。模长回到原值，净变化只剩辐角变化，除以 $2\pi$ 就是绕原点的圈数。
+
+\begin{theorem}[鲁歇定理]
+设 $f,g$ 在 $\Gamma$ 及其内部的一个开邻域中解析。若在 $\Gamma$ 上有 $|g|<|f|$，则 $f$ 和 $f+g$ 在内部有相同的零点数，按重数计。
+\end{theorem}
+\begin{proof}
+对 $0\le t\le1$，令 $h_t=f+tg$。边界上 $|h_t|\ge |f|-|g|>0$。由于边界紧致，此下界有统一的正最小值。辐角原理的积分对于 $t$ 连续，且每个 $t$ 下都是整数，即 $h_t$ 的零点数。区间上的连续整数值函数是常数，所以 $t=0$ 和 $t=1$ 的零点数相等。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 多项式 $z^5-3z+1$ 在单位圆内有几个根？
+
+\textbf{答：} 在 $|z|=1$ 上，$|-3z|=3$，而 $|z^5+1|\le2$。取 $f(z)=-3z$、$g(z)=z^5+1$，鲁歇定理给出原多项式与 $-3z$ 在圆内的零点数相同，即一个。边界上的严格不等式也排除了圆周上的根。选择主项时主要看边界上的模长，在单位圆上占优的是一次项；若把半径增到 $2$，则五次项的模长 $32$ 大于 $|-3z+1|$ 的上界 $7$，于是半径 $2$ 的圆内包含全部五个根。
+\end{smallexample}
+
+更多零点定位的例子可参阅 \href{https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic11/}{MIT 18.04 的辐角原理讲义}。

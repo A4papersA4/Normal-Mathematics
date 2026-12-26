@@ -1,0 +1,150 @@
+\chapter{随机过程}
+\label{chap:stochastic-processes}
+
+在通信网络中，某一时刻的队列长度是一项随机变量。若要计算积压达到上限的概率，就要同时描述多个时刻的长度与它们的依赖关系。随机过程是定义于同一概率空间的一族随机变量 $(X_t)_{t\in T}$。指标集 $T$ 可以是非负整数，也可以是非负实数；固定一次试验结果，就得到一条样本路径。本章先研究有限状态的离散时间马尔可夫链，再研究连续时间的泊松计数。相关背景见 \href{https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/pages/course-notes/}{Gallager 的随机过程讲义}。
+
+\section{有限状态马尔可夫链}
+\label{sec:process-markov}
+
+设 $X_n$ 取值于有限集 $E$。对每段概率为正、以状态 $i$ 结束的历史，若都有
+\[
+ P(X_{n+1}=j\mid X_0=i_0,\ldots,X_n=i)=p_{ij},
+\]
+其中 $p_{ij}$ 与 $n$ 无关，则称其为齐次马尔可夫链。$P=(p_{ij})$ 称为转移矩阵。若只记录队列长度，下一步的离开概率还取决于正在服务的任务已经服务多久，那么长度本身一般不足以成为此类模型的状态。补充服务进度等信息可以使所建模型具备马尔可夫性质。
+
+设初始分布为行向量 $\mu$。由条件概率的乘法公式，
+\[
+ P(X_0=i_0,\ldots,X_n=i_n)=\mu_{i_0}\prod_{k=0}^{n-1}p_{i_k i_{k+1}} .
+\]
+该公式在某一步路径概率为零时仍成立，因为整条路径的概率也为零。对中间状态求和得到 $n$ 步转移矩阵 $P^n$，于是第 $n$ 步分布为 $\mu P^n$。逐项写开矩阵乘法，就得到按中间时刻分解的 Chapman--Kolmogorov 关系 $P^{n+m}=P^nP^m$。
+
+\begin{smallexample}[到达边界的概率]
+质点从整数 $i\in\{0,\ldots,L\}$ 出发，其中 $L$ 为正整数。它在内部等概率走向左右相邻点，首次到达 $0$ 或 $L$ 时停止。设 $h_i$ 为先到 $L$ 的概率。按第一步条件化给出 $h_0=0$、$h_L=1$ 和 $h_i=(h_{i-1}+h_{i+1})/2$。后一式说明相邻差 $h_i-h_{i-1}$ 恒定，故 $h_i=i/L$。这里精确求解的是一个离散边值问题。其二阶差分算子与第~\ref{chap:partial-differential-equations}~章讨论的拉普拉斯算子及其离散形式相连。
+\end{smallexample}
+
+\section{平稳性、周期与收敛}
+\label{sec:process-stationarity}
+
+满足 $\pi P=\pi$ 的概率行向量称为平稳分布。从 $\pi$ 出发，任意时刻的边际分布均为 $\pi$。若 $\pi_i p_{ij}=\pi_jp_{ji}$ 对所有状态对成立，则对 $i$ 求和得到 $(\pi P)_j=\pi_j\sum_i p_{ji}=\pi_j$。这个充分条件称为细致平衡。借助它可以逐条边计算平稳权重，无需直接解整个线性方程组。
+
+\begin{smallexample}[无向图上的随机游走]
+在有限连通无向简单图上，每步均匀选择一个邻点。假设图至少有一条边。若顶点 $i$ 的度为 $d_i$，边数为 $m$，令 $\pi_i=d_i/(2m)$。对每条边 $\{i,j\}$，有 $\pi_i p_{ij}=1/(2m)=\pi_jp_{ji}$，无边两侧均为零。由于每条边计入两个顶点的度，$\sum_i d_i=2m$，故 $\pi$ 确是平稳分布。在三点路径上，平稳权重为 $(1/4,1/2,1/4)$，但从端点出发，奇数步必在中点，偶数步必在端点之一。
+\end{smallexample}
+
+若任意两状态之间存在正概率的有限步路径，则链不可约。状态 $i$ 的周期是 $\{n\ge1:(P^n)_{ii}>0\}$ 的最大公因数（该集合非空时定义）。在不可约链中，若各状态周期为 $1$，称链非周期。上述路径各状态的周期为 $2$。下述条件较强，但直接给出可计算的收敛界。
+
+\begin{theorem}[正转移矩阵的收缩]
+\label{thm:process-positive-contraction}
+若有限转移矩阵 $P$ 的所有元素均为正，令 $d=|E|$，$\delta=\min_{i,j}p_{ij}$，则平稳分布 $\pi$ 唯一，而且对任意初始分布 $\mu$ 及 $n\ge1$，
+\[
+ \|\mu P^n-\pi\|_1\le(1-d\delta)^n\|\mu-\pi\|_1 .
+\]
+\end{theorem}
+\begin{proof}
+若 $d\delta=1$，各行均为均匀分布，一步即达平稳。否则记 $U$ 为各行均为均匀分布的矩阵，可写成 $P=d\delta U+(1-d\delta)Q$，其中 $Q=(P-d\delta U)/(1-d\delta)$ 仍是转移矩阵。对两个概率向量之差 $v$，有 $vU=0$，并由三角不等式与行和为一得 $\|vQ\|_1\le\|v\|_1$。因此乘以 $P$ 使距离至少按公比 $1-d\delta<1$ 缩减。对 $\mu P^n$ 的相邻项之差应用此界，再对尾和求界，得到柯西列。其极限仍为概率向量，取极限即知它平稳。任意两个平稳向量之差在乘法下保持不变，收缩性迫使它们相等。
+\end{proof}
+
+若某个 $P^k$ 为正，对其应用定理，再利用 $\pi P$ 也是 $P^k$ 的平稳分布，得 $\pi P=\pi$。任意步数 $n$ 可按除以 $k$ 的商和余数分解，由同一个界得到几何收敛。常用的有限不可约非周期定理与这一论证的连接在于 $P^k$ 最终全正，可以如下验证。固定一状态 $s$。它的正概率回返长度中可选出有限多个，其最大公因数为 $1$。取其中一个长度 $a$。其余长度在模 $a$ 下生成整个加法群，且每个剩余类都可由非负次数的相加得到：把负次数换成模 $a$ 同余的非负次数即可。为每个剩余类选一个这样得到的长度；在其上反复加 $a$，便覆盖该类的所有充分大的整数。因此所有充分大的长度都能由回返路径拼成。给任意 $i,j$ 接上从 $i$ 到 $s$ 和从 $s$ 到 $j$ 的固定路径，便得所有充分大 $n$ 下 $(P^n)_{ij}>0$。因为状态集合有限，可为所有 $i,j$ 统一选取 $k$。
+
+\section{泊松计数与到达时间}
+\label{sec:process-poisson}
+
+泊松过程 $N(t)$ 计数时刻 $0$ 至 $t$ 之间的事件。约定路径右连续且非减，从 $N(0)=0$ 出发，速率 $\lambda>0$。不相交时间区间内的计数增量独立，且长度为 $h$ 的区间增量服从参数 $\lambda h$ 的泊松分布。恒定速率意味着同样长的区间有相同计数分布；有规律的昼夜变化需要其他模型。
+
+记 $T_k=\inf\{t:N(t)\ge k\}$ 为第 $k$ 次到达时刻，其中 $k\ge1$。由于 $\{T_k>t\}=\{N(t)<k\}$，
+\[
+ P(T_k>t)=e^{-\lambda t}\sum_{j=0}^{k-1}\frac{(\lambda t)^j}{j!},
+ \qquad
+ f_{T_k}(t)=\frac{\lambda^k t^{k-1}e^{-\lambda t}}{(k-1)!},
+ \quad t>0 .
+\]
+第二式由对第一式取负导数得到，级数中的相邻项相消。当 $k=1$ 时得到指数分布。其无记忆性来自 $P(T_1>t+h)/P(T_1>t)=e^{-\lambda h}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,xscale=1.45,yscale=.8]
+\draw[->] (0,0) -- (5.3,0) node[right] {$t$};
+\draw[->] (0,0) -- (0,3.8) node[above] {$N(t)$};
+\foreach \y in {1,2,3} {
+  \draw (-.07,\y) -- (.07,\y) node[left,xshift=-3pt] {$\y$};
+}
+\foreach \x/\old/\new in {1/0/1,2.65/1/2,3.4/2/3} {
+  \draw[densely dashed] (\x,0) -- (\x,\new);
+  \draw[fill=white] (\x,\old) circle (1.8pt);
+  \fill (\x,\new) circle (1.8pt);
+}
+\draw[thick,shorten >=2pt] (0,0) -- (1,0);
+\draw[thick,shorten >=2pt] (1,1) -- (2.65,1);
+\draw[thick,shorten >=2pt] (2.65,2) -- (3.4,2);
+\draw[thick] (3.4,3) -- (5,3);
+\node[below] at (1,-.08) {$T_1$};
+\node[below] at (2.65,-.08) {$T_2$};
+\node[below] at (3.4,-.08) {$T_3$};
+\end{tikzpicture}
+\caption{计数过程的一条示意路径。实心点表示到达时刻已计入该次事件。第三次跳跃后，$T_3\le t$ 与 $N(t)\ge3$ 是同一个条件。}
+\label{fig:process-poisson-path}
+\end{figure}
+
+\begin{proposition}[泊松过程的独立分流]
+若对每个事件独立地以概率 $q$ 标记为 A，否则标记为 B，且标记独立于原计数过程，其中 $0<q<1$，则两类计数构成相互独立的泊松过程，速率分别为 $q\lambda$ 和 $(1-q)\lambda$。
+\end{proposition}
+\begin{proof}
+对固定长度 $h$ 的区间，记两类计数为 $A,B$，令 $a,b$ 为非负整数。先要求总数 $a+b$，再按二项分配，得到
+\[
+\begin{aligned}
+ P(A=a,B=b)
+ &=\frac{e^{-\lambda h}(\lambda h)^{a+b}}{(a+b)!}
+       \binom{a+b}{a}q^a(1-q)^b
+ \\[2pt]
+ &=\frac{e^{-q\lambda h}(q\lambda h)^a}{a!}
+  \frac{e^{-(1-q)\lambda h}((1-q)\lambda h)^b}{b!},
+\end{aligned}
+\]
+这说明同一区间的两类增量独立。不同区间的总数和所用标记独立。将任意有限组观测区间按端点细分为互不相交的区间，可得两个过程所有有限维计数向量独立。
+\end{proof}
+
+例如，每分钟平均到达 $6$ 条告警，若每条告警独立地以 $1/3$ 的概率被标记为优先，则两类告警的每分钟平均量分别为 $2$ 和 $4$。接下来两分钟中优先告警至少一次而其余告警为零的概率是 $(1-e^{-4})e^{-8}$。若同一故障会同时触发多条同类告警，独立标记和泊松到达两项假设都需要核查。
+
+\section{条件期望与鞅}
+\label{sec:process-martingale}
+
+设 $\mathcal F_n$ 表示截至第 $n$ 步可用的信息（形式上是一列递增的 $\sigma$ 代数，见第~\ref{chap:measure-integration}~章）。对可积的 $Y$，$\mathbb E[Y\mid\mathcal F_n]$ 是由该信息决定的随机变量，其在每个已知事件 $A\in\mathcal F_n$ 上的积分与 $Y$ 相同。若 $M_n$ 可积且由 $\mathcal F_n$ 决定，并且 $\mathbb E[M_{n+1}\mid\mathcal F_n]=M_n$ 几乎处处成立，则称 $(M_n)$ 为关于这列信息的鞅。定义要求知道当前信息后未来一步的预期变化为零，允许变化的幅度随历史而改变。对速率 $\lambda$ 的泊松过程，取整数时刻及截至该时刻的过程信息，$M_n=N(n)-\lambda n$ 是鞅，因为独立增量的条件均值为 $\lambda$。
+
+\begin{proposition}[有界停止规则]
+若整数随机时刻 $\tau\in\{0,\ldots,m\}$ 满足 $\{\tau\le k\}\in\mathcal F_k$，则对鞅 $M$ 有 $\mathbb E M_\tau=\mathbb E M_0$。
+\end{proposition}
+\begin{proof}
+逐路径展开
+\[
+ M_\tau=M_0+\sum_{k=0}^{m-1}\mathbf{1}_{\{\tau>k\}}(M_{k+1}-M_k).
+\]
+是否继续至第 $k+1$ 步由 $\mathcal F_k$ 决定。因此每项对 $\mathcal F_k$ 的条件期望为零。对有限和取期望即得结论。
+\end{proof}
+
+对从零出发、每步独立等概率加减一的游走，令 $\tau$ 为首次到达 $1$ 的时刻。由第~\ref{sec:process-markov}~节的边界计算，先到 $1$ 而非 $-m$ 的概率为 $m/(m+1)$，故 $P(\tau<\infty)=1$。然而 $M_\tau=1$，而 $\mathbb E M_0=0$。用 $\min(\tau,n)$ 截断可以使用命题，但仅凭几乎处处收敛无法交换极限与期望。这正是无界停止规则需要额外可积性条件的原因。
+
+\section{小例与解答}
+
+\begin{smallexample}
+\textbf{问：} 两状态链从状态 $1$ 转到状态 $2$ 的概率为 $a$，反向为 $b$，其中 $0<a,b<1$。若初始处于状态 $1$ 的概率为 $u_0$，第 $n$ 步处于该状态的概率是多少？
+
+\textbf{答：} 按上一步的状态计算，得 $u_{n+1}=(1-a)u_n+b(1-u_n)$。其不动点为 $u_*=b/(a+b)$。从递推式减去不动点等式，得到 $u_{n+1}-u_*=(1-a-b)(u_n-u_*)$，故 $u_n=u_*+(1-a-b)^n(u_0-u_*)$。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 速率为 $\lambda>0$ 的泊松过程在 $(0,t]$ 内恰有一次到达。给定此条件，到达时刻如何分布？
+
+\textbf{答：} 对 $0\le s\le t$，在给定总计数为 $1$ 时，$T_1\le s$ 等价于前一段恰有一次、后一段没有到达。由独立增量，
+\[
+ P(T_1\le s\mid N(t)=1)
+ =\frac{e^{-\lambda s}\lambda s\,e^{-\lambda(t-s)}}{e^{-\lambda t}\lambda t}
+ =\frac{s}{t}.
+\]
+这正是 $[0,t]$ 上均匀分布的分布函数在该区间内的取值。
+\end{smallexample}
+
+\begin{smallexample}
+\textbf{问：} 从零出发的简单对称随机游走 $S_n$，为什么 $S_n^2-n$ 也是鞅？
+
+\textbf{答：} 记下一步增量为 $\xi$，截至第 $n$ 步的信息为 $\mathcal F_n$。因为 $\xi$ 独立于过去且等概率取 $\pm1$，有 $\mathbb E[\xi\mid\mathcal F_n]=0$，$\mathbb E[\xi^2\mid\mathcal F_n]=1$。展开 $(S_n+\xi)^2$ 得 $\mathbb E[S_{n+1}^2\mid\mathcal F_n]=S_n^2+1$，因此减去 $n+1$ 后恰好得到 $S_n^2-n$。各时刻都有 $|S_n|\le n$，保证这里的随机变量可积。
+\end{smallexample}

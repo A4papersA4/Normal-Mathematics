@@ -1,4 +1,4 @@
-	\chapter{积分学：累加与还原}
+	\chapter{积分学}
 	\label{chap:8}
 	
 	\begin{center}
@@ -14,9 +14,8 @@
 		如何求一块歪七扭八的图形的面积？
 	\end{chapterelevator}
 	
-	\subsection*{8.1.1 曲边梯形与黎曼和}
+	\subsection{曲边梯形与黎曼和}
 	\label{sec:8.1.1}
-	\addcontentsline{toc}{subsection}{8.1.1 曲边梯形与黎曼和}
 	
 	长方形的面积人人会算；曲线围出的“曲边梯形”却无从下手。解决之道是“以直代曲”：把曲边梯形切成一堆窄条，每一条都近似看成矩形——切得越细，误差越小。
 	
@@ -92,9 +91,8 @@
 	
 	按定义算积分（像上一个小例那样求和式极限）太费劲。微积分基本定理将给出一个“快得不可思议”的算法——它把积分与导数联系起来。
 	
-	\subsection*{8.2.1 变上限积分}
+	\subsection{变上限积分}
 	\label{sec:8.2.1}
-	\addcontentsline{toc}{subsection}{8.2.1 变上限积分}
 	
 	固定下限 $a$，让上限动起来，积分就成为一个函数：
 	\[
@@ -158,9 +156,8 @@
 	
 	这条定理石破天惊：\textbf{积分（累加）的导数，就是被积函数本身}——积分与微分互为逆运算。
 	
-	\subsection*{8.2.2 牛顿-莱布尼茨公式}
+	\subsection{牛顿-莱布尼茨公式}
 	\label{sec:8.2.2}
-	\addcontentsline{toc}{subsection}{8.2.2 牛顿-莱布尼茨公式}
 	
 	\begin{theorem}[微积分基本定理（第二部分）]
 		若 $F(x)$ 是 $f(x)$ 的任意一个原函数（即 $F' = f$），则
@@ -225,9 +222,8 @@
 	
 	积分比求导“难”——因为求导有确定的法则，而积分常常需要“凑”。两项核心技巧足以应付本章的全部应用。
 	
-	\subsection*{8.4.1 换元积分法}
+	\subsection{换元积分法}
 	\label{sec:8.4.1}
-	\addcontentsline{toc}{subsection}{8.4.1 换元积分法}
 	
 	链式法则反着用，就是\textbf{换元法}：把复合函数“拆层”为简单积分。
 	
@@ -259,9 +255,8 @@
 		结果的几何意义一目了然：这正是半径 $a$ 的四分之一圆面积！积分算出了几何早就知道的事——但这次是“算”出来的。
 	\end{smallexample}
 	
-	\subsection*{8.4.2 分部积分法}
+	\subsection{分部积分法}
 	\label{sec:8.4.2}
-	\addcontentsline{toc}{subsection}{8.4.2 分部积分法}
 	
 	乘积求导法则反着用，就是\textbf{分部积分法}：
 	\[
@@ -301,9 +296,8 @@
 		\end{enumerate}
 	\end{method}
 	
-	\subsection*{8.5.1 面积、体积、弧长}
+	\subsection{面积、体积、弧长}
 	\label{sec:8.5.1}
-	\addcontentsline{toc}{subsection}{8.5.1 面积、体积、弧长}
 	
 	\textbf{面积}：若 $f \geq g$，两曲线之间的面积为
 	\[
@@ -426,9 +420,8 @@
 	
 	微积分基本定理要求先找到原函数——但大多数函数"积不出来"：$e^{-x^2}$、$\dfrac{\sin x}{x}$ 的原函数都不是初等函数。此时，8.1 节黎曼和的思想重出江湖：\textbf{直接用有限和逼近积分}。这里介绍两种最常用的方法。
 	
-	\subsection*{8.7.1 梯形法与辛普森法}
+	\subsection{梯形法与辛普森法}
 	\label{sec:8.7.1}
-	\addcontentsline{toc}{subsection}{8.7.1 梯形法与辛普森法}
 	
 	把曲线下的每个小段分别近似，就得到两种精度递进的公式。
 	
@@ -495,9 +488,8 @@
 
 定积分把“区间上的累加”做成了极限；把区间换成平面区域、空间立体，就得到\textbf{二重积分}与\textbf{三重积分}——它们是多变量世界的“面积与体积的账本”。
 
-\subsection*{8.8.1 二重积分：平面区域上的累加}
+\subsection{二重积分：平面区域上的累加}
 \label{sec:8.8.1}
-\addcontentsline{toc}{subsection}{8.8.1 二重积分：平面区域上的累加}
 
 把平面区域 $D$ 切成许多小方块（面积 $\Delta A$），每块上取一点算出 $f$ 的值，乘面积求和再取极限：
 \[
@@ -523,9 +515,8 @@
 	\label{fig:double-integral}
 \end{figure}
 
-\subsection*{8.8.2 累次积分与换元}
+\subsection{累次积分与换元}
 \label{sec:8.8.2}
-\addcontentsline{toc}{subsection}{8.8.2 累次积分与换元}
 
 怎么具体算？一个方向一个方向来。矩形区域 $[a,b]\times[c,d]$ 上（富比尼定理）：
 \[
@@ -544,9 +535,8 @@
 	\]
 \end{smallexample}
 
-\subsection*{8.8.3 极坐标与三重积分}
+\subsection{极坐标与三重积分}
 \label{sec:8.8.3}
-\addcontentsline{toc}{subsection}{8.8.3 极坐标与三重积分}
 
 圆对称的区域，用极坐标（\secref{3.10}）会事半功倍：面积微元变成
 \[
@@ -566,9 +556,8 @@
 
 	把区域换成空间立体，微元换成体积元 $\mathrm{d}V$，得到\textbf{三重积分} $\iiint_V f\,\mathrm{d}V$；取 $f\equiv1$ 即得体积。\chapref{3} 用微元法算过的球体积，不过是 $\iiint_V\mathrm{d}V$ 的一次排练。
 
-\subsection*{8.8.4 一般区域上的二重积分：I 型与 II 型}
+\subsection{一般区域上的二重积分：I 型与 II 型}
 \label{sec:8.8.4}
-\addcontentsline{toc}{subsection}{8.8.4 一般区域上的二重积分：I 型与 II 型}
 
 累次积分对付一般区域的办法，是“先扫一条线”：
 
@@ -593,9 +582,8 @@
 	\]
 \end{smallexample}
 
-\subsection*{8.8.5 三重积分的坐标选择：柱面与球面}
+\subsection{三重积分的坐标选择：柱面与球面}
 \label{sec:8.8.5}
-\addcontentsline{toc}{subsection}{8.8.5 三重积分的坐标选择：柱面与球面}
 
 三重积分与二重积分共享同一种思想：\textbf{微元换形状，积分换坐标}。
 
@@ -619,7 +607,7 @@
 \end{smallexample}
 
 \begin{remark}
-	重积分与曲线积分合起来，就是 \chapref{13} 的舞台：格林、高斯、斯托克斯三大定理，全部写成“\textbf{区域内部的累加 $=$ 边界上的累加}”——$\iint$ 与 $\iiint$ 正是那两本账本的封面（\secref{13.5}）。
+	重积分、曲线积分和曲面积分是\chapref{13}的基础。格林公式、高斯公式和斯托克斯公式都在适当条件下把区域或曲面上的积分与其边界上的积分联系起来（\secref{13.5}）。
 \end{remark}
 
 	\begin{remark}

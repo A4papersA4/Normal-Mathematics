@@ -1,0 +1,84 @@
+\chapter{多重线性代数}
+\label{chap:multilinear-algebra}
+
+实内积对两个输入分别线性。复内积按第~\ref{sec:12.3.1}~节的约定，对第一个输入线性，对第二个输入共轭线性。行列式对各列分别线性，交换两列会变号。本章构造适合的向量空间，使双线性、交替多线性以及复半双线性运算都能通过普通线性映射表达。
+
+\section{张量积的构造与泛性质}
+\label{sec:tensor-universal}
+
+以下 $U,V$ 是同一域 $F$ 上的有限维向量空间。映射 $B:U\times V\to W$ 若固定任一输入后对另一个输入线性，称为双线性。设 $U,V$ 的基分别为 $(e_i)_{i=1}^m$、$(f_j)_{j=1}^n$。取一个以 $E_{ij}$ 为基的 $mn$ 维空间 $T$，并定义
+\[
+ u\otimes v=\sum_{i,j}u_i v_j E_{ij},\qquad
+ u=\sum_i u_i e_i,\quad v=\sum_j v_j f_j .
+\]
+这规定了一个双线性映射 $U\times V\to T$。每个基元 $E_{ij}$ 恰等于 $e_i\otimes f_j$，所以形如 $u\otimes v$ 的向量张成 $T$。形如一个乘积的向量称为纯张量。
+
+\begin{theorem}[张量积的泛性质]
+对于任意双线性映射 $B:U\times V\to W$，存在唯一线性映射 $\widetilde B:T\to W$，使 $\widetilde B(u\otimes v)=B(u,v)$ 对所有 $u,v$ 成立。
+\end{theorem}
+\begin{proof}
+规定 $\widetilde B(E_{ij})=B(e_i,f_j)$，并线性延拓。对 $u,v$ 展开后，双线性给出 $\sum_{i,j}u_i v_jB(e_i,f_j)=B(u,v)$。任何满足要求的映射都必须在这些基元上取相同值，因此唯一。
+\end{proof}
+
+若另一空间 $T'$ 连同映射 $\otimes'$ 也满足同一性质，则两方分别把双线性映射 $\otimes'$ 和 $\otimes$ 延拓为 $T\to T'$ 与 $T'\to T$。两条复合都将对应的纯张量送回原处，按泛性质的唯一性，两条复合都是恒等映射。这样，构造虽使用了基，所得空间却由所解决的问题确定到唯一的相容同构。记作 $U\otimes_F V$。例如，对线性映射 $A:U\to U'$ 和 $C:V\to V'$，将 $(u,v)\mapsto Au\otimes Cv$ 延拓，就定义了 $A\otimes C$，无需另外规定它在任意张量和式上的取值。
+
+\begin{smallexample}
+\textbf{问：} 两个纯张量的和一定还是纯张量吗？
+
+\textbf{答：} 取 $U=V=F^2$。把 $\sum_{i,j}a_{ij}e_i\otimes e_j$ 写成系数矩阵 $(a_{ij})$。纯张量 $u\otimes v$ 的系数矩阵为 $uv^{\mathsf T}$，每列都是 $u$ 的倍数，秩至多为一。但 $e_1\otimes e_1+e_2\otimes e_2$ 对应单位矩阵，秩为二，所以不能写成一个纯张量。在二因子情形，非零矩阵的秩恰等于表示该张量所需纯张量的最少个数：任何 $r$ 项表示的列空间至多为 $r$ 维；反过来，取 $r$ 个列空间基向量，将各列关于它们展开，即得到 $r$ 项分解。
+\end{smallexample}
+
+\section{对偶、缩并与换基}
+
+记 $V^*=\operatorname{Hom}(V,F)$。把双线性映射 $(v,\lambda)\mapsto (x\mapsto\lambda(x)v)$ 延拓，得到
+\[
+ V\otimes V^*\longrightarrow \operatorname{End}(V).
+\]
+取基 $e_i$ 和对偶基 $e^j$，其中 $e^j(e_i)$ 在 $i=j$ 时为一，其余为零。$e_i\otimes e^j$ 对应把第 $j$ 个坐标送进第 $i$ 个坐标的矩阵单位，故该映射是同构。若基的变换矩阵为 $P$，同一线性算子的矩阵变为 $P^{-1}AP$。矩阵中的数字会变，但算子及其不变量有与基无关的意义。
+
+求值 $(v,\lambda)\mapsto\lambda(v)$ 也可延拓为线性映射 $V\otimes V^*\to F$，称为缩并。在矩阵单位上，其值只在对角时为一，所以它对应的就是迹。较高阶张量可以对其中一对向量与协向量因子执行同样的缩并。由此可以理解求和公式中指标成对出现的原因。
+
+\section{外幂、行列式与有向面积}
+\label{sec:tensor-exterior}
+
+多线性映射如果任意两个输入相等时取值为零，就称为交替映射。展开把同一个和 $u+v$ 放入这两个位置的等式，可知交换两项会变号。以递增指标组 $i_1<\cdots<i_k$ 为基构造 $\bigwedge^k V$，将 $v_1\wedge\cdots\wedge v_k$ 在该基的系数定义为：把 $v_1,\ldots,v_k$ 的坐标按列排列，再取行号 $(i_1,\ldots,i_k)$ 对应的 $k$ 阶子式。行列式的性质保证这个构造交替且多线性。
+
+\begin{proposition}[外幂的泛性质]
+任意交替 $k$ 线性映射 $B:V^k\to W$ 都唯一分解为先取外积，再施以线性映射 $\bigwedge^k V\to W$。
+\end{proposition}
+\begin{proof}
+规定递增指标基元的像为 $B(e_{i_1},\ldots,e_{i_k})$。将每个输入分别展开，含重复指标的项为零。对余下各项按指标组归并，排序符号与坐标乘积相乘并求和，得到相应子式。因此线性映射的取值正好等于 $B$。递增指标基元自身都是外积，故映射唯一。
+\end{proof}
+
+这也给出两个熟悉的判据。若 $v_1,\ldots,v_k$ 相关，所有 $k$ 阶子式为零，外积为零；若无关，坐标矩阵秩为 $k$，至少有一个子式非零。当 $k=\dim V$ 时，外幂为一维。线性变换 $A$ 在其中的作用是乘以 $\det A$。复合映射在同一维空间中的乘数相乘，所以 $\det(AB)=\det A\det B$。在实二维中，系数 $u_1v_2-u_2v_1$ 就是有向面积。高维外幂及其与微分形式的联系，可从 \href{https://kconrad.math.uconn.edu/blurbs/linmultialg/extmod.pdf}{Keith Conrad 的外幂讲义}继续阅读。
+
+\section{复内积、共轭空间与张量分解}
+\label{sec:tensor-hermitian}
+
+沿用内积对第一变量线性的约定。对复向量空间 $V$，令 $\overline V$ 的元素记作 $\overline v$，加法沿用 $V$ 的加法，但标量乘法规定为 $\lambda\cdot\overline v=\overline{\bar\lambda v}$。这样 $v\mapsto\overline v$ 是共轭线性的。半双线性形式 $B(u,v)$ 可以视作 $U\times\overline V$ 上的双线性映射 $(u,\overline v)\mapsto B(u,v)$：第二变量乘以 $\lambda$ 时，原来的第二个输入乘以 $\bar\lambda$，而共轭线性再把系数变回 $\lambda$。于是 $B$ 唯一对应 $U\otimes_{\mathbb C}\overline V$ 上的线性泛函。特别地，复内积自然作用于 $V\otimes\overline V$，而不能按同一公式作用于 $V\otimes V$。后一空间要求 $(iv)\otimes w=v\otimes(iw)$，但两边的内积值一般相差一个负号。
+
+若 $U,V$ 是有限维复内积空间，可给 $U\otimes V$ 定义内积
+\[
+ \langle u\otimes v,\ u'\otimes v'\rangle
+ =\langle u,u'\rangle_U\langle v,v'\rangle_V .
+\]
+为验证它定义良好，任取两组正交归一基 $e_i,f_j$，宣布基元 $e_i\otimes f_j$ 正交归一。直接展开纯张量的系数，就得到上式。因为纯张量张成，且内积分别线性与共轭线性，上式唯一确定结果，因此与选基无关。
+
+\begin{proposition}[二因子张量的施密特分解]
+有限维复内积空间的任一非零张量 $T\in U\otimes V$ 均可写为 $\sum_{k=1}^r \sigma_k u_k\otimes v_k$，其中 $\sigma_k>0$，$(u_k)$ 和 $(v_k)$ 各自正交归一。$r$ 是表达 $T$ 所需的最少纯张量数，且 $\|T\|^2=\sum_k\sigma_k^2$。
+\end{proposition}
+\begin{proof}
+在正交归一基下把 $T$ 的坐标排成矩阵 $M$。用第~\ref{sec:4.9.3}~节的奇异值分解写成 $M=\sum_{k=1}^r\sigma_k a_k b_k^*$，其中 $r=\operatorname{rank}M$。对应的纯张量在第一因子用列坐标 $a_k$，在第二因子用列坐标 $\overline{b_k}$，因为 $b_k^*$ 是共轭转置后的行。这两组坐标向量仍各自正交归一。此处使用共轭是为了还原张量系数矩阵，而纯张量本身的坐标仍是外积 $u v^{\mathsf T}$。最少项数是矩阵秩，范数恒等式来自纯张量项彼此正交。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 复张量 $(e_1\otimes f_1+i e_2\otimes f_2)/\sqrt2$ 可以写成一个纯张量吗？
+
+\textbf{答：} 对正交归一的基，系数矩阵 $\operatorname{diag}(1,i)/\sqrt2$ 的秩为二，所以至少要两个纯张量。把 $i$ 吸收进第二个向量 $f_2$ 后，两项的系数都是 $1/\sqrt2$，且两组因子仍各自正交归一。这也说明复相位可改变单个因子的坐标，而不改变分解的奇异值。
+\end{smallexample}
+
+\section{研究案例：液态张量实验的形式化}
+
+Clausen 与 Scholze 的液态向量空间理论中，有一条关于高阶扩张群消失的命题。其条件包括 $0<p'<p\le1$、$S$ 为前有限集、$V$ 为 $p$-巴拿赫空间。在相应的凝聚实向量空间范畴内，命题断言 $\operatorname{Ext}^i(\mathcal M_{p'}(S),V)=0$ 对每个 $i\ge1$ 成立，其中 $\mathcal M_{p'}(S)$ 是该理论定义的 $p'$-测度对象。这里的 $\operatorname{Ext}^i$ 是同调代数中的导出函子。理解命题需要模、正合列和导出函子，再进入凝聚数学；本章的线性化与泛性质提供了学习这些工具的起点。
+
+Lean 社区公布的项目在 2022 年 7 月 14 日完成这一命题的形式化验证，使用 Lean 3。其工程将一项涉及弱有界正合性的技术定理及其如何推出目标命题分别形式化。读者可对照 \href{https://leanprover-community.github.io/blog/posts/lte-final/}{完成公告}、\href{https://github.com/leanprover-community/lean-liquid}{证明仓库}以及仓库指定的 \href{https://www.math.uni-bonn.de/people/scholze/Analytic.pdf}{Scholze 讲义第 9 节}。仓库的依赖图还提供了一种阅读复杂证明的方法：先定位目标命题依赖的中间结论，再核对它们所使用的定义与条件。

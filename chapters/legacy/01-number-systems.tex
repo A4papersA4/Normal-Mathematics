@@ -3,11 +3,11 @@
 	
 	\begin{center}
 		\itshape\large
-		本章提供一套完整的数系光谱：从自然数到复数，每一次扩张都是旧系统运算封闭性被打破后的必然补丁。拒绝从记账角度理解数，而是将数看作具有严格运算律的代数结构成员。掌握这一视角，你将在后续章节中自动获得拆解任何计算对象的底层直觉。
+		本章介绍自然数、整数、有理数、实数与复数，说明各数系的运算规则，以及引入新数系所解决的方程或极限问题。
 	\end{center}
 	
 	%==================== 1.1 ====================
-	\section{自然数 \texorpdfstring{$\mathbb{N}$}{N}：运算的起点}
+	\section{自然数 \texorpdfstring{$\mathbb{N}$}{N}：自然数上的运算}
 	\label{sec:1.1}
 	
 	\begin{chapterelevator}
@@ -49,7 +49,7 @@
 	由加法和乘法的递归定义立即可知：$\mathbb{N}$ 对加法与乘法封闭。但减法不封闭：$3-5=-2\notin\mathbb{N}$。不封闭会带来什么后果——后文会详细讲解，这里先把封闭性的判断标准记住即可。
 	
 	%==================== 1.2 ====================
-	\section{整数 \texorpdfstring{$\mathbb{Z}$}{Z}：减法的解放}
+	\section{整数 \texorpdfstring{$\mathbb{Z}$}{Z}：整数的构造与减法}
 	\label{sec:1.2}
 	
 	\begin{definition}[整数集]
@@ -68,19 +68,26 @@
 		\[
 		\mathbb{Z} \coloneqq (\mathbb{N}\times\mathbb{N})/\!\sim.
 		\]
-		等价类 $[(a,b)]$ 对应直观上的“差” $a-b$。自然数 $n$ 嵌入为 $[(n,0)]$，负整数 $-n$ 嵌入为 $[(0,n)]$。加法与乘法按分量运算自然导出，构成交换环。
+		等价类 $[(a,b)]$ 表示形式差 $a-b$。自然数 $n$ 对应 $[(n,0)]$，它的加法逆元对应 $[(0,n)]$。加法和乘法定义为
+		\begin{align*}
+		[(a,b)]+[(c,d)] &= [(a+c,b+d)],\\
+		[(a,b)]\cdot[(c,d)] &= [(ac+bd,ad+bc)].
+		\end{align*}
+		乘法公式对应展开 $(a-b)(c-d)$ 后的正负两组项。
 	\end{definition}
+
+	这两种运算与代表元的选取无关。若 $(a,b)\sim(a',b')$，给第一对的两个分量都加上 $a'$，给第二对的两个分量都加上 $a$，就得到同一个数对，因为 $b+a'=b'+a$。因此只需检查将一个代表元的两个分量同时加上 $t\in\mathbb{N}$ 的情形。这样做使加法结果的两个分量各增加 $t$，使乘法结果的两个分量各增加 $t(c+d)$，所以结果仍属于原来的等价类。两个公式对交换操作数是对称的，第二个代表元也可同样更换。按上述运算，$\mathbb{Z}$ 构成交换环。
 	
-	引进了负整数，减法立刻获得解放。任意 $a,b\in\mathbb{Z}$，$a-b$ 定义为 $a+(-b)$，而 $-b\in\mathbb{Z}$，故结果仍在 $\mathbb{Z}$ 中。
+	对任意 $a,b\in\mathbb{Z}$，$a-b$ 定义为 $a+(-b)$。由于 $-b\in\mathbb{Z}$ 且整数对加法封闭，差仍是整数。
 	
 	\begin{definition}[整数环的运算封闭性]
 		$\mathbb{Z}$ 对加法、减法、乘法均封闭。除法不封闭——$1\div 2$ 的结果不在 $\mathbb{Z}$ 中。
 	\end{definition}
 	
-	细看减法封闭的逻辑：$a-b = a+(-b)$。先取 $b$ 的加法逆元 $-b$，再与 $a$ 相加。逆元的存在是减法封闭的充要条件。这一招——“用逆元把减法化归为加法”——是整本书反复使用的基本技巧。
+	在包含 $0$ 且对加法封闭的整数子集中，减法封闭等价于每个元素的加法逆元也在该子集中。一个方向用 $a-b=a+(-b)$，另一个方向用 $-b=0-b$。
 	
 	\begin{remark}
-		负数没有直接的物理对应。“$-3$ 个苹果”是无意义的陈述。负数从诞生起就是\textbf{运算的产物}，而非实物的标签。接受这一点，是进入高等代数思维的第一道窄门。
+		负号可以表示一个量相对于零点的位置。例如，在直线上约定向右为正，位移 $-3$ 米表示向左移动 $3$ 米。在账户余额中，约定结余为正，余额 $-3$ 元表示欠款 $3$ 元。
 	\end{remark}
 	
 	%==================== 1.3 ====================
@@ -101,7 +108,7 @@
 		任意非零有理数有乘法逆元。
 	\end{definition}
 	
-	$\mathbb{Q}$ 是第一个对加减乘除完全封闭的数系。但开方运算立刻撕开新缺口。
+	有理数对四则运算封闭，其中除数必须非零。正有理数的平方根却可能不在 $\mathbb{Q}$ 中。
 	
 	\begin{theorem}[$\sqrt{2}$ 的无理性]
 		$\sqrt{2}$ 不是有理数。
@@ -110,12 +117,43 @@
 		反设 $\sqrt{2}=\frac{p}{q}$，$p,q$ 互素正整数。平方得 $p^2=2q^2$，故 $p$ 为偶数。令 $p=2k$，代入得 $4k^2=2q^2\Rightarrow q^2=2k^2$，故 $q$ 亦偶数，矛盾。
 	\end{proof}
 	
-	方程 $x^2-2=0$ 在 $\mathbb{Q}$ 中无解。开方运算不封闭——这是下一次扩张的导火索。
+	因此方程 $x^2-2=0$ 在 $\mathbb{Q}$ 中无解。实数为这个方程提供了两个解。
 	
 	\begin{smallexample}
-		证明 $\sqrt{3}$ 是无理数，并推广至任意非完全平方数。
-		\textbf{解}：设 $\sqrt{3}=p/q$（$p,q$ 互素），则 $p^2=3q^2$。$3\mid p^2\Rightarrow 3\mid p$，令 $p=3k$，代入得 $9k^2=3q^2\Rightarrow q^2=3k^2$，故 $3\mid q$，矛盾。对任意非完全平方数 $n$，证明完全类似——素因子幂次的奇偶性检验可统一处理。
+		\textbf{哪些非负整数的平方根是有理数？} 设 $n$ 是非负整数，则 $\sqrt{n}$ 是有理数当且仅当 $n$ 是某个非负整数的平方。
+
+		若 $n=m^2$，其中 $m$ 是非负整数，则 $\sqrt{n}=m$。反过来，若 $n$ 不是完全平方数，则 $n\geq 2$。由唯一素因数分解，$n$ 至少有一个素因子的指数是奇数。若所有指数都是偶数，把它们各减半就能得到一个平方等于 $n$ 的整数。
+
+		若 $\sqrt{n}=p/q$，其中 $p,q$ 为正整数，则 $p^2=nq^2$。对上述素因子，左边的指数为偶数，右边的指数是 $n$ 中的奇数指数与 $q^2$ 中的偶数指数之和，因而为奇数。这与素因数分解的唯一性（定理~\ref{thm:integer-factorization-unique}）矛盾。因此 $\sqrt{n}$ 无法写成分数。例如，$3$ 的分解中素因子 $3$ 的指数为 $1$，所以 $\sqrt{3}$ 是无理数。
 	\end{smallexample}
+
+	\subsection{方程的等价变形}
+	\label{sec:algebra:equivalent-equations}
+
+	在指定的取值范围内，两个方程的解集相同，就称它们\textbf{等价}，用 $\Longleftrightarrow$ 标明。若原方程的每个解都满足变形后的方程，只能先写 $\Longrightarrow$，再从所得候选值中找出原方程的解。以下各例都在实数范围内求解。
+
+	\begin{smallexample}
+		\textbf{除以含未知数的因子。} 方程 $x(x-2)=0$ 的解是 $0$ 和 $2$。直接除以 $x$ 会漏掉 $0$，因为除法只在 $x\ne 0$ 时有定义。可以保留两个分支，或直接用零乘积性质得到
+		\[
+			x(x-2)=0 \quad\Longleftrightarrow\quad x=0\ \text{或}\ x=2.
+		\]
+	\end{smallexample}
+
+	\begin{smallexample}
+		\textbf{平方与符号条件。} 方程 $\sqrt{x+5}=x-1$ 要求 $x\geq 1$，因为平方根非负。在这个范围内，两边平方是等价变形：
+		\[
+			x+5=(x-1)^2
+			\quad\Longleftrightarrow\quad
+			(x-4)(x+1)=0.
+		\]
+		候选值 $-1$ 不满足 $x\geq 1$，所以原方程只有解 $4$。更一般地，$x^2=a$ 在 $a>0$ 时有两个实根 $\pm\sqrt{a}$，在 $a=0$ 时只有根 $0$，在 $a<0$ 时无实根。
+	\end{smallexample}
+
+	\begin{smallexample}
+		\textbf{取对数前检查定义域。} 方程 $\ln(x-1)=\ln(5-x)$ 要求 $1<x<5$。在此范围内，自然对数严格递增，所以原方程等价于 $x-1=5-x$。得到 $x=3$，它满足定义域条件。
+	\end{smallexample}
+
+	关于根式方程与增根，可参见 OpenStax 的 \textit{College Algebra 2e}，\href{https://openstax.org/books/college-algebra-2e/pages/2-6-other-types-of-equations}{第 2.6 节}。
 	
 	%==================== 1.4 ====================
 	\section{实数 \texorpdfstring{$\mathbb{R}$}{R}：极限的完备}
@@ -125,46 +163,54 @@
 		$\mathbb{R}$ 由有理数与无理数共同构成。无理数即 $\mathbb{R}\setminus\mathbb{Q}$。
 	\end{definition}
 	
-	\begin{definition}[实数的完备性]
-		$\mathbb{R}$ 对加减乘除封闭，且满足\textbf{极限封闭性}（柯西完备性）：
-		\[
-		\text{若有理数列 }\{a_n\}\text{ 满足柯西准则，则 }\lim_{n\to\infty}a_n\in\mathbb{R}.
-		\]
-		其中，\textbf{柯西准则}是说：对任意小的 $\varepsilon>0$，总存在 $N$，使得当 $m,n>N$ 时 $|a_m-a_n|<\varepsilon$。直观上，数列的项彼此无限接近，就“应该”有一个极限。实数集保证了这个极限必定已在 $\mathbb{R}$ 中，而不致落空——这是 $\mathbb{R}$ 区别于 $\mathbb{Q}$ 的根本结构特征。
+	实数对加、减、乘、除四种运算封闭（除数须非零）。有理数也有这项性质。实数的完备性说的是另一件事：当一个数列的后段可以任意收紧时，实数中一定有它的极限。
+
+	\begin{definition}[柯西数列]
+		若对每个 $\varepsilon>0$，都存在正整数 $N$，使得任意 $m,n\geq N$ 都满足 $|a_m-a_n|<\varepsilon$，则称数列 $(a_n)$ 为\textbf{柯西数列}。这里比较的是后段任意两项，指标 $m,n$ 可以相隔很远。
 	\end{definition}
+
+	\begin{theorem}[实数的柯西完备性]
+		\label{thm:number-systems:cauchy-completeness}
+		每个实数项的柯西数列都收敛到一个实数。
+	\end{theorem}
+	这一性质包括各项都是有理数的情形。实数完备性的证明可参见 Jiří Lebl 的 \textit{Basic Analysis I}，\href{https://www.jirka.org/ra/html/sec_cauchy.html}{第 2.4 节}。
 	
 	\begin{smallexample}
-		考虑有理数列 $a_1=1$，$a_2=1.4$，$a_3=1.41$，$a_4=1.414$，$a_5=1.4142$，\ldots，即逐次逼近 $\sqrt{2}$ 的十进制展开。这个数列全部由有理数组成，且项与项之间越来越接近——任给 $\varepsilon>0$，总能找到足够靠后的位置，使得后面的项彼此差距小于 $\varepsilon$（满足柯西准则）。这个数列的极限是 $\sqrt{2}$，而 $\sqrt{2}\notin\mathbb{Q}$。如果没有实数，这个“应收敛”的数列就会在有理数域中落空。实数完备性正是要堵上这个缺口。
+		\textbf{有理数列的极限可以是无理数。} 将 $\sqrt{2}$ 的十进制展开截到小数点后 $n-1$ 位，得到有理数 $a_n$，前几项为 $1,1.4,1.41,1.414,1.4142$。截去的尾数满足
+		\[
+			0\leq \sqrt{2}-a_n<10^{1-n}.
+		\]
+		给定任意 $\varepsilon>0$，取 $N$ 使 $10^{1-N}<\varepsilon$。当 $m,n\geq N$ 时，$a_m,a_n$ 都落在 $(\sqrt{2}-10^{1-N},\sqrt{2}]$ 内，距离小于 $\varepsilon$，所以这个数列是柯西数列。
+
+		同一误差界给出 $a_n\to\sqrt{2}$。极限唯一，而 $\sqrt{2}\notin\mathbb{Q}$，所以数列在 $\mathbb{Q}$ 中无极限，$\mathbb{Q}$ 在通常距离下也就不完备。
 	\end{smallexample}
 	
-	实数内部尚有代数数与超越数之分：
+	还可以根据一个数是否满足整系数多项式方程，把实数和复数进一步分类。
 	
 	\begin{definition}[代数数]
-		\textbf{简明定义：} 若实数 $\alpha$ 是某个整系数非零多项式方程的根，则称 $\alpha$ 为\textbf{代数数}。
-		
-		\textbf{详细定义：} 设 $\alpha\in\mathbb{R}$。若存在整数 $c_0,c_1,\ldots,c_n$（$n\ge 1$，$c_n\neq 0$），使得
+		若复数 $\alpha$ 是某个非零整系数多项式的根，则称 $\alpha$ 为\textbf{代数数}。具体地，存在整数 $c_0,c_1,\ldots,c_n$，其中 $n\geq 1$ 且 $c_n\ne 0$，使得
 		\[
-		c_n\alpha^n + c_{n-1}\alpha^{n-1} + \cdots + c_1\alpha + c_0 = 0,
+		c_n\alpha^n + c_{n-1}\alpha^{n-1} + \cdots + c_1\alpha + c_0 = 0.
 		\]
-		则称 $\alpha$ 为\textbf{代数数}。上述方程称为 $\alpha$ 所满足的\textbf{整系数多项式方程}，次数 $n$ 可取任意正整数。$\alpha$ 可能是方程的唯一实根，也可能是多个实根之一——关键是存在至少一个这样的方程。
-		
-		代数数对四则运算封闭：两个代数数的和、差、积、商（除数非零）仍是代数数。这意味着全体代数数构成一个域。
+		其中属于 $\mathbb{R}$ 的称为\textbf{实代数数}。复数的定义见下一节。
 	\end{definition}
+
+	全体代数数构成一个域，特别地，两个代数数的和、差、积以及除数非零时的商仍是代数数。定义及基本性质参见 \href{https://mathworld.wolfram.com/AlgebraicNumber.html}{Wolfram MathWorld 的代数数条目}。
 	
 	\begin{definition}[超越数]
-		\textbf{简明定义：} 不是代数数的实数称为\textbf{超越数}。
+		不是代数数的复数称为\textbf{超越数}。
 		
-		\textbf{详细定义：} 设 $\alpha\in\mathbb{R}$。若 $\alpha$ 不满足任何整系数非零多项式方程——即对任意 $n\ge 1$ 和任意不全为零的整数 $c_0,\ldots,c_n$，均有
+		也就是说，对每个 $n\geq 1$ 和每组满足 $c_n\ne 0$ 的整数系数 $c_0,\ldots,c_n$，均有
 		\[
-		c_n\alpha^n + c_{n-1}\alpha^{n-1} + \cdots + c_1\alpha + c_0 \neq 0,
+		c_n\alpha^n + c_{n-1}\alpha^{n-1} + \cdots + c_1\alpha + c_0 \neq 0.
 		\]
-		则称 $\alpha$ 为\textbf{超越数}。
+		这里的 $\alpha$ 可以是实数，也可以是非实复数。
 		
 		超越数的存在性由刘维尔于1844年首次证明（构造了 $\sum_{k=1}^{\infty}10^{-k!}$ 等具体例子）。1873年埃尔米特证明 $e$ 为超越数，1882年林德曼证明 $\pi$ 为超越数。
 		
-		\textbf{为什么超越数难以证明？} 问题的关键在于证明逻辑的根本不对称。要证明一个数是代数数，只需找出一个以它为根的整系数多项式——这是构造性工作，一旦写出来就完成了。但要证明一个数是超越数，必须证明它不满足\emph{任何}整系数多项式方程。这意味着要排除无穷多种可能性：一次方程、二次方程、三次方程……每一个都有无穷多组整系数。有限的计算永远不足以覆盖无穷的候选项，因此超越性证明必须借助更深层的解析工具（如无穷级数的逼近速率、复分析中的整函数理论）来建立矛盾，而这类工具的开发远比构造一个多项式方程困难。
+		证明代数性只需给出一个适用的非零多项式。证明超越性则要用统一的论证排除所有非零整系数多项式。逼近误差的估计是实现这一点的一种方法。
 		
-		刘维尔正是利用了代数数的一个本质弱点：代数数不能被有理数“太好地”逼近。他构造了一个能被有理数异常紧密逼近的数（刘维尔数），从而证明它不可能是代数数——由此超越数才被首次确认存在。这个思路至今仍是多数超越性证明的核心策略。
+		刘维尔的方法是先对实代数无理数的有理逼近误差给出下界，再构造一个可以用有理数逼近得更快的无理数，由此证明它是超越数。
 	\end{definition}
 	
 	\begin{smallexample}
@@ -173,11 +219,11 @@
 		\textbf{解：}
 		$\sqrt{2}+1$：由 $x=\sqrt{2}+1$ 得 $x-1=\sqrt{2}$，平方得 $(x-1)^2=2$，即 $x^2-2x-1=0$，整系数，故为代数数。
 		
-		$\pi^2$：若 $\pi^2$ 为代数数，则存在整系数多项式以 $\pi^2$ 为根，进而可构造以 $\pi$ 为根的整系数多项式，与林德曼定理矛盾。故 $\pi^2$ 为超越数。
+		$\pi^2$：若非零整系数多项式 $P$ 满足 $P(\pi^2)=0$，则 $P(x^2)$ 也是非零整系数多项式，且以 $\pi$ 为根。这与 $\pi$ 的超越性矛盾，因此 $\pi^2$ 是超越数。
 		
 		$\sqrt[3]{2}$：满足 $x^3-2=0$，整系数，为代数数。
 		
-		$\mathrm{i}$：满足 $x^2+1=0$，整系数，为代数数。注意定义虽写 $\alpha\in\mathbb{R}$，代数数的概念自然延拓到复数——满足整系数多项式方程的复数同样称为代数数。
+		$\mathrm{i}$：满足整系数方程 $x^2+1=0$，因此是非实代数数。
 		
 		$\sqrt{2}+\sqrt{3}$：令 $x=\sqrt{2}+\sqrt{3}$，则 $x^2=5+2\sqrt{6}$，$(x^2-5)^2=24$，整理得 $x^4-10x^2+1=0$，整系数，为代数数。
 	\end{smallexample}
@@ -187,15 +233,14 @@
 	\end{theorem}
 	
 	\begin{remark}
-		代数数集可数而 $\mathbb{R}$ 不可数，故“绝大多数”实数是超越数。但人类能确切写出的超越数极少——我们的符号系统只抓到实数的极小一片。
+		实代数数集可数，而 $\mathbb{R}$ 不可数，因此实超越数集不可数。
 	\end{remark}
 	
 	%==================== 1.5 ====================
 	\section{复数 \texorpdfstring{$\mathbb{C}$}{C}：代数闭域}
 	\label{sec:1.5}
 	
-	\subsection*{动机：一个解不出的方程}
-	\addcontentsline{toc}{subsection}{动机：一个解不出的方程}
+	\subsection{动机：一个解不出的方程}
 	
 	实数域 $\mathbb{R}$ 对四则运算和极限均封闭，但方程
 	\[
@@ -203,8 +248,7 @@
 	\]
 	在 $\mathbb{R}$ 中无解——任何实数的平方都 $\ge 0$，加上 $1$ 后绝不可能为 $0$。这个缺口与前几次扩张性质不同：减法、除法、开方的失败都是在系统内部运算时“结果溢出”，而 $x^2+1=0$ 的问题在于它需要的那个“数”的平方是负数——这在实数轴上根本画不出来。扩张无法通过修补数轴完成，必须跳出数轴本身。
 	
-	\subsection*{构造复数}
-	\addcontentsline{toc}{subsection}{构造复数}
+	\subsection{构造复数}
 	
 	\begin{definition}[复数集，构造式]
 		复数集 $\mathbb{C}$ 定义为所有形如 $a+b\mathrm{i}$ 的表达式的集合：
@@ -228,8 +272,7 @@
 	(a+b\mathrm{i})^{-1} = \frac{a}{a^2+b^2} - \frac{b}{a^2+b^2}\mathrm{i},\quad (a,b)\neq(0,0).
 	\]
 	
-	\subsection*{复数的几何：复平面}
-	\addcontentsline{toc}{subsection}{复数的几何：复平面}
+	\subsection{复数的几何：复平面}
 	
 	将复数 $z=a+b\mathrm{i}$ 对应到平面上点 $(a,b)$，$\mathrm{i}$ 对应 $(0,1)$，就得到\textbf{复平面}。加法对应向量平移，乘法对应模长相乘、辐角相加：
 	\[
@@ -242,8 +285,7 @@
 		复数域的一个重要代价是\textbf{序关系的丧失}：不能在 $\mathbb{C}$ 上定义一个与四则运算兼容的全序（即不能像比较两个实数大小那样比较两个复数）。这是代数闭域必然付出的代价——后文若涉及相关命题会指出，此处先存而不论。
 	\end{remark}
 	
-	\subsection*{代数闭域与扩张的终结}
-	\addcontentsline{toc}{subsection}{代数闭域与扩张的终结}
+	\subsection{代数闭域与扩张的终结}
 	
 	\begin{theorem}[代数基本定理，高斯，1799]
 		设 $n\ge 1$，$a_0,a_1,\ldots,a_n\in\mathbb{C}$ 且 $a_n\neq 0$。则多项式方程
@@ -296,50 +338,49 @@
 	
 	
 %==================== 1.7 ====================
-\section{数学归纳法：攀登无限阶梯}
+\section{数学归纳法}
 \label{sec:1.7}
 
-在 \secref{1.1} 的皮亚诺公理里，归纳法原理曾被一笔带过；现在把它请到台前。它是数学里最朴素也最强大的证明工具——几乎所有“对一切自然数成立”的命题，都要靠它登顶。
+数学归纳法用于证明一族按自然数编号的命题。设 $P(n)$ 是要对每个 $n\ge n_0$ 证明的命题。证明分为初始情形和归纳步骤，其依据是\secref{1.1}的归纳法公理。
 
-\subsection*{1.7.1 两条腿与多米诺骨牌}
+\subsection{基础情形与归纳步骤}
 \label{sec:1.7.1}
-\addcontentsline{toc}{subsection}{1.7.1 两条腿与多米诺骨牌}
 
 \begin{theorem}[数学归纳法原理]
-	设 $P(n)$ 是关于自然数 $n$ 的命题。若
+	设 $n_0\in\mathbb N$，$P(n)$ 是对整数 $n\ge n_0$ 定义的命题。若
 	\begin{itemize}
-	    \item （基础）$P(1)$ 为真；
-	    \item （递推）对任意 $n\ge1$，只要 $P(n)$ 为真就能推出 $P(n+1)$ 为真，
+	    \item （基础情形）$P(n_0)$ 成立；
+	    \item （归纳步骤）对每个 $n\ge n_0$，都有 $P(n)\Longrightarrow P(n+1)$，
 	\end{itemize}
-	则 $P(n)$ 对一切 $n\ge1$ 为真。
+	则 $P(n)$ 对每个 $n\ge n_0$ 成立。
 \end{theorem}
 
-它像一出两幕剧：第一幕推倒第一块骨牌（基础），第二幕展示“每一块倒下都会撞倒下一块”（递推）。两幕演完，整排骨牌次第倒下——尽管没有人去逐一推最后一块（见下图）。它的合法性来自皮亚诺公理中“自然数的最小性”：全体自然数正是由 $1$ 出发、反复取后继能到达的最小集合，而归纳法恰好覆盖了它们。
+起点可以是 $0$、$1$ 或其他自然数，因为对命题 $Q(k)=P(n_0+k)$ 应用从 $k=0$ 开始的归纳法，即得上述形式。图~\ref{fig:induction} 用箭头表示各步的逻辑推出关系。
 
 \begin{figure}[H]
 	\centering
-	\begin{tikzpicture}[>=Stealth,scale=0.95]
-	    \foreach \i in {0,1,2,3,4,5} {
-	        \draw[fill=blue!15,draw=blue!60!black] (\i*1.0,0) rectangle +(0.32,1.05);
-	    }
-	    \draw[->,very thick,red!70!black] (-0.85,1.35) -- (-0.05,1.35) node[midway,above,font=\small] {基础};
-	    \draw[->,very thick,red!70!black] (1.3,1.35) -- (1.95,1.35) node[midway,above,font=\small] {递推};
-	    \draw[red!70!black,thick] (2.4,1.35) .. controls (3.3,1.8) and (4.4,1.8) .. (5.35,1.35);
-	    \node[red!70!black,font=\small] at (3.85,1.9) {连锁反应};
+	\begin{tikzpicture}[>=Stealth]
+	    \node (base) at (0,0) {$P(n_0)$};
+	    \node (next) at (3,0) {$P(n_0+1)$};
+	    \node (third) at (6,0) {$P(n_0+2)$};
+	    \node (rest) at (8,0) {$\cdots$};
+	    \node[below,font=\small] at (base.south) {先验证};
+	    \draw[->] (base) -- node[above,font=\small] {归纳步骤} (next);
+	    \draw[->] (next) -- node[above,font=\small] {归纳步骤} (third);
+	    \draw[->] (third) -- (rest);
 	\end{tikzpicture}
-	\caption{归纳法的两幕剧：推倒第一块（基础），每块倒下必撞倒下一块（递推）——于是整列多米诺次第倒下。}
+	\caption{数学归纳法的逻辑结构。先证明 $P(n_0)$，再由归纳步骤推出后续各项。}
 	\label{fig:induction}
 \end{figure}
 
 \begin{remark}
-	使用归纳法有两条纪律：其一，\textbf{基础与递推缺一不可}——只证递推，等于“每块倒下都会撞倒下一块”，却从没人碰过第一块；其二，递推中必须\textbf{真正用到 $P(n)$ 的假设}，否则你证明的是另一件事。
+	只证明归纳步骤还不足以得到结论。例如，设 $P(n)$ 表示 $n\ge 2$。对每个 $n\ge 1$，$P(n)$ 成立时 $P(n+1)$ 也成立，但 $P(1)$ 不成立。证明归纳步骤时可以使用 $P(n)$ 作为假设。如果能直接证明 $P(n+1)$，也就已经建立了所需的蕴含。
 \end{remark}
 
-\subsection*{1.7.2 第一场实战：求和公式}
+\subsection{求和公式的归纳证明}
 \label{sec:1.7.2}
-\addcontentsline{toc}{subsection}{1.7.2 第一场实战：求和公式}
 
-\begin{theorem}[前 $n$ 个自然数之和]
+\begin{theorem}[前 $n$ 个正整数之和]
 	对一切 $n\ge1$，
 	\[
 	    1+2+\cdots+n=\frac{n(n+1)}{2}.
@@ -353,13 +394,14 @@
 	    =\frac{n(n+1)}{2}+(n+1)
 	    =\frac{(n+1)(n+2)}{2},
 	\]
-	这正是 $P(n+1)$。两幕演完，命题对一切 $n\ge1$ 成立。
+	这正是 $P(n+1)$。由数学归纳法，等式对每个 $n\ge 1$ 成立。
 \end{proof}
 
-把 $1+2+\cdots+n$ 记作 $\sum_{k=1}^n k$。归纳法像一部自动扶梯：只要能把第 $n$ 级台阶的算式改写成第 $n+1$ 级的样子，无限级台阶便一次性到手。
+记 $1+2+\cdots+n=\sum_{k=1}^n k$。当求和上限从 $n$ 增加到 $n+1$ 时，和式只增加一项，因此可以把已知的前 $n$ 项之和代入下一步。平方和公式也可这样证明。
 
+\noindent\begin{minipage}{\linewidth}
 \begin{smallexample}
-	用归纳法证明：对一切 $n\ge1$，$\displaystyle 1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}{6}$。
+	对每个 $n\ge1$，有 $\displaystyle 1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}{6}$。
 
 	\textbf{证明：} 基础 $n=1$：两边都是 $1$。递推：设结论对 $n$ 成立，则
 	\[
@@ -372,27 +414,61 @@
 	\]
 	即结论对 $n+1$ 成立。于是命题对一切 $n\ge1$ 成立。
 \end{smallexample}
+\end{minipage}
 
-\subsection*{1.7.3 强归纳法：需要“全部祖先”的时候}
+\subsection{强归纳法与素因数分解}
 \label{sec:1.7.3}
-\addcontentsline{toc}{subsection}{1.7.3 强归纳法：需要“全部祖先”的时候}
 
-有些递推只靠“前一级台阶”不够，需要脚下\textbf{所有}更低的台阶都稳固：
+有些证明需要调用较小指标处的结论。例如，证明合数 $n$ 可以分解为素数之积时，可以先对两个小于 $n$ 的因子使用归纳假设。
 
 \begin{theorem}[强归纳法原理]
-	若对每个 $n$，“$P(k)$ 对一切 $k<n$ 成立”能推出“$P(n)$ 成立”，则 $P(n)$ 对一切自然数成立。
+	设 $n_0\in\mathbb N$。若 $P(n_0)$ 成立，且对每个 $n\ge n_0$，假定 $P(k)$ 对所有 $n_0\le k\le n$ 成立时能够推出 $P(n+1)$，则 $P(n)$ 对每个 $n\ge n_0$ 成立。
 \end{theorem}
 
-（它其实是普通归纳法的改写：把“所有小于 $n$ 的都成立”整体打包成一个更强的命题 $Q(n)$ 即可。）
+\begin{proof}
+	令 $Q(n)$ 表示“$P(k)$ 对所有 $n_0\le k\le n$ 成立”。$P(n_0)$ 给出 $Q(n_0)$。若 $Q(n)$ 成立，按条件可得 $P(n+1)$，因此 $Q(n+1)$ 成立。对 $Q(n)$ 应用普通归纳法，即得结论。
+\end{proof}
 
 \begin{smallexample}
-	证明：每个大于 $1$ 的整数都能分解为素数之积。
+	每个大于 $1$ 的整数都能分解为素数之积。
 
-	\textbf{证明：} 对 $n$ 作强归纳。$n=2$ 本身是素数，成立。设结论对一切小于 $n$ 的数成立：若 $n$ 是素数，直接成立；若 $n$ 不是素数，则 $n=ab$，其中 $2\le a,b<n$——由强归纳假设，$a$ 与 $b$ 都能分解为素数之积，拼起来就是 $n$ 的分解。
+	\textbf{证明：} 从 $n=2$ 开始。$2$ 本身是素数。设 $n>2$，并假设每个满足 $2\le k<n$ 的整数都可写成素数之积。若 $n$ 是素数，则它本身就是只有一个因子的乘积。若 $n$ 是合数，则 $n=ab$，其中 $2\le a,b<n$。由强归纳假设，$a$ 和 $b$ 都可写成素数之积，将两式相乘即得 $n$ 的分解。
 \end{smallexample}
 
 \begin{remark}
-	归纳法的疆域远超“求和”：第 7 章的级数与递推、后面各章的诸多命题，乃至数论中大部分经典结论，都靠它登顶。它的哲学可以用一句话概括：\textbf{把无限压缩成两步}——验证起点，然后证明“一步能接一步”。
+	上例用强归纳法证明了素因数分解的存在性。关于普通归纳法与强归纳法的关系，可参见 MIT OpenCourseWare 的 \textit{Mathematics for Computer Science}，\href{https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec03_pdf/}{第 3 讲}。
 \end{remark}
+
+证明唯一性时，关键是判断某个素数若整除一个乘积，能否在因子中找到它。这个问题可以从最大公因数的线性表示入手。
+
+\begin{lemma}[贝祖等式]
+若整数 $a,b$ 不同时为零，则存在整数 $u,v$ 使 $\gcd(a,b)=ua+vb$，其中最大公因数取为正。
+\end{lemma}
+\begin{proof}
+整数线性组合 $sa+tb$ 中存在正数，取最小的正数 $d$。对 $a,b$ 分别除以 $d$，所得余数也是 $a,b$ 的整数线性组合，且在 $[0,d)$ 内。最小性迫使两个余数都是零，故 $d$ 是公因数。任意公因数整除每个线性组合，从而整除 $d$，故 $d=\gcd(a,b)$。
+\end{proof}
+
+\begin{lemma}[欧几里得引理]
+设 $p$ 是素数，$a,b$ 是整数。若 $p\mid ab$，则 $p\mid a$ 或 $p\mid b$。
+\end{lemma}
+\begin{proof}
+若 $p\nmid a$，则 $\gcd(p,a)=1$。用贝祖等式写出 $up+va=1$，两边乘 $b$ 得 $b=upb+vab$。右侧两项均可被 $p$ 整除，所以 $p\mid b$。
+\end{proof}
+
+\begin{theorem}[素因数分解的唯一性]
+\label{thm:integer-factorization-unique}
+每个整数 $n\ge2$ 的素数乘积分解除去因子的次序后唯一。
+\end{theorem}
+\begin{proof}
+设 $p_1\cdots p_r=q_1\cdots q_s$ 为两个素数乘积。因 $p_1$ 整除右侧，反复用欧几里得引理，知它整除某个 $q_j$。$q_j$ 为素数，故 $p_1=q_j$。消去共同因子后重复，直到一侧没有因子。此时两侧都没有因子，因为非空素数乘积至少为 $2$，空乘积是 $1$。
+\end{proof}
+
+\begin{smallexample}[用余数求最大公因数]
+在等式 $a=qb+r$ 中，一个整数同时整除 $a,b$ 当且仅当它同时整除 $b,r$，所以可以用较小的数对替代原数对。计算
+\[
+ 252=2\cdot105+42,\qquad105=2\cdot42+21,\qquad42=2\cdot21
+\]
+可知 $\gcd(252,105)=21$。回代给出 $21=105-2(252-2\cdot105)=5\cdot105-2\cdot252$。多项式也有带余除法，此处的回代思想将在第~\ref{chap:abstract-algebra}~章用于构造商环的逆元。
+\end{smallexample}
 
 	% =================== 第二章 ===================

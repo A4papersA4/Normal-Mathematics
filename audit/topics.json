@@ -1,0 +1,58 @@
+{
+  "number-systems": {
+    "title": "数系、实数完备性",
+    "status": "已有正文，待补完备性的跨章依赖",
+    "anchors": ["sec:1.1", "sec:1.4", "thm:number-systems:cauchy-completeness"],
+    "requires": [],
+    "references": ["lebl-cauchy"]
+  },
+  "induction": {
+    "title": "归纳法与素因数分解",
+    "status": "归纳法已复核，素因数分解唯一性待补出处或证明",
+    "anchors": ["sec:1.7.3", "sec:5.7"],
+    "requires": ["number-systems"],
+    "references": ["mit-induction"]
+  },
+  "hilbert": {
+    "title": "内积、正交投影与完备性",
+    "status": "逐单元审校中",
+    "anchors": ["sec:12.3.1", "sec:12.3.2", "sec:12.6.1"],
+    "requires": [],
+    "references": ["mit-functional"]
+  },
+  "compact-spectrum": {
+    "title": "紧自伴谱定理、零空间与积分算子",
+    "status": "关键陈述、例子与图已修订",
+    "anchors": ["sec:12.5.1", "sec:12.5.2", "sec:11.5.2"],
+    "requires": ["hilbert"],
+    "references": ["mit-functional"]
+  },
+  "fourier": {
+    "title": "傅里叶收敛与变换",
+    "status": "反演与卷积已补条件，级数收敛待系统审查",
+    "anchors": ["sec:7.7", "sec:15.2"],
+    "requires": ["hilbert", "measure"],
+    "references": ["mit-fourier"]
+  },
+  "poisson": {
+    "title": "泊松边值问题的经典解、弱形式与离散",
+    "status": "第19章已接入经典模型、弱形式与数值例",
+    "anchors": ["sec:pde:poisson", "sec:pde:finite-difference", "sec:11.5.3"],
+    "requires": ["hilbert", "measure", "fourier"],
+    "references": ["mit-pde", "mit-pde-numerics"]
+  },
+  "topology": {
+    "title": "一般拓扑、积与商及紧致性",
+    "status": "第17章已接入",
+    "anchors": ["sec:12.1", "sec:topology:constructions", "sec:topology:compactness"],
+    "requires": [],
+    "references": ["leinster-topology"]
+  },
+  "measure": {
+    "title": "勒贝格测度、收敛定理与乘积积分",
+    "status": "第18章已接入",
+    "anchors": ["sec:measure:outer", "sec:measure:convergence", "sec:measure:product"],
+    "requires": ["topology"],
+    "references": ["axler-measure"]
+  }
+}

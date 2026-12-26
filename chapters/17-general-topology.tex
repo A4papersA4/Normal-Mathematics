@@ -1,0 +1,158 @@
+\chapter{一般拓扑}
+\label{chap:general-topology}
+
+在实数轴上，距离可以用来定义连续性。对许多问题，我们只需知道哪些点集是开的。例如，判断两个空间能否通过连续且可逆的变形对应起来，只需要两边的开集。第~\ref{sec:12.1} 节从度量出发，本章将开集作为基本对象，再讨论怎样在子集、积空间以及粘接后的空间上确定开集。
+
+\section{拓扑、基与连续映射}
+\label{sec:topology:bases}
+
+\begin{definition}[拓扑]
+设 $X$ 为集合。若集合族 $\mathcal T\subseteq\mathcal P(X)$ 包含 $\varnothing$ 和 $X$，对任意并及有限交封闭，就称 $\mathcal T$ 是 $X$ 上的\textbf{拓扑}。$\mathcal T$ 中的集合称为\textbf{开集}。补集为开集的集合称为\textbf{闭集}。
+\end{definition}
+
+有限交的条件不能换成任意交。实数轴上各个区间 $(-1/n,1/n)$ 都开，但它们的交只有 $\{0\}$，并不开。另一方面，若 $X$ 的每个子集都开，就得到离散拓扑。若只有 $\varnothing$ 和 $X$ 开，就得到平凡拓扑。同一个集合可以有不同的拓扑，连续性也随之改变。
+
+\begin{definition}[拓扑的基]
+若一族开集 $\mathcal B$ 使每个开集都能写成其中某些成员的并，则称 $\mathcal B$ 是一个\textbf{基}。
+\end{definition}
+
+\begin{proposition}[由基生成拓扑]
+若 $\mathcal B$ 覆盖 $X$，并且对 $x\in B_1\cap B_2$（$B_1,B_2\in\mathcal B$），总有 $B_3\in\mathcal B$ 满足 $x\in B_3\subseteq B_1\cap B_2$，则所有基元素的并组成一个拓扑，其基为 $\mathcal B$。
+\end{proposition}
+\begin{proof}
+空并给出空集，覆盖条件给出 $X$。任意多个并仍是并。若 $x$ 属于两个此类集合的交，则可以分别从这两个集合中选出一个包含 $x$ 的基元素。应用交条件，在交集中得到含 $x$ 的基元素。对交集中的每个点这样做，就把交集写成了基元素的并。
+\end{proof}
+
+\begin{smallexample}
+在 $\mathbb R$ 上，端点均为有理数的开区间构成通常拓扑的可数基。若 $x$ 位于开集 $U$ 中，先取 $(x-r,x+r)\subseteq U$，再用有理数的稠密性选择 $x-r<a<x<b<x+r$。于是 $x\in(a,b)\subseteq U$。这说明一个空间的开集虽可能有不可数多个，描述它们有时只需要可数多个基本开集。
+\end{smallexample}
+
+\begin{definition}[连续映射与同胚]
+映射 $f:X\to Y$ 称为连续，如果 $Y$ 中每个开集的原像都在 $X$ 中开。若 $f$ 为双射且 $f$ 与逆映射都连续，则称 $f$ 为\textbf{同胚}。
+\end{definition}
+
+只要检查目标空间中每个基元素的原像是否开，就能判断连续性，因为原像运算保任意并。在度量空间中，这一定义等价于逐点的 $\varepsilon$--$\delta$ 条件。若原像都开，则 $f^{-1}(B(f(x),\varepsilon))$ 含有某个以 $x$ 为中心的开球。反过来，给定 $f(x)$ 所在的开集，先在其中取一个开球，再用 $\varepsilon$--$\delta$ 条件在原像中取开球。
+
+\section{内部、闭包与收敛}
+\label{sec:topology:closure}
+
+\begin{definition}
+$A$ 的\textbf{内部} $A^\circ$ 是包含于 $A$ 的最大开集，即所有包含于 $A$ 的开集之并。$A$ 的\textbf{闭包} $\overline A$ 是包含 $A$ 的最小闭集，即所有包含 $A$ 的闭集之交。其\textbf{边界}为 $\partial A=\overline A\setminus A^\circ$。
+\end{definition}
+
+\begin{proposition}[闭包的邻域判据]
+$x\in\overline A$ 当且仅当每个含 $x$ 的开集都与 $A$ 相交。
+\end{proposition}
+\begin{proof}
+若有含 $x$ 的开集 $U$ 与 $A$ 不交，则 $X\setminus U$ 是包含 $A$ 的闭集，故 $x\notin\overline A$。若 $x\notin\overline A$，取 $U=X\setminus\overline A$ 就得到这样的开集。
+\end{proof}
+
+若 $\overline A=X$，称 $A$ 在 $X$ 中稠密。比如在 $\mathbb R$ 的通常拓扑中，$\mathbb Q$ 和 $\mathbb R\setminus\mathbb Q$ 都稠密，因此任意开区间都同时含有有理数和无理数。$\mathbb Q$ 的内部为空，边界则是整个 $\mathbb R$。下一章将说明，稠密性本身不能决定集合的测度。
+
+数列 $x_n$ 收敛到 $x$，是指每个包含 $x$ 的开集都包含所有充分靠后的 $x_n$。若空间中任意两个不同点都有不相交的开邻域，称空间为\textbf{豪斯多夫空间}。在这种空间中，极限唯一，否则数列的后段必须同时落入两个不相交的开集。任意度量空间都是豪斯多夫的，只要在两点处分别取半径为点间距离三分之一的开球。平凡拓扑则提供反例：当空间中至少有两个点时，每个数列都收敛到每个点。
+
+\begin{remark}
+在度量空间中，若 $x\in\overline A$，可以从每个 $A\cap B(x,1/n)$ 中选一个点，得到收敛到 $x$ 的数列。在一般拓扑空间里，应优先用开邻域判据。若每个点都有可数局部基，即一列以它为邻域且能细化其任意开邻域的开集，上述数列判据仍成立。此时可用基中前 $n$ 项的交代替半径为 $1/n$ 的球。
+\end{remark}
+
+\section{子空间、积空间与商空间}
+\label{sec:topology:constructions}
+
+\begin{definition}[子空间拓扑与积拓扑]
+若 $A\subseteq X$，则 $A$ 的子空间拓扑由各个 $A\cap U$ 组成，其中 $U$ 为 $X$ 的开集。积空间 $X\times Y$ 的积拓扑以所有 $U\times V$ 为基，其中 $U,V$ 分别在 $X,Y$ 中开。
+\end{definition}
+
+例如，$[0,1)$ 在实数轴中不开放，但它等于 $[0,1]\cap(-1,1)$，所以在子空间 $[0,1]$ 中开放。说一个集合是开集时，周围空间属于陈述的一部分。
+
+两个坐标投影 $\pi_X,\pi_Y$ 都连续。映射 $z\mapsto(f(z),g(z))$ 进入 $X\times Y$ 连续，当且仅当其两个分量都连续。一个方向由坐标投影得到，另一个方向用基元素的原像 $f^{-1}(U)\cap g^{-1}(V)$ 验证。
+
+\begin{definition}[商拓扑]
+给定满射 $q:X\to Z$，在 $Z$ 上约定 $V$ 开当且仅当 $q^{-1}(V)$ 在 $X$ 中开，这定义了商拓扑。特别地，$Z$ 可以是某个等价关系的等价类集合，此时 $q$ 把每个点送到它所属的类。
+\end{definition}
+
+若连续映射 $f:X\to Y$ 在每个等价类上取同一值，则它给出唯一的映射 $\widetilde f:Z\to Y$，使 $f=\widetilde f\circ q$。这个映射连续，因为对 $Y$ 的任意开集 $U$，有 $q^{-1}(\widetilde f^{-1}(U))=f^{-1}(U)$。这个判据使得我们可以先在原空间中定义函数，再检查它是否能通过粘接得到商空间上的函数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,0)--(3,0);
+  \fill (0,0) circle (2pt) node[below] {$0$};
+  \fill (3,0) circle (2pt) node[below] {$1$};
+  \node[above] at (1.5,0) {$[0,1]$};
+  \draw[->] (3.5,0)--(5,0) node[midway,above] {$q$};
+  \draw[thick] (6.3,0) circle (0.85);
+  \fill (7.15,0) circle (2pt) node[right] {$q(0)=q(1)$};
+\end{tikzpicture}
+\caption{把区间的两个端点识别为同一点。区间内部的点保持彼此不同。}
+\label{fig:topology:circle-quotient}
+\end{figure}
+
+\section{紧致性与连通性}
+\label{sec:topology:compactness}
+
+\begin{definition}[紧致性与连通性]
+若 $X$ 的任意开覆盖都能抽出有限子覆盖，就称 $X$ 为\textbf{紧致空间}。若不能将 $X$ 写成两个互不相交的非空开集之并，就称 $X$ 为\textbf{连通空间}。若任意两点之间都有一条连续路径，即从 $[0,1]$ 到 $X$ 的连续映射连接它们，则称 $X$ 为\textbf{道路连通空间}。
+\end{definition}
+
+紧致性把一个可能无限的覆盖问题化为有限覆盖问题。连通性则排除用开放条件把空间分为两部分。以实数轴为例，$(0,1)$ 连通但不紧致，因为开覆盖 $\{(1/n,1):n\ge 2\}$ 没有有限子覆盖。有限点集 $\{0,1\}$ 紧致但不连通。
+
+\begin{theorem}[连续像与紧致性、连通性]
+紧致空间在连续映射下的像仍紧致，连通空间在连续映射下的像仍连通。其中像带目标空间的子空间拓扑。
+\end{theorem}
+\begin{proof}
+给定像的开覆盖，取每个成员的原像得到定义域的开覆盖。选出有限个原像覆盖定义域，对应的有限个开集就覆盖整个像。若像能被分成两个不交的非空开集，则取原像会得到定义域的同类分解，与连通性矛盾。
+\end{proof}
+
+\begin{proposition}
+豪斯多夫空间的紧致子集是闭集。因此，紧致空间到豪斯多夫空间的连续双射是同胚。
+\end{proposition}
+\begin{proof}
+设 $K$ 为紧致子集，$x\notin K$。对每个 $y\in K$，取分别包含 $x$ 和 $y$ 的不相交开集 $U_y,V_y$。从 $V_y$ 对 $K$ 的覆盖中抽出有限子覆盖，则对应 $U_y$ 的有限交是含 $x$ 且不交于 $K$ 的开集，故 $X\setminus K$ 开。再设 $f$ 为题述连续双射。其定义域的每个闭集都是紧致的，故其像是目标空间的紧致子集，从而是闭集。这说明 $f^{-1}$ 连续。
+\end{proof}
+
+\begin{smallexample}
+\textbf{区间粘接得到圆周。} 取 $F(t)=(\cos 2\pi t,\sin 2\pi t)$。$F$ 在 $[0,1]$ 上连续，并且只把 $0$ 和 $1$ 送到同一点。它诱导从端点粘接后的商空间到圆周的连续双射。商空间是紧致区间的连续像，圆周是豪斯多夫空间，故该双射是同胚。图~\ref{fig:topology:circle-quotient}的粘接由此获得了准确的拓扑解释。
+\end{smallexample}
+
+\begin{theorem}[有限积的紧致性与海涅--博雷尔定理]
+两个紧致空间的积空间紧致。在 $\mathbb R^n$ 中，子集紧致当且仅当它闭且有界。
+\end{theorem}
+\begin{proof}
+设 $X,Y$ 紧致，给 $X\times Y$ 一个开覆盖。固定 $x\in X$。对每个 $y\in Y$，可找一个基本开矩形 $U_y\times V_y$，包含 $(x,y)$ 且落入覆盖的某个成员。用 $Y$ 的紧致性选有限个 $V_y$ 覆盖 $Y$。把相应的 $U_y$ 相交，得 $x$ 的开邻域 $U_x$，而 $U_x\times Y$ 已由所选的有限个原覆盖成员覆盖。再用 $X$ 的紧致性选有限个 $U_x$ 覆盖 $X$，即可合成整个积空间的有限子覆盖。
+
+对实数闭区间 $[a,b]$，固定任意开覆盖，令 $S$ 为所有使 $[a,t]$ 可由有限个成员覆盖的 $t\in[a,b]$ 所成的集合。它含 $a$。令 $s=\sup S$。任选覆盖中含 $s$ 的开集，它包含 $s$ 左右的一小段相对邻域。取 $t\in S$ 落在该邻域内，再用覆盖 $[a,t]$ 的有限成员加上这个开集：若 $s<b$，就能覆盖终点大于 $s$ 的区间，矛盾；若 $s=b$，也得到覆盖 $[a,b]$ 的有限成员。故闭区间紧致，由有限积紧致性知有界闭方盒也紧致，闭有界集合是某个这样的方盒的闭子集，因此紧致。反过来，紧致子集在豪斯多夫空间 $\mathbb R^n$ 内闭，且开球 $B(0,n)$ 的覆盖有有限子覆盖，故有界。
+\end{proof}
+
+闭且有界不能直接作为任意度量空间的紧致判据。例如，给无限集合赋离散度量，规定不同点的距离恒为 $1$。整个空间闭且有界，但单点开集构成的开覆盖没有有限子覆盖。
+
+道路连通蕴含连通。若道路连通空间存在开集分解，选取分别落在两部分的点并以路径连接，再取两部分在 $[0,1]$ 中的原像，便会分解区间。这一论证把实区间的连通性传递到更一般的空间。
+
+\section{嵌入、局部坐标与后续阅读}
+\label{sec:topology:local-models}
+
+映射 $f:X\to Y$ 若把 $X$ 同胚地映到带子空间拓扑的像，就称为\textbf{嵌入}。若空间中每点都有与某个 $\mathbb R^n$ 开集同胚的开邻域，则该空间局部表现为 $n$ 维欧几里得空间。这样的同胚可作为局部坐标。比如圆周的每个点附近都可选取一小段开弧，用角度作坐标。整条圆周是紧致的，因此它与实数轴的开区间不同胚。这个区别是曲线、曲面以及以后讨论流形时使用多组局部坐标的原因之一。
+
+本章的开集、连续性、积与商的系统论述可参见 Tom Leinster 的 \href{https://www.maths.ed.ac.uk/~tl/topology/topology_notes.pdf}{\textit{General Topology}} 讲义。第~\ref{chap:fundamental-group}~章进一步研究闭路径怎样形成基本群，并利用覆盖映射计算圆周及圆环面的基本群。
+
+\section{小例与解答}
+\begin{smallexample}
+\textbf{问：} $A=[0,1)$ 在 $\mathbb R$ 和在子空间 $X=[0,1]$ 中的内部、闭包与边界分别是什么？
+
+\textbf{答：} 在 $\mathbb R$ 中，$0$ 的任意开邻域都含负数，故内部为 $(0,1)$。点 $1$ 的任意开邻域都与 $A$ 相交，闭包为 $[0,1]$，减去内部得边界 $\{0,1\}$。在 $X$ 中，$A=(-1,1)\cap X$ 本身开，内部为 $A$；其闭包仍为 $X$，边界只有 $\{1\}$。
+\end{smallexample}
+\begin{smallexample}
+\textbf{问：} 连续函数 $f:[0,1]\to\mathbb R$ 的值域为什么是闭区间？
+
+\textbf{答：} 由极值定理，函数取得最小值 $m$ 和最大值 $M$。介值定理保证 $m$ 与 $M$ 之间的每个数都能取到，所以值域恰为 $[m,M]$。若 $m=M$，这个闭区间只有一个点。
+\end{smallexample}
+\begin{smallexample}
+\textbf{问：} 从离散拓扑的实数集到通常拓扑的实数集，恒等映射及其逆连续吗？
+
+\textbf{答：} 正向连续，因为目标中的开集在离散空间中的原像一定开。反向不连续，因为离散空间中的开集 $\{0\}$ 在通常实数轴上的原像是 $\{0\}$，它并不开。
+\end{smallexample}
+\begin{smallexample}
+\textbf{问：} 紧致空间的闭子集为什么紧致？结论对开子集还成立吗？
+
+\textbf{答：} 设 $A$ 为紧致空间 $X$ 的闭子集。把 $A$ 的相对开覆盖各项写成 $U_i\cap A$，其中 $U_i$ 在 $X$ 中开。将 $X\setminus A$ 加入 $\{U_i\}$，便得到 $X$ 的开覆盖。取有限子覆盖后与 $A$ 相交，便得 $A$ 的有限子覆盖。开子集则未必紧致，例如 $[0,1]$ 的开子集 $(0,1)$ 可由 $(1/n,1)$（$n\ge2$）覆盖，但任意有限多个这样的区间都遗漏足够接近 $0$ 的点。
+\end{smallexample}
+
