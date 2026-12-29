@@ -324,7 +324,7 @@
 	\[
 		f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0},
 	\]
-	两者完全等价——前者强调“改变量之比”，后者强调“两点之间的平均变化率的极限”。记号 $\frac{\mathrm{d}y}{\mathrm{d}x}$（莱布尼茨记号）提醒我们：导数是两个无穷小改变量之比的极限。
+	两者完全等价——前者强调“改变量之比”，后者强调“两点之间的平均变化率的极限”。记号 $\frac{\mathrm{d}y}{\mathrm{d}x}$（莱布尼茨记号）表示差商在非零自变量增量趋于零时的极限。
 	
 	\subsection{几何意义与物理意义}
 	\label{sec:6.2.3}
@@ -825,11 +825,12 @@
 				\draw[gray!40,->] (-0.3,0) -- (4.0,0);
 				\draw[gray!40,->] (0,-0.4) -- (0,2.6);
 				\draw[blue,thick,domain=0.6:3.6,samples=60] plot (\x, {0.6+0.9*\x-0.18*\x*\x});
-				\draw[red,dashed] (0.6,1.075) -- (3.6,1.507);
-				\draw[green!60!black,dashed] (1.55,1.617) -- (2.65,1.775);
-				\fill (0.6,1.075) circle (0.05) node[left,font=\small] {$a$};
-				\fill (3.6,1.507) circle (0.05) node[right,font=\small] {$b$};
-				\fill (2.1,1.696) circle (0.05) node[above left,font=\small] {$\xi$};
+				\draw[red,dashed] (0.6,1.0752) -- (3.6,1.5072);
+				\draw[green!60!black,thick] (1.25,{1.6962+.144*(1.25-2.1)})
+				    -- (3.05,{1.6962+.144*(3.05-2.1)});
+				\fill (0.6,1.0752) circle (0.05) node[left,font=\small] {$(a,f(a))$};
+				\fill (3.6,1.5072) circle (0.05) node[right,font=\small] {$(b,f(b))$};
+				\fill (2.1,1.6962) circle (0.05) node[above left,font=\small] {$(\xi,f(\xi))$};
 				\node[font=\small] at (2,-0.75) {拉格朗日：割线 $\parallel$ 切线};
 			\end{scope}
 		\end{tikzpicture}
@@ -1269,8 +1270,19 @@
 			\item （充分条件）若 $f_x, f_y$ 在 $(x_0,y_0)$ 附近存在且连续，则 $f$ 可微。
 		\end{enumerate}
 	\end{theorem}
+	\begin{proof}
+	置 $\Delta y=0$ 或 $\Delta x=0$，对全微分的定义取差商，可得 $A=f_x(x_0,y_0)$、$B=f_y(x_0,y_0)$。为证充分性，将总增量拆成先沿 $x$ 再沿 $y$ 的两步。一元中值定理给出
+	\[
+	 \Delta z=f_x(x_0+\theta\Delta x,y_0)\Delta x
+	          +f_y(x_0+\Delta x,y_0+\eta\Delta y)\Delta y,
+	\]
+	其中 $\theta,\eta\in(0,1)$。若某个增量为零，相应项也为零。令 $(\Delta x,\Delta y)\to(0,0)$，两个系数各自趋于基点的偏导。因 $|\Delta x|,|\Delta y|\le \rho$，减去基点的线性部分后余项为 $o(\rho)$。
+	\end{proof}
+
+	连续性和偏导存在都不能单独代替可微性。令 $f(x,y)=xy/\sqrt{x^2+y^2}$ 于原点外、$f(0,0)=0$。由 $2|xy|\le x^2+y^2$ 得 $|f(x,y)|\le\rho/2$，所以它在原点连续。两条坐标轴上的函数值均为零，故原点的两个偏导为零。但沿 $(x,y)=(t,t)$，有 $f(t,t)/(\sqrt2|t|)=1/2$（$t\ne0$），余项不满足 $o(\rho)$。
+
 	
-	与一元情形一样，“可微”的几何意义是：曲面在局部可以被一张平面“贴着代替”。这张平面就是\textbf{切平面}，其方程为
+	与一元情形一样，“可微”的几何意义是：曲面在局部误差相对于平面内的位移长度趋于零。给出线性近似的平面称为\textbf{切平面}，其方程为
 	\[
 		z - z_0 = f_x(x_0,y_0)\,(x - x_0) + f_y(x_0,y_0)\,(y - y_0).
 	\]
@@ -1557,7 +1569,7 @@
 	    x_2=0.4-0.3\times0.8=0.16,\quad
 	    x_3=0.064,\ \dots
 	\]
-	每步误差都乘上 $|1-2\eta|=0.4$——像几何级数一样收敛。而若 $\eta=1.1$，误差反而被放大：步长太大，会在谷底“来回蹦跳”。
+	每步误差都乘以 $|1-2\eta|$。当 $\eta=0.3$ 时，这个因子为 $0.4$，所以误差几何衰减；若 $\eta=1.1$，则每一步的坐标乘以 $-1.2$，除零初值外，符号交替而绝对值增大。
 \end{smallexample}
 
 \begin{figure}[H]
@@ -1568,12 +1580,11 @@
 	    \draw[blue!70!black,thick,domain=-1.35:1.35,samples=60] plot (\x,{\x*\x});
 	    \draw[gray,dashed] (1,1) -- (0.4,0.16) -- (0.16,0.0256);
 	    \fill[red!70!black] (1,1) circle (0.05) node[right,font=\small] {$x_0$};
-	    \fill[red!70!black] (0.4,0.16) circle (0.045) node[right,font=\small] {$x_1$};
-	    \fill[red!70!black] (0.16,0.0256) circle (0.04) node[right,font=\small] {$x_2$};
-	    \fill[red!70!black] (0,0) circle (0.045) node[below right,font=\small] {$0$};
-	    \node[font=\small] at (0.85,1.35) {一步比一步更陡地下落};
+	    \fill[red!70!black] (0.4,0.16) circle (0.045) node[above right,font=\small] {$x_1$};
+	    \fill[red!70!black] (0.16,0.0256) circle (0.04) node[below right,font=\small] {$x_2$};
+	    \fill[red!70!black] (0,0) circle (0.045) node[below left,font=\small] {$0$};
 	\end{tikzpicture}
-	\caption{梯度下降的实况：从 $x_0$ 出发，每一步都沿“最陡下方”降落——学习率决定步幅：太小慢如蜗牛，太大原地打转。}
+	\caption{对 $f(x)=x^2$ 取步长 $0.3$。图中标出前三个函数值，虚线连接离散迭代点。接近零时斜率绝对值逐步减小。}
 	\label{fig:gradient-descent}
 \end{figure}
 
@@ -1584,15 +1595,23 @@
 \begin{figure}[H]
 	\centering
 	\begin{tikzpicture}[>=Stealth,scale=1.0]
-	    \draw[gray!30] (0,0) ellipse (2.4 and 0.9);
-	    \draw[gray!40] (0,0) ellipse (1.7 and 0.62);
-	    \draw[gray!50] (0,0) ellipse (1.0 and 0.36);
-	    \fill[blue!70!black] (0,0) circle (0.05);
-	    \draw[red!70!black,thick] (2.2,0.55) -- (0.6,-0.5) -- (1.5,0.35) -- (-0.2,-0.3) -- (0.7,0.2) -- (0,0);
-	    \fill[red!70!black] (2.2,0.55) circle (0.05);
-	    \node[font=\small] at (0.3,1.25) {扁椭圆上的“锯齿”下降};
+	    \draw[gray,->] (-3.75,0)--(4.05,0) node[right] {$x$};
+	    \draw[gray,->] (0,-1.24)--(0,1.32) node[above] {$y$};
+	    \foreach \r in {1.7,2.65,3.6}{
+	        \draw[gray!75] (0,0) ellipse[x radius=\r,y radius={\r/3}];
+	    }
+	    \coordinate (P0) at (3,.55);
+	    \foreach \k in {1,...,6}{
+	        \pgfmathtruncatemacro{\old}{\k-1}
+	        \coordinate (P\k) at ({3*(5/6)^\k},{.55*(-1/2)^\k});
+	        \draw[red!75!black,thick,->] (P\old)--(P\k);
+	        \fill (P\old) circle (1.35pt);
+	    }
+	    \fill (P6) circle (1.35pt);
+	    \node[above right] at (P0) {$x_0$};
+	    \node[below right] at (P1) {$x_1$};
 	\end{tikzpicture}
-	\caption{条件数与收敛：等高线越扁（$\kappa$ 越大），梯度下降越像在狭谷里“左右横跳”。数据预处理中的变量归一化，正是在把椭圆“摆圆”。}
+	\caption{二次型 $(x^2+9y^2)/2$ 上的梯度下降。步长为 $1/6$，两坐标逐步乘以 $5/6$ 与 $-1/2$。纵坐标交替变号，目标值始终下降。}
 	\label{fig:zigzag}
 \end{figure}
 

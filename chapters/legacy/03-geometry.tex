@@ -211,11 +211,11 @@
 	\end{theorem}
 	
 	\begin{theorem}[三角形不等式]
-		三角形任意两边之和大于第三边，任意两边之差小于第三边：
+		非退化三角形中，任意两边之和大于第三边，任意两边之差的绝对值小于第三边：
 		\[
 		a + b > c,\quad |a - b| < c.
 		\]
-		等号仅在三点共线时成立。
+		对任意三点，令 $a=|AB|$、$b=|BC|$、$c=|AC|$，则对应的非严格不等式总成立。$a+b=c$ 当且仅当 $B$ 落在 $AC$ 线段上；$|a-b|=c$ 则当且仅当 $A$ 落在 $BC$ 线段上或 $C$ 落在 $AB$ 线段上。这也包括端点重合的情形。
 	\end{theorem}
 	
 	\subsection{全等三角形}
@@ -440,7 +440,7 @@
 		\[
 		PA+PB=PA'+PB\ge A'B,
 		\]
-		等号成立当且仅当 $A',P,B$ 三点共线。故连接 $A'B$，它与 $l$ 的交点即为所求的 $P$。这个解法常被称为“将军饮马”问题。
+		等号成立当且仅当 $P$ 在线段 $A'B$ 上。这里 $A',B$ 在直线两侧，所以交点位于该线段内。故连接 $A'B$，它与 $l$ 的交点即为所求的 $P$。这个解法常被称为“将军饮马”问题。
 	\end{smallexample}
 	
 	\subsubsection{旋转}
@@ -529,7 +529,7 @@
 		\textbf{性质：} 垂心的位置同样随三角形形状变化：锐角三角形的垂心在内部；钝角三角形的垂心在外部；直角三角形的垂心即为直角顶点。
 	\end{definition}
 	
-	三角形的四心并非彼此孤立。对于任意三角形，重心 $G$、外心 $O$、垂心 $H$ 三点共线，且重心将外心到垂心的线段分为 $OG : GH = 1 : 2$ 的两段。这条线称为\textbf{欧拉线}，是平面几何中极具美感的结论之一。
+	非等边三角形的重心 $G$、外心 $O$、垂心 $H$ 共线，且 $OG:GH=1:2$。等边情形三点重合，线段比无定义。欧拉线及其证明见定理~\ref{thm:geometry-euler-line}。
 	
 	\begin{figure}[H]
 		\centering
@@ -551,9 +551,9 @@
 			\begin{scope}[xshift=5.5cm, local bounding box=waixin]
 				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (3.6,1.2) coordinate (C) -- cycle;
 				% AB 的垂直平分线 x=1.5
-				\draw[red,dashed] (1.5,-1.5) -- (1.5,3.0);
+				\draw[red,dashed] (1.5,-.3) -- (1.5,2.65);
 				% AC 的垂直平分线：过 AC 中点 (1.8,0.6)，斜率 -3
-				\draw[red,dashed] (1.0,3.0) -- (2.6,-1.8);
+				\draw[red,dashed] (1.15,2.55) -- (2.1,-.3);
 				% 外心坐标 (1.5, 1.5)
 				\fill[red] (1.5,1.5) circle (0.06);
 				\node[red, right=0.15cm] at (1.5,1.5) {外心};
@@ -562,23 +562,20 @@
 			
 			% ===== 内心：一般锐角三角形，内心在内部 =====
 			\begin{scope}[yshift=-4.5cm, local bounding box=neixin]
-				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (2.5,2.2) coordinate (C) -- cycle;
-				% 内心坐标 ≈ (2.04, 0.77)
-				\fill[green!60!black] (2.04,0.77) circle (0.06);
-				% 角平分线示意：从每个顶点出发，经过内心，再适当延伸
-				\draw[green!60!black,dashed] (A) -- (2.04,0.77) -- (2.5,1.0);
-				\draw[green!60!black,dashed] (B) -- (2.04,0.77) -- (1.5,1.2);
-				\draw[green!60!black,dashed] (C) -- (2.04,0.77) -- (2.04,0.2);
-				\node[green!60!black, right=0.15cm] at (2.04,0.77) {内心};
+				\draw[thick] (0,0) coordinate (A) -- (4,0) coordinate (B) -- (0,3) coordinate (C) -- cycle;
+				\draw[green!60!black,dashed] (A) -- ({12/7},{12/7});
+				\draw[green!60!black,dashed] (B) -- (0,{4/3});
+				\draw[green!60!black,dashed] (C) -- (1.5,0);
+				\fill[green!60!black] (1,1) circle (1.6pt) node[right] {$I$};
 				\node[green!60!black, below=1.2cm] at (1.5,0) {三条角平分线交于一点};
 			\end{scope}
 			
 			% ===== 垂心：直角三角形，垂心在直角顶点 =====
 			\begin{scope}[xshift=5.5cm, yshift=-4.5cm, local bounding box=chuixin]
-				\draw[thick] (0,0) coordinate (A) -- (3,0) coordinate (B) -- (0,2.2) coordinate (C) -- cycle;
+				\draw[thick] (0,0) coordinate (A) -- (4,0) coordinate (B) -- (0,3) coordinate (C) -- cycle;
 				\draw (0,0) rectangle (0.15,0.15);
 				\draw[orange,dashed] (C) -- (0,0);
-				\draw[orange,dashed] (A) -- (C);
+				\draw[orange,dashed] (A) -- ({36/25},{48/25});
 				\draw[orange,dashed] (B) -- (A);
 				\fill[orange] (0,0) circle (0.06);
 				\node[orange, above right=0.15cm] at (0,0) {垂心};
@@ -1595,7 +1592,7 @@
 	\subsubsection{圆与三角形的重要定理}
 	
 	\begin{theorem}[九点圆（欧拉圆）]
-		任意三角形中，以下九个点共圆：
+		任意非退化三角形中，以下九个构造点共圆，其中允许若干点重合：
 		\begin{itemize}
 			\item 三边的中点；
 			\item 三条高的垂足；
@@ -1652,12 +1649,21 @@
 	\end{theorem}
 	
 	\begin{theorem}[欧拉线]
+		\label{thm:geometry-euler-line}
 		任意三角形（非等边）的重心 $G$、外心 $O$、垂心 $H$ 三点共线，且重心将外心和垂心之间的线段分为 $OG : GH = 1 : 2$ 的两段。这条直线称为三角形的\textbf{欧拉线}。
 		
 		九点圆的圆心 $N$ 也位于欧拉线上，且 $N$ 恰好是 $OH$ 的中点：$ON : NH = 1 : 1$。
 		
-		\textbf{注：} 等边三角形中，$G,O,H,N$ 四点重合，欧拉线退化为一个点。
+		\textbf{注：} 等边三角形中，$G,O,H,N$ 四点重合，此时不能由这些点确定一条唯一的欧拉线。
 	\end{theorem}
+
+	\begin{proof}[欧拉线与九点圆的证明]
+	取外心 $O$ 为向量原点，记顶点向量为 $a,b,c$，三者长度均为 $R$。向量 $h=a+b+c$ 对应垂心，因为 $(h-a)\cdot(b-c)=(b+c)\cdot(b-c)=0$，轮换字母可得其他两条高。重心向量为 $h/3$，九点圆的候选圆心为 $h/2$。映射 $p\mapsto (p+h)/2$ 把外接圆送到该圆：它将顶点 $a$ 送到 $AH$ 的中点，将外接圆上 $-a$ 送到 $BC$ 的中点。
+
+	再看 $BC$ 上的垂足 $D$。记 $m=(b+c)/2$，取单位向量 $e$ 沿 $BC$，则 $m\perp e$。将 $a$ 写作 $a_\parallel+a_\perp$，分别平行和垂直于 $e$。因为 $h=a+2m$，$H$ 在 $BC$ 上的投影与 $A$ 相同，均为 $d=m+a_\parallel$。把 $H$ 关于 $BC$ 反射，得到 $2d-h=a_\parallel-a_\perp$，长度仍为 $R$，故反射点在外接圆上。将反射点代入上述映射恰得 $d$。轮换字母后，三条高的垂足都在九点圆上。
+
+	若 $h=0$，则 $G=O$，且 $a+b=-c$ 给出 $a\cdot b=-R^2/2$；其他两对点积也相同，故三边等长。非等边时 $h\ne0$，各向量的位置直接给出 $OG:GH=1:2$ 与 $ON=NH$。
+	\end{proof}
 	
 	\begin{figure}[H]
 		\centering
@@ -1672,10 +1678,10 @@
 			\node[above] at (C) {$C$};
 			% 三个关键点（精确坐标）
 			\coordinate (O) at (5,1.25);
-			\coordinate (G) at (4.3333,2);
+			\coordinate (G) at ({13/3},2);
 			\coordinate (H) at (3,3.5);
 			% 欧拉线（向两端延伸）
-			\draw[dashed, gray, thick] (5.53,0.65) -- (2.47,4.10);
+			\draw[dashed, gray, thick] ($(O)!-.28!(H)$) -- ($(O)!1.28!(H)$);
 			\fill[red] (O) circle (0.08);
 			\node[red, anchor=west, font=\small] at (5.28,1.48) {$O$};
 			\fill[blue] (G) circle (0.08);
@@ -3216,7 +3222,7 @@
 		0\le|\vec{a}-t\vec{b}|^2
 		=|\vec{a}|^2-2t(\vec{a}\cdot\vec{b})+t^2|\vec{b}|^2.
 		\]
-		右端是关于 $t$ 的二次式且恒非负，故其判别式不超过零：
+		若 $\vec b=\vec0$，两侧均为零。以下设 $\vec b\ne\vec0$。右端是关于 $t$ 的二次式且恒非负，故其判别式不超过零：
 		\[
 		4(\vec{a}\cdot\vec{b})^2-4|\vec{a}|^2|\vec{b}|^2\le 0,
 		\]
@@ -3888,7 +3894,7 @@
 		对二次方程 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$（$A,B,C$ 不全为零）：
 		\begin{itemize}
 			\item $B^2-4AC<0$：椭圆型（圆与椭圆，或点、虚椭圆等退化情形）；
-			\item $B^2-4AC=0$：抛物型（抛物线，或平行线、重合线等退化情形）；
+			\item $B^2-4AC=0$：抛物型（抛物线，或两条平行线、一条二重直线、空集）；
 			\item $B^2-4AC>0$：双曲型（双曲线，或相交直线等退化情形）。
 		\end{itemize}
 		量 $B^2-4AC$ 称为二次曲线的\textbf{判别式}。
@@ -3911,7 +3917,7 @@
 	\end{smallexample}
 	
 	\begin{remark}
-		二次曲线的一般理论将在后续的线性代数内容中得到统一：方程的二次部分对应一个对称矩阵，判别式恰是它的行列式，“负、零、正”三种情形正是特征值符号的三种分布。这条线索从解析几何一直通向线性代数中的二次型理论。
+		二次曲线的一般理论将在后续的线性代数内容中得到统一：方程的二次部分对应一个对称矩阵，判别式等于该矩阵行列式的 $-4$ 倍。实曲线是否退化，还须结合一次项和常数项，详见第~\ref{sec:4.6.5}~节。
 	\end{remark}
 	
 	%==================== 3.11 ====================
@@ -4523,7 +4529,7 @@
 		\begin{tikzpicture}
 			\begin{axis}[view={125}{28}, width=5.0cm, height=4.0cm,
 				axis lines=center, ticks=none,
-				title={\small 球面局部：$K>0$}]
+				title={\small 椭圆抛物面：$K>0$}]
 				\addplot3[surf, domain=-1:1, samples=11, opacity=0.6,
 					faceted color=blue!50, draw=blue!50] {1-0.5*(x^2+y^2)};
 			\end{axis}
@@ -4546,13 +4552,19 @@
 					faceted color=red!50, draw=red!50] {0.6*(x^2-y^2)};
 			\end{axis}
 		\end{tikzpicture}
-		\caption{高斯曲率的三种符号：球面型（$K>0$，各方向同向弯曲）、平面型（$K=0$，可展曲面）、鞍面型（$K<0$，两个方向弯曲相反）。}
+		\caption{三个以同一视角投影的曲面片。左为椭圆抛物面，中为斜平面，右为双曲抛物面。它们的高斯曲率分别为正、零、负。}
 		\label{fig:gauss-curvature}
 	\end{figure}
 	
+	对图中的图像曲面 $z=f(x,y)$，可用
+	\[
+	K=\frac{f_{xx}f_{yy}-f_{xy}^{\,2}}{(1+f_x^2+f_y^2)^2}
+	\]
+	复核。左、中、右三个曲面的 Hessian 行列式分别为 $1$、$0$、$-1.44$，分母恒正。公式由两种基本形式的行列式之比得到，可参阅 \href{https://faculty.sites.iastate.edu/jia/files/inline-files/gaussian-curvature.pdf#page=3}{Iowa State 的高斯曲率讲义}。
+
 	\begin{itemize}
 		\item \textbf{$K > 0$}：球面、椭球面——朝各个方向都朝同一侧弯曲；
-		\item \textbf{$K = 0$}：平面、柱面、圆锥面——“可展曲面”，能由平面纸卷成而无需拉伸；
+		\item \textbf{$K = 0$}：平面、柱面及去掉顶点的圆锥面都是例子。单点处 $K=0$ 只说明该点至少一个主曲率为零；
 		\item \textbf{$K < 0$}：马鞍面（双曲抛物面）——两个方向朝相反侧弯曲。
 	\end{itemize}
 	

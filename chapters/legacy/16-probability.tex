@@ -63,15 +63,15 @@
 \subsection{随机变量与分布函数}
 \label{sec:16.2.1}
 
-把结局翻译成数字，就得到\textbf{随机变量} $X:\Omega\to\mathbb{R}$。它的全部信息装在一个函数里：
+实随机变量是概率空间到实数轴的可测函数 $X:\Omega\to\mathbb{R}$，也就是每个实 Borel 集的原像都是事件。它的边缘分布由下列函数确定：
 \[
 	F(x)=P(X\le x),
 \]
-称为\textbf{分布函数}。两类最常用的随机变量：\textbf{离散型}（取值可一一列出，用分布列 $P(X=x_k)=p_k$）；\textbf{连续型}（用密度 $f(x)\ge0$ 描述，$\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x=1$，而
+称为\textbf{分布函数}。若分布集中在可数个取值上，可用质量 $P(X=x_k)=p_k$ 描述。若分布对勒贝格测度绝对连续，则有密度 $f(x)\ge0$，其全轴积分为一，并满足
 \[
 	P(a<X\le b)=\int_a^b f(x)\,\mathrm{d}x
 \]
-——第 8 章的反常积分，在这里成了概率的“称重器”）。
+（积分按勒贝格意义解释）。这两类并不穷尽所有分布，例如一半概率取零、另一半概率在 $(0,1)$ 上均匀取值，就同时含点质量与密度。测度的分解见第~\ref{sec:measure-density}~节。分布函数也不决定 $X$ 和其他随机变量的依赖关系：若 $X$ 等概率取 $\pm1$，$Y=X$ 与 $Y=-X$ 给出的 $Y$ 边缘分布相同，协方差却分别为 $1$ 与 $-1$。
 
 \begin{smallexample}
 	设 $X$ 在 $[0,2]$ 上均匀分布（密度 $f(x)=\tfrac12$）。验证归一化，并求 $P(X>1)$。
@@ -131,7 +131,7 @@
 	\qquad\text{或}\qquad
 	\mathbb{E}[X]=\int_{-\infty}^{+\infty} x\,f(x)\,\mathrm{d}x .
 \]
-波动有多大？用\textbf{方差}：
+前式按相应分布计算。当 $\mathbb E|X|<\infty$ 时，期望是有限实数。若 $\mathbb E[X^2]<\infty$，则定义\textbf{方差}：
 \[
 	\operatorname{Var}(X)=\mathbb{E}\bigl[(X-\mathbb{E}X)^2\bigr]
 	=\mathbb{E}[X^2]-\bigl(\mathbb{E}X\bigr)^2 ,
@@ -153,13 +153,22 @@
 \label{sec:16.3.2}
 
 \begin{theorem}[切比雪夫不等式]
-	对任意 $\varepsilon>0$，$\displaystyle P\bigl(|X-\mathbb{E}X|\ge\varepsilon\bigr)\le\frac{\operatorname{Var}(X)}{\varepsilon^2}$。
+	若 $\mathbb E[X^2]<\infty$，则对任意 $\varepsilon>0$，$\displaystyle P\bigl(|X-\mathbb{E}X|\ge\varepsilon\bigr)\le\frac{\operatorname{Var}(X)}{\varepsilon^2}$。
 \end{theorem}
 
-（证明只要一行：把方差写成积分，落在 $|X-\mathbb{E}X|\ge\varepsilon$ 之外的部分至少贡献 $\varepsilon^2\times P$。）由它立刻得到\textbf{大数定律}：独立同分布的样本均值 $(\overline X_n)$ 依概率收敛到 $\mu$——“频率稳定于概率”的严格版本（图 16.1 的曲线言之有据）。
+\begin{proof}
+令 $A=\{|X-\mathbb EX|\ge\varepsilon\}$。逐点有
+$\varepsilon^2\mathbf1_A\le (X-\mathbb EX)^2$。取期望并除以 $\varepsilon^2$ 即得。
+\end{proof}
+
+若 $X_1,\ldots,X_n$ 独立同分布，均值为 $\mu$ 且方差为有限的 $\sigma^2$，则 $\mathbb E\overline X_n=\mu$，并由独立性知各项协方差为零，故 $\operatorname{Var}(\overline X_n)=\sigma^2/n$。代入切比雪夫不等式，
+\[
+ P(|\overline X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}\longrightarrow0.
+\]
+这给出有限方差情形的弱大数定律。依概率收敛不意味着每条样本路径都收敛；几乎必然收敛要检查整条路径，收敛概念见第~\ref{sec:measure-convergence-modes}~节。有限方差只用于此处的切比雪夫证明，弱大数定律本身可推广到独立同分布且绝对一阶矩有限的情形。
 
 \begin{theorem}[中心极限定理]
-	设 $X_1,X_2,\dots$ 独立同分布，期望 $\mu$、标准差 $\sigma$。则当 $n\to\infty$ 时
+	设 $X_1,X_2,\dots$ 独立同分布，期望为有限的 $\mu$，方差满足 $0<\sigma^2<\infty$。则当 $n\to\infty$ 时
 	\[
 	    \frac{X_1+X_2+\cdots+X_n-n\mu}{\sigma\sqrt{n}}
 	    \ \xrightarrow{\ d\ }\ N(0,1),
@@ -187,7 +196,7 @@
 	    \draw[->,thick] (3.15,0.6) -- (3.45,0.6);
 	    \draw[->,thick] (5.9,0.6) -- (6.85,0.6);
 	\end{tikzpicture}
-	\caption{中心极限定理的素描：把独立的小“零件”不断相加，无论零件是什么形状，和都长成同一条钟形曲线——“正态无处不在”的底层原因。}
+	\caption{独立同分布且方差有限、非零时，中心极限定理描述的是和在中心化和标准化后的分布极限。图为示意。}
 	\label{fig:clt}
 \end{figure}
 %==================== 16.4 ====================
@@ -214,7 +223,7 @@ $\rho=\pm1$ 表示“严格线性相关”（像同一根刻度尺上的两个�
 \subsection{协方差矩阵与椭圆}
 \label{sec:16.4.2}
 
-把 $n$ 个随机变量的两两协方差排成矩阵 $\boldsymbol{\Sigma}$（\textbf{协方差矩阵}）：对称、半正定（\secref{4.7} 的正定二次型在此就位）。二维正态分布的密度等高线是椭圆；椭圆的“倾斜方向”由 $\boldsymbol{\Sigma}$ 的特征向量给出，长短轴由特征值决定——\secref{4.7} 的正交变换，正是把椭圆“摆正”的那把手术刀。
+把具有有限二阶矩的随机向量的两两协方差排成矩阵 $\boldsymbol{\Sigma}$，得到对称的半正定矩阵，因为 $v^{\mathsf T}\boldsymbol{\Sigma}v=\operatorname{Var}(v^{\mathsf T}X)\ge0$。协方差正定时，二维正态密度的等高线是椭圆，主轴方向由协方差矩阵的特征向量给出，半轴长与相应特征值的平方根成正比。协方差奇异时，存在非零 $v$ 使 $v^{\mathsf T}X$ 几乎处处为常数，分布因而集中在直线或点上，通常没有相对平面面积的密度。
 
 \begin{figure}[H]
 	\centering

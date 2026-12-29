@@ -1,0 +1,81 @@
+\chapter{上链复形与正合序列}
+\label{chap:cochain-complexes}
+
+在微分形式中，$\mathrm d^2=0$ 保证每个恰当形式都是闭形式；闭而不恰当的部分记录了拓扑障碍。同一种结构也出现在整数方程和代数几何。把对象按次数排列，并跟踪相邻次数之间的映射，可以用一套语言比较这些障碍。
+
+\section{上链复形与上同调}
+
+设 $A^n$ 为阿贝尔群或同一交换环上的模。若同态 $d_A^n:A^n\to A^{n+1}$ 满足 $d_A^{n+1}d_A^n=0$，则称 $(A^\bullet,d_A)$ 为上链复形。元素 $a\in A^n$ 若 $d_A^n a=0$，称为 $n$ 次闭元素；若 $a=d_A^{n-1}b$，称为 $n$ 次边界。前提保证边界总是闭的，因此可取商
+\[
+ H^n(A^\bullet)=\ker d_A^n/\operatorname{im} d_A^{n-1}.
+\]
+复形在次数 $n$ 处正合，当且仅当这项上同调为零。复形映射 $f$ 是逐次数的同态 $f^n:A^n\to B^n$，且与微分交换。这样 $f$ 把闭元素送到闭元素、把边界送到边界，因而诱导 $H^n(A^\bullet)\to H^n(B^\bullet)$。
+
+例如，两项复形 $\mathbb Z\xrightarrow{2}\mathbb Z$ 放在次数 $0,1$，则 $H^0=0$，$H^1=\mathbb Z/2\mathbb Z$。若把同一矩阵作用在 $\mathbb Q$ 上，两项上同调都为零。这说明从整数换到有理数之后，可逆性会消去原来的整除障碍。这里的 $2$ 是映射本身，不是次数。
+
+\subsection{上链同伦与显式收缩}
+\label{sec:cochain-homotopy}
+
+若两个复形映射 $f,g:A^\bullet\to B^\bullet$ 满足 $f-g=d_Bh+hd_A$，其中 $h^n:A^n\to B^{n-1}$，则称它们上链同伦。对闭元素 $a$，有 $(f-g)a=d_B(ha)$，所以它们诱导相同的上同调映射。若 $A=B$ 且恒等映射与零映射上链同伦，则每个闭元素都是边界，所有上同调群为零，此时称复形可收缩。
+
+反过来，无上同调的复形未必可收缩。考虑置于次数 $0,1,2$ 的复形
+\[
+ \mathbb Z\xrightarrow{\;\times2\;}\mathbb Z\longrightarrow\mathbb Z/2\mathbb Z
+\]
+（第二个映射取余类）。它在三处都正合。若它可收缩，则在次数 $2$ 有取余映射 $d^1$ 与 $h^2$ 的复合 $d^1h^2=I$。但任一同态 $\mathbb Z/2\mathbb Z\to\mathbb Z$ 都为零，因为 $\mathbb Z$ 中没有非零的二阶元。因此正合性不能保证存在显式收缩。
+
+第~\ref{sec:forms-poincare}~节中的积分算子 $K$ 正是一个上链同伦。对星形开集，恒等拉回与常值拉回上链同伦。常值拉回在正次数形式上为零，而在零次会保留常值函数，这与可收缩空间的零次德拉姆上同调并不为零相符。
+
+\section{联结同态与长正合序列}
+\label{sec:cohomology-long-exact}
+
+设 $0\to A^\bullet\xrightarrow{i}B^\bullet\xrightarrow{p}C^\bullet\to0$ 是逐次数短正合的复形序列。也就是每个 $i$ 单射、$p$ 满射，且 $\operatorname{im}i=\ker p$。一个 $C$ 中的闭元素总能提升到 $B$，但所选提升未必闭。它的微分落入 $A$，于是能用 $A$ 的上同调记录闭提升的障碍。
+
+\begin{theorem}[上同调长正合序列]
+上述短正合序列在上同调上诱导长正合序列，其相邻的一段为
+\[
+ H^n(A^\bullet)\xrightarrow{i_*}H^n(B^\bullet)
+ \xrightarrow{p_*}H^n(C^\bullet)
+ \xrightarrow{\delta}H^{n+1}(A^\bullet).
+\]
+下一段以 $H^{n+1}(A^\bullet)\xrightarrow{i_*}H^{n+1}(B^\bullet)$ 接续。
+\end{theorem}
+\begin{proof}
+给定闭元素 $c\in C^n$，选 $b\in B^n$ 使 $p b=c$。因 $p(db)=dc=0$，存在唯一 $a\in A^{n+1}$ 使 $i a=db$。由 $i(da)=d^2 b=0$，可知 $da=0$。定义 $\delta[c]=[a]$。若提升换成 $b+i t$，则 $a$ 换成 $a+dt$；若换代表元为 $c+d c_0$，提升可换为 $b+d b_0$，其中 $p b_0=c_0$，所得 $a$ 不变。因此定义无关选择。取提升之和可验证它保持加法。
+
+在 $H^n(B^\bullet)$ 处，若闭的 $b$ 满足 $p b=d c_0$，取 $b_0$ 提升 $c_0$。则 $b-db_0$ 落在 $i(A^n)$ 中且仍闭，所以 $[b]$ 来自 $i_*$。反向包含来自 $pi=0$。在 $H^n(C^\bullet)$ 处，若 $\delta[c]=0$，上述 $a$ 可写为 $dt$，于是 $b-it$ 为闭提升，故 $[c]$ 来自 $p_*$。若有闭提升，构造自然给出 $\delta[c]=0$。最后，在 $H^{n+1}(A^\bullet)$ 处，若闭的 $a$ 满足 $i a=db$，则 $p b$ 闭，且 $\delta[p b]=[a]$。反过来，构造出的 $i a$ 总是边界。三个位置的正合性对任意 $n$ 成立，故长序列正合。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 整数模 $2$ 的余类怎样出现在联结同态之后？
+
+\textbf{答：} 令 $B^\bullet$ 为上面的两项复形 $\mathbb Z\xrightarrow{2}\mathbb Z$，取 $A^\bullet$ 只保留 $B^1$，商复形 $C^\bullet$ 只保留 $B^0$。闭元素 $c\in C^0$ 提升为同一个整数 $b$，它在 $B$ 中的微分为 $2b$。所以 $\delta:H^0(C^\bullet)\to H^1(A^\bullet)$ 就是乘以 $2$。长正合序列给出 $H^1(B^\bullet)$ 是此映射的余核，恰为 $\mathbb Z/2\mathbb Z$。
+\end{smallexample}
+
+\section{开集拼接与迈耶--维托里斯序列}
+\label{sec:cohomology-mayer-vietoris}
+
+第~\ref{chap:differential-geometry}~章说明圆周上的闭一阶形式可能没有全局原函数。本节从两张开图反推这项障碍。设 $M=U\cup V$ 是光滑流形，$\Omega^k(W)$ 表示开集 $W$ 上的光滑 $k$ 形式。考虑
+\[
+ 0\longrightarrow\Omega^k(M)
+ \xrightarrow{\ i\ }\Omega^k(U)\oplus\Omega^k(V)
+ \xrightarrow{\ p\ }\Omega^k(U\cap V)\longrightarrow0,
+\]
+其中 $i$ 取两份限制，$p(\alpha,\beta)=\alpha|_{U\cap V}-\beta|_{U\cap V}$。两份限制决定原形式，所以 $i$ 单射；一对形式的限制之差为零，表示它们在重叠处一致，可以粘成全局形式。因此中间正合。
+
+为验证 $p$ 满射，取从属于 $\{U,V\}$ 的单位分解 $\rho_U+\rho_V=1$。给定交集上的 $\omega$，将 $\rho_V\omega$ 在 $U\setminus V$ 补零，得到 $U$ 上的形式 $\alpha$；同样把 $-\rho_U\omega$ 延拓为 $V$ 上的 $\beta$。系数 $\rho_U,\rho_V$ 的支撑分别包含在对应开集中，故在需要补零的点附近，原来的形式已经为零，延拓仍光滑。两者的限制之差为 $(\rho_U+\rho_V)\omega=\omega$。$i,p$ 都由限制与相减构成，与外微分交换。因此这是逐次短正合的上链复形序列，对其应用长正合定理就得到德拉姆上同调的迈耶--维托里斯序列。
+
+\begin{smallexample}
+\textbf{问：} 圆周是两个开弧的并，每个开弧上的一阶形式都有原函数，为什么拼起来却可能没有原函数？
+
+\textbf{答：} 取 $U=S^1\setminus\{-1\}$、$V=S^1\setminus\{1\}$。两者各自同胚且微分同胚于开区间，一阶形式可用一元积分取原函数，故 $H^1(U)=H^1(V)=0$。但交集有两个连通分支，闭零形式在每个分支上可独立取常数，故 $H^0(U\cap V)=\mathbb R^2$。由限制之差得到的映射是
+\[
+ \begin{aligned}
+ H^0(U)\oplus H^0(V)&\longrightarrow H^0(U\cap V),\\
+ (a,b)&\longmapsto(a-b,a-b).
+ \end{aligned}
+\]
+它只能实现两分支上相同的常数差。长正合序列给出 $H^1(S^1)\cong\mathbb R^2/\{(t,t):t\in\mathbb R\}\cong\mathbb R$。这个商空间记录的就是两份局部原函数在不同重叠分支上可能具有不同的差值；分别给原函数加一个常数，只能同时改变两个重叠值。
+\end{smallexample}
+
+复形映射若在每个次数诱导上同调同构，称为拟同构。导出范畴将这类映射形式地变为可逆，使得可以用便于计算的复形替换原对象。一般范畴中的长正合序列与这一构造可参阅 \href{https://stacks.math.columbia.edu/tag/0117}{Stacks Project 的长正合序列}及\href{https://stacks.math.columbia.edu/tag/05RR}{导出范畴章节}。

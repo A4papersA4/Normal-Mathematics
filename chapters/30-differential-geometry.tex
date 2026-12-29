@@ -1,0 +1,108 @@
+\chapter{流形与微分形式}
+\label{chap:differential-geometry}
+
+球面不能由一个平面坐标图完整覆盖，但在每个足够小的邻域内可以使用两组坐标。局部用微积分计算，再检验结果如何换坐标，是微分几何的基本方法。第~\ref{chap:multilinear-algebra}~章的外幂为此提供了代数工具，本章用它来定义可积分的几何量。
+
+\section{坐标图、切向量与黎曼度量}
+\label{sec:geometry-manifold-chart}
+
+一个 $n$ 维光滑流形是豪斯多夫且具有可数拓扑基的空间，配有一组覆盖全空间的坐标图 $\varphi:U\to\varphi(U)$。其中 $U$ 在流形中开，$\varphi(U)$ 在 $\mathbb R^n$ 中开，每张图给出同胚，坐标变换 $\psi\circ\varphi^{-1}$ 在其定义域内光滑且有光滑逆。流形带边界时，允许坐标取值于闭半空间的相对开集，并要求坐标变换局部可光滑延拓；落在半空间边界的点组成流形边界。
+
+通过 $p$ 的光滑曲线 $c(t)$ 在坐标中的速度是 $(\varphi\circ c)'(0)$。若曲线在某一坐标图中有相同速度，则在所有其他坐标图中也一样，因为换图时速度乘以坐标变换的雅可比矩阵。将具有同一速度的曲线视作等价，每个等价类是一个切向量；由任一坐标图把速度的加法和标量乘法传给这些等价类，得到切空间 $T_pM$。在边界点用从半空间坐标图局部光滑延拓得到的导数定义换坐标规则，并以完整的 $\mathbb R^n$ 为切空间的坐标模型。若只用在边界点两侧都留在流形内的曲线，其速度缺少横截边界的方向。余切空间 $T_p^*M$ 是切空间的对偶。坐标函数的微分 $\mathrm dx^i$ 与坐标方向 $\partial/\partial x^i$ 对偶。
+
+在每个切空间选取内积，且这些内积在坐标基下的矩阵元光滑，就得到黎曼度量。若在 $x$ 坐标中的矩阵为 $G_x$，换成 $y$ 坐标且 $J=\partial x/\partial y$，则
+\[
+ G_y=J^{\mathsf T}G_xJ.
+\]
+这是因为 $y$ 坐标速度列 $v$ 在 $x$ 坐标中为 $Jv$，内积值不变。例如在单位球面的局部经纬坐标中，取余纬 $\theta\in(0,\pi)$、经度 $\varphi$，参数式为
+\[
+ (\theta,\varphi)\longmapsto
+ (\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta).
+\]
+两个参数偏导正交，长度分别为 $1$ 和 $\sin\theta$，因而度量为 $\mathrm d\theta^2+\sin^2\theta\,\mathrm d\varphi^2$。经线单位角度的距离与纬度无关，纬线单位角度的距离则随纬度变化。两极需要更换坐标，球面上的度量仍正定。
+
+\section{外积、拉回与外微分}
+\label{sec:geometry-forms}
+
+光滑 $k$ 形式在每个点给出切空间上的交替 $k$ 线性函数。局部可写成 $\sum_{I} a_I\,\mathrm dx^{i_1}\wedge\cdots\wedge\mathrm dx^{i_k}$，其中 $I=(i_1<\cdots<i_k)$。外积把余切向量组合成高次形式，例如 $(\alpha\wedge\beta)(v,w)=\alpha(v)\beta(w)-\alpha(w)\beta(v)$。在曲面上，这个式子来自两向量形成的有向面积。
+
+对光滑映射 $F:M\to N$，先用微分 $\mathrm dF_p$ 把输入的切向量送往 $N$，再计算 $\omega$，得到拉回
+\[
+ (F^*\omega)_p(v_1,\ldots,v_k)
+ =\omega_{F(p)}(\mathrm dF_p v_1,\ldots,\mathrm dF_p v_k).
+\]
+例如极坐标映射 $F(r,\theta)=(r\cos\theta,r\sin\theta)$ 的拉回满足 $F^*(\mathrm dx\wedge\mathrm dy)=r\,\mathrm dr\wedge\mathrm d\theta$，这由两行雅可比的行列式得到。片状积分的面积系数由普遍的拉回规则导出。
+
+局部定义外微分 $\mathrm d\omega=\sum_I\mathrm da_I\wedge\mathrm dx^{i_1}\wedge\cdots\wedge \mathrm dx^{i_k}$。它把 $k$ 形式送到 $k+1$ 形式。验证换坐标时，先注意 $\mathrm d(\mathrm df)=0$：二阶偏导对称，而楔积变号，对应项两两抵消。把 $\omega$ 换写在新坐标中，链式法则与这一等式使每个被微分的坐标因子项为零，剩余项按原式变换。相同计算给出 $\mathrm d(F^*\omega)=F^*(\mathrm d\omega)$，以及 $\mathrm d^2\omega=0$。
+
+\begin{smallexample}
+\textbf{问：} 平面上一阶形式 $P\,\mathrm dx+Q\,\mathrm dy$ 的外微分怎样计算？
+
+\textbf{答：} 展开 $\mathrm dP\wedge\mathrm dx+\mathrm dQ\wedge\mathrm dy$。含重复因子的两项为零，剩余项用 $\mathrm dy\wedge\mathrm dx=-\mathrm dx\wedge\mathrm dy$ 合并，得到 $(Q_x-P_y)\,\mathrm dx\wedge\mathrm dy$。这就是格林公式中面积积分的被积量。
+\end{smallexample}
+
+\section{斯托克斯公式与闭形式}
+\label{sec:geometry-stokes}
+
+对定向的 $n$ 维流形，顶次形式可按保持定向的坐标图积分，换图时的行列式正是有向换元因子。边界采用外法向在先的约定：先放外指横截向量，再放一组正向边界基，使整体基为流形的正向基。
+
+\begin{theorem}[斯托克斯公式]
+若 $M$ 是定向的光滑 $n$ 维带边界流形，$\omega$ 是紧支撑的光滑 $(n-1)$ 形式，则 $\int_M\mathrm d\omega=\int_{\partial M}\omega$，右端取 $\omega$ 在边界上的拉回。
+\end{theorem}
+\begin{proof}
+取从属于有向坐标图的局部有限光滑单位分解 $\{\rho_i\}$。因 $\omega$ 紧支撑，只有有限个 $\rho_i\omega$ 非零。它们相加等于 $\omega$，所以各外微分相加等于 $\mathrm d\omega$；展开乘积时，$\sum_i \mathrm d\rho_i=0$ 正好消去附加项。由线性性只需证明单张图内的公式。若图在内部，则写
+\[
+ \omega=\sum_{j=1}^n(-1)^{j-1}a_j\,
+ \mathrm dx^1\wedge\cdots\wedge\widehat{\mathrm dx^j}\wedge\cdots\wedge\mathrm dx^n,
+\]
+其中帽号表示省去该因子。此时 $\mathrm d\omega$ 的系数为 $\sum_j\partial_j a_j$，在 $x^j$ 方向逐项积分均为零。若图在半空间 $x^1\ge0$，切向方向的积分仍为零。沿 $x^1$ 积分 $\partial_1 a_1$ 得 $-a_1$ 在 $x^1=0$ 的值。边界拉回只保留不含 $\mathrm dx^1$ 的一项，而外法向 $-\partial/\partial x^1$ 使边界坐标的取向带负号，故边界积分给出同一数值。局部形式紧支撑使远离流形边界的图边缘没有附加项。单位分解及流形积分的构造可参阅 \href{https://math.uchicago.edu/~dannyc/courses/differential_topology_2016/differential_forms_notes.pdf}{Calegari 的微分形式讲义}。
+\end{proof}
+
+若 $\mathrm d\omega=0$，称 $\omega$ 为闭形式；若 $\omega=\mathrm d\eta$，称为恰当形式。由 $\mathrm d^2=0$，恰当形式必闭。逆向的问题能探测拓扑。例如在去掉原点的平面上，
+\[
+ \alpha=\frac{-y\,\mathrm dx+x\,\mathrm dy}{x^2+y^2}
+\]
+是闭形式：局部选择连续的光滑辐角时，$\alpha$ 就是辐角的微分。沿正向单位圆代入 $(x,y)=(\cos t,\sin t)$，得到拉回 $\mathrm dt$，故积分为 $2\pi$。若有全局实值函数 $f$ 满足 $\alpha=\mathrm df$，则任一闭路的积分等于端点函数值之差，必为零。因此 $\alpha$ 闭而不恰当。第~\ref{chap:fundamental-group}~章用道路提升得到的绕行数，在光滑闭路上也等于 $\int\alpha/(2\pi)$。
+
+闭形式模掉恰当形式所得的商称为德拉姆上同调。以圆周为例，每个一阶形式都闭，其提升到实轴可写成周期为 $2\pi$ 的 $a(t)\,\mathrm dt$。设一周期积分为 $I$。若 $I=0$，原函数 $\int_0^t a(s)\,\mathrm ds$ 以 $2\pi$ 为周期，因而下降为圆周上的函数。反之恰当形式积分为零。乘以常数的角度微分可实现任意实数 $I$，故积分给出 $H^1_{\mathrm{dR}}(S^1)\cong\mathbb R$。
+
+进一步，基于 $1$ 的分段光滑闭路若绕行数为 $n$，将它的提升坐标记为 $b(s)$，以弧度为单位，则 $b(0)=0$、$b(1)=2\pi n$。沿该闭路的积分等于 $\int_0^1 a(b(s))b'(s)\,\mathrm ds$，即原函数在 $2\pi n$ 与 $0$ 处的差。由周期性，这个差为 $nI$，即使道路中间反复折返也成立。取 $I=2\pi$ 便恢复角度形式的绕行数公式。
+
+\subsection{同伦公式与庞加莱引理}
+\label{sec:forms-poincare}
+
+闭形式是局部的微分条件，全局原函数的存在则取决于定义域。本节用同伦公式说明：若一个区域能够沿线段收缩到一点，则正次数的闭形式在该区域上都有原形式。
+
+给定光滑同伦 $F:[0,1]\times M\to N$，记 $F_t(p)=F(t,p)$。若 $\omega$ 是 $N$ 上的 $k$ 形式，将 $F^*\omega$ 按是否含 $\mathrm dt$ 写成
+\[
+ F^*\omega=\alpha(t)+\mathrm dt\wedge\beta(t),
+\]
+其中 $\alpha(t)$ 是 $M$ 上的 $k$ 形式，$\beta(t)$ 是 $k-1$ 形式，且 $\alpha(t)=F_t^*\omega$。记 $K\omega=\int_0^1\beta(t)\,\mathrm dt$，在坐标中逐个积分系数。当 $k=0$ 时约定 $K\omega=0$。
+
+\begin{proposition}[同伦公式]
+\label{prop:forms-homotopy}
+在上述记号下，$F_1^*\omega-F_0^*\omega=\mathrm d(K\omega)+K(\mathrm d\omega)$。
+\end{proposition}
+\begin{proof}
+用 $\mathrm d_M$ 表示固定 $t$ 时对 $M$ 的外微分。求导并把 $\mathrm dt$ 移到最左侧，得
+\[
+ \mathrm d(F^*\omega)=\mathrm d_M\alpha(t)
+       +\mathrm dt\wedge\big(\partial_t\alpha(t)-\mathrm d_M\beta(t)\big).
+\]
+由于外微分与拉回可交换，括号就是 $F^*(\mathrm d\omega)$ 中 $\mathrm dt$ 的系数。对 $t$ 积分，再用微积分基本定理，得到
+$K(\mathrm d\omega)=F_1^*\omega-F_0^*\omega-\mathrm d(K\omega)$。
+\end{proof}
+
+\begin{corollary}[星形开集上的庞加莱引理]
+若开集 $U\subseteq\mathbb R^n$ 关于 $a\in U$ 星形，即每条从 $a$ 到 $x\in U$ 的线段都在 $U$ 中，则 $U$ 上每个闭的正次数光滑形式都是恰当形式。
+\end{corollary}
+\begin{proof}
+取 $F(t,x)=a+t(x-a)$。$F_1$ 是恒等映射，$F_0$ 是常值映射，在正次数形式上的拉回为零。若 $\mathrm d\omega=0$，同伦公式即给出 $\omega=\mathrm d(K\omega)$。例如在 $a=0$ 的情形，原形式可以按下式直接求：
+\[
+ (K\omega)_x(v_1,\ldots,v_{k-1})=
+ \int_0^1 t^{k-1}\omega_{tx}(x,v_1,\ldots,v_{k-1})\,\mathrm dt .
+\]
+这是因为 $F$ 将时间方向送到 $x$，将每个空间方向送到 $tv_i$。
+\end{proof}
+
+在原点星形的平面区域上，$\omega=x\,\mathrm dx+y\,\mathrm dy$ 的原函数由公式给出 $\int_0^1 t(x^2+y^2)\,\mathrm dt=(x^2+y^2)/2$。去掉原点后该线段收缩已经不能使用，上节的角度形式也确实没有全局原函数。命题~\ref{prop:forms-homotopy} 还说明光滑同伦的两个映射在德拉姆上同调上诱导同一个映射，因为对闭形式，两份拉回只差一个恰当形式。

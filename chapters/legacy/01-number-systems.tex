@@ -185,7 +185,21 @@
 		同一误差界给出 $a_n\to\sqrt{2}$。极限唯一，而 $\sqrt{2}\notin\mathbb{Q}$，所以数列在 $\mathbb{Q}$ 中无极限，$\mathbb{Q}$ 在通常距离下也就不完备。
 	\end{smallexample}
 	
-	还可以根据一个数是否满足整系数多项式方程，把实数和复数进一步分类。
+	\subsection{上确界与二分逼近}
+\label{sec:real-supremum}
+
+设 $A\subseteq\mathbb R$ 非空且有上界。若 $s$ 是 $A$ 的上界，而且每个小于 $s$ 的实数都不是上界，则 $s$ 称为 $A$ 的\textbf{上确界}，记为 $\sup A$。这意味着 $s$ 不必属于 $A$，但对每个 $\varepsilon>0$，都有 $a\in A$ 满足 $s-\varepsilon<a\le s$。
+
+\begin{theorem}[上确界原理]
+每个非空且有上界的实数集都有上确界。
+\end{theorem}
+\begin{proof}
+取上界 $u_0$ 和一个不是上界的数 $\ell_0$（例如选 $a_0\in A$，令 $\ell_0=a_0-1$）。二分区间：若中点是上界，就把右端移到中点；否则把左端移到中点。始终有 $u_n$ 是上界，$\ell_n$ 不是上界，且区间嵌套、长度为 $(u_0-\ell_0)2^{-n}$。两端都是柯西数列，由实数完备性收敛到同一实数 $s$。对任一 $a\in A$，从 $a\le u_n$ 取极限得 $a\le s$。若 $b<s$，最终有 $b<\ell_n$，而 $\ell_n$ 已不是上界，所以 $b$ 也不是上界。
+\end{proof}
+
+例如 $(0,1)$ 的上确界为 $1$，集合中没有最大值。又如有上界的递增数列，以全体项的上确界 $s$ 为极限：给定 $\varepsilon>0$，先找到超过 $s-\varepsilon$ 的一项，随后所有项都落在 $(s-\varepsilon,s]$。这正是第~\ref{chap:7}~章单调有界准则的依据。
+
+还可以根据一个数是否满足整系数多项式方程，把实数和复数进一步分类。
 	
 	\begin{definition}[代数数]
 		若复数 $\alpha$ 是某个非零整系数多项式的根，则称 $\alpha$ 为\textbf{代数数}。具体地，存在整数 $c_0,c_1,\ldots,c_n$，其中 $n\geq 1$ 且 $c_n\ne 0$，使得

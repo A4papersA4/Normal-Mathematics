@@ -62,10 +62,18 @@
 	    \qquad
 	    \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}.
 	\]
-	反之，若 $u,v$ 有连续偏导且满足这两条方程，则 $f$ 在该点可导。
+	反之，若 $u,v$ 在该点作为二元实函数可微，且在该点满足这两条方程，则 $f$ 在该点复可导。特别地，若偏导在该点的邻域连续，并且方程在该点成立，则结论成立。
 \end{theorem}
 
-（推法很简单：让 $h$ 沿实轴走得到一组等式，沿虚轴走得到另一组，两组必须一致。）若 $f$ 在某个开圆盘内处处可导，称它在其中\textbf{解析}。解析函数的回报从下一节开始兑现——先是积分，后是级数。
+\begin{proof}
+沿实方向和虚方向计算差商，分别得到 $u_x+iv_x$ 和 $v_y-iu_y$，两者相等便给出方程。反过来，记 $h=a+ib$。实可微性给出
+\[
+ f(z+h)-f(z)=(u_x+iv_x)a+(u_y+iv_y)b+o(|h|).
+\]
+柯西--黎曼方程使第二个系数等于 $i(u_x+iv_x)$，所以线性项正好是 $(u_x+iv_x)h$。除以 $h$ 后余项趋于零，导数因此存在。
+\end{proof}
+
+只检查一点处的偏导等式仍不够。例如令 $f(0)=0$，其余点取 $f(x+iy)=x^3/(x^2+y^2)+iy$。原点的偏导满足 $u_x=v_y=1$、$u_y=v_x=0$。但是沿实轴的差商为 $1$，沿 $h=t+it$ 的差商为 $(1/2+i)/(1+i)$，故原点没有复导数。若 $f$ 在开圆盘内处处复可导，则称它在该圆盘内解析。
 
 \begin{smallexample}
 	验证 $f(z)=z^2$ 解析，并指出 $f(z)=\bar z$ 处处不可导。
@@ -108,29 +116,31 @@
 \label{sec:14.2.2}
 
 \begin{theorem}[柯西积分定理]
-	若 $f$ 在简单闭曲线 $C$ 及其内部处处解析，则
+	设 $C$ 是分段光滑的简单闭曲线。若 $f$ 在包含 $C$ 及其内部的开集上全纯，则
 	\[
 	    \oint_C f(z)\,\mathrm{d}z=0 .
 	\]
 \end{theorem}
 
-直觉：解析函数像“无旋又无源”的场，沿闭路的“环量”为零（\secref{13.6} 的势函数味道）。而 $1/z$ 之所以拿到 $2\pi i$，恰恰因为原点是它的“洞”。洞的贡献可以被\textbf{精确称重}：
+在一个开区域上，若 $f=u+iv$ 满足柯西--黎曼方程且 $u,v$ 为 $C^1$，可把 $\oint f\,\mathrm dz$ 的实部、虚部分别写成平面曲线积分，两者的格林公式被积项都为零。上面的柯西--古萨定理只要求全纯。若曲线围住被积函数的奇点，则不能对整个内部区域直接使用该定理；可在其周围挖去小圆，再比较两个围道。
 
 \begin{theorem}[柯西积分公式]
-	若 $f$ 在闭曲线 $C$ 及其内部解析，$a$ 在 $C$ 内部，则
+	设 $C$ 是逆时针定向、分段光滑的简单闭曲线，$a$ 在其内部。若 $f$ 在包含 $C$ 及其内部的开集上全纯，则
 	\[
 	    f(a)=\frac{1}{2\pi i}\oint_C\frac{f(z)}{z-a}\,\mathrm{d}z .
 	\]
 \end{theorem}
 
-读法：\textbf{函数在洞里的取值，由边界上的积分完全决定}——解析函数没有“私生活”，边界就是它的全部档案。
+在内点 $a$ 周围取半径 $\varepsilon$ 的小圆。对小圆与 $C$ 之间的区域使用柯西积分定理的多边界形式，得到 $\int_C f(z)/(z-a)\,\mathrm dz$ 等于小圆的逆时针围道积分；内边界在原区域的正向中带负号。这个多边界形式可用局部剖分得到，剖分内侧的公共边成对相消。小圆积分中 $f(a)/(z-a)$ 的贡献正好是 $2\pi i f(a)$，余项的模至多为
+$2\pi\max_{|z-a|=\varepsilon}|f(z)-f(a)|$，由连续性趋零。若把 $C$ 反向，积分随之变号。
 
 \begin{figure}[H]
 	\centering
 	\begin{tikzpicture}[>=Stealth,scale=1.0]
 	    \draw[gray!40,->] (-0.3,0) -- (3.3,0) node[right,font=\small] {$\mathrm{Re}\,z$};
 	    \draw[gray!40,->] (1.4,-0.3) -- (1.4,2.5) node[above,font=\small] {$\mathrm{Im}\,z$};
-	    \draw[red!70!black,very thick,->] (2.25,1.1) arc (0:300:0.85);
+	    \draw[red!70!black,very thick] (1.4,1.1) circle (.85);
+	    \draw[red!70!black,very thick,->] (2.25,1.1) arc (0:42:.85);
 	    \fill[blue!70!black] (1.4,1.1) circle (0.07) node[below right,font=\small] {$a$};
 	    \node[red!70!black,font=\small] at (2.5,2.25) {$C$};
 	\end{tikzpicture}
@@ -236,27 +246,27 @@
 \end{definition}
 
 \begin{theorem}[留数定理]
-	若 $f$ 在简单闭曲线 $C$ 及其内部除有限个奇点 $a_1,\dots,a_n$ 外解析，则
+	设 $C$ 是逆时针定向、分段光滑的简单闭曲线。若 $f$ 在包含 $C$ 及其内部的开集上除有限个内部孤立奇点 $a_1,\ldots,a_n$ 外全纯，则
 	\[
 	    \oint_C f(z)\,\mathrm{d}z=2\pi i\sum_{k=1}^{n}\operatorname*{Res}_{z=a_k}f(z).
 	\]
 \end{theorem}
 
-（道理在 \secref{14.2.1} 已经埋下：$1/z$ 绕一圈贡献 $2\pi i$，更高次的幂 $\frac{1}{(z-a)^m}$（$m\ge2$）绕一圈都为零——所以每个洞只“称”出它的留数。）一阶极点的留数最好算：
+证明的局部步骤与柯西积分公式一致。将各孤立奇点从积分域中用互不相交的小圆截去，区域边界上的积分和为零，故外圈积分等于各逆时针小圆积分之和。洛朗级数在每个小圆上一致收敛，逐项积分时只有 $(z-a_k)^{-1}$ 给出非零项，贡献为 $2\pi i$ 乘该项系数。例如
 \[
-	\operatorname*{Res}_{z=a}\frac{g(z)}{z-a}=g(a),
-	\qquad\text{例如}\qquad
-	\operatorname*{Res}_{z=i}\frac{1}{1+z^2}=\frac{1}{z+i}\Big|_{z=i}=\frac{1}{2i}.
+ \operatorname*{Res}_{z=i}\frac1{1+z^2}
+ =\left.\frac1{z+i}\right|_{z=i}=\frac1{2i}.
 \]
 
 \subsection{用留数计算实积分}
 \label{sec:14.4.2}
 
-留数定理最壮观的用途，是反过来“算实数轴上的积分”：把实轴补齐成上半平面的闭围道，让大半圆弧上的贡献趋于零，于是
+对实积分使用上半平面闭围道时，路径先从 $-R$ 沿实轴走到 $R$，再沿上半圆返回。设 $f$ 在包含闭上半平面的开集内除有限个上半平面孤立奇点外全纯。若 $\int_{\mathbb R}|f(x)|\,\mathrm dx<\infty$，且上半圆弧的积分随 $R\to\infty$ 趋于零，则
 \[
-	\int_{-\infty}^{+\infty} f(x)\,\mathrm{d}x
-	=2\pi i\sum_{\text{上半平面内的奇点}}\operatorname*{Res} f .
+ \int_{\mathbb R} f(x)\,\mathrm dx
+ =2\pi i\sum_{\operatorname{Im}a>0}\operatorname*{Res}_{z=a} f(z).
 \]
+一个足以保证弧积分趋零的估计是：在大半圆弧上 $|f(z)|\le M/R^{1+\delta}$，其中 $\delta>0$，弧长为 $\pi R$。实轴若有奇点，必须另行指定积分意义和绕行路径。
 
 \begin{figure}[H]
 	\centering
@@ -264,13 +274,15 @@
 	    \draw[gray!40,->] (-2.7,0) -- (2.7,0) node[right,font=\small] {$x$};
 	    \draw[gray!40,->] (0,-0.35) -- (0,2.6) node[above,font=\small] {$y$};
 	    \draw[red!70!black,very thick] (-2.0,0) -- (2.0,0);
-	    \draw[red!70!black,very thick,->] (2.0,0) arc (0:180:2.0);
+	    \draw[red!70!black,very thick] (2.0,0) arc (0:180:2.0);
+	    \draw[red!70!black,very thick,->] (2.0,0) arc (0:38:2.0);
+	    \draw[red!70!black,very thick,->] (-1.3,0)--(-.6,0);
 	    \fill[blue!70!black] (0,1.0) circle (0.065) node[right,font=\small] {$i$};
-	    \node[font=\small] at (-2.75,-0.38) {$-R$};
-	    \node[font=\small] at (2.45,-0.38) {$R$};
+	    \node[font=\small] at (-2,-0.38) {$-R$};
+	    \node[font=\small] at (2,-0.38) {$R$};
 	    \node[red!70!black,font=\small] at (-1.45,1.9) {$C_R$（半圆）};
 	\end{tikzpicture}
-	\caption{“补围道”策略：实轴上的积分 + 上半平面的半圆 = 闭围道。$R\to\infty$ 时半圆上的贡献消失，整个积分被围道内的留数“打包结账”。}
+	\caption{上半圆围道的正向是沿实轴向右、再沿圆弧逆时针返回。对 $f(z)=1/(1+z^2)$，当 $R>1$ 时，围道内的极点只有 $i$。}
 	\label{fig:residue-contour}
 \end{figure}
 
@@ -281,12 +293,12 @@
 	\[
 	    \operatorname*{Res}_{z=i}f=\frac{1}{2i}.
 	\]
-	于是
+	在 $|z|=R>1$ 上，$|1+z^2|\ge R^2-1$，因此弧积分的模至多为 $\pi R/(R^2-1)$，随 $R\to\infty$ 趋零。由留数定理得
 	\[
 	    \int_{-\infty}^{+\infty}\frac{\mathrm{d}x}{1+x^2}
 	    =2\pi i\cdot\frac{1}{2i}=\pi .
 	\]
-	这与 \secref{6.3} 里用 $\arctan$ 直接算出的答案完全一致——但留数法的胃口远不止于此：分母升到 $1+x^4$ 甚至 $1+x^6$ 时，原函数已无初等表达式，留数定理却照价全收。
+	这一结果也可由 $\arctan x$ 在实轴两端的极限求得。对 $1/(1+x^4)$ 或 $1/(1+x^6)$，实变量下的部分分式法仍适用，留数法则可直接利用分母在上半平面的零点。
 \end{smallexample}
 
 %==================== 14.5 ====================
@@ -376,9 +388,11 @@ $\zeta$ 可亚纯延拓到全复平面，唯一的极点为 $s=1$，是留数为
 \begin{proof}
 以 $x^{-s}=\exp(-s\log x)$ 表示正实底数的复幂。对 $\operatorname{Re}s>1$ 有 $n^{-s}=s\int_n^\infty x^{-s-1}\,\mathrm dx$。把级数换到积分内是合法的，因为绝对积分之和有限。给定 $x$，恰有 $\lfloor x\rfloor$ 个正整数满足 $n\le x$。用 $\{x\}=x-\lfloor x\rfloor$ 表示小数部分，得到
 \[
- \zeta(s)=s\int_1^\infty \lfloor x\rfloor x^{-s-1}\,\mathrm dx
- =\frac{1}{s-1}+\frac12-s\int_1^\infty Q_1(x)x^{-s-1}\,\mathrm dx ,
- \qquad Q_1(x)=\{x\}-\frac12 .
+ \begin{aligned}
+ \zeta(s)&=s\int_1^\infty \lfloor x\rfloor x^{-s-1}\,\mathrm dx\\
+ &=\frac{1}{s-1}+\frac12-s\int_1^\infty Q_1(x)x^{-s-1}\,\mathrm dx ,
+ \qquad Q_1(x)=\{x\}-\tfrac12 .
+ \end{aligned}
 \]
 末项的积分在 $\operatorname{Re}s>0$ 全纯：在任一紧子集上，被积函数有统一可积的幂次上界，对 $s$ 求导时增加的 $\log x$ 因子仍可积。
 
@@ -396,7 +410,9 @@ $\zeta$ 可亚纯延拓到全复平面，唯一的极点为 $s=1$，是留数为
 \textbf{答：} 将上式作一次分部积分后，积分已在 $\operatorname{Re}s>-1$ 全纯。它及相应的边界项都乘以 $s$，故令 $s=0$ 得 $\zeta(0)=-1+1/2=-1/2$。这是延拓后函数的值，原来的级数只在 $\operatorname{Re}s>1$ 用来给出该函数。
 \end{smallexample}
 
-负偶整数 $-2,-4,\ldots$ 是平凡零点。已知其余零点位于 $0<\operatorname{Re}s<1$ 的临界带。黎曼猜想断言这些非平凡零点的实部均为 $1/2$，目前仍是开放问题。零点分类的证明还使用函数方程与边界无零点结果，不能只从上述延拓推出。可参阅 \href{https://dlmf.nist.gov/25.2}{NIST 的延拓公式}、\href{https://dlmf.nist.gov/25.10}{零点分布}及 \href{https://www.claymath.org/millennium/riemann-hypothesis/}{Clay 数学研究所的正式问题说明}。
+负偶整数 $-2,-4,\ldots$ 是平凡零点。已知其余零点位于 $0<\operatorname{Re}s<1$ 的临界带。黎曼猜想的经典陈述是这些非平凡零点的实部均为 $1/2$。零点分类的证明还使用函数方程与边界无零点结果，不能只从上述延拓推出。可参阅 \href{https://dlmf.nist.gov/25.2}{NIST 的延拓公式}和\href{https://dlmf.nist.gov/25.10}{零点分布}。
+
+截至 2026 年 12 月 27 日，\href{https://www.claymath.org/millennium/riemann-hypothesis/}{Clay 数学研究所的问题页}仍将该问题列为进行中。\href{https://math.mit.edu/~drew/grh/}{Sutherland 的独立形式核查报告}记录了使用 Mathlib 的 $\zeta$ 定义表述的黎曼猜想通过 Lean 证明核查。这里分别记录被核查的形式命题和奖项机构的公开状态。椭圆曲线 $L$ 函数的对应命题涉及不同函数，其核查范围另见第~\ref{chap:arithmetic-geometry}~章。
 
 \begin{remark}
 	本节从 $\zeta(2)$ 的取值过渡到黎曼 zeta 函数零点的研究。两者展示了无穷级数与复分析的联系。

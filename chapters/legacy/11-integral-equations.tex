@@ -246,7 +246,7 @@
 \end{definition}
 
 \begin{theorem}[压缩映射原理（巴拿赫）]
-	设空间完备（柯西序列必收敛），$T$ 是压缩比为 $q$ 的压缩映射，则 $T$ 有且仅有一个不动点 $f^*$；且从任意 $f_0$ 出发的迭代序列收敛到 $f^*$，还有误差估计
+	设 $X$ 是非空完备度量空间，$T:X\to X$ 是压缩比为 $q$ 的压缩映射，则 $T$ 有且仅有一个不动点 $f^*$；且从任意 $f_0$ 出发的迭代序列收敛到 $f^*$，还有误差估计
 	\[
 	    d(f_n, f^*) \le \frac{q^n}{1-q}\, d(f_1, f_0).
 	\]
@@ -280,22 +280,19 @@
 \subsection{伏尔泰拉积分方程的可解性}
 \label{sec:11.3.3}
 
-把压缩映射原理用到伏尔泰拉第二类方程 $f = g + \lambda Kf$ 上。用最大范数，由 11.2.2 的估计，
-\[
-	\|Tf - Tg\|_\infty = |\lambda|\,\|K(f-g)\|_\infty \le |\lambda|\,M\,L\,\|f-g\|_\infty,
-	\qquad L = b-a,
-\]
-所以只要 $|\lambda|\,M\,L < 1$，$T$ 就是压缩比为 $q = |\lambda|ML$ 的压缩映射。
-
-\begin{theorem}[伏尔泰拉第二类方程的存在唯一性]
-	设 $K(x,t)$ 在三角形 $a\le t\le x\le b$ 上连续，$M=\max|K|$。若 $|\lambda|\,M\,(b-a) < 1$，则伏尔泰拉第二类方程 $f = g + \lambda Kf$ 对任意连续函数 $g$ 有唯一连续解，且可由逐次逼近得到。
+\begin{theorem}[伏尔泰拉第二类方程]
+若 $a<b$，核 $K(x,t)$ 在 $a\le t\le x\le b$ 上连续，$g$ 在 $[a,b]$ 上连续，则对任意实或复参数 $\lambda$，方程 $f=g+\lambda\mathcal Kf$ 有唯一连续解，其中 $(\mathcal Kf)(x)=\int_a^x K(x,t)f(t)\,\mathrm dt$。
 \end{theorem}
+\begin{proof}
+记 $M=\sup|K(x,t)|$。对 $n\ge0$，归纳得
+\[
+ |(\mathcal K^n f)(x)|\le \frac{M^n(x-a)^n}{n!}\|f\|_\infty .
+\]
+从第 $n$ 步到第 $n+1$ 步，只需在 $[a,x]$ 积分 $M^{n+1}(t-a)^n\|f\|_\infty/n!$，于是得到下一阶的阶乘分母。故级数 $\sum_{n\ge0}\lambda^n\mathcal K^n g$ 一致收敛，其范数上界为 $e^{|\lambda|M(b-a)}\|g\|_\infty$。算子在最大范数下有界，作用于级数后可逐项计算，直接验证和式 $f$ 满足方程。若两个解之差 $u$ 满足 $u=\lambda\mathcal Ku$，则对每个 $n$ 都有 $u=\lambda^n\mathcal K^nu$，所以上式迫使 $\|u\|_\infty=0$。
+\end{proof}
 
-条件 $|\lambda|M(b-a)<1$ 里藏着“长度的力量”：区间越长，条件越难满足。但反过来看——\textbf{只要把区间切得足够短，条件总可以满足}。把 $[a,b]$ 切成一小段一小段，每段上先解出唯一解，再把它当作下一段的已知数据“接力”下去，就能把解延拓到整个区间。结论是惊人的：
+当 $|\lambda|M(b-a)<1$ 时，单次迭代就是压缩。即使单次压缩估计失效，反复积分时变量满足有序区间条件，阶乘分母仍使高次项充分小。这解释了为什么第二类伏尔泰拉方程允许任意 $\lambda$，而全区间积分的弗雷德霍姆方程可能在某些参数下失去可解性。
 
-\begin{remark}
-	\textbf{伏尔泰拉第二类方程对任意 $\lambda$、任意连续核、任意连续右端 $g$，总存在唯一解}——“切段接力”可以绕开一切参数限制，它永远不会“卡壳”。对照之下，弗雷德霍姆方程则不然：当 $\lambda$ 取某些特殊值时，解会突然消失或成无穷多（11.5 节的特征值现象）。三角形与方形的差别（图 11.1），在此见出分晓：伏尔泰拉永远“只回顾过去半程”，它的“作用范围”永远比整个区间小。
-\end{remark}
 
 “接力”的逻辑值得看一次实况。回到小例 11.1 的方程 $y = 1+\int_0^x y\,\mathrm{d}t$，从 $f_0 = 1$ 出发迭代：
 
@@ -391,7 +388,7 @@
 	\qquad [\mathbf{K}]_{ij} = K(x_i,x_j),\quad
 	\mathbf{W} = \mathrm{diag}(w_1,\dots,w_n).
 \]
-解出 $\mathbf{f}$，就得到原方程解在各节点上的近似值；$n$ 越大，近似越准。
+解出 $\mathbf f$ 后，可用它近似节点上的函数值。收敛需要求积一致性和离散方程的稳定性；靠近共振参数时，求积误差可能被放大。
 
 \begin{figure}[H]
 	\centering
@@ -407,16 +404,19 @@
 	        }
 	    }
 	    \node[font=\small] at (1.2,-0.45) {连续的核 $K(x,t)$};
-	    \draw[->,thick] (2.95,1.2) -- (3.75,1.2) node[midway,above,font=\small] {采样$+$求积};
-	    \draw[gray!60] (4.3,0) rectangle (6.7,2.4);
-	    \foreach \x in {4.6,5.0,...,6.4} {
-	        \foreach \y in {0.3,0.7,...,2.1} {
-	            \fill[red!65] (\x,\y) circle (0.05);
+	    \draw[->,thick] (2.82,1.2)--(4.06,1.2)
+	        node[midway,above=3pt,font=\small] {取样};
+	    \begin{scope}[xshift=4.5cm]
+	        \draw[gray!60] (0,0) rectangle (2.4,2.4);
+	        \foreach \x in {0.3,0.9,1.5,2.1} {
+	            \foreach \y in {0.3,0.9,1.5,2.1} {
+	                \fill[red!65!black] (\x,\y) circle (0.043);
+	            }
 	        }
-	    }
-	    \node[font=\small] at (5.5,-0.45) {矩阵 $\mathbf{K}$（$n\times n$）};
+	        \node[font=\small] at (1.2,-0.45) {$[K(x_i,x_j)]$};
+	    \end{scope}
 	\end{tikzpicture}
-	\caption{离散化：把连续核 $K(x,t)$ 在网格上采样、配以求积权重，就得到矩阵 $\mathbf{K}$；积分方程随之化为线性方程组。$n$ 越大网格越密，近似越准——“无穷维”用“越来越大的有限维”来逼近。}
+	\caption{左图示意核的二维定义域，右图为四个求积节点产生的 $4\times4$ 采样网格。求积权重 $w_j$ 随后乘到采样矩阵的第 $j$ 列。}
 	\label{fig:discretization}
 \end{figure}
 
@@ -447,15 +447,18 @@
 
 在 $f=g+\lambda Kf$ 中，若 $\nu\ne 0$ 是 $K$ 的特征值，则在 $\lambda=1/\nu$ 时齐次方程有非零解。因此应区分方程参数与算子的特征值。
 
-\begin{theorem}[弗雷德霍姆二择一（对称核情形）]
-	设 $K$ 是对称核。对第二类方程 $(I-\lambda K)f = g$：
-	\begin{itemize}
-	    \item \textbf{唯一可解}：若 $\lambda^{-1}$ 不是 $K$ 的特征值，则对任意 $g$ 方程有唯一解；
-	    \item \textbf{共振}：若 $\lambda^{-1}=\nu$ 是特征值，则齐次方程 $(I-\lambda K)f=0$ 有非零解；此时非齐次方程可解，当且仅当右端 $g$ 与相应的每个特征函数都正交：$\langle g,\varphi\rangle = 0$。
-	\end{itemize}
+\begin{theorem}[弗雷德霍姆二择一（紧自伴情形）]
+设 $\mathcal K$ 是希尔伯特空间上的紧自伴算子，$g$ 属于该空间。若 $\lambda=0$，解为 $f=g$。若 $\lambda\ne0$，记 $E=\ker(I-\lambda\mathcal K)$。方程可解当且仅当 $g\perp E$，有解时全部解构成某个特解加 $E$。特别地，若 $1/\lambda$ 不是 $\mathcal K$ 的特征值，则对每个 $g$ 都有唯一解。
 \end{theorem}
+\begin{proof}
+用第~\ref{sec:12.5.2}~节的紧自伴谱定理，将空间分解为 $\ker\mathcal K$ 与非零特征方向的正交和。设这些方向的标准正交基为 $\varphi_j$，特征值为 $\nu_j$。在 $\ker\mathcal K$ 上方程要求 $f$ 的分量等于 $g$ 的分量；在 $\varphi_j$ 上则要求
+\[
+ (1-\lambda\nu_j)\langle f,\varphi_j\rangle=\langle g,\varphi_j\rangle .
+\]
+零因子的各方向正好张成 $E$，故相应右端必须为零。其余因子 $|1-\lambda\nu_j|$ 有正下界：除有限个 $\nu_j$ 外都有 $|\lambda\nu_j|\le1/2$，因为非零谱只能累积到零。若 $g\perp E$，在其余方向除以这些因子，所得系数仍平方可和；将 $E$ 方向的系数置零，就得到一个范数收敛的特解。两个解之差恰在 $E$ 中。
+\end{proof}
 
-这条定理就是 \secref{4.6} 的无穷维翻版：“要么唯一解，要么特征方向挡路、且可解性要过正交检验”。证明思路也顺理成章：11.4 已为退化核铺好路（方程直接变成 $(\mathbf{I}-\lambda\mathbf{A})\mathbf{c}=\mathbf{d}$，二择一就是矩阵的二择一）；一般对称核用退化核逼近、加密取极限（严格细节属于泛函分析，本章述而不证，但不妨碍你“看出”它是真的）。
+对连续的实对称或复厄米积分核，下节给出相关算子满足的条件。若右端连续、解先在 $L^2$ 中得到，则 $g+\lambda\mathcal K f$ 是连续代表元。原因是连续核在紧矩形上一致连续，且 $L^2([a,b])$ 中的函数在该有限区间上可积。
 
 \subsection{对称核的谱}
 \label{sec:11.5.2}
@@ -519,7 +522,7 @@
 	        \node[font=\small,anchor=west] at (3.65,\yoff) {\lab};
 	    }
 	\end{tikzpicture}
-	\caption{弦的前三个模态（把 $[0,1]$ 拉伸画成 $[0,3.4]$）：$n=1$ 是基音，$n=2,3$ 是第一、第二泛音。傅里叶正弦级数，就是把这些“弦的自然分音”重新叠加成任意波形。}
+	\caption{弦的前三个模态。横向把 $[0,1]$ 拉伸画成 $[0,3.4]$；$n=1$ 是基音，$n=2,3$ 是第一、第二泛音。平方可积的波形可用这些正弦模态在平方平均意义下逼近。}
 	\label{fig:string-modes}
 \end{figure}
 

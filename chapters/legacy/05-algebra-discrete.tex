@@ -548,7 +548,7 @@
 	
 	证明只有一句话：每条边给它的两个端点各贡献 $1$ 个度。握手引理的现实版本：宴会上与奇数个人握手的人，必有偶数位。
 	
-	把欧拉回路的"闭合"要求放松一点，就得到\textbf{一笔画问题}（欧拉路径：走遍每条边恰好一次，不必回到起点）：
+	在所有有边的顶点属于同一连通分支的前提下，放松欧拉回路的闭合要求，就得到\textbf{一笔画问题}（欧拉路径：走遍每条边恰好一次，不必回到起点）：
 	
 	\begin{itemize}
 		\item \textbf{0 个奇度顶点}：可以一笔画成回路（回到起点）；
@@ -577,7 +577,7 @@
 
 \begin{itemize}
 	\item \textbf{加法原理}（分类）：完成一件事有若干类互不重叠的方式，第 $i$ 类有 $n_i$ 种，则总数为 $n_1+n_2+\cdots$；
-	\item \textbf{乘法原理}（分步）：完成一件事需依次经过若干步，第 $i$ 步有 $n_i$ 种选择，则总数为 $n_1\times n_2\times\cdots$。
+	\item \textbf{乘法原理}（分步）：完成一件事需依次经过若干步，对每种合法的前 $i-1$ 步，下一步都有 $n_i$ 种选择，则总数为 $n_1\times n_2\times\cdots$。
 \end{itemize}
 
 \begin{smallexample}
@@ -589,7 +589,7 @@
 \subsection{排列与组合}
 \label{sec:5.6.2}
 
-从 $n$ 个不同对象中\textbf{有序}地取出 $k$ 个，称为一个\textbf{排列}：
+设 $0\le k\le n$，从 $n$ 个不同对象中无放回地\textbf{有序}选出 $k$ 个，称为一个\textbf{排列}：
 \[
 	\mathrm{P}(n,k)=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}.
 \]
@@ -651,6 +651,29 @@
 \end{remark}
 
 %==================== 5.7 ====================
+\subsection{容斥原理与不相交条件}
+\label{sec:discrete-inclusion-exclusion}
+
+加法原理需要各类互不重叠。若同一个对象可同时属于几类，相加会重复计数。给定有限集 $A_1,\ldots,A_m$，其并的大小为
+\[
+ \left|\bigcup_{i=1}^m A_i\right|=
+ \sum_{\varnothing\ne J\subseteq\{1,\ldots,m\}}
+ (-1)^{|J|+1}\left|\bigcap_{i\in J}A_i\right|.
+\]
+证明时固定一个恰好属于 $r$ 个集合的对象。若 $r=0$，它没有贡献；若 $r\ge1$，它在右端的总贡献为
+$\sum_{k=1}^r(-1)^{k+1}\binom rk=1$，最后一步用二项式定理展开 $(1-1)^r$。因此并集中的每个对象恰被计一次。把计数换成概率，可用同一指示函数等式后取期望。
+
+\begin{smallexample}
+\textbf{问：} $n$ 封写好姓名的信随机装入 $n$ 个信封，有多少种装法使每封信都装错？
+
+\textbf{答：} 令 $A_i$ 为第 $i$ 封信恰装对的装法集合。固定某 $k$ 封装对时，余下有 $(n-k)!$ 种装法。总数减去 $\bigcup_i A_i$ 的大小，得到
+\[
+ D_n=\sum_{k=0}^n(-1)^k\binom nk(n-k)!
+    =n!\sum_{k=0}^n\frac{(-1)^k}{k!}.
+\]
+例如 $D_4=24(1-1+1/2-1/6+1/24)=9$。若每种置换等可能，所求概率为 $D_n/n!$，随 $n\to\infty$ 趋于 $e^{-1}$；交错级数的余项绝对值不超过 $1/(n+1)!$。
+\end{smallexample}
+
 \section{数论与密码学中的同余}
 \label{sec:5.7}
 

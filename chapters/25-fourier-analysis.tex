@@ -34,6 +34,23 @@
 
 同样的分区论证给出跳跃处的结果。若 $f$ 有界且在 $x$ 有两侧极限，由 $F_N$ 为偶函数，正、负半区间各有一半的质量。分别用两侧极限控制靠近零的积分，远处质量仍趋零，故 $\sigma_N f(x)$ 收敛到两侧极限的平均值。修改孤立点的取值不会改变傅里叶系数，因此这个平均值甚至可以不同于 $f(x)$。
 
+\subsection{光滑度与费耶尔逼近速度}
+\label{sec:fourier-fejer-rate}
+
+若 $f$ 沿圆周满足利普希茨条件，即存在 $L$ 使 $|f(x-t)-f(x)|\le L|t|$ 对 $|t|\le\pi$ 成立，则
+\[
+ \|\sigma_N f-f\|_\infty
+ \le L\int_{-\pi}^{\pi}|t|F_N(t)\,\mathrm dm(t).
+\]
+记 $M=N+1$。由指数和的三角不等式得 $F_N(t)\le M$；当 $0<|t|\le\pi$ 时，由 $\sin(|t|/2)\ge |t|/\pi$ 得 $F_N(t)\le \pi^2/(Mt^2)$。利用核的偶性，只需计算正半区间。从 $0$ 到 $1/M$ 用第一个上界，随后用第二个，得到
+\[
+ \|\sigma_N f-f\|_\infty\le
+ \frac{L}{\pi M}\left(\tfrac12+\pi^2\log(\pi M)\right).
+\]
+这把前节的定性一致收敛变成了显式误差界。对仅连续的周期函数，也可以把 $L|t|$ 换成该函数的连续模，再用同样的分区估计。不同的正核可以对应不同的逼近速度。
+
+例如 $f(x)=\cos(kx)$（正整数 $k$）只有 $\pm k$ 两种频率。当 $N\ge k$，其费耶尔平均为 $(1-k/(N+1))f(x)$，误差恰为 $k/(N+1)$。普通部分和此时已经等于 $f$，平均的主要作用是稳定处理同时存在大量频率的情形。
+
 \section{平方平均收敛与逐点收敛}
 
 \begin{theorem}[平方平均收敛与帕塞瓦尔恒等式]
@@ -62,3 +79,48 @@ $S_N f(x)-a$ 的积分在正半区间合并，得到
 
 \textbf{答：} 取 $f(x)=1$ 于 $(0,\pi)$，$f(x)=-1$ 于 $(-\pi,0)$，并任意规定端点值。在 $0$ 处，普通部分和与费耶尔平均均趋于 $0$，因为左右极限为 $-1$ 和 $1$。若规定 $f(0)=1$，逐点极限就不等于该取值。另一方面，改变有限个点不改变 $L^2$ 等价类，普通部分和仍在 $L^2$ 中收敛。它们不能一致收敛到方波，因为一致极限必须连续。
 \end{smallexample}
+
+\section{泊松核与圆盘的狄利克雷问题}
+\label{sec:fourier-poisson-kernel}
+
+在单位圆盘内求调和函数，边界给定连续的周期温度 $f$。若边界数据只有一个频率 $e^{ik\theta}$，相应的调和延拓是 $r^{|k|}e^{ik\theta}$。事实上，$k\ge0$ 时它是 $(x+iy)^k$，$k<0$ 时是 $(x-iy)^{-k}$，直接计算可知两者的实部和虚部均调和。在 $r<1$ 处，高频的幅度衰减更强。为了处理任意边界数据，把各频率的衰减合成为一个积分核。
+
+\begin{theorem}[圆盘的泊松积分]
+若 $f$ 是连续的实值 $2\pi$ 周期函数，则存在唯一在闭单位圆盘连续、在内部调和且边界值为 $f$ 的函数。其表达式为
+\[
+ u(r,\theta)=\int_{-\pi}^{\pi}P_r(t)f(\theta-t)\,\frac{\mathrm dt}{2\pi},
+ \qquad P_r(t)=\frac{1-r^2}{1-2r\cos t+r^2},\quad 0\le r<1 .
+\]
+\end{theorem}
+\begin{proof}
+把正、负频率的几何级数相加得 $P_r(t)=\sum_{k\in\mathbb Z}r^{|k|}e^{ikt}$，且对固定的 $r<1$ 绝对一致收敛。卷积给出 $\sum_k r^{|k|}\widehat f(k)e^{ik\theta}$。在任一半径 $R<1$ 的闭子圆盘上，该级数以及对平面变量求到二阶的导数级数都一致收敛：因为 $|\widehat f(k)|\le\|f\|_\infty$，可用几何衰减乘以 $k^2$ 的上界控制二阶项。逐项求拉普拉斯算子得零。
+
+核 $P_r$ 非负，积分为一。若 $|t|\ge\delta>0$，分母为 $(1-r)^2+2r(1-\cos t)$，当 $r\uparrow1$ 时在该区间有统一正下界。因此核在远离原点部分的质量趋零。沿用费耶尔核的分区论证，$u(r,\cdot)$ 一致趋于 $f$，从而连续延拓到闭圆盘。
+
+若另有同样边界条件的解，两解之差 $w$ 调和且边界为零。对 $\varepsilon>0$，$w+\varepsilon(x^2+y^2)$ 的拉普拉斯算子为 $4\varepsilon>0$，不可能在内部取得最大值，因为内点极大处 Hessian 的迹非正。故 $w\le\varepsilon$；对 $-w$ 同样论证并令 $\varepsilon\downarrow0$，得 $w=0$。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.72\linewidth,height=4.8cm,domain=-3.1416:3.1416,samples=181,
+ xlabel={$t$},ylabel={$P_r(t)$},xmin=-3.15,xmax=3.15,ymin=0,
+ xtick={-3.14159,0,3.14159},xticklabels={$-\pi$,$0$,$\pi$},
+ legend style={at={(.97,.97)},anchor=north east}]
+ \addplot[thick,dashed]{(1-0.4^2)/(1-2*0.4*cos(deg(x))+0.4^2)};
+ \addlegendentry{$r=0.4$}
+ \addplot[thick]{(1-0.75^2)/(1-2*0.75*cos(deg(x))+0.75^2)};
+ \addlegendentry{$r=0.75$}
+\end{axis}
+\end{tikzpicture}
+\caption{泊松核在两种半径下的曲线。相对归一化积分测度，其总质量都为一；半径较大时质量更集中在零角度附近。}
+\label{fig:fourier-poisson-kernel}
+\end{figure}
+
+\begin{smallexample}
+\textbf{问：} 若边界数据为 $f(\theta)=2+\cos\theta-3\sin(4\theta)$，怎样不用积分也求出圆盘内的值？
+
+\textbf{答：} 常数项保持不变，频率 $1$ 乘以 $r$，频率 $4$ 乘以 $r^4$，故 $u=2+r\cos\theta-3r^4\sin(4\theta)$。例如 $r=1/2$ 时，频率 $4$ 的振幅从 $3$ 变为 $3/16$。图~\ref{fig:fourier-poisson-kernel} 中的角度平均给出同一平滑效应。
+\end{smallexample}
+
+从乘子看，两次泊松平均的合成等于把半径参数相乘。令 $r=e^{-t}$，它就变成按时间参数可加的半群，频率乘子为 $e^{-t|k|}$。扩散系数为 $1$ 的圆周热方程对应 $e^{-tk^2}$，是另一种平滑半群。两者都通过衰减高频平滑数据，衰减率由相应方程决定。圆盘核及边界问题的更多性质可参阅 \href{https://math.mit.edu/classes/18.306/Notes/VariousLectureNotesFor18306.pdf}{Rosales 的偏微分方程讲义}。

@@ -1,0 +1,109 @@
+\chapter{局部代数与仿射几何}
+\label{chap:local-algebra}
+
+在平面曲线的一个点附近，求斜率时只需除以在该点不为零的量。整体环中的元素不一定可逆，但在这个点附近只要分母不消失，除法仍有意义。局部化将这一操作从函数推广到交换环。随后借助素理想和切空间，考察同一个方程在不同位置呈现的代数结构。
+
+\section{分母的选择与局部化}
+\label{sec:algebra-localization}
+
+令 $A$ 为有单位元的交换环。取包含 $1$、不含 $0$ 且对乘法封闭的集合 $S$。将 $(a,s)\in A\times S$ 记成 $a/s$，并规定
+\[
+ a/s=b/t \quad\Longleftrightarrow\quad
+ \text{存在 }u\in S\text{ 使 }u(at-bs)=0 .
+\]
+这个额外因子适用于有零因子的环。传递性可从 $u(at-bs)=0$ 与 $v(br-ct)=0$ 得到：分别乘以 $vr$ 与 $us$ 后相加，得 $uvt(ar-cs)=0$，其中 $uvt\in S$。加法和乘法分别按 $(at+bs)/(st)$ 与 $ab/(st)$ 定义。比如将 $a/s$ 换成 $a'/s'$ 时，加法前后交叉相乘之差为 $t^2(as'-a's)$，乘法时为 $bt(as'-a's)$，均可被同一额外因子消去。因此运算与代表元无关。所得环记为 $S^{-1}A$。特别地，$a/1=0$ 当且仅当存在 $u\in S$ 使 $ua=0$。
+
+\begin{proposition}[局部化的泛性质]
+若保单位元的环同态 $\phi:A\to B$ 将 $S$ 中每个元素映为 $B$ 的单位元，则唯一分解为 $A\to S^{-1}A\to B$，其中第一步为 $a\mapsto a/1$。
+\end{proposition}
+\begin{proof}
+令第二个映射将 $a/s$ 送到 $\phi(a)\phi(s)^{-1}$。若两分式等价，等式中的 $\phi(u),\phi(s),\phi(t)$ 都可逆，故两个像相等。分式运算保证这是同态。每个分式是 $a/1$ 与 $s/1$ 的逆元之积，所以像没有其他选择。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 允许除以 $2$ 以后，环 $\mathbb Z/6\mathbb Z$ 发生什么变化？
+
+\textbf{答：} 在原环中 $2\cdot3=0$ 而 $3\ne0$；把 $2$ 变为可逆元后，此等式迫使 $3=0$。因此新环中的常数像可由 $\mathbb Z/3\mathbb Z$ 给出。该映射还生成了全部分式，因为模 $3$ 的 $2$ 已可逆。反过来，从原环取模 $3$ 的映射满足泛性质，故新环恰同构于 $\mathbb Z/3\mathbb Z$。局部化可能消去原环中的信息，即使没有除以零。
+\end{smallexample}
+
+\section{素谱与局部环}
+\label{sec:algebra-spectrum}
+
+令 $\operatorname{Spec}A$ 为所有素理想的集合。对理想 $I$，写 $V(I)=\{\mathfrak p:I\subseteq\mathfrak p\}$。这些集合构成闭集：任意交对应理想的和，两个闭集的并满足 $V(I)\cup V(J)=V(IJ)$。后一等式使用素性：若 $IJ\subseteq\mathfrak p$ 且存在 $a\in I$ 不属于 $\mathfrak p$，则每个 $b\in J$ 都因 $ab\in\mathfrak p$ 而属于 $\mathfrak p$。这便定义了扎里斯基拓扑。基本开集 $D(f)=\{\mathfrak p:f\notin\mathfrak p\}$ 满足 $D(f)\cap D(g)=D(fg)$。
+
+\begin{theorem}[局部化与素理想对应]
+\label{thm:algebra-prime-localization}
+$S^{-1}A$ 的素理想与 $A$ 中不交于 $S$ 的素理想一一对应。对应关系分别由收缩 $\mathfrak q\mapsto\{a:a/1\in\mathfrak q\}$ 和扩张 $\mathfrak p\mapsto S^{-1}\mathfrak p$ 给出。
+\end{theorem}
+\begin{proof}
+收缩保持素性，且任何 $s/1$ 都是单位，所以收缩不交于 $S$。若 $\mathfrak p$ 是不交于 $S$ 的素理想，模 $\mathfrak p$ 后得到整环 $A/\mathfrak p$，$S$ 的像都非零。将分式送入这个整环的分式域，核恰是分子在 $\mathfrak p$ 中的分式，故扩张为素理想。它的收缩显然为 $\mathfrak p$。反过来，任意理想中是否含 $a/s$，等价于是否含 $a/1$，因为 $s/1$ 可逆。因此收缩后再扩张也恢复原理想。
+\end{proof}
+
+取 $S=\{1,f,f^2,\ldots\}$（若某幂为零则 $D(f)$ 为空），所得 $A_f$ 的素谱对应基本开集 $D(f)$。这不仅是集合对应：$D(a/s)$ 在对应下就是 $D(a)\cap D(f)$，故拓扑也相同。若取 $S=A\setminus\mathfrak p$，则所得 $A_{\mathfrak p}$ 只保留被 $\mathfrak p$ 包含的素理想。它的唯一极大理想为 $\mathfrak p A_{\mathfrak p}$，因为分子不在 $\mathfrak p$ 中的分式都可逆。只有一个极大理想的交换环称为局部环。
+
+例如 $\mathbb Z_{(3)}$ 允许分母为所有不被 $3$ 整除的整数；它的唯一极大理想由 $3$ 生成。相比之下，$\mathbb Z[1/3]$ 允许除以 $3$，所以它的素谱反而去掉了素理想 $(3)$。两种构造回答的问题不同：前者关注素点 $(3)$ 附近，后者只考虑 $3$ 已经可逆的位置。可参阅 \href{https://stacks.math.columbia.edu/tag/00CM}{Stacks Project 的局部化章节}。
+
+\section{一阶邻域与切空间}
+\label{sec:algebra-tangent}
+
+设 $A=F[X_1,\ldots,X_n]/(f_1,\ldots,f_r)$，$a$ 是一个 $F$ 值点。取环 $D=F[\varepsilon]/(\varepsilon^2)$，其中 $\varepsilon\ne0$ 但 $\varepsilon^2=0$。将坐标从 $a_i$ 改为 $a_i+\varepsilon v_i$，展开多项式时所有二阶及更高阶扰动消失。因此新的点满足全部方程，当且仅当
+\[
+ \sum_{i=1}^n\frac{\partial f_j}{\partial X_i}(a)\,v_i=0
+ \qquad (1\le j\le r).
+\]
+满足这些线性方程的 $v$ 构成扎里斯基切空间。这个计算适用于任意域，偏导是对多项式作形式求导。在实光滑曲面上，同一个线性化公式也描述普通切空间。
+
+从局部环看，令 $\mathfrak m$ 为 $R=A_{\mathfrak m_a}$ 的极大理想，其中 $\mathfrak m_a$ 是点 $a$ 的求值核。上述切向量等同于 $\mathfrak m/\mathfrak m^2$ 上的 $F$ 线性泛函。确切地说，求值到 $D$ 的一阶变化将 $\mathfrak m$ 送入 $F\varepsilon$，乘积送到零，故给出该商上的线性泛函。反过来，对这样的泛函 $\ell$，令 $b\in R$ 的像为 $b(a)+\varepsilon\ell([b-b(a)])$。展开两元素的乘积，忽略乘积偏差所在的 $\mathfrak m^2$，便验证了乘法相容性。局部化中的分母在 $a$ 处取非零值，在 $D$ 中仍是单位，所以这一解释与先从 $A$ 出发一致。
+
+\begin{smallexample}
+\textbf{问：} 平面曲线 $y^2=x^3$ 在原点的切空间是什么？
+
+\textbf{答：} 方程的两个一阶偏导在原点都为零，所以扎里斯基切空间是整张平面。在任一光滑点，例如实点 $(1,1)$，一阶方程却是 $-3v_x+2v_y=0$，切空间为一条直线。原点处还可从最低非零次数项 $y^2$ 得到切锥的方程；其底层方向只有 $y=0$。切空间记录一阶方程的全部自由度，切锥额外记录了最低非零阶约束。
+\end{smallexample}
+
+对单个超曲面方程，切锥保留最低阶齐次项作为方程，而不先约去重因子。其原因是对任意乘积 $hf$，最低阶非零项为两个最低阶项之积，故主理想的初始理想仍由 $f$ 的最低阶项生成。对尖点，方程 $y^2=0$ 保留了二重方向。相比之下，实曲线 $y^2=x^2+x^3$ 在原点也有二维切空间，但切锥方程为 $(y-x)(y+x)=0$，给出两条不同方向。处理多个方程时须考虑理想中的组合：原有生成元的最低阶项未必已经生成全部初始理想。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.75]
+ \draw[gray,->] (-.65,0)--(1.02,0) node[right] {$x$};
+ \draw[gray,->] (0,-.83)--(0,.83) node[above] {$y$};
+ \draw[blue!65!black,thick,domain=-.87:.87,samples=100] plot ({\x*\x},{\x*\x*\x});
+ \draw[red!65!black,dashed,thick] (-.55,0)--(.85,0);
+ \fill (0,0) circle (.8pt);
+ \node[below] at (.44,-.86) {$y^2=x^3$};
+ \begin{scope}[xshift=3cm]
+  \draw[gray,->] (-.66,0)--(.73,0) node[right] {$x$};
+  \draw[gray,->] (0,-.83)--(0,.83) node[above] {$y$};
+  \draw[blue!65!black,thick,domain=.67:1.25,samples=80] plot ({\x*\x-1},{\x*(\x*\x-1)});
+  \draw[blue!65!black,thick,domain=-1.25:-.67,samples=80] plot ({\x*\x-1},{\x*(\x*\x-1)});
+  \draw[red!65!black,dashed] (-.49,-.49)--(.49,.49);
+  \draw[red!65!black,dashed] (-.49,.49)--(.49,-.49);
+  \fill (0,0) circle (.8pt);
+  \node[below] at (.07,-.86) {$y^2=x^2+x^3$};
+ \end{scope}
+\end{tikzpicture}
+\caption{尖点（左）与节点（右）的实曲线局部图。虚线表示切锥的方向，左侧的水平线对应二重方向。两图原点处的一阶切空间都是整个平面。}
+\label{fig:local-cusp-node}
+\end{figure}
+
+\subsection{纳卡亚马引理与局部生成元}
+\label{sec:local-nakayama}
+
+若 $(R,\mathfrak m)$ 是局部环，$k=R/\mathfrak m$ 称为剩余域。对有限生成的 $R$ 模 $M$，商 $M/\mathfrak mM$ 是 $k$ 向量空间。取商会丢弃所有系数在 $\mathfrak m$ 中的项。纳卡亚马引理说明，这个商仍能判断有限生成模所需的最少生成元数目。
+
+\begin{lemma}[纳卡亚马引理的局部形式]
+若 $M$ 有限生成且 $M=\mathfrak mM$，则 $M=0$。若 $u_1,\ldots,u_r$ 在 $M/\mathfrak mM$ 中的像张成该商，则 $u_1,\ldots,u_r$ 已生成 $M$。
+\end{lemma}
+\begin{proof}
+从任一有限生成组 $v_1,\ldots,v_s$ 出发。若 $M=\mathfrak mM$，则每个 $v_i$ 都可写为 $\sum_j a_{ij}v_j$，其中 $a_{ij}\in\mathfrak m$。写成 $(I-A)v=0$ 后左乘伴随矩阵，得到 $\det(I-A)v=0$。模 $\mathfrak m$ 后 $I-A$ 成为单位矩阵，故 $\det(I-A)\equiv1\pmod{\mathfrak m}$。局部环中极大理想以外的元素都是单位，从而每个 $v_i$ 为零。对第二句，令 $N$ 为 $u_i$ 生成的子模，则假设给出 $M=N+\mathfrak mM$。有限生成商模 $M/N$ 满足 $M/N=\mathfrak m(M/N)$，由第一句得 $M=N$。
+\end{proof}
+
+特别地，若 $\mathfrak m$ 有限生成，则其最少生成元个数等于 $\dim_k\mathfrak m/\mathfrak m^2$：任意生成组的像必须张成，从商空间选基再提升就给出达到该数目的生成组。第~\ref{sec:algebra-tangent}~节的切空间是这一商的对偶。对原点处的尖点局部环，$x,y$ 的像在 $\mathfrak m/\mathfrak m^2$ 中线性无关，因为 $y^2-x^3$ 没有一次项，故该极大理想至少需要两个生成元。一般形式与更多例子可参阅 \href{https://stacks.math.columbia.edu/tag/00DV}{Stacks Project 的纳卡亚马引理}。
+
+\section{由映射刻画构造}
+\label{sec:algebra-categorical}
+
+范畴指定对象及对象之间的态射，要求态射可结合地复合，每个对象有恒等态射。函子在两个范畴之间对应对象和态射，并保持这两项规则。若环同态 $\phi:A\to B$ 给定，素理想由 $B$ 收缩到 $A$，即 $\operatorname{Spec}B\to\operatorname{Spec}A$，方向反过来。这个映射连续，因为 $D(a)$ 的原像是 $D(\phi(a))$。复合的收缩遵守反向复合规则，因此这是一个反变函子。
+
+第~\ref{sec:tensor-universal}~节的张量积与本章的局部化都由泛性质刻画。以局部化为例，若两个构造都满足同一分解要求，则从第一个到第二个和从第二个到第一个的相容映射各自唯一。组合后仍满足自身的相容条件，由唯一性只能是恒等映射。范畴语言将这个论证提炼为一种证明方法：只要比较两种构造所表示的映射问题，就能证明它们自然一致，无须逐个比较代表元。

@@ -132,7 +132,7 @@ $\mathbb{R}$ 完备（实数的完备性，\secref{1.4}）；$\mathbb{Q}$ 不完
 \end{smallexample}
 
 %==================== 12.3 ====================
-\section{希尔伯特空间：内积回来了}
+\section{希尔伯特空间与正交投影}
 \label{sec:12.3}
 
 \subsection{内积与柯西-施瓦茨不等式}
@@ -149,65 +149,76 @@ $\mathbb{R}$ 完备（实数的完备性，\secref{1.4}）；$\mathbb{Q}$ 不完
 \end{theorem}
 
 \begin{proof}
-	不妨 $g\ne 0$。对任意实数 $t$，正定性给出
-	\[
-	    0\le\|f-tg\|^2=\|f\|^2-2t\langle f,g\rangle+t^2\|g\|^2 .
-	\]
-	右边是 $t$ 的二次式，取最低点 $t=\langle f,g\rangle/\|g\|^2$ 代入，得
-	\[
-	    \|f\|^2-\frac{\langle f,g\rangle^2}{\|g\|^2}\ \ge\ 0
-	    \quad\Longrightarrow\quad
-	    \langle f,g\rangle^2\le\|f\|^2\|g\|^2 ,
-	\]
-	开方即得。特别地，\secref{3.9} 的“点积不等式”只是它在 $\mathbb{R}^n$ 的特例。
+若 $g=0$，不等式两边都为零。若 $g\ne0$，令 $c=\langle f,g\rangle/\|g\|^2$，则 $\langle f-cg,g\rangle=0$。由共轭对称性，展开范数平方时两个交叉项均为零，故
+\[
+ \|f\|^2=\|f-cg\|^2+|c|^2\|g\|^2
+ \ge \frac{|\langle f,g\rangle|^2}{\|g\|^2}.
+\]
+等号恰在 $f-cg=0$ 时成立。连同 $g=0$ 的情况，等号成立当且仅当 $f,g$ 线性相关。
 \end{proof}
 
 \subsection{正交、投影与傅里叶坐标}
 \label{sec:12.3.2}
 
-内积一到位，第 3 章的几何词汇全体复活：\textbf{正交}（$\langle f,g\rangle=0$）、\textbf{勾股定理}（正交时 $\|f+g\|^2=\|f\|^2+\|g\|^2$）……还有一个新词：\textbf{投影}。
+若 $\langle f,g\rangle=0$，称 $f,g$ 正交。展开范数平方得到 $\|f+g\|^2=\|f\|^2+\|g\|^2$。同一等式也能刻画向量到闭子空间的最近点。
 
 \begin{theorem}[投影定理]
+\label{thm:hilbert-projection}
 	设 $M$ 是希尔伯特空间中的闭子空间。对任意 $f$，存在唯一的 $p\in M$ 使 $\|f-p\|$ 最小；且误差 $f-p$ 与 $M$ 中每个向量正交。
 \end{theorem}
 
-直觉就是三维几何里“点到平面作垂线”：垂足是最佳逼近点，垂线垂直于平面。而\textbf{傅里叶系数，正是投影的坐标}：$\langle f,\varphi\rangle$ 是 $f$ 在方向 $\varphi$ 上的“影子长度”。
+\begin{proof}
+记 $d=\inf_{m\in M}\|f-m\|$。取 $m_n\in M$ 使 $\|f-m_n\|\to d$。因 $(m_n+m_j)/2\in M$，平行四边形恒等式给出
+\[
+ \|m_n-m_j\|^2
+ \le 2\|f-m_n\|^2+2\|f-m_j\|^2-4d^2 .
+\]
+故 $(m_n)$ 是柯西列。完备性和 $M$ 的闭性保证它的极限 $p$ 属于 $M$，并且 $\|f-p\|=d$。若存在 $v\in M$ 使 $\langle f-p,v\rangle\ne0$，则 $v\ne0$。取 $c=\langle f-p,v\rangle/\|v\|^2$，上面的正交分解给出 $\|f-(p+cv)\|^2=\|f-p\|^2-|c|^2\|v\|^2<d^2$，矛盾。由此对每个 $m\in M$ 都有
+\[
+ \|f-m\|^2=\|f-p\|^2+\|p-m\|^2,
+\]
+所以最小点唯一。这个恒等式也说明，若预先找到了正交残差，则已经求得投影。
+\end{proof}
 
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[>=Stealth,scale=1.0]
-	    \draw[gray!40,->] (0,0) -- (3.4,0) node[right,font=\small] {子空间};
-	    \draw[->,thick,blue!70!black] (0,0) -- (1.5,2.0) node[above,font=\small] {$f$};
-	    \draw[->,thick,red!70!black] (0,0) -- (1.5,0) node[below,font=\small] {$p$（投影）};
-	    \draw[gray,dashed] (1.5,2.0) -- (1.5,0);
-	    \begin{scope}[xshift=4.7cm]
-	        \draw[gray!40,->] (-0.1,0) -- (2.9,0);
-	        \draw[gray!40,->] (0,-0.1) -- (0,2.4);
-	        \draw[blue!70!black,thick,domain=0:2.5,samples=40] plot (\x,{1.35+0.5*sin(90*\x)});
-	        \draw[red!70!black,thick,domain=0:2.5,samples=40] plot (\x,{0.4*sin(90*\x)});
-	        \node[blue!70!black,font=\small] at (2.35,2.15) {$f$};
-	        \node[red!70!black,font=\small] at (2.4,0.75) {$c_1\varphi_1$};
-	    \end{scope}
-	\end{tikzpicture}
-	\caption{投影的两个版本：左——向量 $f$ 在子空间上的垂足；右——函数 $f$ 在“$\varphi_1$ 方向”上的投影 $c_1\varphi_1$，其中 $c_1=\langle f,\varphi_1\rangle$。傅里叶级数，就是把这些投影一块块拼回去。}
-	\label{fig:projection}
+在 $L^2([-1,1],\mathrm dx)$ 中，若 $f(x)=x+x^2$，它在 $\operatorname{span}\{x\}$ 上的投影为 $p(x)=x$，因为 $\langle f-p,x\rangle=\int_{-1}^1 x^3\,\mathrm dx=0$。函数的正交性由整个区间上的积分决定。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+ \draw[gray,->] (-.2,0)--(3.1,0) node[right] {$M$};
+ \draw[blue!65!black,thick,->] (0,0)--(1.65,1.8) node[above] {$f$};
+ \draw[red!70!black,thick,->] (0,0)--(1.65,0) node[below] {$p$};
+ \draw[gray,dashed] (1.65,1.8)--(1.65,0);
+ \draw[gray] (1.49,0)--(1.49,.16)--(1.65,.16);
+ \begin{scope}[xshift=7cm,xscale=1.45,yscale=.84]
+  \draw[gray,->] (-1.16,0)--(1.29,0) node[right] {$x$};
+  \draw[gray,->] (0,-1.16)--(0,2.25);
+  \draw[blue!65!black,thick,domain=-1:1,samples=50] plot (\x,{\x+\x*\x}) node[above right] {$f$};
+  \draw[red!70!black,thick,dashed] (-1,-1)--(1,1) node[right] {$p$};
+  \foreach \x in {-1,1} {\draw (\x,.06)--(\x,-.06) node[below] {$\x$};}
+ \end{scope}
+\end{tikzpicture}
+\caption{正交投影。左图以欧几里得空间的垂足表示正交残差。右图在 $[-1,1]$ 上绘出 $f=x+x^2$ 及其向 $\operatorname{span}\{x\}$ 的投影 $p=x$。}
+\label{fig:projection}
 \end{figure}
 
-\subsection{帕塞瓦尔：能量的守恒}
+\subsection{贝塞尔不等式与帕塞瓦尔恒等式}
 \label{sec:12.3.3}
 
 一组两两正交、长度为 $1$ 的向量 $\{\varphi_n\}$ 称为\textbf{标准正交系}。投影定理沿着它展开，就得到两个逐层升级的恒等式：
 
 \begin{theorem}[贝塞尔不等式与帕塞瓦尔恒等式]
-	对标准正交系 $\{\varphi_n\}$ 与任意 $f$：
-	\[
-	    \sum_n \langle f,\varphi_n\rangle^2 \ \le\ \|f\|^2
-	    \qquad(\text{贝塞尔}),
-	\]
-	且等号成立（\textbf{帕塞瓦尔恒等式}）当且仅当 $\{\varphi_n\}$ 是\textbf{完备}的（没有漏掉任何一个方向）。
+设 $(\varphi_n)$ 是希尔伯特空间 $H$ 的标准正交序列，$M$ 为其线性张成的闭包。对任意 $f\in H$，
+\[
+ \sum_n|\langle f,\varphi_n\rangle|^2\le\|f\|^2 .
+\]
+对给定的 $f$，等号成立当且仅当 $f\in M$。因此等号对所有 $f$ 成立当且仅当 $M=H$，此时称该正交系完备。
 \end{theorem}
+\begin{proof}
+取 $p_N=\sum_{n=1}^N\langle f,\varphi_n\rangle\varphi_n$。由正交性，$\|f\|^2=\|f-p_N\|^2+\|p_N\|^2$，而 $\|p_N\|^2$ 正是前 $N$ 项模方之和。这些部分和单调且有界，因此收敛。由同一正交计算，$\|p_N-p_J\|^2$ 等于相应模方和的尾段，故 $(p_N)$ 收敛到某个 $p\in M$。对每个 $\varphi_n$，有 $\langle f-p,\varphi_n\rangle=0$，从而 $f-p$ 与 $M$ 正交。因此等号等价于 $f=p$，即 $f\in M$。
+\end{proof}
 
-“完备系上的帕塞瓦尔恒等式”读作：\textbf{总能量 = 各分量能量之和}——这不正是无穷维的勾股定理吗？\secref{7.7} 的傅里叶级数不是别的，正是这条定理在三角函数系上的实况。
+若正交系只有一项 $\varphi_1=(1,0)$，则在 $\mathbb R^2$ 中对 $f=(2,0)$ 仍取等号，说明必须区分对一个向量取等号和对整个空间取等号。三角函数系完备性的证明见第~\ref{chap:fourier-analysis}~章。下例中的正弦系由奇延拓到 $[-1,1]$ 后的三角函数系完备性推出。
 
 \begin{smallexample}
 	在 $[0,1]$ 上取标准正交系 $\varphi_n(x)=\sqrt{2}\,\sin(n\pi x)$，试展开 $f(x)=x$；并用帕塞瓦尔恒等式再证一次 $\displaystyle\sum_{n\ge 1}\frac{1}{n^2}=\frac{\pi^2}{6}$。
@@ -290,7 +301,24 @@ $\mathbb{R}$ 完备（实数的完备性，\secref{1.4}）；$\mathbb{Q}$ 不完
 	且 $\|\ell\|=\|g\|$。
 \end{theorem}
 
-里斯表示定理把希尔伯特空间上的每个连续线性泛函表示为与某个固定向量的内积。这个表示也用于量子力学的数学表述。
+\begin{proof}
+若 $\ell=0$，取 $g=0$。否则 $M=\ker\ell$ 是闭子空间，取 $x$ 使 $\ell(x)\ne0$，令 $v=x-P_Mx$。由定理~\ref{thm:hilbert-projection}，$v\perp M$，且 $\ell(v)=\ell(x)\ne0$。对每个 $f$，向量 $f-\ell(f)v/\ell(v)$ 属于 $M$，故
+\[
+ \langle f,v\rangle=\frac{\ell(f)}{\ell(v)}\|v\|^2 .
+\]
+按第一变量线性的约定，取 $g=\overline{\ell(v)}v/\|v\|^2$ 便有 $\ell(f)=\langle f,g\rangle$。柯西--施瓦茨不等式给出 $\|\ell\|\le\|g\|$，取 $f=g/\|g\|$ 得到反向不等式。若另有 $g'$ 表示同一泛函，取 $f=g-g'$ 得 $\|g-g'\|^2=0$。
+\end{proof}
+复空间中 $g\mapsto\langle\,\cdot\,,g\rangle$ 是共轭线性的等距对应。投影和对偶表示的进一步阅读见 \href{https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/pages/lecture-notes-and-readings/}{MIT 18.102 讲义}。
+
+\subsection{弱收敛与紧算子}
+\label{sec:hilbert-weak-convergence}
+
+在赋范空间中，$x_n$ \textbf{弱收敛}于 $x$ 指每个有界线性泛函 $\ell$ 都满足 $\ell(x_n)\to\ell(x)$。在希尔伯特空间里，等价条件是对每个 $g\in H$ 有 $\langle x_n,g\rangle\to\langle x,g\rangle$。范数收敛推出弱收敛。反例来自 $\ell^2$：第 $n$ 个单位坐标向量 $e_n$ 的范数始终为一，同时 $\langle e_n,g\rangle=\overline{g_n}\to0$，因为平方可和序列的坐标趋零。在希尔伯特空间中，若另外满足 $\|x_n\|\to\|x\|$，则
+\[
+ \|x_n-x\|^2=\|x_n\|^2+\|x\|^2-2\operatorname{Re}\langle x_n,x\rangle\longrightarrow0 .
+\]
+
+有界弱收敛列经过紧算子后按范数收敛。设 $T$ 紧且有界，$(x_n)$ 有界且 $x_n\rightharpoonup x$。若有子列满足 $\|Tx_n-Tx\|\ge\varepsilon>0$，可再取子列使其像在范数下收敛到 $y$。对目标空间的每个有界线性泛函 $\ell$，$\ell\circ T$ 有界，故 $\ell(y)=\ell(Tx)$。由有界线性泛函分离点（希尔伯特空间中取与 $y-Tx$ 的内积，一般赋范空间用 Hahn--Banach 定理），得 $y=Tx$，与距离下界矛盾。紧性由此把逐个测试泛函得到的收敛提升为整个向量的范数收敛。
 
 %==================== 12.5 ====================
 \section{紧算子与谱}

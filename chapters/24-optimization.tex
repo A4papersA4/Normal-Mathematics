@@ -127,3 +127,23 @@ $\|\nabla f(y)-\nabla f(x)\|_2\le L\|y-x\|_2$，其中 $L>0$。沿从 $x$ 到 $x
 
 \textbf{答：} 梯度是 $(x,100y)$，一步更新给出 $(0.99x,0)$，因此 $x_k=0.99^kx_0$，如图~\ref{fig:optimization-slow-mode} 所示。同一个步长必须适应曲率较大的 $y$ 方向，却只能小幅修正曲率较小的 $x$ 方向。若令 $v=10y$ 后改在 $(x,v)$ 中优化，目标变为 $(x^2+v^2)/2$，此时取步长 $1$ 即到达原点。改变尺度如何影响迭代，可由第~\ref{chap:numerical-analysis}~章的条件数观点继续理解。
 \end{smallexample}
+
+\subsection{约束投影与投影梯度}
+\label{sec:optimization-projected-gradient}
+
+设 $C$ 是 $\mathbb R^d$ 中非空闭凸集。对每个 $z$，最小化 $\|z-y\|^2$（$y\in C$）得到唯一的欧氏投影 $P_C(z)$。存在性可将搜索限制在某个有可行点的闭球内，此时极小值在紧集上取得；唯一性来自距离平方的严格凸性。一阶判据给出
+\[
+ p=P_C(z)\quad\Longleftrightarrow\quad
+ p\in C,\quad (z-p)^{\mathsf T}(y-p)\le0\quad\text{对所有 }y\in C.
+\]
+分别将 $p=P_C(z)$、$q=P_C(w)$ 代入并检验 $y=q,p$，加和后得到
+$\|p-q\|^2\le(z-w)^{\mathsf T}(p-q)$，所以投影不会放大两输入之间的距离。
+
+若 $f$ 凸可微，则 $x_*$ 在 $C$ 上最优当且仅当对任意给定 $\eta>0$ 有 $x_*=P_C(x_*-\eta\nabla f(x_*))$。投影梯度法迭代右边。对于梯度满足 $L$ 利普希茨条件的目标，令 $x\in C$、$x_+=P_C(x-\eta\nabla f(x))$。在投影判据中取 $y=x$，得
+\[
+ \nabla f(x)^{\mathsf T}(x_+-x)\le-\tfrac1\eta\|x_+-x\|^2,\qquad
+ f(x_+)-f(x)\le-\big(\tfrac1\eta-\tfrac L2\big)\|x_+-x\|^2 .
+\]
+第二式来自前节的光滑性估计。因此 $0<\eta<2/L$ 时，每步要么不动且已最优，要么严格下降。
+
+例如对 $C=[0,1]^2$ 和 $f(x,y)=((x-2)^2+(y+1/2)^2)/2$，步长取 $1$。未投影的更新总为 $(2,-1/2)$，逐坐标截到区间 $[0,1]$ 后得到 $(1,0)$，为约束下的唯一最优点。这个例子的最优点梯度为 $(-1,1/2)$，验证最优性靠投影条件。

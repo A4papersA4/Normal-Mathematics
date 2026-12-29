@@ -50,6 +50,30 @@
 
 例如，独立同分布的伯努利序列在给定成功次数 $T$ 后，所有含 $T$ 次成功的排列等可能，故成功次数充分。如果各次成功概率可随时间改变，序列 $(1,0)$ 与 $(0,1)$ 的概率分别为 $p_1(1-p_2)$ 和 $(1-p_1)p_2$，概率比通常随参数改变。是否可以压缩数据取决于模型。一般因子分解定理还适用于具有共同支配测度的密度模型，见宾夕法尼亚州立大学 \href{https://online.stat.psu.edu/stat415/Lesson03}{STAT 415 的充分性讲义}。
 
+\subsection{按充分统计量改进估计}
+\label{sec:stats-rao-blackwell}
+
+第~\ref{sec:measure-conditional-expectation}~节给出了条件期望的投影意义。在统计估计中，投影可以保留估计的期望，同时去掉没有帮助的波动。以下先考虑可数样本空间，以便条件期望在每个条件事件上都能用和式计算。
+
+\begin{theorem}[平方损失下的拉奥--布莱克韦尔改进]
+设 $S$ 是统计模型中关于参数 $\theta$ 的充分统计量，估计量 $T$ 对每个参数都具有有限二阶矩。令 $T_*(s)$ 为给定 $S=s$ 后 $T$ 的条件均值。由于条件分布与参数无关，可用同一函数 $T_*(S)$ 作估计量。对每个 $\theta$ 和每个实目标值 $g(\theta)$，
+\[
+ \mathbb E_\theta[(T-g(\theta))^2]
+ =\mathbb E_\theta[(T_*(S)-g(\theta))^2]
+   +\mathbb E_\theta[(T-T_*(S))^2].
+\]
+此外 $\mathbb E_\theta[T_*(S)]=\mathbb E_\theta T$。
+\end{theorem}
+\begin{proof}
+给定 $S$ 时，$T-T_*(S)$ 的条件均值为零。将 $T-g(\theta)$ 写成该残差与 $T_*(S)-g(\theta)$ 之和，平方展开后，交叉项按 $S$ 条件化即消失。对条件均值取全期望给出后一结论。若某个 $s$ 对所有参数都以概率零出现，其上的函数值可任意指定。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 若 $X_1,\ldots,X_n$ 独立服从同一伯努利分布，如何改进用一次试验 $X_1$ 估计成功概率 $p$ 的做法？
+
+\textbf{答：} 取成功总数 $S=\sum_iX_i$。在给定 $S=s$ 后，各坐标位置对称且总和为 $s$，故 $\mathbb E[X_1\mid S=s]=s/n$。因此改进后的估计是样本比例 $S/n$。原估计的方差为 $p(1-p)$，新估计的方差为 $p(1-p)/n$。当 $0<p<1$ 且 $n>1$ 时，平方风险严格降低。在 $p=0$ 或 $1$ 时，原估计已无波动，两者风险都为零。
+\end{smallexample}
+
 \section{置信区间与精确检验}
 \label{sec:statistics-inference}
 
@@ -61,7 +85,7 @@
  C(X)=\left[\overline X-z_{1-\alpha/2}\frac{\sigma}{\sqrt n},\
               \overline X+z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\right].
 \]
-例如 $n=25$、$\sigma=2$，观测均值为 $10.4$ 时，$95\%$ 置信区间约为 $[9.616,11.184]$。覆盖概率约束的是抽样前的随机区间。未知方差的正态样本在 $n\ge2$ 时，可用样本标准差和自由度 $n-1$ 的 Student $t$ 分位点构造精确区间。相应公式和使用条件见 \href{https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm}{NIST 统计手册的均值置信区间条目}。
+例如 $n=25$、$\sigma=2$，观测均值为 $10.4$ 时，$95\%$ 置信区间约为 $[9.616,11.184]$。覆盖概率约束的是抽样前的随机区间。若方差未知，见第~\ref{sec:statistics-normal-sample}~节的精确推导。
 \end{smallexample}
 
 检验用拒绝域 $R$ 规定何时拒绝原假设。若原假设是一族参数 $\Theta_0$，水平为 $\alpha$ 指 $\sup_{\theta\in\Theta_0}P_\theta(X\in R)\le\alpha$。功效函数是 $\theta\mapsto P_\theta(X\in R)$，可用来比较检验识别不同备择参数的能力。
@@ -130,4 +154,36 @@
 \textbf{问：} 为什么含常数项的最小二乘直线总经过 $(\bar x,\bar y)$？若所有 $x_i$ 相等，还能求出斜率吗？
 
 \textbf{答：} 残差与常数列正交，故 $\sum_i(y_i-\widehat a-\widehat b x_i)=0$。除以 $n$ 得 $\bar y=\widehat a+\widehat b\bar x$。若所有 $x_i=\bar x$，每个拟合值都是同一个数 $\widehat a+\widehat b\bar x$。最小二乘要求它等于 $\bar y$，而任取斜率 $\widehat b$，都可用 $\widehat a=\bar y-\widehat b\bar x$ 得到相同拟合，因此斜率无法唯一确定。
+\end{smallexample}
+
+\section{正态样本的精确抽样分布}
+\label{sec:statistics-normal-sample}
+
+\subsection{用正交分解分离均值和方差}
+
+设 $X_1,\ldots,X_n$ 独立且同服从 $N(\mu,\sigma^2)$，其中 $\sigma>0$、$n\ge2$。定义样本均值 $\bar X$ 和样本方差 $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。将 $X$ 看成空间中的随机向量。沿常数方向 $(1,\ldots,1)$ 的投影给出均值，垂直于该方向的部分给出残差。在回归中这两项因代数结构而正交；在正态模型中，它们还具有统计独立性。
+
+\begin{theorem}[均值与样本方差的分布]
+变量 $Z=\sqrt n(\bar X-\mu)/\sigma$ 与 $U=(n-1)S^2/\sigma^2$ 独立。前者为标准正态，后者服从自由度 $n-1$ 的卡方分布，即 $n-1$ 个独立标准正态变量的平方和。
+\end{theorem}
+\begin{proof}
+把标准化后的样本写为 $Y=(X-\mu\mathbf1)/\sigma$。其联合密度只依赖于 $\|Y\|^2$。取第一行为 $\mathbf1^{\mathsf T}/\sqrt n$ 的正交矩阵 $Q$，则 $QY$ 保持这一平方长度，且换元的绝对行列式为一。因此 $QY$ 仍有原联合密度，坐标仍是独立标准正态。第一坐标正是 $Z$，其余坐标的平方和是标准化样本到常数向量空间的残差平方，等于 $U$。两量分别由独立的两组坐标决定。
+\end{proof}
+
+由 $U$ 是 $n-1$ 个均值为一的平方项之和可立即得到 $\mathbb E S^2=\sigma^2$。用 $n$ 作分母则会产生向下偏差。独立性比无偏性需要更强的条件：若每个 $X_i$ 独立等概率取 $-1$ 或 $1$，样本量为二，则 $\bar X=0$ 时 $S^2=2$，而 $|\bar X|=1$ 时 $S^2=0$。此时均值与样本方差显然不独立。
+
+\subsection{未知方差时的置信区间}
+
+若 $Z$ 为标准正态，$U$ 为自由度 $\nu$ 的独立卡方变量，则定义 $T=Z/\sqrt{U/\nu}$ 的分布为 Student $t_\nu$。它关于零对称；当分母偶然较小时，$|T|$ 可能较大。对正态样本代入上一结论，得 $\sqrt n(\bar X-\mu)/S\sim t_{n-1}$。设 $t_{\nu,q}$ 为其 $q$ 分位点，则
+\[
+ \bar X\ \pm\ t_{n-1,1-\alpha/2}\,\frac{S}{\sqrt n}
+\]
+是覆盖概率恰为 $1-\alpha$ 的置信区间。这个覆盖率来自正态样本的精确分布。只凭样本量或使用同样的公式，不能为任意总体保证相同的有限样本覆盖率。
+
+方差本身也可用分位点构造区间。令 $q_l,q_u$ 为自由度 $n-1$ 的卡方分布的 $\alpha/2$ 与 $1-\alpha/2$ 分位点。由 $q_l\le (n-1)S^2/\sigma^2\le q_u$ 反解，方差的区间为 $[(n-1)S^2/q_u,\,(n-1)S^2/q_l]$。注意反解时，较大的分位点成为下端点的分母。
+
+\begin{smallexample}
+\textbf{问：} 独立正态测量得到 $8,9,10,11,12$，但总体方差未知。怎样计算均值的 $95\%$ 置信区间？
+
+\textbf{答：} 样本均值为 $10$，离均差平方和为 $10$，所以 $S^2=10/4=2.5$。标准误差为 $S/\sqrt5=1/\sqrt2$，自由度为 $4$。取 $t_{4,0.975}\approx2.776$，区间约为 $[8.037,11.963]$。分位点或覆盖率计算可参阅 \href{https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm}{NIST 均值区间条目}；正态样本诸统计量的推导还可参阅 \href{https://online.stat.psu.edu/stat414/Lesson26}{宾夕法尼亚州立大学 STAT 414 的抽样分布讲义}。
 \end{smallexample}

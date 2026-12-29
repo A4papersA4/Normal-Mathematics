@@ -18,3 +18,15 @@
 | mit-stochastic | [Robert G. Gallager，MIT 6.262 讲义](https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/pages/course-notes/) | 第 2 章泊松过程、第 3 章有限马尔可夫链及第 7 章鞅。 |
 | higham-stability | [Nicholas J. Higham，Accuracy and Stability of Numerical Algorithms，第 7 章](https://epubs.siam.org/doi/10.1137/1.9780898718027.ch7) | 线性系统的条件数、扰动与前后向误差。 |
 | boyd-convex | [Stephen Boyd 和 Lieven Vandenberghe，Convex Optimization，第 5 章](https://web.stanford.edu/~boyd/cvxbook/) | 弱对偶、Slater 条件及凸问题的 KKT 最优性。 |
+| measure-density | [剑桥 Analysis of Functions 讲义，Hilbert Spaces](https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoF.pdf#page=35) | 由里斯表示定理推导测度密度。 |
+| stacks-localization | [Stacks Project，Localization](https://stacks.math.columbia.edu/tag/00CM) | 分式构造、局部化泛性质与局部环。 |
+| forms-stokes | [Danny Calegari，Notes on Differential Forms](https://math.uchicago.edu/~dannyc/courses/differential_topology_2016/differential_forms_notes.pdf) | 拉回、外微分、流形积分和斯托克斯公式。 |
+| bsd-scope | [Clay 数学研究所问题说明](https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/)及[OpenAI 2026-12-19 版预印本说明](https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md) | 区分猜想的秩等式、首项公式及预印本声称证明的范围。 |
+| bsd-verification | [Sutherland 的独立核查报告](https://math.mit.edu/~drew/openai-bsd/index.html) | 固定提交的 Lean 命题、定义、核查范围与复跑日期。 |
+| mit-riemann-roch | [MIT 18.782 算术几何，第 22 讲](https://math.mit.edu/classes/18.782/2013fa/LectureNotes22.pdf) | 曲线的典范除子与黎曼–罗赫公式。 |
+| mit-distributions | [MIT 18.303 分布讲义](https://math.mit.edu/~stevenj/18.303/delta-notes.pdf) | 测试函数、点源和分布求导。 |
+| stacks-long-exact | [Stacks Project，Lemma 12.13.12](https://stacks.math.columbia.edu/tag/0117) | 复形的短正合序列、联结同态及长正合序列。 |
+| dlmf-transforms | [NIST DLMF，第 1.14 节](https://dlmf.nist.gov/1.14) | 拉普拉斯变换的收敛条件、求导和卷积。 |
+| levin-peres-mixing | [Levin 与 Peres，Markov Chains and Mixing Times](https://pages.uoregon.edu/dlevin/MARKOV/) | 可逆链、全变差距离和谱判据。 |
+| mit-matching | [Michel Goemans，MIT 18.433 匹配讲义](https://math.mit.edu/~goemans/18433S11/matching-notes.pdf#page=2) | 二分图的最小顶点覆盖与最大匹配。 |
+| stacks-nakayama | [Stacks Project，Lemma 10.20.1](https://stacks.math.columbia.edu/tag/00DV) | 局部环上有限生成模的消失与生成元判据。 |

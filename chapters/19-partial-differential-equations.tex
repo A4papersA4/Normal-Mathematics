@@ -126,6 +126,22 @@
 对时间求导并代入方程，得到 $c^2\int_0^L(u_tu_{xx}+u_xu_{xt})\,\mathrm dx=c^2[u_tu_x]_0^L$。由于端点处的 $u$ 对时间恒为零，端点处 $u_t=0$，因此能量不变。
 \end{proof}
 
+\subsection{受迫波动与杜阿梅尔原理}
+\label{sec:pde-forced-wave}
+
+考虑整条实线上的受迫方程 $u_{tt}-c^2u_{xx}=q(x,t)$，其中 $c>0$，初位移和初速度都为零。设 $q$ 连续且关于 $x$ 一次连续可微。给每个固定时刻 $s$，令 $w_s(x,\tau)$ 为初位移为零、初速度为 $q(\cdot,s)$ 的齐次波动解。由达朗贝尔公式，
+\[
+ w_s(x,\tau)=\frac1{2c}\int_{x-c\tau}^{x+c\tau}q(y,s)\,\mathrm dy .
+\]
+自然地把所有先前时刻的响应相加，令
+\[
+ u(x,t)=\int_0^t w_s(x,t-s)\,\mathrm ds
+ =\frac1{2c}\int_0^t\int_{x-c(t-s)}^{x+c(t-s)}q(y,s)\,\mathrm dy\,\mathrm ds .
+\]
+求一次时间导数时，上限项 $w_s(x,0)|_{s=t}$ 为零。求第二次时间导数时，上限项为 $\partial_\tau w_s(x,0)|_{s=t}=q(x,t)$。被积部分满足 $\partial_\tau^2w_s=c^2\partial_x^2w_s$，因此得 $u_{tt}=q+c^2u_{xx}$。同样直接验证两项初值为零。若初值非零，再加上满足该初值的齐次解。
+
+例如 $q(x,t)\equiv q_0$ 时，内积分为 $2c(t-s)q_0$，从而 $u(x,t)=q_0t^2/2$。对一般源项，只有过去落在 $|y-x|\le c(t-s)$ 内的源能够影响 $(x,t)$。这与齐次情形的传播区间一致，并给出源项随时间叠加的准确范围。
+
 \section{泊松方程：经典解、弱解与近似}
 \label{sec:pde:poisson}
 
@@ -306,3 +322,51 @@ N & T/\tau & \max_j|U_j^{T/\tau}-u(x_j,T)|\\ \hline
  \le a(e,e)=a(e,u-w_h)\le M\|\nabla e\|_2\|\nabla(u-w_h)\|_2 .
 \]
 若 $e\ne0$，约去一项梯度范数；若 $e=0$，结论直接成立。因此误差至多为梯度范数下最佳逼近误差的 $M/\alpha$ 倍。这条估计说明有限元分析的分工：弱问题给出稳定性，离散空间对解的逼近能力给出收敛速度。
+
+\section{全空间热核与初值问题}
+\label{sec:pde-heat-kernel}
+
+有限区间上的热方程可通过边界特征函数求解。在没有边界的 $\mathbb R^d$ 中，先研究热量从一个源点扩散产生的剖面，再把各位置的贡献叠加。扩散系数取 $\kappa>0$。热核定义为
+\[
+ G_t(x)=(4\pi\kappa t)^{-d/2}\exp\!\left(-\frac{|x|^2}{4\kappa t}\right),
+ \qquad t>0 .
+\]
+对每个坐标作高斯积分可得 $\int_{\mathbb R^d}G_t=1$。直接求导得到
+\[
+ \frac{\partial_tG_t}{G_t}=-\frac d{2t}+\frac{|x|^2}{4\kappa t^2},
+ \qquad
+ \frac{\Delta G_t}{G_t}=-\frac d{2\kappa t}+\frac{|x|^2}{4\kappa^2t^2}.
+\]
+因此 $\partial_tG_t=\kappa\Delta G_t$。各坐标的方差为 $2\kappa t$，典型扩散距离与 $\sqrt t$ 同阶。核的峰值随 $t^{-d/2}$ 衰减，正好与扩散区域体积增大的尺度配合。
+
+\begin{theorem}[有界一致连续初值的全空间热方程]
+设 $f:\mathbb R^d\to\mathbb R$ 有界且一致连续，则
+\[
+ u(t,x)=\int_{\mathbb R^d}G_t(y)f(x-y)\,\mathrm dy
+\]
+在 $t>0$ 给出热方程 $u_t=\kappa\Delta u$ 的光滑解，且 $u(t,\cdot)\to f$ 一致成立。在每个有限时间带上有界、连续达到初值的经典解中，此解唯一。
+\end{theorem}
+\begin{proof}
+把卷积写成 $\int G_t(x-y)f(y)\,\mathrm dy$。当 $t$ 限于正的紧区间且 $x$ 取在一个紧集时，核的任意固定阶导数由某个多项式乘以可积高斯函数控制，故可在积分号下求导。初值极限用近似恒等核证明：给定 $\delta>0$，在 $|y|<\delta$ 内用 $f$ 的一致连续性控制 $|f(x-y)-f(x)|$；在外面用 $2\|f\|_\infty$ 控制。代换 $y=\sqrt t\,z$ 表明外部核质量趋零。
+
+为证唯一，设 $w$ 为两解之差。在任意固定时间带 $[0,T]$ 上它有界，且 $w(0,x)=0$。对 $\varepsilon>0$，考虑
+\[
+ v=w-\varepsilon\bigl(1+|x|^2+(2\kappa d+1)t\bigr).
+\]
+在初始面与足够大半径 $R$ 的圆柱侧边上，$v<0$，并且 $v_t-\kappa\Delta v=-\varepsilon$。若 $v$ 在侧面和初始面之外取得正最大值，此处空间拉普拉斯算子非正，时间导数非负，矛盾；时间终点用左导数判断即可。令 $R$ 任意大、$\varepsilon\downarrow0$ 得 $w\le0$，对 $-w$ 同理。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 若初始剖面已经是扩散时间为 $s$ 的热核 $G_s$，再扩散 $t$ 后得到什么？
+
+\textbf{答：} 得到 $G_{s+t}$。可以直接用唯一性：$(t,x)\mapsto G_{s+t}(x)$ 满足热方程、初值为 $G_s$，且在 $t\ge0$ 有界。因此 $G_t*G_s=G_{t+s}$。也可用高斯卷积复算：每个坐标的方差从 $2\kappa s$ 增到 $2\kappa(s+t)$。这个叠加规律与第~\ref{sec:fourier-poisson-kernel}~节的泊松平均半群相呼应。
+\end{smallexample}
+
+当 $f$ 还可积时，由核的最大值和 Fubini 定理分别得到
+\[
+ \begin{aligned}
+ \|u(t,\cdot)\|_\infty&\le(4\pi\kappa t)^{-d/2}\|f\|_1,\\
+ \int_{\mathbb R^d}u(t,x)\,\mathrm dx&=\int_{\mathbb R^d}f(x)\,\mathrm dx .
+ \end{aligned}
+\]
+最大幅度可以衰减而总积分保持，因为热量分布到了越来越大的区域。这两个结论分别刻画扩散的局部幅度和整体守恒。

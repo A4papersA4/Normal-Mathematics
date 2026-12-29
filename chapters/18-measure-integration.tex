@@ -32,7 +32,7 @@
 \[
   m^*(E)=\inf\left\{\sum_{j=1}^{\infty}|I_j|:E\subseteq\bigcup_{j=1}^{\infty}I_j\right\}.
 \]
-这称为勒贝格外测度，其中下确界在所有这样的覆盖上取。若 $m^*(E_j)$ 都有限且其和有限，可对每个 $E_j$ 选总长度小于 $m^*(E_j)+\varepsilon 2^{-j}$ 的覆盖；合并所有覆盖，再令 $\varepsilon$ 趋于零，就证明了可数次可加性。右侧和为无穷时不等式自动成立。
+这称为勒贝格外测度，其中下确界在所有这样的覆盖上取。若 $m^*(E_j)$ 都有限且其和有限，可对每个 $E_j$ 选总长度小于 $m^*(E_j)+\varepsilon 2^{-j}$ 的覆盖；合并所有覆盖，再令 $\varepsilon$ 趋于零，就证明了对可数并的次可加性 $m^*(\bigcup_j E_j)\le\sum_jm^*(E_j)$。右侧和为无穷时不等式自动成立。
 
 外测度定义在任意子集上。要得到可数可加的测度，要选出满足下述条件的集合。
 
@@ -136,6 +136,43 @@
 右边在 $(0,\infty)$ 上可积。差商逐点趋于 $-xe^{-ax}$，由控制收敛定理可将差商的极限移入积分。因为直接积分给出 $F(a)=1/a$，所以 $\int_0^\infty x e^{-ax}\,\mathrm dx=1/a^2$。这一过程说明，所需控制函数要同时约束一段参数区间内的差商。
 \end{smallexample}
 
+\subsection{依测度收敛与几乎一致收敛}
+\label{sec:measure-convergence-modes}
+
+在测度空间 $(X,\mathcal A,\mu)$ 中，设 $f_n,f$ 为实值可测函数。若对每个 $\varepsilon>0$ 都有 $\mu(\{|f_n-f|>\varepsilon\})\to0$，称 $f_n$ \textbf{依测度收敛}于 $f$。概率空间中称为\textbf{依概率收敛}。若 $1\le p<\infty$，则
+\[
+ \mu(\{|f_n-f|>\varepsilon\})
+ \le \varepsilon^{-p}\int |f_n-f|^p\,\mathrm d\mu,
+\]
+因为在误差集合上被积函数至少为 $\varepsilon^p$。所以 $L^p$ 收敛推出依测度收敛。
+
+\begin{theorem}[依测度收敛的子列判据]
+若 $f_n$ 依测度收敛于 $f$，则它的每个子列都能再选出一个几乎处处收敛于 $f$ 的子列。若 $\mu(X)<\infty$，逆命题也成立。
+\end{theorem}
+\begin{proof}
+若依测度收敛，从任一子列递增选指标 $n_k$，使
+$A_k=\{|f_{n_k}-f|>2^{-k}\}$ 满足 $\mu(A_k)<2^{-k}$。对任意 $K$，落在无穷多个 $A_k$ 中的点集都包含在 $\bigcup_{k\ge K}A_k$ 中，其测度至多为 $\sum_{k\ge K}2^{-k}$。令 $K\to\infty$，得到几乎处处最终有 $|f_{n_k}-f|\le2^{-k}$。
+
+若不依测度收敛，则对某个 $\varepsilon,\eta>0$ 可选子列满足 $\mu(\{|f_{n_k}-f|>\varepsilon\})\ge\eta$。在 $\mu(X)<\infty$ 时，对任何几乎处处收敛到 $f$ 的再子列，其误差指示函数都可用可积函数 $1$ 控制。控制收敛定理给出误差集合的测度趋于零，矛盾。
+\end{proof}
+
+\begin{theorem}[叶戈罗夫定理]
+若 $\mu(X)<\infty$ 且 $f_n\to f$ 几乎处处，则对每个 $\eta>0$，存在可测集 $B$ 满足 $\mu(B)<\eta$，使 $f_n$ 在 $X\setminus B$ 上一致收敛于 $f$。
+\end{theorem}
+\begin{proof}
+对每个正整数 $j$，令 $B_{j,N}=\bigcup_{n\ge N}\{|f_n-f|>1/j\}$。它随 $N$ 递减，交集包含于几乎处处收敛的例外零测集，故 $\mu(B_{j,N})\downarrow0$。选 $N_j$ 使 $\mu(B_{j,N_j})<\eta/2^{j+1}$，并令 $B=\bigcup_j B_{j,N_j}$。其测度小于 $\eta$，而在补集上所有 $n\ge N_j$ 都有误差至多 $1/j$，这就是一致收敛。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 依测度收敛为何不能推出原序列几乎处处收敛？有限测度有何作用？
+
+\textbf{答：} 在 $[0,1)$ 中，依次遍历每层的二进区间：令 $f_{2^m+j}=\mathbf1_{[j/2^m,(j+1)/2^m)}$，其中 $m\ge0$ 且 $0\le j<2^m$。每层的单个区间测度为 $2^{-m}$，所以 $f_n$ 依测度趋零。固定一点后，每层恰有一项为 $1$，在 $m\ge1$ 时也有项为 $0$，因此不存在逐点极限。
+
+在 $\mathbb R$ 上取 $g_n=\mathbf1_{[n,n+1)}$，则 $g_n$ 处处趋零，但当 $0<\varepsilon<1$ 时，误差集合的测度恒等于一。无限测度空间中，误差可以随 $n$ 移向远方，虽然任何固定点最终都不再出现误差。
+\end{smallexample}
+
+叶戈罗夫定理的其他应用可参阅 \href{https://measure.axler.net/index.html}{Axler《测度、积分与实分析》第 3 章}。
+
 \section{乘积测度、期望与函数空间}
 \label{sec:measure:product}
 
@@ -167,6 +204,31 @@ $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$。固定 $x>0$，$f$ 是 $y/(x^2+y^2)$ 对 $y$ �
 \subsection{历史与参考资料}
 勒贝格在 1901 年发表关于定积分推广的论文，并在 1902 年的博士论文 \textit{Intégrale, longueur, aire} 中发展测度和积分理论。相关史料可查阅 \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lebesgue/}{MacTutor 的勒贝格传记}。本章所用的测度、积分及乘积定理可参见 \href{https://measure.axler.net/index.html}{Axler，第 2、3、5 章}。这里的例题与证明均按本书的符号和教学次序编写。
 
+\subsection{对偶指数、三角不等式与完备性}
+\label{sec:measure-lp-completeness}
+
+对 $1<p<\infty$，令 $q=p/(p-1)$，所以 $1/p+1/q=1$。若 $a,b\ge0$，函数 $a\mapsto a^p/p-ab+b^q/q$ 在 $a=b^{1/(p-1)}$ 取最小值零。因此 $ab\le a^p/p+b^q/q$。将此式用于 $a=|f|/\|f\|_p$ 和 $b=|g|/\|g\|_q$ 后积分，便得霍尔德不等式
+\[
+ \int |fg|\,\mathrm d\mu \le \|f\|_p\|g\|_q.
+\]
+若某个范数为零，其对应函数几乎处处为零，不等式直接成立。$p=1,q=\infty$ 时，取几乎处处的上界 $|g|\le\|g\|_\infty$ 即得对应结论。
+
+对于 $f,g\in L^p$，由 $(|f|+|g|)^p\le 2^{p-1}(|f|^p+|g|^p)$ 知 $f+g\in L^p$。因为 $(p-1)q=p$，把 $|f+g|^{p-1}$ 分别与 $|f|,|g|$ 配对，用霍尔德不等式得
+\[
+ \|f+g\|_p^p\le(\|f\|_p+\|g\|_p)\|f+g\|_p^{p-1}.
+\]
+除去右端公共因子即可得到闵可夫斯基不等式 $\|f+g\|_p\le\|f\|_p+\|g\|_p$，零范数的情形直接成立。$p=1$ 或 $p=\infty$ 的三角不等式则由逐点三角不等式直接推出。
+
+\begin{theorem}[$L^p$ 的完备性]
+在任意测度空间中，$1\le p\le\infty$ 时，按几乎处处相等识别的 $L^p$ 在其范数下完备。
+\end{theorem}
+\begin{proof}
+给定柯西列，从中取子列 $(u_j)$，使 $\|u_{j+1}-u_j\|_p\le2^{-j}$。设 $g=\sum_j|u_{j+1}-u_j|$。对有限部分和用三角不等式，再用单调收敛定理处理其 $p$ 次幂，得到 $g\in L^p$（$p<\infty$）。当 $p=\infty$ 时，去掉可数个零测例外集，在其余点上每项都不超过 $2^{-j}$，故 $g$ 本质有界。于是 $\sum_j(u_{j+1}-u_j)$ 几乎处处绝对收敛，定义
+$u=u_1+\sum_j(u_{j+1}-u_j)$。用相同的估计控制尾和，得到 $\|u-u_J\|_p\le\sum_{j\ge J}2^{-j}$。故 $u\in L^p$，子列趋于 $u$。原列是柯西列，三角不等式保证全列也趋于 $u$。
+\end{proof}
+
+例如在单位区间上，由霍尔德不等式 $\|f\|_1\le\|f\|_2$，均方误差趋零也保证平均绝对误差趋零。对整个实轴，常函数 $1$ 已不能作为有限范数的配对因子；函数 $(1+|x|)^{-3/4}$ 平方可积，却不绝对可积。空间的测度大小会改变不同 $L^p$ 之间的包含关系。
+
 \section{小例与解答}
 \begin{smallexample}
 \textbf{问：} 可数实数集是否可能因为稠密而具有正的勒贝格测度？
@@ -188,4 +250,60 @@ $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$。固定 $x>0$，$f$ 是 $y/(x^2+y^2)$ 对 $y$ �
 
 \textbf{答：} 被积函数非负且可测，因而可用 Tonelli 定理。固定 $y$ 先积 $x$，得到 $\int_0^1 y\,\mathrm dy=1/2$。固定 $x$ 先积 $y$，得到 $\int_0^1(1-x)\,\mathrm dx=1/2$。内层积分分别计算三角区域的水平截长和竖直截长。
 \end{smallexample}
+
+\section{测度的密度与分解}
+\label{sec:measure-density}
+
+概率密度描述分布如何相对长度分配质量。若原来的参考测度改为计数测度、另一个概率分布，甚至同时含有连续与离散部分的测度，仍可以问相同的问题。设 $\mu,\nu$ 定义在同一可测空间上。若 $\mu(A)=0$ 蕴含 $\nu(A)=0$，记作 $\nu\ll\mu$，称 $\nu$ 对 $\mu$ 绝对连续。任何形如 $\nu(A)=\int_A h\,\mathrm d\mu$ 的测度都具有这项性质。下面证明在通常的有限性条件下，绝对连续也足以保证存在密度。
+
+\begin{theorem}[拉东--尼科迪姆定理]
+\label{thm:measure-radon-nikodym}
+设 $\mu$ 与 $\nu$ 都是非负的 $\sigma$ 有限测度，且 $\nu\ll\mu$。则存在非负可测函数 $h$，满足对每个可测集 $A$ 都有 $\nu(A)=\int_A h\,\mathrm d\mu$，并且 $h$ 在 $\mu$ 几乎处处意义下唯一。记 $h=\mathrm d\nu/\mathrm d\mu$。
+\end{theorem}
+\begin{proof}
+先设两测度有限，取 $\lambda=\mu+\nu$。在实希尔伯特空间 $L^2(\lambda)$ 上，$\varphi\mapsto\int\varphi\,\mathrm d\nu$ 是线性泛函，且绝对值不超过 $\sqrt{\nu(X)}\|\varphi\|_{L^2(\lambda)}$。由 Riesz 表示定理，存在 $g\in L^2(\lambda)$ 使 $\int\varphi\,\mathrm d\nu=\int\varphi g\,\mathrm d\lambda$。取 $\varphi$ 为可测集的指示函数，有
+\[
+ \nu(A)=\int_A g\,\mathrm d\lambda,\qquad
+ \mu(A)=\int_A(1-g)\,\mathrm d\lambda .
+\]
+因为两边分别定义非负测度，检验 $\{g<-1/n\}$ 与 $\{g>1+1/n\}$ 可知 $0\le g\le1$ 几乎处处。在 $B=\{g=1\}$ 上有 $\mu(B)=0$，由绝对连续也有 $\nu(B)=0$，故 $\lambda(B)=0$。在 $g<1$ 的地方取 $h=g/(1-g)$，其余处任取零。把关于 $\mu$ 的指示函数积分等式先推广到简单函数，再用单调收敛推广到非负可测函数，得到 $\int_A h\,\mathrm d\mu=\int_A h(1-g)\,\mathrm d\lambda=\nu(A)$。
+
+对 $\sigma$ 有限情形，分别选取两个测度的可数有限测度覆盖，将它们两两相交后取差得到可数个不交块，每块对两个测度都有限。在每块应用上面的构造，然后拼成 $h$。唯一性也可逐块证明：密度在该块上可积，若某个集合上一个候选密度比另一个至少大 $1/n$，而集合的 $\mu$ 测度为正，则二者在该集合上的积分不同。
+\end{proof}
+
+\begin{theorem}[勒贝格分解]
+对于同一可测空间上的两项非负 $\sigma$ 有限测度 $\mu,\nu$，存在唯一分解
+\[
+ \nu=\nu_{\mathrm{ac}}+\nu_{\mathrm{s}},\qquad
+ \nu_{\mathrm{ac}}\ll\mu,\qquad \nu_{\mathrm{s}}\perp\mu .
+\]
+这里 $\nu_{\mathrm{s}}\perp\mu$ 表示 $\nu_{\mathrm{s}}$ 集中在一个 $\mu$ 零测集。
+\end{theorem}
+\begin{proof}
+对有限测度，仍可对 $\lambda=\mu+\nu$ 作前面的 Riesz 构造而得到 $0\le g\le1$。令 $B=\{g=1\}$，则 $\mu(B)=0$。在补集上取 $h=g/(1-g)$，在 $B$ 上取零。由同一个积分换测度公式，$\nu(A\setminus B)=\int_A h\,\mathrm d\mu$。余下的 $\nu(A\cap B)$ 集中于 $B$。对一般 $\sigma$ 有限情形，用两测度共同有限的不交块，在各块构造密度和零测集。逐块拼接密度、取各零测集的可数并，就得到全局分解。若有两套分解，把两个奇异部分各自集中的零测集取并。并集外两套绝对连续部分都等于原测度，并集内两者都为零，故分解唯一。
+\end{proof}
+
+例如，长度测度在 $[0,1]$ 的限制与原点处的单位点质量相加，前者对实轴上的勒贝格测度绝对连续，后者为奇异部分。参考测度的有限性条件也有实质作用：在单点空间上令 $\mu$ 给该点质量 $\infty$、$\nu$ 给该点质量 $1$，则 $\nu\ll\mu$，但任何非负函数关于 $\mu$ 的积分只能是零或无穷。这说明参考测度缺少 $\sigma$ 有限性时，绝对连续未必足以给出密度。可参阅 \href{https://www.dpmms.cam.ac.uk/~cmw50/resources/Part-II-AoF/AoF.pdf}{剑桥分析讲义中的希尔伯特空间证明}。
+
+\section{条件期望的存在与投影性质}
+\label{sec:measure-conditional-expectation}
+
+设 $(\Omega,\mathcal F,\mathbb P)$ 为概率空间，$\mathcal G\subseteq\mathcal F$ 是子 $\sigma$ 代数，表示已知事件。对非负可积的随机变量 $Y$，在 $\mathcal G$ 上定义有限测度 $\nu(A)=\int_A Y\,\mathrm d\mathbb P$。由于 $\nu\ll\mathbb P|_{\mathcal G}$，定理~\ref{thm:measure-radon-nikodym} 给出 $\mathcal G$ 可测的 $Z$，满足
+\[
+ \int_A Z\,\mathrm d\mathbb P=\int_A Y\,\mathrm d\mathbb P\qquad(A\in\mathcal G).
+\]
+一般实可积 $Y$ 可对正部和负部分别构造后相减。这样的 $Z$ 由积分恒等式在几乎处处意义下唯一，记为 $\mathbb E[Y\mid\mathcal G]$。若 $\mathcal G$ 由可数可测划分生成，$Z$ 在每个正概率的划分块上等于 $Y$ 在该块上的平均值。积分定义把这个取平均的操作推广到了没有可数划分表示的信息。
+
+\begin{proposition}[塔式性质与平方损失]
+若 $\mathcal H\subseteq\mathcal G$，则 $\mathbb E[\mathbb E[Y\mid\mathcal G]\mid\mathcal H]=\mathbb E[Y\mid\mathcal H]$。若 $Y\in L^2(\mathcal F)$，则 $Z=\mathbb E[Y\mid\mathcal G]$ 在所有 $\mathcal G$ 可测的平方可积变量 $W$ 中最小化 $\mathbb E[(Y-W)^2]$，且几乎处处意义下唯一。
+\end{proposition}
+\begin{proof}
+塔式性质来自对每个 $A\in\mathcal H$ 连续应用两次积分恒等式，再用唯一性。为证明投影性质，先把积分恒等式按线性与有界逼近推广为 $\mathbb E[YZ_0]=\mathbb E[ZZ_0]$，其中 $Z_0$ 为任意有界 $\mathcal G$ 可测变量。取 $Z_0=Z\mathbf1_{\{|Z|\le n\}}$，柯西不等式给出 $\|Z_0\|_2^2\le\|Y\|_2\|Z_0\|_2$。令 $n\to\infty$，得 $\|Z\|_2\le\|Y\|_2$。然后对任意平方可积的 $\mathcal G$ 可测变量截断，再取极限，得到 $Y-Z$ 与它正交。因此
+\[
+ \mathbb E[(Y-W)^2]=\mathbb E[(Y-Z)^2]+\mathbb E[(Z-W)^2].
+\]
+最后一项在 $W=Z$ 时取得零，且为零意味着 $W=Z$ 几乎处处。
+\end{proof}
+
+第~\ref{chap:stochastic-processes}~章的鞅条件可由此理解为：在已有信息所允许的所有平方可积预测中，当前值本身就是对下一时刻的最佳平方误差预测，前提是该鞅的相应变量平方可积。
 

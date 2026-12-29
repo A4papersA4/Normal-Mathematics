@@ -1,0 +1,107 @@
+\chapter{分布与基本解}
+\label{chap:distributions}
+
+电荷集中在一点，仍然可以测量它对一片区域的总作用；阶跃信号在跳跃点没有经典导数，却可以用来描述瞬时输入。这些问题的共同点是，我们先规定对象对平滑观测量产生怎样的数值，再定义微分。第~\ref{sec:pde-sobolev}~节的弱导数已经采用了这一做法，本章将目标扩大到不一定能由可积函数表示的对象。
+
+\section{测试函数与分布导数}
+\label{sec:distribution-differentiation}
+
+设 $\Omega$ 是 $\mathbb R^d$ 的开集。测试函数是 $C_c^\infty(\Omega)$ 中的实值函数。对每个紧集 $K\subset\Omega$，只考虑支撑在 $K$ 内的测试函数。一个线性泛函 $T$ 称为分布，若对每个这样的 $K$ 都存在常数 $C$ 和非负整数 $m$，使
+\[
+ |\langle T,\varphi\rangle|
+ \le C\max_{|\alpha|\le m}\sup_{x\in K}|\partial^\alpha\varphi(x)|.
+\]
+这里多重指标 $\alpha=(\alpha_1,\ldots,\alpha_d)$ 记录各坐标求导次数，$|\alpha|=\sum_j\alpha_j$。不等式要求只要有限阶导数在固定紧支撑上足够小，观测值就足够小。所需的阶数可以随紧集改变。
+
+局部可积函数 $f$ 给出 $\langle T_f,\varphi\rangle=\int f\varphi$，可取 $m=0$，常数为 $\int_K|f|$。点质量 $\delta_a$ 定义为 $\langle\delta_a,\varphi\rangle=\varphi(a)$，也满足 $m=0$ 的估计，却不能由局部可积函数表示：取在 $a$ 等于 $1$、支撑缩至 $a$、取值在 $[0,1]$ 的测试函数，对任何局部可积 $f$，这些积分都由小支撑上的绝对积分控制并趋于零。
+
+对任意分布，规定
+\[
+ \langle\partial_j T,\varphi\rangle=-\langle T,\partial_j\varphi\rangle .
+\]
+右侧的估计至多增加一阶，故仍定义分布。交换两个坐标的分布导数时，转移到测试函数上的二阶导数相同。若 $f$ 光滑，分部积分给出 $\partial_jT_f=T_{\partial_j f}$；若 $f$ 有局部可积的弱导数，分布导数也由该弱导数表示。
+
+\begin{smallexample}
+\textbf{问：} 为什么常数台阶的导数可以集中在一点？折线的二阶导数又是什么？
+
+\textbf{答：} 令 $H=\mathbf1_{(0,\infty)}$。对测试函数，$\langle H',\varphi\rangle=-\int_0^\infty\varphi'=\varphi(0)$，故 $H'=\delta_0$。绝对值函数连续，先分两半轴积分得到 $(|x|)'=2H-1$，再求导得到 $(|x|)''=2\delta_0$。系数 $2$ 正是左右斜率的跳跃量，改变单点处函数值不会改变这两个结论。
+\end{smallexample}
+
+\section{近似恒等核与点源极限}
+\label{sec:distribution-approximate}
+
+取光滑非负函数 $\rho$，支撑在单位球内且积分为一。令 $\rho_\varepsilon(x)=\varepsilon^{-d}\rho(x/\varepsilon)$。代换 $x=\varepsilon y$ 后有
+\[
+ \langle T_{\rho_\varepsilon},\varphi\rangle
+ =\int \rho(y)\varphi(\varepsilon y)\,\mathrm dy
+ \longrightarrow\varphi(0).
+\]
+因此 $T_{\rho_\varepsilon}$ 在每个测试函数上收敛到 $\delta_0$，即分布收敛。这种极限保存了积分总量，还允许逐次求导：对每个 $\varphi$ 应用同样的收敛，但把测试函数换成 $(-1)^{|\alpha|}\partial^\alpha\varphi$，即得到 $\partial^\alpha T_{\rho_\varepsilon}\to\partial^\alpha\delta_0$。第~\ref{sec:pde-heat-kernel}~节的热核也在此意义下趋于点质量；它与这里的差别是支撑并不紧，但远处的尾积分趋于零。
+
+\section{拉普拉斯算子的基本解}
+\label{sec:distribution-fundamental}
+
+在三维空间中，令 $G(x)=1/(4\pi|x|)$。它在原点附近仍局部可积，因为球坐标体积元素含 $r^2$，抵消了 $1/r$ 的奇性。离开原点，径向拉普拉斯公式给出 $\Delta G=G''+2G'/r=0$。在整个空间上，分布等式却保留了原点的点源。
+
+\begin{theorem}[三维泊松方程的基本解]
+$-\Delta G=\delta_0$。若 $f$ 是紧支撑光滑函数，则 $u=G*f$ 是全空间上 $-\Delta u=f$ 的光滑解。
+\end{theorem}
+\begin{proof}
+取测试函数 $\varphi$，在去掉小球 $|x|<\varepsilon$ 的区域上使用格林公式，外边界取到测试函数支撑以外。因为区域的内边界外法向指向原点，有 $\partial_n G=1/(4\pi\varepsilon^2)$，从而
+\[
+ \int_{|x|>\varepsilon}G(-\Delta\varphi)\,\mathrm dx
+ =\int_{|x|=\varepsilon}(\varphi\,\partial_nG-G\,\partial_n\varphi)\,\mathrm dS .
+\]
+第一项是小球面上 $\varphi$ 的平均值，趋于 $\varphi(0)$；第二项由 $G=O(1/\varepsilon)$、面积为 $4\pi\varepsilon^2$ 和 $\nabla\varphi$ 有界知趋于零。小球内的遗漏积分也因 $G$ 局部可积而趋于零。因此 $-\Delta G=\delta_0$。
+
+卷积写作 $u(x)=\int G(y)f(x-y)\,\mathrm dy$。当 $x$ 取在一个紧集内，$f(x-y)$ 及各导数只用到 $y$ 的某个有界集合，且由局部可积性可逐次在积分下求导。由于 $\Delta_x f(x-y)=\Delta_y f(x-y)$，将 $y\mapsto f(x-y)$ 代入已证等式，便得到 $-\Delta u(x)=f(x)$。
+\end{proof}
+
+同一计算适用于其他线性算子：若找到 $LG=\delta_0$，且卷积与求导在相应条件下相容，那么 $G*f$ 就给出受源项 $f$ 驱动的解。指定边界时，还需要校正卷积所产生的边界值。这里的全空间解也可以加上任意全空间调和函数，所以基本解本身没有给出无穷远条件；唯一性必须另行讨论。可参阅 \href{https://math.mit.edu/~stevenj/18.303/delta-notes.pdf}{MIT 分布与点源讲义}。
+
+\subsection{二维点源的对数形式}
+\label{sec:distribution-log-kernel}
+
+在二维，径向拉普拉斯公式为 $\Delta g=g''+g'/r$。离开原点，方程 $\Delta g=0$ 等价于 $(r g')'=0$，因此径向解由常数与 $\log r$ 张成。取
+\[
+ G_2(x)=-\frac{1}{2\pi}\log|x|.
+\]
+因为 $\int_0^1 r|\log r|\,\mathrm dr<\infty$，它定义局部可积分布。用上一证明的格林公式，挖去半径 $\varepsilon$ 的圆盘，内边界外法向指向原点，故 $\partial_nG_2=1/(2\pi\varepsilon)$。边界项 $\int \varphi\,\partial_nG_2$ 是小圆上 $\varphi$ 的平均值，趋向 $\varphi(0)$。另一个边界项绝对值为 $O(\varepsilon|\log\varepsilon|)$，趋于零。故 $-\Delta G_2=\delta_0$。
+
+若 $f\in C_c^\infty(\mathbb R^2)$，与这样的 $f$ 卷积可得一个光滑解 $u=G_2*f$。当 $|x|$ 超过支撑尺度的两倍时，$\log|x-y|=\log|x|+O(|y|/|x|)$ 在 $y$ 的支撑上一致成立。因此
+\[
+ u(x)=-\frac{\log|x|}{2\pi}\int_{\mathbb R^2}f(y)\,\mathrm dy
+       +O(|x|^{-1}).
+\]
+总源强为零时，这个卷积解在远处衰减；总源强非零时，它带有对数项。这区别于三维中 $1/|x|$ 型的衰减。
+
+\section{缓增分布与傅里叶变换}
+\label{sec:distribution-tempered-fourier}
+
+\subsection{为什么要改变测试空间}
+
+紧支撑光滑函数的傅里叶变换通常不再紧支撑。为了把傅里叶变换转移到测试函数上，需要一个在该变换下保持的空间。在实直线上，若复值光滑函数 $\varphi$ 对任意非负整数 $m,j$ 都满足下列估计，就称它为 Schwartz 函数：
+\[
+ p_{m,j}(\varphi)=\sup_x(1+|x|)^m|\varphi^{(j)}(x)|<\infty .
+\]
+这要求函数及各阶导数都比任意负幂衰减得快。一个线性泛函若能由有限个此类半范数之和控制，称为缓增分布。这里配对对测试函数线性，积分时不取共轭。例如，多项式增长的局部可积函数可定义缓增分布，因为选取足够大的 $m$ 后，$p_{m,0}$ 给出相应积分的可积上界。点质量也是缓增分布。
+
+沿用第~\ref{chap:15}~章的约定，$\widehat\varphi(\omega)=\int\varphi(x)e^{-ix\omega}\,\mathrm dx$。在积分下求 $\omega$ 的导数，相当于把 $\varphi$ 乘以 $(-ix)^j$；重复分部积分，则可把频域乘以 $\omega^m$ 转为在原积分中对 $x$ 作 $m$ 阶导数。因此每个 $p_{m,j}(\widehat\varphi)$ 都可由有限个形如 $\int|x^k\varphi^{(\ell)}(x)|\,\mathrm dx$ 的量控制。再乘除 $(1+|x|)^2$，把这些积分用有限个原半范数估计。由此傅里叶变换将 Schwartz 函数送入原空间，并保持上述意义的连续性。反演公式给出的逆变换只是换号后乘 $1/(2\pi)$，也具有这一性质。
+
+\subsection{点质量、单频信号与常系数方程}
+
+对缓增分布 $T$ 定义 $\langle\widehat T,\varphi\rangle=\langle T,\widehat\varphi\rangle$。若 $T$ 由可积函数表示，交换两次积分即可验证这与原公式一致。由这一对偶定义，有
+\[
+ \widehat{\delta_0}=1,\qquad
+ \widehat{e^{iax}}=2\pi\delta_a,\qquad
+ \widehat{T'}=i\omega\widehat T .
+\]
+第一式是 $\widehat\varphi(0)=\int\varphi$。第二式由 $\int e^{iax}\widehat\varphi(x)\,\mathrm dx=2\pi\varphi(a)$，即反演在 $a$ 处的取值。第三式把导数移给测试函数，再用 $(\widehat\varphi)'=-i\widehat{\omega\varphi}$。这里分布乘以坐标的含义是 $\langle\omega T,\varphi\rangle=\langle T,\omega\varphi\rangle$，乘以任意多项式也可同样定义。
+
+\begin{smallexample}
+\textbf{问：} 在实直线上，哪个缓增分布满足 $(1-\partial_x^2)G=\delta_0$？
+
+\textbf{答：} 频域方程为 $(1+\omega^2)\widehat G=1$，故 $\widehat G=1/(1+\omega^2)$。除法是合法的，因为 $\varphi/(1+\omega^2)$ 仍是 Schwartz 函数，可用作测试。这也证明解的唯一性。由第~\ref{chap:15}~章的指数函数变换，$G(x)=\tfrac12e^{-|x|}$。也可在实轴上复核：离开零点有 $G''=G$，而 $G'$ 从 $1/2$ 跳到 $-1/2$，所以分布二阶导数多出 $-\delta_0$。两种做法得到同一点源系数。
+\end{smallexample}
+
+傅里叶域中如果乘子有实零点，以上除法的论证就不适用。例如 $T'=0$ 有常数解，在频域上对应 $\omega\delta_0=0$。因此，求解常系数方程时，首先要检查乘子是否可逆，以及选择的解空间是否允许用其倒数作用于测试函数。

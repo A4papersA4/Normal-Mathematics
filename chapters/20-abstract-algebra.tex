@@ -95,6 +95,29 @@ $g\cdot x=h\cdot x$ 当且仅当 $h^{-1}g$ 固定 $x$，即 $gG_x=hG_x$。因此
 
 真理想 $I$ 称为素理想，若 $ab\in I$ 必有 $a\in I$ 或 $b\in I$。这恰好说明 $R/I$ 无零因子。若 $I$ 不包含在更大的真理想中，则称为极大理想。此时对任意 $a\notin I$，由 $I+(a)=R$ 得 $1=i+ra$，所以 $a+I$ 可逆。反之，若商环是域，任一严格包含 $I$ 的理想在商环中含非零元，从而含单位元，只能是全环。因此 $R/I$ 为域当且仅当 $I$ 极大。
 
+\subsection{互素理想与商环分解}
+\label{sec:algebra-ideal-crt}
+
+在有单位元的交换环 $A$ 中，若理想 $I,J$ 满足 $I+J=A$，则称它们互素。也就是说可以找到 $u\in I,v\in J$ 使 $u+v=1$。
+
+\begin{theorem}[交换环的中国剩余定理]
+若 $I,J$ 互素，则 $I\cap J=IJ$，并且自然映射
+\[
+ A/(IJ)\longrightarrow A/I\times A/J,\qquad
+ [a]\longmapsto([a]_I,[a]_J)
+\]
+为环同构。
+\end{theorem}
+\begin{proof}
+一般总有 $IJ\subseteq I\cap J$。若 $a\in I\cap J$，由 $a=au+av$ 可知两项都在 $IJ$ 中，因此另一个包含关系也成立。从 $A$ 映向两个商环的直积时，核即 $I\cap J$。给定两个余类的代表元 $b,c$，取 $a=bv+cu$。模 $I$ 后 $v=1,u=0$，模 $J$ 后 $v=0,u=1$，所以两侧余类分别为 $[b]_I,[c]_J$，故映射满射。
+\end{proof}
+
+\begin{smallexample}
+\textbf{问：} 在特征不为 $2$ 的域 $F$ 上，怎样描述 $F[x]/(x^2-1)$？
+
+\textbf{答：} 理想 $(x-1)$ 与 $(x+1)$ 互素，因为两生成元之差为可逆的常数 $2$。故商环同构于 $F\times F$，同构将 $f$ 的余类送到 $(f(1),f(-1))$。反向用两个一次插值多项式构造：$(b,c)$ 对应 $b(x+1)/2+c(1-x)/2$。若域的特征为 $2$，两个根重合，$(x-1)^2=x^2-1$，而商环中 $x-1$ 的余类非零、平方为零。域的直积中没有非零平方为零的元素，所以此时不能得到同一分解。
+\end{smallexample}
+
 \section{多项式商与域扩张}
 \label{sec:algebra:extensions}
 

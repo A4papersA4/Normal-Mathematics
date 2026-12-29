@@ -23,27 +23,18 @@
 		\[
 		f:X\to Y,\qquad y=f(x).
 		\]
-		$X$ 称为\textbf{定义域}，$\{f(x)\mid x\in X\}$（$\subseteq Y$）称为\textbf{值域}。
+		$X$ 称为\textbf{定义域}，$Y$ 称为\textbf{陪域}，$\{f(x)\mid x\in X\}$（$\subseteq Y$）称为\textbf{值域}。若允许空集，仍用同一定义，此时从空集到任意给定陪域恰有一个函数。
 	\end{definition}
 	
 	“唯一”是关键词：一个输入不能同时对应两个输出。$y=x^2$ 是一个函数（每个 $x$ 只有一个平方）；但“平方后再开方取正负”不是一个函数，因为同一个输入给出两个输出。
 	
 	\begin{definition}[函数相等]
-		\textbf{简单定义：}
-		两个函数 $f$ 与 $g$ 相等，当且仅当它们的定义域相同，且对定义域中每个 $x$ 都有 $f(x)=g(x)$。记作 $f=g$。
-		
-		\textbf{详细定义：}
-		设函数 $f$ 的定义域为 $D_f$，$g$ 的定义域为 $D_g$。若满足以下两个条件：
-		\begin{enumerate}[leftmargin=*,itemsep=2pt]
-			\item $D_f = D_g$（定义域完全相同）；
-			\item $\forall x\in D_f$，有 $f(x)=g(x)$（对应法则在每一点给出相同的值），
-		\end{enumerate}
-		则称 $f$ 与 $g$ \textbf{相等}。
-		
-		两个条件缺一不可。定义域不同则根本不在同一集合上讨论；对应法则不同则至少有一点取值不同。函数相等是严格的逐点相等，而非“表达式看起来一样”。
-	\end{definition}
-	
-	\begin{remark}
+  将函数看成带指定陪域的映射时，$f:X\to Y$ 与 $g:X'\to Y'$ 相等，须有 $X=X'$、$Y=Y'$，且 $f(x)=g(x)$ 对每个 $x\in X$ 成立。只研究数值和图像时，也可比较两个函数在同一定义域上的逐点取值。
+\end{definition}
+
+例如 $x\mapsto x^2$ 从 $\mathbb R$ 到 $\mathbb R$ 与从 $\mathbb R$ 到 $[0,\infty)$ 有相同图像。前一个映射不满射，后一个满射。陪域在需要判断满射和构造逆映射时应当明确给出。
+
+\begin{remark}
 		函数相等与表达式相等是两回事。$f(x)=x$ 和 $g(x)=(\sqrt{x})^2$ 的表达式化简后都是 $x$，但 $D_f=\mathbb{R}$，$D_g=[0,+\infty)$，故 $f\neq g$。定义域的不同会导致函数图像不同——前者是一整条直线，后者只是从原点开始的半条射线。后文讨论函数运算和反函数时，定义域的精确匹配将是反复出现的核心问题。
 	\end{remark}
 	
@@ -288,18 +279,34 @@
 	
 	\begin{figure}[H]
 		\centering
-		\begin{tikzpicture}
-			\begin{axis}[width=10cm,height=5cm,
-				xlabel={$x$},ylabel={$y$},grid=major,
-				title={取整函数 $\lfloor x\rfloor$ 与 $\lceil x\rceil$},
-				xmin=-3,xmax=4,ymin=-3.5,ymax=4.5,
-				legend pos=north west]
-				\addplot[blue,thick,jump mark left,samples=100,domain=-3:4] {floor(x)};
-				\addplot[red,thick,jump mark right,samples=100,domain=-3:4] {ceil(x)};
-				\legend{$\lfloor x\rfloor$, $\lceil x\rceil$}
-			\end{axis}
+		\begin{tikzpicture}[x=.72cm,y=.57cm]
+			\foreach \shift/\name in {0/下取整,5.3/上取整}{
+				\begin{scope}[xshift=\shift cm]
+					\draw[gray!25,step=1] (-2,-2) grid (3,3);
+					\draw[->] (-2.25,0)--(3.35,0) node[right] {$x$};
+					\draw[->] (0,-2.2)--(0,3.3) node[above] {$y$};
+					\node at (1.35,4.05) {\name};
+					\foreach \k in {-2,3}{
+						\draw (\k,.07)--(\k,-.07) node[below,font=\small] {$\k$};
+					}
+					\foreach \k in {-2,-1,0,1,2}{
+						\pgfmathtruncatemacro{\next}{\k+1}
+						\ifdim\shift pt=0pt
+							\draw[thick] (\k,\k)--(\next,\k);
+							\fill (\k,\k) circle (1.8pt);
+							\draw[fill=white] (\next,\k) circle (1.8pt);
+						\else
+							\draw[thick] (\k,\next)--(\next,\next);
+							\draw[fill=white] (\k,\next) circle (1.8pt);
+							\fill (\next,\next) circle (1.8pt);
+						\fi
+					}
+					\fill (-2,-2) circle (1.8pt);
+					\fill (3,3) circle (1.8pt);
+				\end{scope}
+			}
 		\end{tikzpicture}
-		\caption{取整函数：下取整 $\lfloor x\rfloor$ 与上取整 $\lceil x\rceil$ 的阶梯图像。}
+		\caption{取整函数在 $[-2,3]$ 上的图像。实心端点属于图像，空心端点表示该段不包含这个值。下取整每段左闭右开，上取整每段左开右闭。}
 		\label{fig:floor-ceil}
 	\end{figure}
 	
@@ -784,7 +791,7 @@
 			\item 令 $y=0$：$f(x)=f(x)f(0)$。若 $f(x)\not\equiv 0$，则 $f(0)=1$；
 			\item 对正整数 $n$：$f(n)=f(1+\cdots+1)=f(1)^n=a^n$；
 			\item 令 $x=-n$，$y=n$：$1=f(0)=f(-n)f(n)\Rightarrow f(-n)=a^{-n}$；
-			\item 结合连续性可证：$f(x)=a^x$，即指数函数。
+			\item 对正整数 $n$，由 $f(1/n)=f(1/(2n))^2>0$ 和 $f(1/n)^n=a$，有 $f(1/n)=a^{1/n}$。这里 $f$ 处处非零，因为 $f(x)f(-x)=1$。因此对任意有理数 $m/n$ 都有 $f(m/n)=a^{m/n}$。取趋向 $x$ 的有理数列，用连续性得 $f(x)=a^x$。
 		\end{enumerate}
 	\end{smallexample}
 	
@@ -795,15 +802,17 @@
 	这一视角在高年级课程中至关重要：群论中的群同态满足 $f(xy)=f(x)f(y)$，线性代数中的线性映射满足 $f(ax+by)=af(x)+bf(y)$，泛函分析中的算子均由性质约束定义。掌握抽象函数的思维方式，有助于理解代数结构之间的映射。
 	
 	\begin{smallexample}
-		已知定义在 $\mathbb{R}$ 上的函数 $f$ 满足 $f(x+y)+f(x-y)=2f(x)f(y)$ 对所有 $x,y\in\mathbb{R}$ 成立。
-		\begin{enumerate}[leftmargin=*,itemsep=2pt]
-			\item 若 $f(0)=0$，证明 $f\equiv 0$（提示：令 $y=0$）；
-			\item 若 $f(0)=1$，证明 $f$ 为偶函数，且 $f(2x)=2f(x)^2-1$；
-			\item 设 $f(0)=1$ 且存在 $x_0$ 使 $f(x_0)=0$，证明 $f$ 以 $4x_0$ 为周期（提示：由 $f(x+x_0)+f(x-x_0)=0$ 推出 $f(x+2x_0)=-f(x)$）。
-		\end{enumerate}
-		\textbf{警示：} 该方程是余弦函数的特征方程（$f(x)=\cos x$ 是解），但仅由方程本身\emph{不能}推出 $|f(x)|\le 1$：$f(x)=\cosh x$ 同样满足方程却无界，而条件“存在 $x_0$ 使 $f(x_0)\neq 1$”只能排除平凡解 $f\equiv 1$。要得到 $|f(x)|\le 1$，必须附加连续性或（局部）有界性等条件（此时解为 $f(x)=\cos(cx)$ 型）。抽象函数问题中，条件的取舍往往直接决定结论能否成立。
-	\end{smallexample}
-	
+\textbf{问：} 设实函数 $f$ 满足 $f(x+y)+f(x-y)=2f(x)f(y)$。从方程本身能推出什么？
+
+\textbf{答：} 令 $y=0$，得 $f\equiv0$ 或 $f(0)=1$。在后一种情形，取 $x=0$ 得 $f$ 为偶函数，取 $y=x$ 得 $f(2x)=2f(x)^2-1$。若 $f(x_0)=0$，取 $y=x_0$ 并将 $x$ 换为 $x+x_0$，得到 $f(x+2x_0)=-f(x)$。重复一次说明 $4|x_0|$ 是正周期，因为 $x_0\ne0$。
+\end{smallexample}
+
+若另外假设 $f$ 连续且 $f(0)=1$，可用积分从函数方程导出常微分方程。取足够小的 $h>0$，使 $C=\int_0^h f(y)\,\mathrm dy>0$。对原等式的 $y$ 积分，得到
+\[
+ 2C f(x)=\int_{x-h}^{x+h} f(u)\,\mathrm du .
+\]
+右侧按微积分基本定理可微，故 $f$ 可微；对所得导数式 $2C f'(x)=f(x+h)-f(x-h)$ 再求导可知 $f$ 二次可微。回到原方程，对 $y$ 求两次导数并令 $y=0$，得 $f''(x)=f''(0)f(x)$。由偶性有 $f'(0)=0$。解该常系数初值问题（第~\ref{chap:9}~章），若 $f''(0)<0$ 得余弦，若 $f''(0)=0$ 得常值 $1$，若 $f''(0)>0$ 得双曲余弦。三类函数代回都满足原方程。特别地，$\cosh x$ 光滑且局部有界，却在实轴上无界。若要求非恒定的连续解在整个实轴上有界，只剩下余弦类。
+
 	%==================== 2.5 ====================
 	\section{基本初等函数：函数的元素周期表}
 	\label{sec:2.5}
@@ -952,7 +961,11 @@
 	\label{sec:2.5.3}
 	
 	\begin{definition}[幂函数]
-		对任意实指数 $\alpha$，先在 $x>0$ 上定义 $x^\alpha=\exp(\alpha\log x)$。本书采用以下实值延拓：
+		对任意实指数 $\alpha$，先在正半轴定义
+		\[
+		x^\alpha=\exp(\alpha\log x).
+		\]
+		本书采用以下实值延拓：
 		\begin{itemize}
 			\item $\alpha=p/q\ne0$ 为既约分数、$q>0$ 时，按 $(\sqrt[q]{x})^p$ 取实值。$q$ 为奇数时允许负底数，$q$ 为偶数时只允许非负底数。两种情形都仅在 $p>0$ 时纳入 $x=0$。
 			\item $\alpha$ 为无理数时，正底数按指数与对数定义。若 $\alpha>0$，令 $0^\alpha=0$，得到定义域 $[0,\infty)$；若 $\alpha<0$，定义域为 $(0,\infty)$。
@@ -1556,7 +1569,7 @@
 	\end{theorem}
 	
 	\begin{theorem}[反余弦和差公式]
-		当 $|x|,|y|\le 1$ 时，记 $R=\sqrt{1-x^2}\sqrt{1-y^2}$，则
+		设 $x,y\in[-1,1]$。记 $R=\sqrt{1-x^2}\sqrt{1-y^2}$，则
 		\[
 		\arccos x+\arccos y=
 		\begin{cases}
@@ -1572,7 +1585,7 @@
 	记 $a=\arccos x$、$b=\arccos y$。和角的余弦为 $xy-R$。因 $\arccos$ 递减，$a+b\le\pi$ 等价于 $a\le\arccos(-y)$，也就是 $x+y\ge0$。差角的余弦为 $xy+R$，而差角在 $[-\pi,\pi]$ 内，故反余弦恢复的是 $|a-b|$；差角符号由 $y-x$ 决定。
 	\end{proof}
 
-	例如 $\arctan 1-\arctan(-1)=\pi/2$，这时差角公式的分母为零；$\arccos 1-\arccos(-1)=-\pi$，若只对差角的余弦取反余弦，会得到相反的符号。反三角函数的实主值区间及相关恒等式可查阅 \href{https://dlmf.nist.gov/4.23}{NIST 数学函数手册}。
+	取 $x=1$、$y=-1$。此时反正切差角公式的分母为零，差角是 $\pi/2$。反余弦之差是 $-\pi$，若只对差角的余弦取反余弦，会得到相反的符号。实主值区间可查阅 \href{https://dlmf.nist.gov/4.23}{NIST 数学函数手册}。
 	
 	\begin{theorem}[反正弦与反余弦的混合公式]
 		当 $|x|,|y|\le 1$ 时，设 $C = xy + \sqrt{1-x^2}\sqrt{1-y^2}$，则
@@ -2559,7 +2572,7 @@
 	
 	\subsubsection{对数标度与双对数图}
 	
-	普通坐标系中，坐标轴上等距的刻度代表数值的等量增加（如 $0,1,2,3,\ldots$）。若将刻度改为代表数值的等倍数增加（如 $0.01,0.1,1,10,100,\ldots$），则得到\textbf{对数标度}。对数标度上，两刻度间的距离与两数比值的对数成正比。
+	线性标度的等距刻度代表等差数值，例如 $0,1,2,3,\ldots$。若等距刻度依次取 $0.01,0.1,1,10,100,\ldots$，就是以 $10$ 为底的\textbf{对数标度}。在对数标度上，两刻度的距离与较大数同较小数之比的对数成正比。
 	
 	在 $x$ 轴和 $y$ 轴同时使用对数标度的坐标系称为\textbf{双对数坐标系}。其核心功能是将幂律关系“拉直”。
 	

@@ -52,6 +52,20 @@
 
 这也给出两个熟悉的判据。若 $v_1,\ldots,v_k$ 相关，所有 $k$ 阶子式为零，外积为零；若无关，坐标矩阵秩为 $k$，至少有一个子式非零。当 $k=\dim V$ 时，外幂为一维。线性变换 $A$ 在其中的作用是乘以 $\det A$。复合映射在同一维空间中的乘数相乘，所以 $\det(AB)=\det A\det B$。在实二维中，系数 $u_1v_2-u_2v_1$ 就是有向面积。高维外幂及其与微分形式的联系，可从 \href{https://kconrad.math.uconn.edu/blurbs/linmultialg/extmod.pdf}{Keith Conrad 的外幂讲义}继续阅读。
 
+\subsection{格拉姆行列式与高维体积}
+\label{sec:tensor-gram-volume}
+
+设 $v_1,\ldots,v_k\in\mathbb R^n$，$k\le n$。在 $\bigwedge^k\mathbb R^n$ 上，将标准正交基的递增指标外积宣布为标准正交基。令 $V$ 为以这些向量为列的 $n\times k$ 矩阵，$G=V^{\mathsf T}V$ 为其格拉姆矩阵，则有
+\[
+ \|v_1\wedge\cdots\wedge v_k\|^2
+ =\sum_{|I|=k}(\det V_I)^2=\det G.
+\]
+第一式来自外积在基下的子式系数。第二式可将 $V^{\mathsf T}V$ 的第 $j$ 列写为 $\sum_{r=1}^n v_{rj}(v_{r1},\ldots,v_{rk})^{\mathsf T}$，然后按列展开行列式。重复使用某行的项消失。对同一组不同的行 $I$，按使用顺序归并，排序符号与系数乘积之和等于 $\det V_I$；该组列本身的行列式也等于 $\det V_I$，故贡献 $(\det V_I)^2$。
+
+当向量线性无关时，将它们在其张成空间的一组正交归一基下写成 $k\times k$ 坐标矩阵 $B$，则 $G=B^{\mathsf T}B$，而平行多面体的 $k$ 维体积是 $|\det B|$。因此 $\sqrt{\det G}$ 给出体积，且定义与选基无关。向量线性相关时，所有 $k$ 阶子式为零，$k$ 维体积也为零。
+
+例如 $u=(1,1,1)$、$v=(1,0,-1)$ 的格拉姆矩阵为 $\operatorname{diag}(3,2)$，面积为 $\sqrt6$。三个坐标平面的有向投影面积是相应子式 $-1,-2,-1$，其平方和也是 $6$。同一公式用于第~\ref{sec:geometry-manifold-chart}~节的参数曲面：取各参数偏导为列，局部面积或体积因子就是度量矩阵行列式的平方根。
+
 \section{复内积、共轭空间与张量分解}
 \label{sec:tensor-hermitian}
 

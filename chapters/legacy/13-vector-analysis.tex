@@ -250,7 +250,7 @@
 左端是“区域内导数”的累加，右端只涉及边界点 $a,b$。把区间升级为平面区域、空间体积、空间曲面，就得到：
 
 \begin{theorem}[格林公式（平面情形）]
-	设 $D$ 是平面有界闭区域，边界 $\partial D$ 为逆时针方向的光滑闭曲线，$P,Q$ 有连续偏导。则
+	设 $D$ 是有界平面区域，边界由有限条分段光滑的简单闭曲线组成，并按行进时区域在左手侧的规则定向。若 $P,Q$ 在包含 $\overline D$ 的开集上为 $C^1$，则
 	\[
 	    \oint_{\partial D} P\,\mathrm{d}x+Q\,\mathrm{d}y
 	    =\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}A .
@@ -258,7 +258,7 @@
 \end{theorem}
 
 \begin{theorem}[高斯公式（散度定理）]
-	设 $V$ 是空间有界闭区域，边界 $\partial V$ 为外侧的闭曲面，则
+	设 $V$ 是有界空间区域，边界是分段光滑曲面，取单位外法向 $\mathbf n$。若 $\mathbf F$ 在包含 $\overline V$ 的开集上为 $C^1$，则
 	\[
 	    \iint_{\partial V}\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}S
 	    =\iiint_V \nabla\cdot\mathbf{F}\,\mathrm{d}V .
@@ -266,14 +266,14 @@
 \end{theorem}
 
 \begin{theorem}[斯托克斯公式]
-	设 $S$ 是可定向曲面，边界 $\partial S$ 为与法向 $\mathbf{n}$ 成右手法则的闭曲线，则
+	设 $S$ 是紧致、定向的光滑曲面，具有分段光滑边界，$\partial S$ 取由曲面单位法向诱导的方向。若 $\mathbf F$ 在包含 $S$ 的开集上为 $C^1$，则
 	\[
 	    \oint_{\partial S}\mathbf{F}\cdot\mathrm{d}\mathbf{r}
 	    =\iint_S (\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}S .
 	\]
 \end{theorem}
 
-三大定理的证明思路一致而漂亮：把区域切成无穷多小块，每块的“内部贡献”在相邻小块的公共边上\textbf{正负相消}，最后只剩下最外圈边界上的净贡献（图 13.4）。
+对区域作有限分块时，公共边在相邻两块的边界中方向相反，贡献相消。余下的是区域的全部定向边界。比如平面圆环的外圈为逆时针，内圈为顺时针。一般统一证明见第~\ref{sec:geometry-stokes}~节。
 
 \begin{figure}[H]
 	\centering
@@ -309,16 +309,22 @@
 \subsection{无旋场与势函数}
 \label{sec:13.6.1}
 
-13.4.3 的恒等式“梯场无旋”有一个漂亮的逆命题：在“没有洞”的区域上，\textbf{无旋的场必是某个标量场的梯度}：
+\begin{proposition}[星形区域上的势函数]
+设 $U\subseteq\mathbb R^3$ 是开集，并对某个 $a\in U$ 满足：从 $a$ 到 $U$ 中任一点的整条线段均在 $U$ 内。若 $\mathbf F\in C^1(U,\mathbb R^3)$ 且 $\nabla\times\mathbf F=0$，则存在 $\varphi$ 使 $\mathbf F=\nabla\varphi$。
+\end{proposition}
+\begin{proof}
+令 $\varphi(x)=\int_0^1\mathbf F(a+t(x-a))\cdot(x-a)\,\mathrm dt$。在 $\partial_j\varphi$ 的积分中，无旋条件使 $\partial_j F_i=\partial_i F_j$，所以被积函数化为
 \[
-	\nabla\times\mathbf{F}=\mathbf{0}
-	\quad\Longrightarrow\quad
-	\mathbf{F}=\nabla\varphi .
+ F_j(a+t(x-a))+t\sum_i(x_i-a_i)\partial_i F_j(a+t(x-a))
+ =\frac{\mathrm d}{\mathrm dt}\big[tF_j(a+t(x-a))\big].
 \]
-这样的 $\varphi$ 称为\textbf{势函数}，$\mathbf{F}$ 称为保守场。物理里最熟悉的两个例子：重力场与静电场都无旋，都有势能函数——而“无旋 $\Rightarrow$ 沿任意闭路做功为零”也就顺理成章。这一节正是 \secref{6.6} 的梯度与 \secref{10.2} 的能量观点在三维世界的合流。
+从 $0$ 积到 $1$，得 $\partial_j\varphi=F_j(x)$。
+\end{proof}
+
+这样的 $\varphi$ 称为势函数，$\mathbf F$ 称为保守场。沿任意分段光滑道路积分时，链式法则给出端点的势函数差，故闭路积分为零。
 
 \begin{remark}
-	有洞的区域会“造反”：在挖去原点的平面上，旋转场 $\mathbf{F}=(-y,x,0)/(x^2+y^2)$ 处处无旋，却绕原点一圈环量非零——它藏着“洞”的信息。这类反常正是第 14 章复变函数（围道积分）与更远的拓扑学的种子。
+	在去掉 $z$ 轴的三维区域上，$\mathbf F=(-y,x,0)/(x^2+y^2)$ 处处无旋，但沿 $z=0$ 平面中的正向单位圆积分等于 $2\pi$，故无全局势函数。第~\ref{sec:geometry-stokes}~节以闭形式、恰当形式和绕行数解释这个障碍。
 \end{remark}
 
 \subsection{麦克斯韦方程组：四个方程，两行写完}

@@ -94,58 +94,45 @@
 \subsection{定义与常用变换}
 \label{sec:15.3.1}
 
-傅里叶变换要求 $f$ 在无穷远处“足够乖”；工程里的信号常常不乖。给它乘上一个衰减因子 $e^{-\sigma t}$、只看向“未来”（$t\ge0$），就得到\textbf{拉普拉斯变换}：
+设 $f$ 在 $[0,\infty)$ 上局部可积。它的\textbf{单边拉普拉斯变换}定义为
 \[
-	F(s)=\mathcal{L}[f](s)=\int_{0}^{+\infty} f(t)\,e^{-st}\,\mathrm{d}t,
-	\qquad s=\sigma+i\omega .
+ F(s)=\mathcal L[f](s)=\int_0^\infty f(t)e^{-st}\,\mathrm dt,
+ \qquad s=\sigma+i\omega ,
 \]
-当 $\sigma=0$ 时它与傅里叶变换在“半边世界”重逢——所以两者是同一家族的两兄弟。几个最常用的变换（当作乘法口诀背下来）：
-
+其中只在积分收敛的参数范围内取值。若 $|f(t)|\le Me^{at}$ 对充分大的 $t$ 成立，则当 $\operatorname{Re}s>a$ 时绝对收敛。若把 $f$ 在负半轴延拓为零，则 $F(\sigma+i\omega)$ 是延拓函数乘以 $e^{-\sigma t}$ 后的傅里叶变换，只要该加权函数可积。直接积分给出下表（$a,b$ 为实数，$b\ne0$）：
 \begin{center}
-	\begin{tabular}{llll}
-	    \toprule
-	    $f(t)$ & $1$ & $e^{at}$ & $\sin\omega t$ \\
-	    \midrule
-	    $F(s)$ & $\dfrac{1}{s}$ & $\dfrac{1}{s-a}$ & $\dfrac{\omega}{s^2+\omega^2}$ \\
-	    \bottomrule
-	\end{tabular}
+\begin{tabular}{lccc}
+ \toprule
+ $f(t)$ & $1$ & $e^{at}$ & $\sin(bt)$ \\
+ \midrule
+ $F(s)$ & $1/s$ & $1/(s-a)$ & $b/(s^2+b^2)$ \\
+ 绝对收敛条件 & $\operatorname{Re}s>0$ & $\operatorname{Re}s>a$ & $\operatorname{Re}s>0$ \\
+ \bottomrule
+\end{tabular}
 \end{center}
-
-\begin{smallexample}
-	验证 $\mathcal{L}[e^{at}](s)=\dfrac{1}{s-a}$（$s>a$）。
-
-	\textbf{解：}
-	\[
-	    \int_{0}^{+\infty} e^{at}e^{-st}\,\mathrm{d}t
-	    =\int_{0}^{+\infty} e^{-(s-a)t}\,\mathrm{d}t
-	    =\frac{1}{s-a} .
-	\]
-	当 $s>a$ 时指数衰减，积分收敛；$s=a$ 附近的“爆点”，正是 15.3.2 中系统共振的预告。
-\end{smallexample}
+例如 $\int_0^T e^{-(s-a)t}\,\mathrm dt=(1-e^{-(s-a)T})/(s-a)$。令 $T\to\infty$ 时，只有 $\operatorname{Re}s>a$ 才使指数项趋零；有理式 $1/(s-a)$ 则还可在原收敛半平面之外求值。
 
 \subsection{用变换解微分方程}
 \label{sec:15.3.2}
 
-拉普拉斯变换的两条“求导法则”（用分部积分一次即得）：
+若 $f\in C^2([0,\infty))$ 且 $f,f',f''$ 均至多指数增长，在三者共同的绝对收敛半平面上，分部积分给出
 \[
-	\mathcal{L}[f']=sF(s)-f(0),
-	\qquad
-	\mathcal{L}[f'']=s^{2}F(s)-s\,f(0)-f'(0).
+ \mathcal L[f']=sF(s)-f(0),\qquad
+ \mathcal L[f'']=s^2F(s)-s f(0)-f'(0).
 \]
-它们把“导数”翻译成“乘 $s$ 加上初值”——微分方程因此变成代数方程（图 15.2）。
+第一式先在 $[0,T]$ 上计算，其边界项为 $e^{-sT}f(T)-f(0)$。增长条件保证首项趋零。对 $f'$ 使用同一推导即得第二式。这说明初值如何进入变换变量中的代数方程（图~\ref{fig:laplace-flow}）。
 
 \begin{figure}[H]
 	\centering
 	\begin{tikzpicture}[>=Stealth,scale=1.0]
 	    \draw[rounded corners,fill=blue!10,draw=blue!60!black] (0,0.5) rectangle (2.3,1.6);
-	    \node[font=\small,align=center] at (1.15,1.05) {微分方程\\（难）};
+	    \node[font=\small,align=center] at (1.15,1.05) {初值问题};
 	    \draw[rounded corners,fill=green!10,draw=green!60!black] (4.1,0.5) rectangle (6.4,1.6);
-	    \node[font=\small,align=center] at (5.25,1.05) {代数方程\\（易）};
+	    \node[font=\small,align=center] at (5.25,1.05) {代数方程\\含 $Y(s)$};
 	    \draw[->,thick] (2.45,1.05) -- (3.95,1.05) node[midway,above,font=\small] {$\mathcal{L}$};
-	    \draw[->,thick] (6.55,1.05) -- (8.05,1.05) node[midway,above,font=\small] {解出};
+	    \draw[->,thick] (6.55,1.05) -- (8.05,1.05) node[midway,above,font=\small] {$\mathcal L^{-1}$};
 	    \draw[rounded corners,fill=blue!10,draw=blue!60!black] (8.2,0.5) rectangle (10.5,1.6);
 	    \node[font=\small,align=center] at (9.35,1.05) {原方程的解\\$y(t)$};
-	    \draw[->,thick] (7.3,-0.25) -- (1.3,-0.25) node[midway,below,font=\small] {$\mathcal{L}^{-1}$（逆变换回去）};
 	\end{tikzpicture}
 	\caption{拉普拉斯变换的求解步骤。先将微分方程化为变换变量中的代数方程，再对解作逆变换。}
 	\label{fig:laplace-flow}
@@ -162,9 +149,29 @@
 	    \quad\Longrightarrow\quad
 	    y(t)=e^{t} .
 	\]
-	最后一步用的是 15.3.1 的口诀表。整个过程没有一次“猜测”，只有代数运算与查表——这正是变换法的宣言。
+	最后一步利用第~\ref{sec:15.3.1}~节中的指数函数变换。将结果代回，也可核验方程和初值。
 \end{smallexample}
 %==================== 15.4 ====================
+\subsection{单边卷积与零初值响应}
+
+在 $[0,\infty)$ 定义 $(f*g)(t)=\int_0^t f(u)g(t-u)\,\mathrm du$。若 $f,g$ 局部可积且至多指数增长，则卷积积分对几乎每个 $t$ 都绝对收敛，取其几乎处处定义的代表元。在两者共同的绝对收敛半平面上，
+\[
+ \mathcal L[f*g](s)
+ =\int_0^\infty\int_0^\infty e^{-s(u+v)}f(u)g(v)\,\mathrm du\,\mathrm dv
+ =\mathcal L[f](s)\mathcal L[g](s).
+\]
+第一个等号将积分域 $0\le u\le t$ 用 $v=t-u$ 改写。绝对值积分可用同样代换分解成两个有限积分的乘积，因而允许用富比尼定理。变换的性质及采用其他归一化时的对应式可查阅 \href{https://dlmf.nist.gov/1.14}{NIST《数学函数数字图书馆》第 1.14 节}。
+
+\begin{smallexample}
+\textbf{问：} 若系统满足 $y'+ay=q(t)$、$y(0)=0$，怎样写出它对过去输入的响应？
+
+\textbf{答：} 对连续且至多指数增长的 $q$，令 $h(t)=e^{-at}$，则
+\[
+ y(t)=(h*q)(t)=\int_0^t e^{-a(t-u)}q(u)\,\mathrm du .
+\]
+因 $\mathcal L[h](s)=1/(s+a)$，它的变换正是 $Q(s)/(s+a)$。对上式求导也可直接验证 $y'=q-ay$。若 $a>0$，常值输入 $q(t)=1$ 给出 $y(t)=(1-e^{-at})/a$。早期输入对当前响应的权重随时间间隔指数衰减。
+\end{smallexample}
+
 \section{能量守恒与时频对偶}
 \label{sec:15.4}
 
@@ -182,47 +189,46 @@
 \]
 由于 $L^1\cap L^2$ 在 $L^2$ 中稠密，这个等式允许把变换按 $L^2$ 范数连续延拓到整个 $L^2$。对一般的 $L^2$ 函数，变换是由范数极限定义的函数等价类。逐点变换积分和逐点反演仍需各自的条件。关于 $L^2$ 延拓可参见 \href{https://math.mit.edu/~lguth/Math156/Fourieranalysisquickreview.pdf}{Guth 的傅里叶分析讲义}，换算归一化后即得这里的常数。
 
-\subsection{窄与宽的舞蹈：不确定原理}
+\subsection{时频方差与不确定性不等式}
 \label{sec:15.4.2}
 
-在 $f(x)=e^{-|x|}$ 的例子（15.2.1）里，我们已经看到“集中的时间 $\leftrightarrow$ 散开的频率”。这条规律会被傅里叶对偶量化成一条不等式：
-\[
-	\Delta x\,\cdot\,\Delta\omega \ \ge\ \frac{1}{2},
-\]
-其中 $\Delta x$ 与 $\Delta\omega$ 分别衡量信号在时域和频域的展宽。相应的不等式给出两者乘积的下界。这一结构也出现在量子力学的位置与动量不确定性关系中。
+设 $f\ne0$ 是实轴上的施瓦茨函数，即 $f$ 光滑且各阶导数快于任意幂次衰减。以
+$|f(x)|^2/\|f\|_2^2$ 和 $|F(\omega)|^2/(2\pi\|f\|_2^2)$ 为两侧的能量密度，分别记其均值为 $\bar x,\bar\omega$，标准差为 $\Delta x,\Delta\omega$。密度的积分为一，这里使用了普朗歇雷尔恒等式。
 
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}[>=Stealth,scale=0.92]
-	    \begin{scope}
-	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$x$};
-	        \draw[gray!40,->] (0,0) -- (0,1.5);
-	        \draw[blue!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-30*(\x-1.2)*(\x-1.2))});
-	        \node[font=\small] at (1.2,-0.42) {窄脉冲};
-	        \draw[->,thick] (2.75,0.6) -- (3.55,0.6) node[midway,above,font=\small] {$\mathcal{F}$};
-	    \end{scope}
-	    \begin{scope}[xshift=4.1cm]
-	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$\omega$};
-	        \draw[gray!40,->] (0,0) -- (0,1.5);
-	        \draw[red!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-1.6*(\x-1.2)*(\x-1.2))});
-	        \node[font=\small] at (1.2,-0.42) {宽频谱};
-	    \end{scope}
-	    \begin{scope}[yshift=-2.6cm]
-	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$x$};
-	        \draw[gray!40,->] (0,0) -- (0,1.5);
-	        \draw[blue!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-1.6*(\x-1.2)*(\x-1.2))});
-	        \node[font=\small] at (1.2,-0.42) {宽波包};
-	        \draw[->,thick] (2.75,0.6) -- (3.55,0.6) node[midway,above,font=\small] {$\mathcal{F}$};
-	    \end{scope}
-	    \begin{scope}[xshift=4.1cm,yshift=-2.6cm]
-	        \draw[gray!40,->] (0,0) -- (2.6,0) node[right,font=\small] {$\omega$};
-	        \draw[gray!40,->] (0,0) -- (0,1.5);
-	        \draw[red!70!black,thick,domain=0:2.4,samples=60] plot (\x,{1.3*exp(-30*(\x-1.2)*(\x-1.2))});
-	        \node[font=\small] at (1.2,-0.42) {窄频谱};
-	    \end{scope}
-	\end{tikzpicture}
-	\caption{时频对偶：窄脉冲的频谱宽，宽波包的频谱窄——两行的“宽窄”恰好互换。把它写成一个不等式，就是 $\Delta x\,\Delta\omega\ge\frac{1}{2}$。}
-	\label{fig:time-frequency}
+取 $g(x)=e^{-i\bar\omega x}f(x)$，其频谱中心移到零。由分部积分以及傅里叶求导公式，
+\[
+ \|g\|_2^2=-2\operatorname{Re}
+       \int_{\mathbb R}(x-\bar x)g'(x)\overline{g(x)}\,\mathrm dx,\qquad
+ \|g'\|_2=\Delta\omega\,\|g\|_2 .
+\]
+分部积分所需的边界项 $(x-\bar x)|g(x)|^2$ 在两端均趋零。而 $\|(x-\bar x)g\|_2=\Delta x\,\|g\|_2$，代入柯西--施瓦茨不等式得到
+\[
+ \Delta x\,\Delta\omega\ge\tfrac12.
+\]
+等号要求 $g'$ 是 $(x-\bar x)g$ 的负实倍数，所以非零等号情形由微分方程 $g'(x)=-a(x-\bar x)g(x)$（$a>0$）给出，即经平移、调制并乘常数的高斯函数。
+
+例如 $f(x)=e^{-ax^2}$（$a>0$）的变换为 $F(\omega)=\sqrt{\pi/a}\,e^{-\omega^2/(4a)}$。这个公式可由积分号下求导与分部积分得到：$F'=-(\omega/(2a))F$，而 $F(0)=\sqrt{\pi/a}$。用同样的高斯积分及分部积分，可得 $\Delta x=1/(2\sqrt a)$、$\Delta\omega=\sqrt a$。图~\ref{fig:time-frequency} 绘制的是除以各自峰值后的振幅，便于在相同横轴刻度上比较宽度。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.46\textwidth,height=4.7cm,xmin=-3,xmax=3,ymin=0,ymax=1.08,
+ xlabel={$x$},title={时域相对振幅},xtick={-3,-2,-1,0,1,2,3},
+ legend style={at={(.98,.96)},anchor=north east,font=\small}]
+ \addplot[blue!65!black,thick,domain=-3:3,samples=111] {exp(-2*x*x)};
+ \addlegendentry{$a=2$}
+ \addplot[red!65!black,dashed,thick,domain=-3:3,samples=111] {exp(-x*x/8)};
+ \addlegendentry{$a=1/8$}
+\end{axis}
+\begin{axis}[at={(.48\textwidth,0)},anchor=south west,
+ width=.46\textwidth,height=4.7cm,xmin=-3,xmax=3,ymin=0,ymax=1.08,
+ xlabel={$\omega$},title={频域相对振幅},xtick={-3,-2,-1,0,1,2,3}]
+ \addplot[blue!65!black,thick,domain=-3:3,samples=111] {exp(-x*x/8)};
+ \addplot[red!65!black,dashed,thick,domain=-3:3,samples=111] {exp(-2*x*x)};
+\end{axis}
+\end{tikzpicture}
+\caption{同一实线或虚线在左右两图分别表示同一个高斯函数及其傅里叶变换。两侧振幅均除以各自峰值。}
+\label{fig:time-frequency}
 \end{figure}
 
 %==================== 15.5 ====================
@@ -240,16 +246,26 @@
 	\item \textbf{概率论}：随机变量 $X$ 的特征函数 $\varphi_X(t)=\mathbb{E}[e^{itX}]$ 是其分布的傅里叶变换。独立随机变量求和时，分布作卷积，特征函数相乘。第 16 章将用到这一性质。
 \end{itemize}
 
-\subsection{采样定理：数字世界的守门人}
+\subsection{带限采样与混叠}
 \label{sec:15.5.2}
 
-信号要进入计算机，第一步是\textbf{采样}：每隔时间 $T$ 记录一次，得到序列 $f(nT)$。看似无损，却有一条铁律守门：
-
-\begin{theorem}[奈奎斯特采样定理]
-	若信号不含高于 $f_{\max}$ 的频率，则当采样频率 $f_s>2f_{\max}$ 时，可由采样序列完全恢复原信号；否则高频会“冒名顶替”低频——称为\textbf{混叠}。
+\begin{theorem}[带限函数的采样]
+设 $F\in L^2(\mathbb R)$ 在 $[-\Omega,\Omega]$ 外几乎处处为零，并令 $f$ 为反演积分给出的连续代表元。若采样间隔 $T>0$ 满足 $\Omega\le\pi/T$，则
+\[
+ f(t)=\lim_{N\to\infty}\sum_{n=-N}^{N} f(nT)
+   \frac{\sin(\pi(t/T-n))}{\pi(t/T-n)},
+\]
+其中比值在 $t=nT$ 处按连续延拓定义为 $1$。极限对 $t\in\mathbb R$ 一致。
 \end{theorem}
+\begin{proof}
+记 $B=\pi/T$。在 $[-B,B]$ 上把 $F$ 展开为指数函数 $e^{-inT\omega}$ 的傅里叶级数。其第 $n$ 个系数为
+\[
+ \frac{T}{2\pi}\int_{-B}^{B}F(\omega)e^{inT\omega}\,\mathrm d\omega=T f(nT).
+\]
+由第~\ref{chap:fourier-analysis}~章的平方平均收敛结论，频谱部分和在该区间内按 $L^2$ 收敛。它们按反演积分得到的误差，一致不超过 $\sqrt{2B}/(2\pi)$ 乘频谱的 $L^2$ 误差。对每个指数项逐项积分即得正弦比值。
+\end{proof}
 
-从频域看，这条定理是傅里叶变换的必然结论：采样相当于把频谱以 $f_s$ 为周期“复制粘贴”；若复制品彼此重叠（信号频率太高、或采样太慢），重叠处的频率就永久混淆、无法分离——声音变怪叫、车轮在视频里倒转，都是混叠的实况。一行不等式，守住了整个数字音频与视频世界的秩序：CD 采用 $44.1\ \mathrm{kHz}$ 采样，正是因为人耳听觉上限约 $20\ \mathrm{kHz}$，需要两倍以上、再留余量。
+当 $\Omega>B$ 时，选 $0<\delta<\min(B,\Omega-B)$，取非零 $L^2$ 频谱 $G$ 支持于 $[-B-\delta,-B+\delta]$。把 $G$ 向右平移 $2B$ 后，新频谱也在允许频带内。对应的两个时域信号满足 $\widetilde f(t)=e^{2iBt}f(t)$，而 $e^{2iBnT}=1$，故它们的等间隔样本完全相同。这种混叠说明采样网格无法区分相差 $2B$ 的频率成分。临界等号这里依赖有限能量假设。单独的纯正弦 $\sin(Bt)$ 不是 $L^2(\mathbb R)$ 信号，且其临界网格样本全为零。
 
 \begin{remark}
 	四项应用，一个套路：\textbf{难算的领域里出题，好算的领域里答题，最后翻译回来}。从热传导到图像修复，从雷达测距到股票定阶，“变换思维”是现代应用数学的通用语法。
